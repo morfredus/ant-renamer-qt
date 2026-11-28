@@ -8,6 +8,20 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+### Removed
+
+- Help pages in Croatian and Tamil (`app/help/*_hr.md`, `*_ta.md`, 42 files): they had become copies of the English pages. The help is now in English and French; users of the Croatian and Tamil interfaces see the English help, like every other language (`helpLanguageCode()` in `app/lngtranslator.cpp`). The interface texts (`Croatian.lng`, `Tamil.lng`) stay.
+
+### Added
+
+- Privacy policy (`docs/PRIVACY.md`, `PRIVACY_fr.md`): what the program keeps on the computer (settings, undo history, optional log), the only network use (the optional update check, off by default) and the Microsoft Store. Needed as a public URL if the program is ever published in the Microsoft Store; linked from the README (EN, FR).
+
+### Changed
+
+- Flatpak MetaInfo: the 3.4.0 release line now has a `<description>` (the notes shown by Flathub, which said "No changelog provided" for 3.3.1) and a link to the release page; `BUILDING` (EN, FR) asks for it at each release. The date is a placeholder to set when the tag is made.
+- Documentation: the 3.4 features are now in every place that describes the program: `params_*` (EN, FR: a section "Choosing the files" for `--filter-*` and `--log-keep`, exit code 4), `log_*` (`--log-keep`), `qt_*` (news: only some files when adding, Find in the list, command-line filters), `files_*` (Find in the list, with its picture) and `addfiles_*` (the "Only files named" line, with its picture), `README` and `PRESENTATION` (EN, FR), `USER_RECIPES` (EN, FR: recipe 6.7), `ARCHITECTURE` (EN, FR) and `BUILDING` (EN, FR).
+- Screenshots: the Filter files dialog of the help (`filter_dialog_en|fr.png`) and of `docs/screenshots` (light and dark, English and French) shows the new Name criterion; new help pictures `find_dialog_en|fr.png` and `adddialog_en|fr.png`. `ANTREN_DIALOG=find` and `ANTREN_DIALOG=adddialog` (`app/devaids.cpp`) open the two new windows for `make-help-screenshots.sh`.
+
 ## [3.4.0-beta.1] - 2026-11-28
 
 First beta of 3.4.0, "choosing the files": a filter by name (masks or a regular expression), the same choice when adding files, a Find window for the list, and the filters on the command line. The Flatpak package also stops asking again for the folders it was already given (the Flatpak is only published with final versions).

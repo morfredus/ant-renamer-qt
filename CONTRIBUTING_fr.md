@@ -49,7 +49,7 @@ Pour comprendre où sont les choses et comment un renommage se déroule, lisez [
 
 **Ajouter un fichier source.** Ajouter le `.cpp` à `add_library(rencore ...)` (moteur) ou à `set(SRC ...)` dans `app/CMakeLists.txt` : les listes de sources sont écrites à la main, rien n'est détecté automatiquement. Un fichier oublié se voit par une erreur « undefined reference » à l'édition de liens. Si `test_panel` en a aussi besoin, l'ajouter à sa liste.
 
-**Ajouter une langue ou corriger une traduction.** Suivre [docs/TRANSLATING_fr.md](docs/TRANSLATING_fr.md). Modifier ou ajouter un fichier `.lng` dans `app/Languages/`. Pour l'aide, ajouter les pages `_<code>.md` et le `toc_<code>.md`, et déclarer le code dans `helpLanguageCode()` (`app/lngtranslator.cpp`).
+**Ajouter une langue ou corriger une traduction.** Suivre [docs/TRANSLATING_fr.md](docs/TRANSLATING_fr.md). Modifier ou ajouter un fichier `.lng` dans `app/Languages/`. Pour l'aide (anglais et français seulement aujourd'hui), ajouter les pages `_<code>.md` et le `toc_<code>.md`, et déclarer le code dans `helpLanguageCode()` (`app/lngtranslator.cpp`).
 
 ## À savoir
 

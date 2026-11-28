@@ -205,7 +205,7 @@ QString defaultLanguage() {
 
 QString helpLanguageCode() {
     const QString lang = defaultLanguage();
-    return lang == u"French" ? u"fr"_s : lang == u"Croatian" ? u"hr"_s : lang == u"Tamil" ? u"ta"_s : u"en"_s;
+    return lang == u"French" ? u"fr"_s : u"en"_s;  // the help pages exist in French and English only
 }
 
 void openHelp(const QString& topic) {
