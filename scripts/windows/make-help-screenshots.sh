@@ -10,7 +10,7 @@
 # make-help-crops.py: they are exactly as wide as their buttons.
 #
 # Made here: files_page, actions_page, log_page, modern_tabs, modern_bands, modern_columns, options_display, options_files,
-# options_processing, options_events, options_language, filter_dialog, setdates_dialog, and the four strips.
+# options_processing, options_events, options_language, filter_dialog, setdates_dialog, find_dialog, adddialog, and the four strips.
 # Not made here (they do not change): the 24 x 24 icons, icons_sets.png (every icon set), addfilesoptions.png.
 #
 # Usage: scripts/windows/make-help-screenshots.sh
@@ -72,6 +72,8 @@ for LANG_NAME in English French; do
     shot options_${tab}_$s 1 0 1000x600 ANTREN_DIALOG=options ANTREN_DTAB=$n; n=$((n + 1))
   done
   shot filter_dialog_$s 1 0 1000x600 ANTREN_DIALOG=filter
+  shot find_dialog_$s 1 0 1000x600 ANTREN_DIALOG=find
+  shot adddialog_$s 1 0 1000x600 ANTREN_DIALOG=adddialog
   SRC="$W/dates" SETDATES=1 shot setdates_dialog_$s 1 0 1000x600 ANTREN_DIALOG=setdates
 done
 rm -rf /c/arshots/Paris
