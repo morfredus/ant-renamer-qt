@@ -38,7 +38,8 @@ def strip(src, y0, h, name):
 
 for lang in ('en', 'fr'):
     for name in ('files_page', 'actions_page', 'log_page', 'modern_tabs', 'modern_bands', 'modern_columns', 'options_display',
-                 'options_files', 'options_processing', 'options_events', 'options_language', 'filter_dialog', 'setdates_dialog'):
+                 'options_files', 'options_processing', 'options_events', 'options_language', 'filter_dialog', 'setdates_dialog',
+                 'find_dialog', 'adddialog'):
         save(Image.open(shots / f'{name}_{lang}.png'), f'{name}_{lang}')
     files = Image.open(shots / f'strip_files_{lang}.png')
     strip(files, 1, 29, f'tabs_{lang}')

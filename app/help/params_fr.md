@@ -45,3 +45,24 @@ Voici quelques exemples :
 Si un nom est donné sans paramètre "-a", il est analysé simplement : si le fichier se termine par ".arb", il est chargé comme un fichier de job ; si un dossier est donné, son contenu est ajouté récursivement (fichiers uniquement, ne supporte pas les jokers, requiert un nom complet).
 
 Sous Windows, il est possible d'ajouter Ant Renamer Qt dans la liste "Envoyer vers" (dans le menu qui apparaît lorsque vous cliquez avec le bouton droit sur un dossier dans l'Explorateur Windows). Ceci ajoute donc la possibilité d'envoyer un dossier à Ant Renamer Qt depuis son menu contextuel, pour charger son contenu dans la liste de fichiers. Pour faire cela, appuyez sur Windows+R, tapez `shell:sendto` puis Entrée. Une fenêtre de dossier devrait s'ouvrir ; placez-y un raccourci vers `antrenamer-qt.exe`.
+
+
+### Choisir les fichiers (Ant Renamer Qt) {#filters}
+
+Une fois tous les chemins ajoutés, les fichiers qui ne passent pas les filtres sont retirés de la liste. Ce sont les critères de [Filtrer les fichiers](files_fr.md#filter) ; tous les critères donnés doivent être vrais.
+
+- `--filter-name Masques` : garde les noms qui correspondent à l'un des masques (`*` et `?`, plusieurs séparés par `;`, le nom entier doit correspondre)
+- `--filter-regex Expression` : garde les noms dans lesquels l'expression régulière est trouvée
+- `--filter-case` : compare les noms en respectant la casse (par défaut les majuscules sont ignorées)
+- `--filter-date modified|created|shot` : la date que regardent les paramètres suivants (`modified` par défaut ; `shot` est la date de prise de vue EXIF, sinon la date de modification)
+- `--filter-from Date` / `--filter-to Date` : une période, `aaaa-MM-jj` ou `aaaa-MM-jjTHH:mm[:ss]` ; une date seule pour `--filter-to` garde ce jour entier
+- `--filter-time-from HH:mm[:ss]` / `--filter-time-to HH:mm[:ss]` : une heure de la journée, quel que soit le jour (de après à marche à cheval sur minuit)
+- `--filter-min-size Taille` / `--filter-max-size Taille` : limites de taille, en octets ou avec K, M, G (1K = 1024 octets)
+- `--filter-remove` : retire les fichiers qui correspondent aux critères et garde les autres
+- `--log-keep ok,error,unchanged` : ce que le fichier journal des options garde pour cette exécution (réussites, erreurs, fichiers inchangés) ; tout par défaut
+
+Une valeur non comprise arrête l'exécution avec le code de sortie 4, avant de renommer quoi que ce soit.
+
+- `antrenamer-qt.exe -b d:\test.arb -af c:\data\*.* --filter-name "*.jpg;*.png" --filter-from 2024-05-01 -g -x`
+
+    Ceci ne renommera que les images datées à partir du 1er mai 2024

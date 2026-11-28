@@ -201,7 +201,7 @@ Same engine, other presentation, set in Options > Display. It is the default of 
 ## 12. Icons, help and languages
 
 - **Icon set** (Options > Display): four sets, **Modern** (default since 3.0: line icons drawn by the program, sharp on any screen, light and dark theme), Scrows, Windows XP and Windows XP Large. The help shows the four sets side by side (Options page). The choice applies at once.
-- **Help** (F1): 18 pages with screenshots, in English, French, Croatian and Tamil (other languages see English). The pages written for Ant Renamer Qt may be only in English and French; Croatian and Tamil then show English.
+- **Help** (F1): 18 pages with screenshots, in English and French (every other language sees English).
 - **Interface languages**: 28 language files (English and 27 translations). To add or fix one, see [TRANSLATING.md](TRANSLATING.md).
 
 ## 13. Windows and Linux
@@ -225,4 +225,3 @@ Same engine, other presentation, set in Options > Display. It is the default of 
 - Set dates from EXIF: only the modification date is set (the creation date cannot be changed the same way on Linux), from the EXIF `DateTimeOriginal` tag or the XMP sidecar; a file without it is left alone.
 - The short Windows 11 context menu is not supported (use "Show more options").
 - Flatpak: the program sees only what you give it, through the system pickers, and the system keeps the permission. Add a folder with "Add folders". A file given alone (file picker, drag and drop) cannot be renamed on its own, since a renamer creates files next to the ones it is given: the program asks for the folder that contains it. A folder dropped from the file manager is asked again the same way (the file manager gives it read-only, for the session). If you decline, the file is refused, without being touched, and a warning is shown. Network shares mounted by the file manager (SMB, NFS) are not visible. The program has no network access, so the new-version check is not offered; the update comes from Flathub.
-- The help in Croatian and Tamil shows English for the pages written for Ant Renamer Qt.

@@ -45,3 +45,24 @@ Here are some examples:
 If a name is given without any "-a" parameter, it is analyzed simply: if a filename ending by ".arb" is given, it is loaded as batch file; if a folder is given, its contents is added recursively (files only, does not support wildcards, requires a full folder name).
 
 On Windows, it is possible to add Ant Renamer Qt in the "Send to" list (in the menu that appears when you click with right mouse button on a folder in Windows Explorer). So this adds the possibility to send a folder to Ant Renamer Qt from its contextual menu, to load its content in the files list. To do that, press Windows+R, type `shell:sendto` and press Enter. A folder window should open; place there a shortcut to `antrenamer-qt.exe`.
+
+
+### Choosing the files (Ant Renamer Qt) {#filters}
+
+Once all the paths are added, the files that do not fit the filters are taken out of the list. These are the criteria of [Filter files](files_en.md#filter); every criterion that is given must hold.
+
+- `--filter-name Masks` : keeps the names that fit one of the masks (`*` and `?`, several separated by `;`, the whole name must fit)
+- `--filter-regex Expression` : keeps the names in which the regular expression is found
+- `--filter-case` : compares the names with the case (by default capitals are ignored)
+- `--filter-date modified|created|shot` : the date that the following parameters look at (default `modified`; `shot` is the EXIF shooting date, else the modification date)
+- `--filter-from Date` / `--filter-to Date` : a period, `yyyy-MM-dd` or `yyyy-MM-ddTHH:mm[:ss]`; a date alone for `--filter-to` keeps that whole day
+- `--filter-time-from HH:mm[:ss]` / `--filter-time-to HH:mm[:ss]` : a time of the day, whatever the day (from after to works across midnight)
+- `--filter-min-size Size` / `--filter-max-size Size` : size limits, in bytes or with K, M, G (1K = 1024 bytes)
+- `--filter-remove` : takes out the files that match the criteria and keeps the others
+- `--log-keep ok,error,unchanged` : what the log file of the options keeps for this run (successes, errors, unchanged files); everything by default
+
+A value that is not understood stops the run with exit code 4, before anything is renamed.
+
+- `antrenamer-qt.exe -b d:\test.arb -af c:\data\*.* --filter-name "*.jpg;*.png" --filter-from 2024-05-01 -g -x`
+
+    This will rename only the pictures dated from 1 May 2024

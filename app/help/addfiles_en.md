@@ -26,6 +26,7 @@ The first one ("Add files of selected folders") specifies if the files contained
 A fourth option ("Include hidden and system files when adding a folder") also adds the hidden and system files of the folders (`desktop.ini`, `.git`...); it is off by default.
 
 *(Ant Renamer Qt)* The line "Only files named" of the "Add folders" window and of the drag and drop window adds only the files whose name fits: masks (`*.jpg;*.png`: `*` and `?`, several separated by `;`) or, with its box ticked, a regular expression (found anywhere in the name). Folders are not concerned, and the line is not remembered for the next addition, so that no file is left out by a forgotten mask. To choose among the files already in the list, use [Filter files](files_en.md#filter).
+![Add folders window](img/adddialog_en.png)
 
 Under the tree, a field ("Or type the path of a folder") lets you type or paste the path of a folder (the *Paste from clipboard* button next to it pastes the path copied in the Windows Explorer, even between quotes): it is added together with the folders selected in the tree, if it exists.
 

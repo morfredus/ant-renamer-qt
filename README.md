@@ -8,8 +8,8 @@
 
 C++/Qt 6 port of [Ant Renamer](https://www.antp.be/software/renamer/) 2.13 (originally Delphi 7,
 GPL v2 or later). Batch file renaming: replace, insert, move, delete, enumerate, change case, regular
-expressions, names from a list, file date, MP3 tags (ID3v1/v2), EXIF / IPTC / XMP, EPUB metadata. Also: filter the list by date,
-time of the day and size, and put the shooting date of photos back as their modification date (with safeguards).
+expressions, names from a list, file date, MP3 tags (ID3v1/v2), EXIF / IPTC / XMP, EPUB metadata. Also: filter the list by name (masks or regular expression), date,
+time of the day and size, find a file in the list, and put the shooting date of photos back as their modification date (with safeguards).
 
 **Ant Renamer Qt** is the official name of this port, agreed with the author of the original program. It is
 developed in parallel with the original Ant Renamer and has its own executable, installation folder, settings and
@@ -104,11 +104,14 @@ Explorer context menu (Windows): Options > Files & Folders adds "Add to Ant Rena
 
 Command line: `-b file.arb` load a batch, `-g` start, `-x` exit when done, `-q` silent (no window, for scripts), `-a[fFr]` choose what the
 following paths add (f files, F folders, r recursive; wildcards allowed), `--set-dates-from-exif` put the EXIF shooting date of the photos back as
-their modification date instead of renaming (with `-g` or `-q` it runs at once).
+their modification date instead of renaming (with `-g` or `-q` it runs at once), `--filter-name`, `--filter-regex`, `--filter-from`, `--filter-to`... keep
+only some of the added files, `--log-keep` chooses what the log file keeps (see the [command-line parameters](docs/USER_GUIDE.md#8-command-line)).
 
 ## Privacy
 
 The program does not use the network, except for the new-version check, which is **off by default** (Options > Display): when you turn it on, it asks `api.github.com` once a day for the list of releases of this project, and nothing else is sent. If GitHub cannot be reached, nothing happens and the program works as usual.
+
+Full text: [docs/PRIVACY.md](docs/PRIVACY.md).
 
 ## Support
 

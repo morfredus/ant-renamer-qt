@@ -27,6 +27,7 @@ La première (« Ajouter les fichiers des dossiers sélectionnés ») spécifie 
 Une quatrième option (« Inclure les fichiers cachés et système à l'ajout d'un dossier ») ajoute aussi les fichiers cachés et système des dossiers (`desktop.ini`, `.git`...) ; elle est désactivée par défaut.
 
 *(Ant Renamer Qt)* La ligne « Seulement les fichiers nommés » de la fenêtre « Ajouter des dossiers » et de la fenêtre du glisser-déposer n'ajoute que les fichiers dont le nom correspond : des masques (`*.jpg;*.png` : `*` et `?`, plusieurs séparés par `;`) ou, avec sa case cochée, une expression régulière (trouvée n'importe où dans le nom). Les dossiers ne sont pas concernés, et la ligne n'est pas retenue pour l'ajout suivant, pour qu'un masque oublié ne laisse aucun fichier de côté. Pour choisir parmi les fichiers déjà dans la liste, utilisez [Filtrer les fichiers](files_fr.md#filter).
+![Fenêtre Ajouter des dossiers](img/adddialog_fr.png)
 
 Sous l'arbre, un champ (« Ou saisir le chemin d'un dossier ») permet de saisir ou coller le chemin d'un dossier (le bouton *Coller depuis le presse-papiers* à côté colle le chemin copié dans l'Explorateur Windows, même entre guillemets) : il est ajouté avec les dossiers sélectionnés dans l'arbre, s'il existe.
 

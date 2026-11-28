@@ -52,9 +52,9 @@ jobs de l'autre.
   pour les réglages existants (la disposition moderne est celle d'une nouvelle installation depuis la 3.1, voir « Ce qui a été ajouté »).
 - **Les fichiers de langue d'origine** : les 28 fichiers `.lng` (l'anglais et 27 traductions) sont utilisés tels quels (chacun avec son encodage), et la
   langue se change dans les Options. L'interface française est construite à partir du `French.lng` d'origine, plus quelques textes ajoutés par le portage.
-- **L'aide d'origine** : les pages d'aide (anglais, français, croate, tamoul) et l'historique des versions sont
+- **L'aide d'origine** : les pages d'aide (anglais, français) et l'historique des versions sont
   livrés et ouverts depuis F1 et depuis les liens « aide » des notes des actions. Les pages ne sont plus en HTML (CHM)
-  mais en 76 fichiers Markdown (UTF-8) avec une table des matières en Markdown ; le texte est le même, révisé pour le portage.
+  mais en 42 fichiers Markdown (UTF-8) avec une table des matières en Markdown ; le texte est le même, révisé pour le portage.
 - **Les graphismes d'origine** : les jeux d'icônes de barres d'outils (Scrows, Windows XP, Windows XP Large)
   et le set prédéfini « Remove west-european accents » de `default.xml`.
 - **Le comportement** : renommage dans un fil séparé avec Stop et Annuler, renommage de dossiers avec mise à jour
@@ -149,10 +149,13 @@ Ce sont les endroits où le portage ne fait pas exactement ce que fait la 2.13. 
   sauf demande contraire).
 - **Numérotation des fichiers qui reçoivent le même nom** par les actions Date et heure et EXIF (`_01`, `_02`... dans l'ordre de prise de vue) : une rafale prise dans la même seconde est renommée au lieu d'être refusée.
 - **Une seule fenêtre à la fois** : un deuxième lancement affiche un message et quitte (les chemins donnés seuls sont ajoutés à la fenêtre ouverte).
+- **Filtres en ligne de commande** (`--filter-name`, `--filter-regex`, `--filter-from`, `--filter-to`, `--filter-time-from`, `--filter-time-to`, `--filter-min-size`, `--filter-max-size`, `--filter-remove`) et `--log-keep` (ce que le journal enregistré garde) ; une valeur non comprise arrête l'exécution avec le code de sortie 4.
+- **Seulement certains fichiers à l'ajout** : la ligne « Seulement les fichiers nommés » de Ajouter des dossiers et de la fenêtre du glisser-déposer (masques ou expression régulière).
+- **Rechercher dans la liste** (Ctrl+F) : retrouve les fichiers dont le nom, le dossier ou la date contient un texte, un par un ou tous à la fois.
 - **Ligne de commande silencieuse** `-q` : ni fenêtre ni boîte de dialogue, pour les scripts ; le code de sortie dit
   comment ça s'est passé.
 - **Une 15e action, « Infos EPUB »** : noms de livres numériques d'après leurs métadonnées (auteur, titre, année, éditeur, langue, ISBN, série et numéro).
-- **Filtrer les fichiers** (bouton de la barre d'outils, F4) : garde, ou retire, les fichiers de la liste qui correspondent à une période, une heure de la journée (« tout ce qui a été pris entre 14 h et 15 h ») et une taille, sur la date de modification, la date de création ou la date de prise de vue EXIF ; rien n'est touché sur le disque.
+- **Filtrer les fichiers** (bouton de la barre d'outils, F4) : garde, ou retire, les fichiers de la liste qui correspondent à un nom (masques ou expression régulière), une période, une heure de la journée (« tout ce qui a été pris entre 14 h et 15 h ») et une taille, sur la date de modification, la date de création ou la date de prise de vue EXIF ; rien n'est touché sur le disque.
 - **Mettre les dates d'après l'EXIF** : donne aux fichiers leur date de prise de vue EXIF comme date de modification (photos copiées dont la date a été écrasée). Jamais automatique : un tableau des anciennes et nouvelles dates et une confirmation d'abord ; aucune date saisie à la main ni inventée, le contenu et l'EXIF ne sont jamais touchés, les fichiers associés suivent leur photo, l'historique peut annuler, et `--set-dates-from-exif` est l'option explicite en ligne de commande. La documentation rappelle que la date de modification n'est pas une preuve d'authenticité.
 - **Annulation des copies** : l'annulation d'une passe faite avec « Copier au lieu de renommer » supprime les copies si elles n'ont pas été modifiées depuis ; un lancement `-q` et une fenêtre ouverte partagent l'historique d'annulation au lieu d'effacer les passes l'un de l'autre.
 - **Paquet Flatpak** (Flathub), avec un fichier AppStream, en plus du `.deb` et de l'AppImage.
@@ -180,7 +183,7 @@ Les utilisateurs d'Ant Renamer 2.x ont formulé plusieurs demandes sur le forum 
 - Une version pour Linux.
 - Une vérification de nouvelle version.
 - Remettre la date de modification d'une photo en accord avec sa date de prise de vue EXIF (demandé de nombreuses fois, « sur la liste des choses à faire » de l'original depuis 2005), avec des garde-fous.
-- Choisir les fichiers de la liste par date, heure de la journée et taille (Filtrer les fichiers).
+- Choisir les fichiers de la liste par nom, date, heure de la journée et taille (Filtrer les fichiers), à l'ajout (« Seulement les fichiers nommés ») et en ligne de commande, et retrouver un fichier dans la liste (Ctrl+F).
 
 ## Qualité et tests
 

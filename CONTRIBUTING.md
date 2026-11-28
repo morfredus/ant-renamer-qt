@@ -49,7 +49,7 @@ To understand where things are and how a renaming runs, read [docs/ARCHITECTURE.
 
 **Add a source file.** Add the `.cpp` to `add_library(rencore ...)` (engine) or to `set(SRC ...)` in `app/CMakeLists.txt`: the lists of sources are written by hand, nothing is detected automatically. A forgotten file shows up as an "undefined reference" at link time. If `test_panel` also needs it, add it to its list too.
 
-**Add a language or fix a translation.** Follow [docs/TRANSLATING.md](docs/TRANSLATING.md). Edit or add a `.lng` file in `app/Languages/`. For the help, add the `_<code>.md` pages and the `toc_<code>.md`, and declare the code in `helpLanguageCode()` (`app/lngtranslator.cpp`).
+**Add a language or fix a translation.** Follow [docs/TRANSLATING.md](docs/TRANSLATING.md). Edit or add a `.lng` file in `app/Languages/`. For the help (English and French only today), add the `_<code>.md` pages and the `toc_<code>.md`, and declare the code in `helpLanguageCode()` (`app/lngtranslator.cpp`).
 
 ## Things to know
 

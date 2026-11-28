@@ -51,8 +51,8 @@ common, on purpose: both programs read each other's batches.
   existing settings (the modern layout is the default of a new installation since 3.1, see "What was added").
 - **The original language files**: the 28 `.lng` files (English and 27 translations) are used as they are (each with its own encoding), and the
   language can be changed in Options. The French interface is built from the original `French.lng`, plus a few strings added by the port.
-- **The original help**: the help pages (English, French, Croatian, Tamil) and the version history are shipped
-  and opened from F1 and from the "Help" links of the action notes. The pages are no longer HTML (CHM) but 76
+- **The original help**: the help pages (English, French) and the version history are shipped
+  and opened from F1 and from the "Help" links of the action notes. The pages are no longer HTML (CHM) but 42
   Markdown files (UTF-8) with a Markdown table of contents; the text is the same, revised for the port.
 - **The original graphics**: toolbar icon sets (Scrows, Windows XP, Windows XP Large),
   and the predefined "Remove west-european accents" set from `default.xml`.
@@ -145,8 +145,11 @@ These are the places where the port does not do exactly what version 2.13 does. 
 - **Numbering of files given the same name** by the Date and time and EXIF actions (`_01`, `_02`... in the order of the shooting), so that a burst shot in the same second is renamed instead of refused.
 - **One window at a time**: a second launch shows a message and quits (paths given alone are added to the open window).
 - **Silent command line** `-q`: no window and no dialog, for scripts; the exit code tells how it went.
+- **Filters on the command line** (`--filter-name`, `--filter-regex`, `--filter-from`, `--filter-to`, `--filter-time-from`, `--filter-time-to`, `--filter-min-size`, `--filter-max-size`, `--filter-remove`) and `--log-keep` (what the saved log keeps); a value that is not understood stops the run with exit code 4.
+- **Only some files when adding**: the "Only files named" line of Add folders and of the drag and drop window (masks or a regular expression).
+- **Find in the list** (Ctrl+F): finds the files whose name, folder or date contains a text, one by one or all at once.
 - **A 15th action, "Use EPUB info"**: names of e-books from their metadata (author, title, year, publisher, language, ISBN, series and number).
-- **Filter files** (toolbar button, F4): keeps, or removes, the files of the list that match a period, a time of the day ("everything shot between 14:00 and 15:00") and a size, on the modification date, the creation date or the EXIF shooting date; nothing is touched on the disk.
+- **Filter files** (toolbar button, F4): keeps, or removes, the files of the list that match a name (masks or a regular expression), a period, a time of the day ("everything shot between 14:00 and 15:00") and a size, on the modification date, the creation date or the EXIF shooting date; nothing is touched on the disk.
 - **Set dates from EXIF**: gives the files their EXIF shooting date as modification date (photos copied with their date overwritten). Never automatic: a table of the old and new dates and a confirmation first; no date typed by hand or invented, the content and the EXIF are never touched, the sidecar files follow their picture, the history can undo it, and `--set-dates-from-exif` is the explicit command-line option. The documentation reminds that the modification date is no proof of authenticity.
 - **Undo of copies**: the undo of a pass made with "Copy instead of rename" deletes the copies if they have not been changed since; a `-q` run and an open window share the undo history instead of erasing each other's passes.
 - **Flatpak package** (Flathub), with an AppStream file, besides the `.deb` and the AppImage.
@@ -174,7 +177,7 @@ Users of Ant Renamer 2.x asked for a number of things on the forum of the origin
 - A version for Linux.
 - A check for a new version.
 - Bringing the modification date of a photo back in line with its EXIF shooting date (asked many times, "on the to-do list" of the original since 2005), with safeguards.
-- Choosing the files of the list by date, time of the day and size (Filter files).
+- Choosing the files of the list by name, date, time of the day and size (Filter files), when adding them ("Only files named") and from the command line, and finding a file in the list (Ctrl+F).
 
 ## Quality and testing
 

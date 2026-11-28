@@ -8,7 +8,9 @@
 
 #include <QApplication>
 #include <QDialog>
+#include <QLineEdit>
 #include <QListWidget>
+#include <QPushButton>
 #include <QTabWidget>
 #include <QTimer>
 
@@ -68,7 +70,7 @@ void runDeveloperAids(MainWindow& w, QApplication& app) {
             w.resize(size.split('x')[0].toInt(), size.split('x')[1].toInt());
         }
         QTimer::singleShot(qEnvironmentVariableIntValue("ANTREN_DELAY") + 300, [&w, &app, shot] {
-            const QByteArray which = qgetenv("ANTREN_DIALOG");  // "options" / "about" / "filter" / "setdates" / "help": grab that dialog instead
+            const QByteArray which = qgetenv("ANTREN_DIALOG");  // "options" / "about" / "filter" / "setdates" / "find" / "adddialog" / "help": grab that dialog instead
             if (which == "help") {  // the help window: grab the visible top-level that is not the main window
                 showHelp(QString::fromLocal8Bit(qgetenv("ANTREN_HELPTOPIC").isEmpty() ? "index" : qgetenv("ANTREN_HELPTOPIC")),
                          &w);
@@ -78,13 +80,45 @@ void runDeveloperAids(MainWindow& w, QApplication& app) {
                         break;
                     }
                 }
-            } else if (which == "filter") {  // the Filter files dialog, with a time of the day on the shooting date ticked
+            } else if (which == "filter") {  // the Filter files dialog, with a name and a time of the day on the shooting date ticked
                 ren::FileFilter flt;
+                flt.name.pattern = QStringLiteral("*.jpg;*.cr2");
                 flt.kind = ren::FileFilter::DateKind::Shot;
                 flt.timeFrom = QTime(14, 0);
                 flt.timeTo = QTime(15, 0);
                 auto* d = new FilterDialog(&w, flt, true, 0);
                 d->show();
+                d->grab().save(QString::fromLocal8Bit(shot));
+            } else if (which == "find") {  // the Find window (Ctrl+F), with a text typed and "Select all" pressed
+                for (auto* a : w.findChildren<QAction*>()) {
+                    if (a->shortcut() == QKeySequence(QKeySequence::Find)) {
+                        a->trigger();
+                        break;
+                    }
+                }
+                for (QWidget* t : QApplication::topLevelWidgets()) {
+                    if (auto* d = qobject_cast<QDialog*>(t); d && t != &w && t->isVisible()) {
+                        if (auto* edit = d->findChild<QLineEdit*>()) {
+                            edit->setText(QStringLiteral("CR2"));
+                        }
+                        const auto buttons = d->findChildren<QPushButton*>();  // Previous, Next, Select all
+                        if (buttons.size() >= 3) {
+                            buttons.at(2)->click();
+                        }
+                        QApplication::processEvents();
+                        d->grab().save(QString::fromLocal8Bit(shot));
+                        d->close();
+                        break;
+                    }
+                }
+            } else if (which == "adddialog") {  // the Add folders window, with a mask typed in "Only files named"
+                auto* d = new AddFoldersDialog(QStringLiteral("C:/arshots"), &w);
+                d->show();
+                const auto edits = d->findChildren<QLineEdit*>();  // the typed path, then the mask line
+                if (!edits.isEmpty()) {
+                    edits.last()->setText(QStringLiteral("*.jpg;*.png"));
+                }
+                QApplication::processEvents();
                 d->grab().save(QString::fromLocal8Bit(shot));
             } else if (which == "setdates") {  // the Set dates from EXIF dialog, opened by the --set-dates-from-exif parameter
                 for (QWidget* t : QApplication::topLevelWidgets()) {
