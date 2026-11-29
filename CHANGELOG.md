@@ -14,6 +14,7 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ### Added
 
+- Command line: `--dry-run` shows what a batch would rename (`old path -> new name` on stdout) without renaming anything, no window.
 - Privacy policy (`docs/PRIVACY.md`, `PRIVACY_fr.md`): what the program keeps on the computer (settings, undo history, optional log), the only network use (the optional update check, off by default) and the Microsoft Store. Needed as a public URL if the program is ever published in the Microsoft Store; linked from the README (EN, FR).
 
 ### Changed

@@ -86,8 +86,10 @@ void MainWindow::run(Op op, int undoCount, int undoSession) {
             logAction(0);
         }
     } else {
-        showTab(0);
-        showPreviewHint();
+        if (!silent_) {
+            showTab(0);
+            showPreviewHint();
+        }
     }
     runLogStart_ = logEntries_.size();
     runErrors_ = 0;
@@ -263,6 +265,18 @@ void MainWindow::onFinished() {
     statusLabel_->setText(summary);  // stays until the next run: the user sees at once that it is done
     updateAllItems();
     updateSamplePreview();
+    if (dryRun_ && op == Op::Preview) {  // old name -> new name, one line per file that would change
+        int shown = 0;
+        for (size_t i = 0; i < files_.size(); ++i) {
+            const ren::File& f = files_.at(i);
+            if (!f.preview.isEmpty() && f.preview != f.fileName()) {
+                printf("%s -> %s\n", qPrintable(f.fileFolder() + f.fileName()), qPrintable(f.preview));
+                ++shown;
+            }
+        }
+        fprintf(stderr, "%s\n", qPrintable(tr_("Dry run: %1 file(s) would be renamed, nothing was changed").arg(shown)));
+        fflush(stdout);
+    }
     if (exitAfterRun_ && silent_) {
         quitSilently(runErrors_ ? 1 : 0);
     } else if (exitAfterRun_) {
@@ -468,6 +482,7 @@ void MainWindow::logAction(int which) {
 }
 
 // --- command line ---
+// --dry-run    silent preview: prints "old -> new" on stdout for every file that would change, renames nothing (exit codes like -q)
 // -b file.arb  load a batch      -g  start renaming      -x  exit when finished
 // -q           silent: no window, no dialog; same as -g -x, the exit code tells how it went
 // --set-dates-from-exif  instead of renaming: the modification date of the files becomes their EXIF shooting date. With -g or
@@ -483,7 +498,8 @@ void MainWindow::logAction(int which) {
 // --log-keep ok,error,unchanged   what the log file (Options, "Save log to file") keeps for this run; the default is everything
 // Exit code 4: an option of the line is not understood (nothing was renamed).
 void MainWindow::processCommandLine(const QStringList& args) {
-    silent_ = args.contains(u"-q"_s);
+    dryRun_ = args.contains(u"--dry-run"_s);
+    silent_ = args.contains(u"-q"_s) || dryRun_;
     bool go = silent_, exit = silent_;
     bool setDates = false;  // --set-dates-from-exif
     AddChoice add{false, false, false};
@@ -574,6 +590,8 @@ void MainWindow::processCommandLine(const QStringList& args) {
             openBatchFile(QDir(start).absoluteFilePath(args[++i]));
         } else if (a == u"-q") {  // read before the loop (silent_)
             continue;
+        } else if (a == u"--dry-run") {  // read before the loop (dryRun_)
+            continue;
         } else if (a == u"--set-dates-from-exif") {
             setDates = true;
         } else if (a == u"-g") {
@@ -636,7 +654,7 @@ void MainWindow::processCommandLine(const QStringList& args) {
     updateSamplePreview();
     if (go && files_.size() > 0) {
         exitAfterRun_ = exit;
-        run(setDates ? Op::SetDates : Op::Rename);
+        run(dryRun_ ? Op::Preview : setDates ? Op::SetDates : Op::Rename);
     } else if (setDates && files_.size() > 0) {  // without -g or -q: the window asks first, with the table of the dates
         QTimer::singleShot(0, this, [this] { setDatesFromExif(); });
     } else if (silent_) {

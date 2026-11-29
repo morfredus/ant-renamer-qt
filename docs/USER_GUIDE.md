@@ -158,6 +158,7 @@ Good to know: a missing tag gives an empty text; multiple values are joined with
 | `-g` | starts the processing once files and batch are loaded |
 | `-x` | exits when the processing is done |
 | `-q` | silent mode for scripts: no window, no dialog, same as `-g -x`. Exit code: 0 all done, 1 at least one file failed, 2 nothing done (no file, no batch, unreadable batch file, hidden files in the list), 4 an option of the line is not understood (nothing was renamed). Without `-q`, a launch with `-g` or `-x` while another window is open returns 3 (only one window at a time) |
+| `--dry-run` | silent preview for scripts: no window, nothing is renamed. Prints `old path -> new name` on stdout for each file that would change, and a count on stderr. Same exit codes as `-q` |
 | `--set-dates-from-exif` | instead of renaming, gives the files their EXIF shooting date as modification date. With `-g` or `-q` it runs at once (the option is the consent), alone the window shows the table of the dates and asks first |
 | `-af` / `-aF` / `-afr` | adds the following files / folders / recursive content of folders (wildcards `*` `?` accepted) |
 | `--filter-name MASKS`, `--filter-regex EXPR` | after all the paths are added, keeps only the files whose name fits (masks separated by `;`, or a regular expression found anywhere in the name). `--filter-case` makes the comparison case sensitive |
