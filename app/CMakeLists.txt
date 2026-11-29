@@ -163,3 +163,10 @@ if(UNIX AND NOT APPLE)
     )
 
 endif()
+
+# --dry-run and the other parameters, end to end: starts the real program (no window) on files of a temporary folder
+add_executable(test_cli ../tests/test_cli.cpp)
+target_compile_definitions(test_cli PRIVATE ANTREN_EXE="$<TARGET_FILE:antrenamer-qt>")
+target_link_libraries(test_cli PRIVATE rencore)
+add_dependencies(test_cli antrenamer-qt)
+add_test(NAME cli COMMAND test_cli)
