@@ -221,6 +221,7 @@ private:
     bool exitAfterRun_ = false;
     QStringList shellPaths_;        // paths of the Explorer menu, waiting for the last one before the question
     QTimer* shellTimer_ = nullptr;
+    bool dryRun_ = false;  // --dry-run: silent preview, the new names go to stdout, nothing is renamed
     bool silent_ = false;  // -q: no window, no dialog; the result is the exit code (0 done, 1 some file failed, 2 nothing done)
     int runErrors_ = 0;    // files that failed during the run in progress
     int runRenamed_ = 0;   // files renamed so far in the run in progress

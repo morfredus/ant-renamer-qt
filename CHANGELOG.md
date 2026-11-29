@@ -16,6 +16,7 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 - AppStream metadata (`packaging/flatpak/fr.morfredus.AntRenamerQt.metainfo.xml.in`): donation link (GitHub Sponsors), shown by the AppImage catalog, GNOME Software, KDE Discover and Flathub.
 - README (EN, FR), Download section: link to the community Fedora package on the openSUSE Build Service (not maintained by this project); same for the ALT Linux package (Sisyphus). `docs/TESTED_PLATFORMS` (EN, FR): that RPM (3.3.1) installed and tried on Fedora KDE 45 (renaming, sidecar files, Filter files, history and undo).
+- Command line: `--dry-run` shows what a batch would rename (`old path -> new name` on stdout) without renaming anything, no window.
 - Privacy policy (`docs/PRIVACY.md`, `PRIVACY_fr.md`): what the program keeps on the computer (settings, undo history, optional log), the only network use (the optional update check, off by default) and the Microsoft Store. Needed as a public URL if the program is ever published in the Microsoft Store; linked from the README (EN, FR).
 
 ### Changed
