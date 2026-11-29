@@ -74,7 +74,7 @@ void MainWindow::run(Op op, int undoCount, int undoSession) {
         }
         return;
     }
-    if (op == Op::Rename && !confirmHiddenFiles()) {
+    if ((op == Op::Rename || dryRun_) && !confirmHiddenFiles()) {
         return;
     }
     const AppOptions& o = appOptions();
@@ -266,15 +266,21 @@ void MainWindow::onFinished() {
     updateAllItems();
     updateSamplePreview();
     if (dryRun_ && op == Op::Preview) {  // old name -> new name, one line per file that would change
-        int shown = 0;
+        int shown = 0, refused = 0;
         for (size_t i = 0; i < files_.size(); ++i) {
             const ren::File& f = files_.at(i);
             if (!f.preview.isEmpty() && f.preview != f.fileName()) {
-                printf("%s -> %s\n", qPrintable(f.fileFolder() + f.fileName()), qPrintable(f.preview));
+                printf("%s -> %s\n", (f.fileFolder() + f.fileName()).toUtf8().constData(), f.preview.toUtf8().constData());
                 ++shown;
+            } else if (f.preview.isEmpty() && (f.status() == State::Info || !f.description().isEmpty())) {
+                ++refused;
             }
         }
-        fprintf(stderr, "%s\n", qPrintable(tr_("Dry run: %1 file(s) would be renamed, nothing was changed").arg(shown)));
+        if (refused) {
+            fprintf(stderr, "Dry run: %d file(s) would be renamed, %d refused, nothing was changed\n", shown, refused);
+        } else {
+            fprintf(stderr, "Dry run: %d file(s) would be renamed, nothing was changed\n", shown);
+        }
         fflush(stdout);
     }
     if (exitAfterRun_ && silent_) {
@@ -482,7 +488,7 @@ void MainWindow::logAction(int which) {
 }
 
 // --- command line ---
-// --dry-run    silent preview: prints "old -> new" on stdout for every file that would change, renames nothing (exit codes like -q)
+// --dry-run    silent preview: prints "old -> new" on stdout for files that change, renames nothing (exit codes like -q)
 // -b file.arb  load a batch      -g  start renaming      -x  exit when finished
 // -q           silent: no window, no dialog; same as -g -x, the exit code tells how it went
 // --set-dates-from-exif  instead of renaming: the modification date of the files becomes their EXIF shooting date. With -g or
@@ -592,6 +598,9 @@ void MainWindow::processCommandLine(const QStringList& args) {
             continue;
         } else if (a == u"--set-dates-from-exif") {
             setDates = true;
+            if (dryRun_) {
+                argErrors << QStringLiteral("--dry-run and --set-dates-from-exif cannot be used together");
+            }
         } else if (a == u"-g") {
             go = true;
         } else if (a == u"-x") {

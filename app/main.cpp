@@ -58,7 +58,8 @@ int main(int argc, char** argv) {
     // Explorer context menu: `--shell <path>` adds the path to the window that is already open.
     const QStringList args = QCoreApplication::arguments().mid(1);
     QLockFile lock(QDir::temp().filePath(QStringLiteral("AntRenamerQt-instance.lock")));
-    const bool silent = args.contains(QStringLiteral("-q")) || args.contains(QStringLiteral("--dry-run"));  // no window: neither the instance lock nor the Explorer server
+    // no window: neither the instance lock nor the Explorer server
+    const bool silent = args.contains(QStringLiteral("-q")) || args.contains(QStringLiteral("--dry-run"));
     const bool primary = !silent && lock.tryLock(0);
     if (const int shellAt = int(args.indexOf(QStringLiteral("--shell"))); shellAt >= 0 && !primary) {
         if (forwardToRunningInstance(args.mid(shellAt + 1), 10000)) {
