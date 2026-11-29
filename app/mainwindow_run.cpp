@@ -588,9 +588,7 @@ void MainWindow::processCommandLine(const QStringList& args) {
         }
         if (a == u"-b" && i + 1 < args.size()) {
             openBatchFile(QDir(start).absoluteFilePath(args[++i]));
-        } else if (a == u"-q") {  // read before the loop (silent_)
-            continue;
-        } else if (a == u"--dry-run") {  // read before the loop (dryRun_)
+        } else if (a == u"-q" || a == u"--dry-run") {  // read before the loop (silent_, dryRun_)
             continue;
         } else if (a == u"--set-dates-from-exif") {
             setDates = true;
