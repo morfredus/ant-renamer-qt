@@ -18,6 +18,7 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ### Changed
 
+- `CONTRIBUTING` (EN, FR): the help is English and French only (the Croatian and Tamil pages are gone), and the branch convention (`fix/`, `dev/`, `test/`; pull requests target `main`) is written down.
 - Flatpak MetaInfo: the 3.4.0 release line now has a `<description>` (the notes shown by Flathub, which said "No changelog provided" for 3.3.1) and a link to the release page; `BUILDING` (EN, FR) asks for it at each release. The date is a placeholder to set when the tag is made.
 - Documentation: the 3.4 features are now in every place that describes the program: `params_*` (EN, FR: a section "Choosing the files" for `--filter-*` and `--log-keep`, exit code 4), `log_*` (`--log-keep`), `qt_*` (news: only some files when adding, Find in the list, command-line filters), `files_*` (Find in the list, with its picture) and `addfiles_*` (the "Only files named" line, with its picture), `README` and `PRESENTATION` (EN, FR), `USER_RECIPES` (EN, FR: recipe 6.7), `ARCHITECTURE` (EN, FR) and `BUILDING` (EN, FR).
 - Screenshots: the Filter files dialog of the help (`filter_dialog_en|fr.png`) and of `docs/screenshots` (light and dark, English and French) shows the new Name criterion; new help pictures `find_dialog_en|fr.png` and `adddialog_en|fr.png`. `ANTREN_DIALOG=find` and `ANTREN_DIALOG=adddialog` (`app/devaids.cpp`) open the two new windows for `make-help-screenshots.sh`.
