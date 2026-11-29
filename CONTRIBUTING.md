@@ -21,13 +21,13 @@ To understand where things are and how a renaming runs, read [docs/ARCHITECTURE.
 
 ## Making a change
 
-1. Fork the repository and create a branch from `main`.
+1. Fork the repository and create a branch from `main`. Maintainer branches follow a convention you do not have to copy: `fix/X.Y.Z` holds corrections only, `dev/X.Y.0` holds the features of the next minor version, `test/...` is for trials. Your pull request should target `main`; the maintainer moves it to the right branch if needed.
 2. Keep the change focused: one subject per pull request.
 3. Format the C++ files with `clang-format -i` (the rules are in `.clang-format`: 4 spaces, braces on every `if`/`else`/loop, 130 columns; `.editorconfig` covers the other files). Comments are in English everywhere (code, CMake, scripts, workflow), no `TODO`/`FIXME`/`HACK` marker in the code, and the build must stay free of warnings (`-Wall -Wextra -Wshadow` are on, and `clang-tidy` runs in the CI: see [docs/BUILDING.md](docs/BUILDING.md)). For the rest, follow the surrounding code (naming, comment density, idioms).
 4. Add or update a test when the engine changes (`tests/test_core.cpp`): a new case that fails without your fix is the best proof that it works.
 5. Run the tests (`ctest`) before you open the pull request; the GitHub workflow builds on Linux and Windows and runs them too.
 6. Add a line under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md) (Added, Changed or Fixed). Version numbers are given by the maintainer when a release is made: do not change `VERSION`.
-7. If the change is visible to users, add a line to `docs/WHATS_NEW.md` and `docs/WHATS_NEW_fr.md` (under the "Upcoming" / "À venir" section at the top; it takes the version number when released) and update the help pages and the guides when they describe the behaviour. If you do not write French, say so in the pull request and the maintainer will take care of the French texts. English and French help pages are always complete; when you change an English help page, the same page of the other help languages (`_hr.md`, `_ta.md`) takes the new English text until it is translated (see [docs/TRANSLATING.md](docs/TRANSLATING.md), section 8).
+7. If the change is visible to users, add a line to `docs/WHATS_NEW.md` and `docs/WHATS_NEW_fr.md` (under the "Upcoming" / "À venir" section at the top; it takes the version number when released) and update the help pages and the guides when they describe the behaviour. If you do not write French, say so in the pull request and the maintainer will take care of the French texts. The help exists in English and French only, and both are always complete: when you change a help page, update the French page too (or say so in the pull request). See [docs/TRANSLATING.md](docs/TRANSLATING.md), section 8.
 
 ## How to...
 
