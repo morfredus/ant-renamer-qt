@@ -21,7 +21,7 @@ Pour comprendre où sont les choses et comment un renommage se déroule, lisez [
 
 ## Faire un changement
 
-1. Faites un fork du dépôt et créez une branche depuis `main`. Les branches du mainteneur suivent une convention que vous n'avez pas à reprendre : `fix/X.Y.Z` ne contient que des corrections, `dev/X.Y.0` les fonctionnalités de la prochaine version mineure, `test/...` sert aux essais. Votre pull request vise `main` ; le mainteneur la déplace vers la bonne branche si besoin.
+1. Faites un fork du dépôt et créez une branche depuis la bonne base. Les branches du dépôt suivent une convention : `fix/X.Y.Z` ne contient que des corrections, `dev/X.Y.0` les fonctionnalités de la prochaine version mineure, `test/...` sert aux essais. Une **nouvelle fonctionnalité** va vers la branche `dev/X.Y.0` en cours (la plus élevée de la liste des branches) ; une **correction** va vers `main`. Un doute ? Posez la question dans l'issue.
 2. Gardez le changement ciblé : un sujet par pull request.
 3. Formatez les fichiers C++ avec `clang-format -i` (les règles sont dans `.clang-format` : 4 espaces, accolades sur tous les `if`/`else`/boucles, 130 colonnes ; `.editorconfig` couvre les autres fichiers). Les commentaires sont en anglais partout (code, CMake, scripts, workflow), aucun marqueur `TODO`/`FIXME`/`HACK` dans le code, et la compilation doit rester sans avertissement (`-Wall -Wextra -Wshadow` sont activés, et `clang-tidy` tourne en CI : voir [docs/BUILDING_fr.md](docs/BUILDING_fr.md)). Pour le reste, suivez le code voisin (noms, densité des commentaires, idiomes).
 4. Ajoutez ou mettez à jour un test quand le moteur change (`tests/test_core.cpp`) : un nouveau cas qui échoue sans votre correctif est la meilleure preuve qu'il fonctionne.
