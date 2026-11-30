@@ -1,7 +1,6 @@
 # Plateformes testées
 
 Où Ant Renamer Qt a été compilé et lancé. « Testé » veut dire qu'une personne a lancé le programme ou le paquet sur ce système ; une plateforme absente de la liste n'a pas été testée, même si elle devrait fonctionner. ([English version](TESTED_PLATFORMS.md).)
-Où Ant Renamer Qt a été compilé et lancé. « Testé » veut dire qu'une personne a lancé le programme ou le paquet sur ce système ; une plateforme absente de la liste n'a pas été testée, même si elle devrait fonctionner. ([English version](TESTED_PLATFORMS.md).)
 
 Si vous essayez un autre système, merci de donner le résultat dans les [discussions](https://github.com/morfredus/ant-renamer-qt/discussions) (ça marche ou non, avec la version et le système).
 
@@ -19,7 +18,6 @@ Si vous essayez un autre système, merci de donner le résultat dans les [discus
 ## Pas encore testé
 
 - Debian 13 en x86-64 (le correctif de dépendances de rc.11 est le même qu'en arm64, mais le paquet amd64 n'y a pas été installé).
-- Toute autre distribution avec l'AppImage (testée sur Linux Mint et Fedora), macOS (non pris en charge).
 - Toute autre distribution avec l'AppImage (testée sur Linux Mint et Fedora), macOS (non pris en charge).
 
 Mettre ce fichier à jour à chaque release : version, système, ce qui a été vérifié.

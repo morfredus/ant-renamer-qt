@@ -5,26 +5,15 @@
 [![License](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](https://github.com/morfredus/ant-renamer-qt/blob/main/LICENSE)
 ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux-lightgrey)
 ![Qt 6](https://img.shields.io/badge/Qt-6-41cd52)
-[![Build](https://img.shields.io/github/actions/workflow/status/morfredus/ant-renamer-qt/build.yml?branch=main&label=build)](https://github.com/morfredus/ant-renamer-qt/actions/workflows/build.yml)
-[![Release](https://img.shields.io/github/v/release/morfredus/ant-renamer-qt?include_prereleases&label=release)](https://github.com/morfredus/ant-renamer-qt/releases)
-[![License](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](https://github.com/morfredus/ant-renamer-qt/blob/main/LICENSE)
-![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux-lightgrey)
-![Qt 6](https://img.shields.io/badge/Qt-6-41cd52)
 
 C++/Qt 6 port of [Ant Renamer](https://www.antp.be/software/renamer/) 2.13 (originally Delphi 7,
 GPL v2 or later). Batch file renaming: replace, insert, move, delete, enumerate, change case, regular
-expressions, names from a list, file date, MP3 tags (ID3v1/v2), EXIF / IPTC / XMP, EPUB metadata. Also: filter the list by name (masks or regular expression), date,
-time of the day and size, find a file in the list, and put the shooting date of photos back as their modification date (with safeguards).
 expressions, names from a list, file date, MP3 tags (ID3v1/v2), EXIF / IPTC / XMP, EPUB metadata. Also: filter the list by name (masks or regular expression), date,
 time of the day and size, find a file in the list, and put the shooting date of photos back as their modification date (with safeguards).
 
 **Ant Renamer Qt** is the official name of this port, agreed with the author of the original program. It is
 developed in parallel with the original Ant Renamer and has its own executable, installation folder, settings and
 package names, so both can be installed side by side without confusion.
-
-![Ant Renamer Qt, modern interface, light theme](docs/screenshots/English/modern-ui-light-single-screen-bands.png)
-
-More screenshots (classic and modern interface, light and dark theme, Filter files, Set dates from EXIF, options, help, About) are in [docs/screenshots/English](docs/screenshots/English).
 
 ![Ant Renamer Qt, modern interface, light theme](docs/screenshots/English/modern-ui-light-single-screen-bands.png)
 
@@ -70,7 +59,6 @@ On aarch64 use the `linux-arm64` preset; from x86_64, `linux-arm64-cross` builds
 (`ARM64_SYSROOT`), then `package-deb.sh --build build-arm64-cross`.
 
 Windows prerequisites: MSYS2 with `mingw-w64-ucrt-x86_64-{gcc,cmake,ninja,qt6-base,qt6-tools}`.
-Windows prerequisites: MSYS2 with `mingw-w64-ucrt-x86_64-{gcc,cmake,ninja,qt6-base,qt6-tools}`.
 
 ## Layout
 
@@ -79,13 +67,10 @@ Windows prerequisites: MSYS2 with `mingw-w64-ucrt-x86_64-{gcc,cmake,ninja,qt6-ba
 | `core/` | renaming engine, QtCore only |
 | `app/` | Qt Widgets interface, `Languages/` and `help/` from the original program |
 | `tests/` | engine checks, actions editor checks and Filter files dialog checks (`ctest`) |
-| `tests/` | engine checks, actions editor checks and Filter files dialog checks (`ctest`) |
 | `cmake/toolchains/` | ARM64 cross toolchain |
-| `scripts/windows/` | MinGW DLL deployment, VS Code helper, zip and installer, screenshots of the docs and of the help |
 | `scripts/windows/` | MinGW DLL deployment, VS Code helper, zip and installer, screenshots of the docs and of the help |
 | `scripts/linux/` | `.deb`, AppImage, `.desktop` file |
 | `installer/` | Inno Setup script (Windows installer) |
-| `packaging/` | Flatpak manifests and AppStream file (Flathub) |
 | `packaging/` | Flatpak manifests and AppStream file (Flathub) |
 | `docs/` | guides, presentation, release notes |
 | `.github/` | CI workflow, Dependabot, issue templates |
@@ -102,12 +87,10 @@ Every function with instructions (actions, shortcuts, masks, tags, command line,
 Step-by-step recipes for common and complex cases (cleaning names, numbering, photos, music, moving files, command line):
 [docs/USER_RECIPES.md](docs/USER_RECIPES.md) ([fr](docs/USER_RECIPES_fr.md)).
 The complete help is also online: [morfredus.fr/ant-renamer-qt-en/help](https://morfredus.fr/ant-renamer-qt-en/help/). A PDF of the complete help can be downloaded from it.
-The complete help is also online: [morfredus.fr/ant-renamer-qt-en/help](https://morfredus.fr/ant-renamer-qt-en/help/). A PDF of the complete help can be downloaded from it.
 
 ## Development
 
 Building, testing and packaging: [docs/BUILDING.md](docs/BUILDING.md) ([fr](docs/BUILDING_fr.md)).
-Systems the program has been tested on: [docs/TESTED_PLATFORMS.md](docs/TESTED_PLATFORMS.md) ([fr](docs/TESTED_PLATFORMS_fr.md)).
 Systems the program has been tested on: [docs/TESTED_PLATFORMS.md](docs/TESTED_PLATFORMS.md) ([fr](docs/TESTED_PLATFORMS_fr.md)).
 How the code is organised and how a renaming runs: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ([fr](docs/ARCHITECTURE_fr.md)).
 Contributing: [CONTRIBUTING.md](CONTRIBUTING.md) ([fr](CONTRIBUTING_fr.md)). Code of conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) ([fr](CODE_OF_CONDUCT_fr.md)). Reporting a security problem: [SECURITY.md](SECURITY.md) ([fr](SECURITY_fr.md)).
@@ -117,15 +100,10 @@ Translating the interface (the `.lng` files): [docs/TRANSLATING.md](docs/TRANSLA
 
 Portable mode: create an empty `antrenamer-qt.ini` next to the program (or tick the box in
 Options > Display). Otherwise settings live in `%APPDATA%\AntRenamerQt\Ant Renamer Qt\antrenamer-qt.ini` (Windows) or `~/.local/share/AntRenamerQt/Ant Renamer Qt/antrenamer-qt.ini` (Linux). The undo history (last 50 passes, kept between two runs) is saved in `antrenamer-qt-history.json`, in the same folder as the settings file.
-Options > Display). Otherwise settings live in `%APPDATA%\AntRenamerQt\Ant Renamer Qt\antrenamer-qt.ini` (Windows) or `~/.local/share/AntRenamerQt/Ant Renamer Qt/antrenamer-qt.ini` (Linux). The undo history (last 50 passes, kept between two runs) is saved in `antrenamer-qt-history.json`, in the same folder as the settings file.
 
 Explorer context menu (Windows): Options > Files & Folders adds "Add to Ant Renamer Qt" to files and folders (Windows 11:
 "Show more options"). Everything selected is sent to the window that is already open.
 
-Command line: `-b file.arb` load a batch, `-g` start, `-x` exit when done, `-q` silent (no window, for scripts), `-a[fFr]` choose what the
-following paths add (f files, F folders, r recursive; wildcards allowed), `--set-dates-from-exif` put the EXIF shooting date of the photos back as
-their modification date instead of renaming (with `-g` or `-q` it runs at once), `--filter-name`, `--filter-regex`, `--filter-from`, `--filter-to`... keep
-only some of the added files, `--log-keep` chooses what the log file keeps (see the [command-line parameters](docs/USER_GUIDE.md#8-command-line)).
 Command line: `-b file.arb` load a batch, `-g` start, `-x` exit when done, `-q` silent (no window, for scripts), `-a[fFr]` choose what the
 following paths add (f files, F folders, r recursive; wildcards allowed), `--set-dates-from-exif` put the EXIF shooting date of the photos back as
 their modification date instead of renaming (with `-g` or `-q` it runs at once), `--filter-name`, `--filter-regex`, `--filter-from`, `--filter-to`... keep
@@ -137,19 +115,8 @@ The program does not use the network, except for the new-version check, which is
 
 Full text: [docs/PRIVACY.md](docs/PRIVACY.md).
 
-Full text: [docs/PRIVACY.md](docs/PRIVACY.md).
-
 ## Support
 
-Support for Ant Renamer Qt is provided on GitHub: [Issues](https://github.com/morfredus/ant-renamer-qt/issues) (bugs, feature requests) and [Discussions](https://github.com/morfredus/ant-renamer-qt/discussions) (questions, ideas). Please do not report Ant Renamer Qt problems to the author of the original program. Without a GitHub account, write to [ant-renamer-qt@morfredus.fr](mailto:ant-renamer-qt@morfredus.fr).
-
-## Support the port
-
-Ant Renamer Qt is free software and stays so: nothing is reserved to those who give. If you want to support the work on the Qt port (not the original program, which is by Antoine Potten), use the "Sponsor" button of the repository ([GitHub Sponsors](https://github.com/sponsors/morfredus) or [PayPal](https://www.paypal.com/donate/?hosted_button_id=X4FPQCL7BL2FG)). To support the original program, its author has his own [donation page](https://www.paypal.com/donate/?cmd=_s-xclick&hosted_button_id=7LPTSBU87XB34).
-
-## Use of AI
-
-The author does not know Delphi. [Claude](https://claude.ai) (Anthropic) was used to understand the original Delphi source code. Every release is built and tested by the author on real machines (see [docs/TESTED_PLATFORMS.md](docs/TESTED_PLATFORMS.md)).
 Support for Ant Renamer Qt is provided on GitHub: [Issues](https://github.com/morfredus/ant-renamer-qt/issues) (bugs, feature requests) and [Discussions](https://github.com/morfredus/ant-renamer-qt/discussions) (questions, ideas). Please do not report Ant Renamer Qt problems to the author of the original program. Without a GitHub account, write to [ant-renamer-qt@morfredus.fr](mailto:ant-renamer-qt@morfredus.fr).
 
 ## Support the port
