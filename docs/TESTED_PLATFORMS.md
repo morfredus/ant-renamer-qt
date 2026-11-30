@@ -1,6 +1,7 @@
 # Tested platforms
 
 Where Ant Renamer Qt has been built and run. "Tested" means a person ran the program or the package on that system; a platform that is not listed has not been tested, even if it should work. ([Version française](TESTED_PLATFORMS_fr.md).)
+Where Ant Renamer Qt has been built and run. "Tested" means a person ran the program or the package on that system; a platform that is not listed has not been tested, even if it should work. ([Version française](TESTED_PLATFORMS_fr.md).)
 
 If you try another system, please report the result in the [discussions](https://github.com/morfredus/ant-renamer-qt/discussions) (works or not, with the version and the system).
 
@@ -18,6 +19,7 @@ If you try another system, please report the result in the [discussions](https:/
 ## Not tested yet
 
 - Debian 13 on x86-64 (the dependency fix of rc.11 is the same as on arm64, but the amd64 package has not been installed there).
+- Any other distribution with the AppImage (tested on Linux Mint and Fedora), macOS (not supported).
 - Any other distribution with the AppImage (tested on Linux Mint and Fedora), macOS (not supported).
 
 Update this file with each release: version, system, what was checked.
