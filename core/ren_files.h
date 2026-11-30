@@ -132,6 +132,7 @@ public:
     quint64 id() const { return id_; }
 
     QString preview;
+    QString previewNote;  // why an action left the file alone in the last preview (the reason only), for --dry-run
     bool hidden = false;  // hidden or system file (set by the interface, see Options::skipHidden)
     int position = 0;
     QString description() const { return description_; }
@@ -160,8 +161,12 @@ public:
     // Puts back the modification date `oldMtime` (ms) of the file and the dates of its sidecars after a move recorded with
     // Move::date.
     bool undoDate(qint64 oldMtime, const std::vector<std::pair<QString, qint64>>& sidecarDates = {});
+    // Full path the file gets for the new name `newName`: an absolute name stays (Options::detectAbsDir), else it is in
+    // the folder.
+    QString targetPath(const QString& newName) const;
     void initBeforeJob() {
         preview.clear();
+        previewNote.clear();
         copyDone_ = false;
     }
 
@@ -294,5 +299,17 @@ QString csvField(QString v);
 // Text of the exported preview: csv = "Folder";"Name";"New name" (semicolon, every field quoted), otherwise only the new names,
 // one per line. A file with no preview (or an unchanged one) keeps its current name.
 QString exportPreview(const std::vector<const File*>& files, bool csv);
+
+// What a renaming of `files` would do, worked out from their preview (run ActionList::perform with Op::Preview first), file by
+// file in the order of the list, as the real run takes them. Nothing is written. Used by `--dry-run`.
+struct DryRunLine {
+    enum class Kind { Rename, Unchanged, Refused, Skipped };
+    Kind kind = Kind::Unchanged;
+    QString from;    // full path now
+    QString to;      // full path after (Rename, Unchanged)
+    QString reason;  // Unchanged, Refused, Skipped: why
+    bool error = false;  // Refused: the real run would count an error (exit code 1) instead of just leaving the file alone
+};
+std::vector<DryRunLine> dryRunPlan(FileList& files);
 
 }  // namespace ren

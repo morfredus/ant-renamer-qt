@@ -186,6 +186,12 @@ Enable "Add to Ant Renamer Qt" (Options > Files & Folders). Right-click a select
 ### 6.6 Undo a rename
 Every action of the batch run by Go is a *pass*. **Undo** (F12) restores the names of the last pass, sidecars included, and you can click again to go back pass after pass. To return to a precise moment, open the **History** (Shift+F12), choose the pass and click *Undo up to this pass*: it and all the passes after it are undone. The undo is always linear: a pass in the middle cannot be undone alone. The last 50 passes are kept, also when the program is closed; if a file was moved outside the program, the undo stops there. With *Copy instead of rename*, the undo deletes the copies if they have not been changed since (the originals are never touched), and the dates set by *Set dates from EXIF* are put back too. When in doubt, work in "Copy instead of rename" mode and keep the log saved (Options > Events > Store the log).
 
+### 6.7 Take only some of the files (masks, regular expression, find)
+**When adding.** In *Add folders* (F3) and in the drag and drop window, the line **Only files named** takes masks: `*.jpg;*.png` adds only the pictures, `IMG_????.CR2` only the RAW files with that shape (`*` stands for any text, `?` for one character, `;` separates masks). Tick *Regular expression* for a pattern, for example `^IMG_\d+` (found anywhere in the name; `^` and `$` tie it to the start and the end). The line is not remembered for the next addition. Folders are not concerned.
+**In the list.** *Filter files...* (F4) has a **Name matches** criterion with the same masks or expression; tick *Case sensitive* to tell `IMG` from `img`, and *Remove the files that match* to keep the others. It works together with the date, the time of the day and the size, and it can be corrected or cleared like any filter. A bad regular expression is refused with the reason.
+**To find one file.** `Ctrl+F` opens a small window that stays open: type a part of a name, a folder, a date (`2024-05-01`) or a time (`14:30`); *Next* and *Previous* select the matches one by one, *Select all* selects them together, to remove them from the list or move them.
+**From a script.** The same filters on the command line, once all the paths are added: `antrenamer-qt -q -b cleanup.arb -af "/import/*" --filter-name "*.jpg;*.png" --filter-from 2024-05-01`. A value that is not understood stops the run with exit code 4 before anything is renamed. `--log-keep error` keeps only the errors in the log file of the options.
+
 ---
 
 ## 7. Common problems

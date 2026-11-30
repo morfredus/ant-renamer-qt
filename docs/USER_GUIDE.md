@@ -1,6 +1,6 @@
 # Ant Renamer Qt: function guide
 
-*Every function of Ant Renamer Qt 3.4.0-beta.1 with instructions.*
+*Every function of Ant Renamer Qt 3.4.0-beta.2 with instructions.*
 French version: [USER_GUIDE_fr.md](USER_GUIDE_fr.md). Recipes (step-by-step use cases): [USER_RECIPES.md](USER_RECIPES.md). Full details, page by page, with screenshots: the built-in help (F1). Differences between Windows and Linux: §13.
 
 ## 1. General principle
@@ -158,6 +158,7 @@ Good to know: a missing tag gives an empty text; multiple values are joined with
 | `-g` | starts the processing once files and batch are loaded |
 | `-x` | exits when the processing is done |
 | `-q` | silent mode for scripts: no window, no dialog, same as `-g -x`. Exit code: 0 all done, 1 at least one file failed, 2 nothing done (no file, no batch, unreadable batch file, hidden files in the list), 4 an option of the line is not understood (nothing was renamed). Without `-q`, a launch with `-g` or `-x` while another window is open returns 3 (only one window at a time) |
+| `--dry-run` | silent preview for scripts: no window, nothing is renamed. Prints `old path -> new name` (UTF-8) on stdout for each file that would change. On stderr: one `Refused: path: reason` line for each file the real run would not rename (a name already used on the disk or given twice in the list, an empty new name, a file that is gone, an action that leaves the file alone), `Skipped:` for a hidden file, then the totals. On Windows the program has no console of its own: redirect the output (`> plan.txt`) or pipe it (`\| more`) to read it. Exit code as the real `-q` run would give: 0 all done, 1 some file would fail (name already used, given twice, empty or missing; an action that leaves a file alone is not a failure), 2 nothing to do (no file, no batch, hidden files in the list), 4 an option is not understood (also `--set-dates-from-exif`). The texts are in English whatever the language of the program |
 | `--set-dates-from-exif` | instead of renaming, gives the files their EXIF shooting date as modification date. With `-g` or `-q` it runs at once (the option is the consent), alone the window shows the table of the dates and asks first |
 | `-af` / `-aF` / `-afr` | adds the following files / folders / recursive content of folders (wildcards `*` `?` accepted) |
 | `--filter-name MASKS`, `--filter-regex EXPR` | after all the paths are added, keeps only the files whose name fits (masks separated by `;`, or a regular expression found anywhere in the name). `--filter-case` makes the comparison case sensitive |
@@ -201,7 +202,7 @@ Same engine, other presentation, set in Options > Display. It is the default of 
 ## 12. Icons, help and languages
 
 - **Icon set** (Options > Display): four sets, **Modern** (default since 3.0: line icons drawn by the program, sharp on any screen, light and dark theme), Scrows, Windows XP and Windows XP Large. The help shows the four sets side by side (Options page). The choice applies at once.
-- **Help** (F1): 18 pages with screenshots, in English, French, Croatian and Tamil (other languages see English). The pages written for Ant Renamer Qt may be only in English and French; Croatian and Tamil then show English.
+- **Help** (F1): 18 pages with screenshots, in English and French (every other language sees English).
 - **Interface languages**: 28 language files (English and 27 translations). To add or fix one, see [TRANSLATING.md](TRANSLATING.md).
 
 ## 13. Windows and Linux
@@ -225,4 +226,3 @@ Same engine, other presentation, set in Options > Display. It is the default of 
 - Set dates from EXIF: only the modification date is set (the creation date cannot be changed the same way on Linux), from the EXIF `DateTimeOriginal` tag or the XMP sidecar; a file without it is left alone.
 - The short Windows 11 context menu is not supported (use "Show more options").
 - Flatpak: the program sees only what you give it, through the system pickers, and the system keeps the permission. Add a folder with "Add folders". A file given alone (file picker, drag and drop) cannot be renamed on its own, since a renamer creates files next to the ones it is given: the program asks for the folder that contains it. A folder dropped from the file manager is asked again the same way (the file manager gives it read-only, for the session). If you decline, the file is refused, without being touched, and a warning is shown. Network shares mounted by the file manager (SMB, NFS) are not visible. The program has no network access, so the new-version check is not offered; the update comes from Flathub.
-- The help in Croatian and Tamil shows English for the pages written for Ant Renamer Qt.

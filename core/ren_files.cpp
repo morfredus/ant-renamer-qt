@@ -167,16 +167,18 @@ QDateTime File::modifiedDate() const {
     return adjustFileTime(QFileInfo(filePath()).lastModified());
 }
 
+QString File::targetPath(const QString& newName) const {
+#ifdef Q_OS_WIN
+    const bool absolute = options().detectAbsDir && (newName.mid(1, 2) == u":\\" || newName.left(2) == u"\\\\");
+#else
+    const bool absolute = options().detectAbsDir && newName.startsWith(u'/');
+#endif
+    return absolute ? newName : folder_ + newName;
+}
+
 bool File::rename(QString newName) {
     const Options& o = options();
-#ifdef Q_OS_WIN
-    const bool absolute = o.detectAbsDir && (newName.mid(1, 2) == u":\\" || newName.left(2) == u"\\\\");
-#else
-    const bool absolute = o.detectAbsDir && newName.startsWith(u'/');
-#endif
-    if (!absolute) {
-        newName = folder_ + newName;
-    }
+    newName = targetPath(newName);
     const QString source = filePath();
     if (newName == source) {
         description_ = tr("%1 was not renamed : %2").arg(name_, tr("new name is the same than old name"));
@@ -943,6 +945,67 @@ QString exportPreview(const std::vector<const File*>& files, bool csv) {
         out += csv ? q(f->fileFolder()) + u';' + q(f->fileName()) + u';' + q(to) + u"\r\n"_s : to + u'\n';
     }
     return out;
+}
+
+std::vector<DryRunLine> dryRunPlan(FileList& files) {
+    const Options& o = options();
+    // Names are compared like the file system does: without the case on Windows and macOS.
+    auto key = [](const QString& p) {
+        const QString s = QDir::cleanPath(QDir::fromNativeSeparators(p));
+#if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
+        return s.toLower();
+#else
+        return s;
+#endif
+    };
+    std::vector<DryRunLine> plan;
+    // names given by the files before, names they left (a file may take the name of one that moved)
+    std::set<QString> taken, freed;
+    for (size_t i = 0; i < files.size(); ++i) {
+        File& f = files.at(i);
+        DryRunLine l;
+        l.from = f.filePath();
+        auto refuse = [&](const QString& why, bool error) {
+            l.kind = DryRunLine::Kind::Refused;
+            l.reason = why;
+            l.error = error;
+        };
+        if (o.skipHidden && f.hidden) {
+            l.kind = DryRunLine::Kind::Skipped;
+            l.reason = u"hidden or system file left alone"_s;
+        } else if (!f.exists()) {
+            refuse(u"source file not found"_s, true);  // an error in the real run too
+        } else if (f.preview.isEmpty()) {
+            // an action said why it leaves the file alone (no error in the real run), else the name would be empty (an error)
+            if (f.previewNote.isEmpty()) {
+                refuse(u"the new name would be empty"_s, true);
+            } else {
+                refuse(f.previewNote, false);
+            }
+        } else {
+            const QString target = f.targetPath(f.preview);
+            l.to = target;
+            if (target == l.from) {
+                l.kind = DryRunLine::Kind::Unchanged;
+                l.reason = u"the new name is the same as the old name"_s;
+            } else if (target.contains(QChar(0))) {
+                refuse(u"the new name contains an invalid character"_s, true);
+            } else if (key(target) != key(l.from) &&
+                       ((pathExists(target) && !freed.count(key(target))) || taken.count(key(target)))) {
+                refuse(taken.count(key(target)) ? u"another file of the list gets this name first"_s
+                                                 : u"a file or a folder with this name already exists"_s,
+                       true);
+            } else {
+                l.kind = DryRunLine::Kind::Rename;
+                taken.insert(key(target));
+                if (!o.copy) {
+                    freed.insert(key(l.from));
+                }
+            }
+        }
+        plan.push_back(std::move(l));
+    }
+    return plan;
 }
 
 }  // namespace ren

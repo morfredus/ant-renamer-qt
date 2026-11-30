@@ -74,7 +74,7 @@ void MainWindow::run(Op op, int undoCount, int undoSession) {
         }
         return;
     }
-    if (op == Op::Rename && !confirmHiddenFiles()) {
+    if ((op == Op::Rename || dryRun_) && !confirmHiddenFiles()) {
         return;
     }
     const AppOptions& o = appOptions();
@@ -86,8 +86,10 @@ void MainWindow::run(Op op, int undoCount, int undoSession) {
             logAction(0);
         }
     } else {
-        showTab(0);
-        showPreviewHint();
+        if (!silent_) {
+            showTab(0);
+            showPreviewHint();
+        }
     }
     runLogStart_ = logEntries_.size();
     runErrors_ = 0;
@@ -263,6 +265,36 @@ void MainWindow::onFinished() {
     statusLabel_->setText(summary);  // stays until the next run: the user sees at once that it is done
     updateAllItems();
     updateSamplePreview();
+    if (dryRun_ && op == Op::Preview) {
+        // stdout: "old -> new" for each file that would change. stderr: what the real run would refuse (one line per file, with
+        // the reason) and the totals. The exit code is the one the real run would give: a name already used, given twice,
+        // empty or a missing file is an error (1), an action that leaves a file alone is not.
+        auto out = [](FILE* f, const QString& text) {  // UTF-8 whatever the code page of the console
+            const QByteArray b = (text + u'\n').toUtf8();
+            fwrite(b.constData(), 1, size_t(b.size()), f);
+        };
+        int shown = 0, refused = 0, skipped = 0;
+        for (const ren::DryRunLine& l : ren::dryRunPlan(files_)) {
+            using K = ren::DryRunLine::Kind;
+            if (l.kind == K::Rename) {
+                const bool sameFolder = QFileInfo(l.from).absolutePath() == QFileInfo(l.to).absolutePath();
+                out(stdout, native(l.from) + u" -> "_s + (sameFolder ? QFileInfo(l.to).fileName() : native(l.to)));
+                ++shown;
+            } else if (l.kind == K::Refused) {
+                out(stderr, u"Refused: %1: %2"_s.arg(native(l.from), l.reason));
+                ++refused;
+                runErrors_ += l.error;
+            } else if (l.kind == K::Skipped) {
+                out(stderr, u"Skipped: %1: %2"_s.arg(native(l.from), l.reason));
+                ++skipped;
+            }
+        }
+        QString total = u"Dry run: %1 file(s) would be renamed"_s.arg(shown);
+        total += refused ? u", %1 refused"_s.arg(refused) : QString();
+        total += skipped ? u", %1 skipped"_s.arg(skipped) : QString();
+        out(stderr, total + u", nothing was changed"_s);
+        fflush(stdout);
+    }
     if (exitAfterRun_ && silent_) {
         quitSilently(runErrors_ ? 1 : 0);
     } else if (exitAfterRun_) {
@@ -468,6 +500,7 @@ void MainWindow::logAction(int which) {
 }
 
 // --- command line ---
+// --dry-run    silent preview: prints "old -> new" on stdout for files that change, renames nothing (exit codes like -q)
 // -b file.arb  load a batch      -g  start renaming      -x  exit when finished
 // -q           silent: no window, no dialog; same as -g -x, the exit code tells how it went
 // --set-dates-from-exif  instead of renaming: the modification date of the files becomes their EXIF shooting date. With -g or
@@ -483,7 +516,8 @@ void MainWindow::logAction(int which) {
 // --log-keep ok,error,unchanged   what the log file (Options, "Save log to file") keeps for this run; the default is everything
 // Exit code 4: an option of the line is not understood (nothing was renamed).
 void MainWindow::processCommandLine(const QStringList& args) {
-    silent_ = args.contains(u"-q"_s);
+    dryRun_ = args.contains(u"--dry-run"_s);
+    silent_ = args.contains(u"-q"_s) || dryRun_;
     bool go = silent_, exit = silent_;
     bool setDates = false;  // --set-dates-from-exif
     AddChoice add{false, false, false};
@@ -572,10 +606,13 @@ void MainWindow::processCommandLine(const QStringList& args) {
         }
         if (a == u"-b" && i + 1 < args.size()) {
             openBatchFile(QDir(start).absoluteFilePath(args[++i]));
-        } else if (a == u"-q") {  // read before the loop (silent_)
+        } else if (a == u"-q" || a == u"--dry-run") {  // read before the loop (silent_, dryRun_)
             continue;
         } else if (a == u"--set-dates-from-exif") {
             setDates = true;
+            if (dryRun_) {
+                argErrors << QStringLiteral("--dry-run and --set-dates-from-exif cannot be used together");
+            }
         } else if (a == u"-g") {
             go = true;
         } else if (a == u"-x") {
@@ -636,7 +673,7 @@ void MainWindow::processCommandLine(const QStringList& args) {
     updateSamplePreview();
     if (go && files_.size() > 0) {
         exitAfterRun_ = exit;
-        run(setDates ? Op::SetDates : Op::Rename);
+        run(dryRun_ ? Op::Preview : setDates ? Op::SetDates : Op::Rename);
     } else if (setDates && files_.size() > 0) {  // without -g or -q: the window asks first, with the table of the dates
         QTimer::singleShot(0, this, [this] { setDatesFromExif(); });
     } else if (silent_) {

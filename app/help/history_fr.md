@@ -2,6 +2,9 @@
 
 Ant Renamer Qt, versions 3.x (portage C++/Qt 6 par Frédéric Biron, développé en parallèle de l'original) :
 
+- 3.4.0-beta.2 (30/11/2026)
+  - Nouveau : ligne de commande, `--dry-run` vérifie une ligne sans rien renommer : il écrit `ancien chemin -> nouveau nom` pour chaque fichier qui changerait et, sur la sortie d'erreur, pourquoi le vrai traitement refuserait un fichier (un nom déjà pris ou donné deux fois, un nouveau nom vide, un fichier disparu, un fichier caché). Le code de sortie est celui que donnerait un vrai `-q`. Idée et première version de fbrcrsi.
+  - Changement : l'aide existe en anglais et en français seulement ; les interfaces croate et tamoule affichent l'aide en anglais, comme toutes les autres langues.
 - 3.4.0-beta.1 (28/11/2026)
   - Nouveau : Filtrer les fichiers regarde aussi le nom (une liste de masques comme `*.jpg;IMG_??.png`, ou une expression régulière) ; « Ajouter des dossiers » et la fenêtre du glisser-déposer ont une ligne « Seulement les fichiers nommés » pour n'ajouter que les fichiers dont le nom correspond ; Rechercher dans la liste (Ctrl+F) retrouve un fichier par son nom, son dossier, sa date ou son heure et le sélectionne.
   - Nouveau : ligne de commande, les filtres (`--filter-name`, `--filter-regex`, `--filter-date`, `--filter-from`, `--filter-to`, `--filter-time-from`, `--filter-time-to`, `--filter-min-size`, `--filter-max-size`, `--filter-remove`) et `--log-keep` pour choisir ce que le fichier journal garde ; code de sortie 4 pour une valeur non comprise.

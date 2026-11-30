@@ -475,6 +475,10 @@ void Action::perform(FileList& list, Op op, const Progress& progress) {
             f.preview = makeNewName(f.fileFolder() + f.preview, f.isFolder());
             // previews never report action errors (no text, so nothing in the log), but the row shows that the file is left alone
             f.setError(QString(), lastError_.status == State::Info ? State::Info : State::NotRenamed);
+            if (lastError_.status == State::Info) {  // kept for --dry-run, not shown anywhere else
+                const int k = lastError_.description.indexOf(u" : "_s);
+                f.previewNote = k < 0 ? lastError_.description : lastError_.description.mid(k + 3);
+            }
             lastError_ = Error{};
         }
         if (progress) {

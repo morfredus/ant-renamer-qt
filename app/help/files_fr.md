@@ -49,6 +49,7 @@ Les fichiers sont seulement retirés de la liste : rien n'est touché sur le dis
 ### Rechercher dans la liste {#find}
 
 *(Ant Renamer Qt)* « Rechercher dans la liste... » (Ctrl+F, aussi dans le menu du clic droit) ouvre une petite fenêtre qui reste ouverte pendant que vous travaillez. Tapez un texte : les fichiers dont le nom, le dossier, la date de modification ou la date de création le contient sont trouvés (les majuscules ne comptent pas ; dates sous la forme `2024-05-01` ou `14:30`, ou comme le système les affiche). « Suivant » et « Précédent » sélectionnent les correspondances une à une (la liste reboucle) et font défiler jusqu'à elles ; « Tout sélectionner » sélectionne toutes les correspondances, pour les retirer ou les déplacer ensemble. Une ligne masquée par « Seulement modifiés » ou comme fichier caché n'est pas regardée.
+![Rechercher dans la liste](img/find_dialog_fr.png)
 
 ### Mettre les dates d'après l'EXIF {#setdates}
 

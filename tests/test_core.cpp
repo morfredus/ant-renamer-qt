@@ -427,6 +427,71 @@ int main(int argc, char** argv) {
         gone.perform(gl, Op::Rename);
         CHECK_EQ(gl.at(0).status() == State::Error ? u"error"_s : u"other"_s, u"error"_s);
     }
+    {  // --dry-run: what the real run would do, per file, without touching anything
+        using K = DryRunLine::Kind;
+        QTemporaryDir dd;
+        const QString d = dd.path() + u'/';
+        for (const char* n : {"a.txt", "b.txt", "c.txt", "h.txt"}) {
+            touch(d + QString::fromLatin1(n));
+        }
+        auto kinds = [](const std::vector<DryRunLine>& p) {
+            QString s;
+            for (const DryRunLine& l : p) {
+                s += l.kind == K::Rename      ? u'R'
+                     : l.kind == K::Unchanged ? u'U'
+                     : l.kind == K::Skipped   ? u'S'
+                     : l.error                ? u'E'
+                                              : u'I';
+            }
+            return s;
+        };
+        {  // two files given one name: the first takes it, the second would fail; a missing file is an error too
+            FileList fl;
+            fl.add(d + u"a.txt"_s).position = 0;
+            fl.add(d + u"b.txt"_s).position = 1;
+            fl.add(d + u"gone.txt"_s).position = 2;
+            ActionList al;
+            static_cast<ActionEnum&>(al.add(ActionType::Enum)).mask = u"same.txt"_s;
+            al.perform(fl, Op::Preview);
+            const auto plan = dryRunPlan(fl);
+            CHECK_EQ(kinds(plan), u"REE"_s);
+            CHECK_EQ(plan[1].reason, u"another file of the list gets this name first"_s);
+            CHECK_EQ(plan[2].reason, u"source file not found"_s);
+            CHECK_EQ(QFile::exists(d + u"a.txt"_s) ? u"y"_s : u"n"_s, u"y"_s);  // nothing was renamed
+        }
+        {  // a name already used on the disk, the same name (unchanged), an empty name (extension replaced by nothing)
+            FileList fl;
+            fl.add(d + u"a.txt"_s).position = 0;
+            fl.add(d + u"c.txt"_s).position = 1;
+            ActionList al;
+            static_cast<ActionEnum&>(al.add(ActionType::Enum)).mask = u"c.txt"_s;
+            al.perform(fl, Op::Preview);
+            const auto plan = dryRunPlan(fl);
+            CHECK_EQ(kinds(plan), u"EU"_s);
+            CHECK_EQ(plan[0].reason, u"a file or a folder with this name already exists"_s);
+            FileList fe;
+            fe.add(d + u"a.txt"_s).position = 0;
+            ActionList ae;
+            auto& r = static_cast<ActionStringRepl&>(ae.add(ActionType::StringRepl));
+            r.search = u"a.txt"_s;
+            r.replace = QString();
+            r.inclExt = true;
+            ae.perform(fe, Op::Preview);
+            const auto pe = dryRunPlan(fe);
+            CHECK_EQ(kinds(pe), u"E"_s);
+            CHECK_EQ(pe[0].reason, u"the new name would be empty"_s);
+        }
+        {  // a hidden file is left alone (Options::skipHidden)
+            FileList fl;
+            File& h = fl.add(d + u"h.txt"_s);
+            h.position = 0;
+            h.hidden = true;
+            ActionList al;
+            static_cast<ActionEnum&>(al.add(ActionType::Enum)).mask = u"z.txt"_s;
+            al.perform(fl, Op::Preview);
+            CHECK_EQ(kinds(dryRunPlan(fl)), u"S"_s);
+        }
+    }
     robustnessChecks();
 
     // real files: enum + case-only rename + revert + batch round-trip

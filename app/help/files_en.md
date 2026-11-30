@@ -49,6 +49,7 @@ The files are only taken out of the list: nothing is touched on the disk, and yo
 ### Find in the list {#find}
 
 *(Ant Renamer Qt)* "Find in the list..." (Ctrl+F, also in the right-click menu) opens a small window that stays open while you work. Type a text: the files whose name, folder, modification date or creation date contains it are found (capitals do not matter; dates as `2024-05-01` or `14:30`, or as the system shows them). "Next" and "Previous" select the matches one by one (the list wraps round) and scroll to them; "Select all" selects every match, to remove or move them together. A row hidden by "Changed only" or as a hidden file is not looked at.
+![Find in the list](img/find_dialog_en.png)
 
 ### Set dates from EXIF {#setdates}
 

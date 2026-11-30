@@ -21,13 +21,13 @@ To understand where things are and how a renaming runs, read [docs/ARCHITECTURE.
 
 ## Making a change
 
-1. Fork the repository and create a branch from `main`.
+1. Fork the repository and create a branch from the right base. The branches of the repository follow a convention: `fix/X.Y.Z` holds corrections only, `dev/X.Y.0` holds the features of the next minor version, `test/...` is for trials. A **new feature** goes to the current `dev/X.Y.0` branch (the highest one in the list of branches); a **correction** goes to `main`. Not sure? Ask in the issue.
 2. Keep the change focused: one subject per pull request.
 3. Format the C++ files with `clang-format -i` (the rules are in `.clang-format`: 4 spaces, braces on every `if`/`else`/loop, 130 columns; `.editorconfig` covers the other files). Comments are in English everywhere (code, CMake, scripts, workflow), no `TODO`/`FIXME`/`HACK` marker in the code, and the build must stay free of warnings (`-Wall -Wextra -Wshadow` are on, and `clang-tidy` runs in the CI: see [docs/BUILDING.md](docs/BUILDING.md)). For the rest, follow the surrounding code (naming, comment density, idioms).
 4. Add or update a test when the engine changes (`tests/test_core.cpp`): a new case that fails without your fix is the best proof that it works.
 5. Run the tests (`ctest`) before you open the pull request; the GitHub workflow builds on Linux and Windows and runs them too.
 6. Add a line under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md) (Added, Changed or Fixed). Version numbers are given by the maintainer when a release is made: do not change `VERSION`.
-7. If the change is visible to users, add a line to `docs/WHATS_NEW.md` and `docs/WHATS_NEW_fr.md` (under the "Upcoming" / "À venir" section at the top; it takes the version number when released) and update the help pages and the guides when they describe the behaviour. If you do not write French, say so in the pull request and the maintainer will take care of the French texts. English and French help pages are always complete; when you change an English help page, the same page of the other help languages (`_hr.md`, `_ta.md`) takes the new English text until it is translated (see [docs/TRANSLATING.md](docs/TRANSLATING.md), section 8).
+7. If the change is visible to users, add a line to `docs/WHATS_NEW.md` and `docs/WHATS_NEW_fr.md` (under the "Upcoming" / "À venir" section at the top; it takes the version number when released) and update the help pages and the guides when they describe the behaviour. If you do not write French, say so in the pull request and the maintainer will take care of the French texts. The help exists in English and French only, and both are always complete: when you change a help page, update the French page too (or say so in the pull request). See [docs/TRANSLATING.md](docs/TRANSLATING.md), section 8.
 
 ## How to...
 
@@ -49,7 +49,7 @@ To understand where things are and how a renaming runs, read [docs/ARCHITECTURE.
 
 **Add a source file.** Add the `.cpp` to `add_library(rencore ...)` (engine) or to `set(SRC ...)` in `app/CMakeLists.txt`: the lists of sources are written by hand, nothing is detected automatically. A forgotten file shows up as an "undefined reference" at link time. If `test_panel` also needs it, add it to its list too.
 
-**Add a language or fix a translation.** Follow [docs/TRANSLATING.md](docs/TRANSLATING.md). Edit or add a `.lng` file in `app/Languages/`. For the help, add the `_<code>.md` pages and the `toc_<code>.md`, and declare the code in `helpLanguageCode()` (`app/lngtranslator.cpp`).
+**Add a language or fix a translation.** Follow [docs/TRANSLATING.md](docs/TRANSLATING.md). Edit or add a `.lng` file in `app/Languages/`. For the help (English and French only today), add the `_<code>.md` pages and the `toc_<code>.md`, and declare the code in `helpLanguageCode()` (`app/lngtranslator.cpp`).
 
 ## Things to know
 

@@ -16,7 +16,7 @@ QList<LangInfo> availableLanguages(const QString& dir);
 QString dataPath(const QString& name);  // "Languages" / "help": next to the program, or in ../share/antrenamer-qt
 QString languageDir();                  // <exe>/Languages
 QString defaultLanguage();
-QString helpLanguageCode();  // "en", "fr", "hr" or "ta": the languages the help pages exist in
+QString helpLanguageCode();  // "en" or "fr": the languages the help pages exist in (English for every other language)
 void openHelp(
     const QString&
         topic);  // topic = page name without language: "index", "format", "regexp", ...             // from the system locale, "English" if unknown

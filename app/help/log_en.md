@@ -29,7 +29,7 @@ When you click with the right mouse button on the log, a menu offers "Clear" and
 
 ## Automatically save log to file {#save}
 
-This can be done with the "Save log to file" option from the [Options window](options_en.md#events), "Events" page.
+This can be done with the "Save log to file" option from the [Options window](options_en.md#events), "Events" page. *(Ant Renamer Qt)* On the command line, `--log-keep ok,error,unchanged` chooses which lines the file keeps for that run (see [command-line parameters](params_en.md#filters)).
 
 If the option is enabled, after the renaming operation the contents of the log will be stored in a text file (encoded in UTF-8).
 

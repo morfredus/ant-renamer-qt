@@ -29,7 +29,7 @@ Quand vous cliquez avec le bouton droit de la souris sur le journal, un menu pro
 
 ## Sauver automatiquement le journal dans un fichier {#save}
 
-Cela peut être fait via l'option "Stocker le journal" de la [fenêtre des Options](options_fr.md#events), page "Événements".
+Cela peut être fait via l'option "Stocker le journal" de la [fenêtre des Options](options_fr.md#events), page "Événements". *(Ant Renamer Qt)* En ligne de commande, `--log-keep ok,error,unchanged` choisit les lignes que le fichier garde pour cette exécution (voir les [paramètres de la ligne de commande](params_fr.md#filters)).
 
 Si cette option est activée, après le processus de renommage le contenu du journal sera stocké dans un fichier texte (encodé en UTF-8).
 

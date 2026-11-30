@@ -9,7 +9,7 @@
 Portage C++/Qt 6 d'[Ant Renamer](https://www.antp.be/software/renamer/) 2.13 (Delphi 7 à l'origine,
 GPL v2 ou ultérieure). Renommage de fichiers par lots : remplacer, insérer, déplacer, supprimer, énumérer, changer
 la casse, expressions régulières, noms depuis une liste, date du fichier, tags MP3 (ID3v1/v2), EXIF / IPTC / XMP, métadonnées EPUB. Aussi :
-filtrer la liste par date, heure de la journée et taille, et remettre la date de prise de vue des photos comme date de modification (avec des garde-fous).
+filtrer la liste par nom (masques ou expression régulière), date, heure de la journée et taille, retrouver un fichier dans la liste, et remettre la date de prise de vue des photos comme date de modification (avec des garde-fous).
 
 **Ant Renamer Qt** est le nom officiel de ce portage, convenu avec l'auteur du programme d'origine. Il est
 développé en parallèle de l'Ant Renamer d'origine et a son propre exécutable, son propre dossier d'installation,
@@ -23,6 +23,8 @@ D'autres captures (interface classique et moderne, thème clair et sombre, Filtr
 
 Installeur et zip portable Windows, `.deb` Linux (x86_64, arm64) et AppImage : [Releases](https://github.com/morfredus/ant-renamer-qt/releases).
 Linux, Flatpak : [Flathub](https://flathub.org/apps/fr.morfredus.AntRenamerQt) (`flatpak install flathub fr.morfredus.AntRenamerQt`) ; versions finales seulement, une nouvelle version arrive sur Flathub un certain temps après sa publication.
+Linux, Fedora (paquet communautaire, non maintenu par ce projet) : [openSUSE Build Service](https://build.opensuse.org/package/show/home:AndnoVember:Fedora/antrenamer-qt).
+Linux, ALT Linux (paquet communautaire, non maintenu par ce projet) : [Sisyphus](https://packages.altlinux.org/en/sisyphus/srpms/ant-renamer-qt/).
 
 **Vérifier les fichiers Linux.** Les fichiers Linux des versions postérieures à la 3.0.0 sont accompagnés d'une signature GPG détachée (`.asc`), y compris `SHA256SUMS-linux.txt`. Clé publique : [`docs/antrenamer-qt-public.asc`](docs/antrenamer-qt-public.asc), empreinte `D82C 3ED0 BE99 1611 C2C9 06FA 910B 46ED 3C84 B4A7` (Frederic Biron, Ant Renamer Qt releases). Comparez l'empreinte avant de faire confiance à la clé.
 
@@ -104,11 +106,15 @@ dossiers (Windows 11 : « Afficher plus d'options »). Tout ce qui est sélectio
 
 Ligne de commande : `-b fichier.arb` charge un job, `-g` démarre, `-x` quitte à la fin, `-q` silencieux (sans fenêtre, pour les scripts), `-a[fFr]`
 choisit ce qu'ajoutent les chemins suivants (f fichiers, F dossiers, r récursif ; jokers acceptés), `--set-dates-from-exif` remet la date de prise de vue
-EXIF des photos comme date de modification au lieu de renommer (avec `-g` ou `-q` elle s'exécute tout de suite).
+EXIF des photos comme date de modification au lieu de renommer (avec `-g` ou `-q` elle s'exécute tout de suite), `--filter-name`, `--filter-regex`,
+`--filter-from`, `--filter-to`... ne gardent que certains des fichiers ajoutés, `--log-keep` choisit ce que le fichier journal garde (voir les
+[paramètres de la ligne de commande](docs/USER_GUIDE_fr.md#8-ligne-de-commande)).
 
 ## Confidentialité
 
 Le programme n'utilise pas le réseau, sauf pour la recherche de nouvelle version, **désactivée par défaut** (Options > Affichage) : si vous l'activez, il interroge `api.github.com` une fois par jour pour obtenir la liste des versions de ce projet, et rien d'autre n'est envoyé. Si GitHub est inaccessible, il ne se passe rien et le programme fonctionne comme d'habitude.
+
+Texte complet : [docs/PRIVACY_fr.md](docs/PRIVACY_fr.md).
 
 ## Assistance
 

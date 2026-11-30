@@ -8,6 +8,30 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+## [3.4.0-beta.2] - 2026-11-30
+
+Second beta of 3.4.0: `--dry-run` on the command line (idea and first version by fbrcrsi), the help in English and French only, and documentation (privacy policy, links to the community packages). The Flatpak MetaInfo has no release line for a beta.
+
+### Removed
+
+- Help pages in Croatian and Tamil (`app/help/*_hr.md`, `*_ta.md`, 42 files): they had become copies of the English pages. The help is now in English and French; users of the Croatian and Tamil interfaces see the English help, like every other language (`helpLanguageCode()` in `app/lngtranslator.cpp`). The interface texts (`Croatian.lng`, `Tamil.lng`) stay.
+
+### Added
+
+- AppStream metadata (`packaging/flatpak/fr.morfredus.AntRenamerQt.metainfo.xml.in`): donation link (GitHub Sponsors), shown by the AppImage catalog, GNOME Software, KDE Discover and Flathub.
+- README (EN, FR), Download section: link to the community Fedora package on the openSUSE Build Service (not maintained by this project); same for the ALT Linux package (Sisyphus). `docs/TESTED_PLATFORMS` (EN, FR): that RPM (3.3.1) installed and tried on Fedora KDE 45 (renaming, sidecar files, Filter files, history and undo).
+- Command line: `--dry-run` shows what a batch would rename (`old path -> new name` on stdout) without renaming anything, no window. Idea and first version by fbrcrsi (pull request #76).
+- `--dry-run` also reports, on stderr and with the reason, what the real run would refuse: a name already used on the disk or given twice in the list (the first file takes it, in list order, as in a real run), an empty new name, a missing file (these are errors: exit code 1, as `-q` would give), an action that leaves a file alone (kept in the new `File::previewNote`) and hidden files. New `ren::dryRunPlan()` and `File::targetPath()` (shared with `File::rename()`), tested in `tests/test_core.cpp` and `tests/test_cli.cpp`.
+- Privacy policy (`docs/PRIVACY.md`, `PRIVACY_fr.md`): what the program keeps on the computer (settings, undo history, optional log), the only network use (the optional update check, off by default) and the Microsoft Store. Needed as a public URL if the program is ever published in the Microsoft Store; linked from the README (EN, FR).
+
+### Changed
+
+- Help (EN, FR): `params_*` has an example of `--dry-run` with the output redirected, and `qt_*` lists `--dry-run` among the command-line parameters.
+- `CONTRIBUTING` (EN, FR): the help is English and French only (the Croatian and Tamil pages are gone), and the branch convention is written down (`fix/`, `dev/`, `test/`; a feature goes to the current `dev/X.Y.0` branch, a correction to `main`).
+- Flatpak MetaInfo: the 3.4.0 release line now has a `<description>` (the notes shown by Flathub, which said "No changelog provided" for 3.3.1) and a link to the release page; `BUILDING` (EN, FR) asks for it at each release. The date is a placeholder to set when the tag is made.
+- Documentation: the 3.4 features are now in every place that describes the program: `params_*` (EN, FR: a section "Choosing the files" for `--filter-*` and `--log-keep`, exit code 4), `log_*` (`--log-keep`), `qt_*` (news: only some files when adding, Find in the list, command-line filters), `files_*` (Find in the list, with its picture) and `addfiles_*` (the "Only files named" line, with its picture), `README` and `PRESENTATION` (EN, FR), `USER_RECIPES` (EN, FR: recipe 6.7), `ARCHITECTURE` (EN, FR) and `BUILDING` (EN, FR).
+- Screenshots: the Filter files dialog of the help (`filter_dialog_en|fr.png`) and of `docs/screenshots` (light and dark, English and French) shows the new Name criterion; new help pictures `find_dialog_en|fr.png` and `adddialog_en|fr.png`. `ANTREN_DIALOG=find` and `ANTREN_DIALOG=adddialog` (`app/devaids.cpp`) open the two new windows for `make-help-screenshots.sh`.
+
 ## [3.4.0-beta.1] - 2026-11-28
 
 First beta of 3.4.0, "choosing the files": a filter by name (masks or a regular expression), the same choice when adding files, a Find window for the list, and the filters on the command line. The Flatpak package also stops asking again for the folders it was already given (the Flatpak is only published with final versions).

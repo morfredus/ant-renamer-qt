@@ -1,6 +1,6 @@
 # Ant Renamer Qt : guide des fonctions
 
-*Toutes les fonctions d'Ant Renamer Qt 3.4.0-beta.1, avec le mode d'emploi.*
+*Toutes les fonctions d'Ant Renamer Qt 3.4.0-beta.2, avec le mode d'emploi.*
 English version : [USER_GUIDE.md](USER_GUIDE.md). Recettes (cas d'usage pas à pas) : [USER_RECIPES_fr.md](USER_RECIPES_fr.md). Détails complets, page par page, avec captures d'écran : l'aide intégrée (F1). Différences entre Windows et Linux : §13.
 
 ## 1. Principe général
@@ -158,6 +158,7 @@ Bon à savoir : un tag absent donne un texte vide ; les valeurs multiples sont j
 | `-g` | démarre le traitement une fois fichiers et job chargés |
 | `-x` | quitte à la fin du traitement |
 | `-q` | mode silencieux pour les scripts : ni fenêtre ni boîte de dialogue, comme `-g -x`. Code de sortie : 0 tout est fait, 1 au moins un fichier a échoué, 2 rien n'a été fait (aucun fichier, aucun batch, fichier batch illisible, fichiers cachés dans la liste), 4 une option de la ligne n'est pas comprise (rien n'a été renommé). Sans `-q`, un lancement avec `-g` ou `-x` alors qu'une autre fenêtre est ouverte rend 3 (une seule fenêtre à la fois) |
+| `--dry-run` | aperçu silencieux pour les scripts : ni fenêtre ni boîte de dialogue, rien n'est renommé. Écrit `ancien chemin -> nouveau nom` (UTF-8) sur la sortie standard pour chaque fichier qui changerait. Sur la sortie d'erreur : une ligne `Refused: chemin: raison` pour chaque fichier que le vrai traitement ne renommerait pas (nom déjà pris sur le disque ou donné deux fois dans la liste, nouveau nom vide, fichier disparu, action qui laisse le fichier de côté), `Skipped:` pour un fichier caché, puis les totaux. Sous Windows le programme n'a pas de console à lui : redirigez la sortie (`> plan.txt`) ou envoyez-la dans un tube (`\| more`) pour la lire. Code de sortie comme le vrai `-q` : 0 tout serait fait, 1 un fichier échouerait (nom déjà pris, donné deux fois, vide ou fichier disparu ; une action qui laisse un fichier de côté n'est pas un échec), 2 rien à faire (aucun fichier, aucun batch, fichiers cachés dans la liste), 4 une option n'est pas comprise (aussi `--set-dates-from-exif`). Les textes sont en anglais quelle que soit la langue du programme |
 | `--set-dates-from-exif` | au lieu de renommer, donne aux fichiers leur date de prise de vue EXIF comme date de modification. Avec `-g` ou `-q` elle s'exécute tout de suite (l'option vaut consentement), seule elle ouvre la fenêtre avec le tableau des dates et demande d'abord |
 | `-af` / `-aF` / `-afr` | ajoute les fichiers / dossiers / contenu récursif des dossiers qui suivent (jokers `*` `?` acceptés) |
 | `--filter-name MASQUES`, `--filter-regex EXPR` | une fois tous les chemins ajoutés, ne garde que les fichiers dont le nom correspond (masques séparés par `;`, ou une expression régulière trouvée n'importe où dans le nom). `--filter-case` respecte la casse |
@@ -201,7 +202,7 @@ Même moteur, autre présentation, choisie dans Options > Affichage. C'est celle
 ## 12. Icônes, aide et langues
 
 - **Set d'icônes** (Options > Affichage) : quatre sets, **Modern** (par défaut depuis la 3.0 : icônes au trait dessinées par le programme, nettes sur tout écran, thèmes clair et sombre), Scrows, Windows XP et Windows XP Large. L'aide montre les quatre sets côte à côte (page des Options). Le choix s'applique tout de suite.
-- **Aide** (F1) : 18 pages avec captures d'écran, en anglais, français, croate et tamoul (les autres langues voient l'anglais). Les pages écrites pour Ant Renamer Qt peuvent n'exister qu'en anglais et en français ; le croate et le tamoul affichent alors l'anglais.
+- **Aide** (F1) : 18 pages avec captures d'écran, en anglais et en français (toutes les autres langues voient l'anglais).
 - **Langues de l'interface** : 28 fichiers de langue (l'anglais et 27 traductions). Pour en ajouter ou en corriger une, voir [TRANSLATING_fr.md](TRANSLATING_fr.md).
 
 ## 13. Windows et Linux
@@ -225,4 +226,3 @@ Même moteur, autre présentation, choisie dans Options > Affichage. C'est celle
 - Le menu contextuel court de Windows 11 n'est pas pris en charge (utiliser « Afficher plus d'options »).
 - Mettre les dates d'après l'EXIF : seule la date de modification est changée (la date de création ne peut pas être changée de la même façon sous Linux), d'après la balise EXIF `DateTimeOriginal` ou le fichier XMP associé ; un fichier qui n'en a pas est laissé tel quel.
 - Flatpak : le programme ne voit que ce qu'on lui donne, avec les sélecteurs du système, et le système garde l'autorisation. Ajoutez un dossier avec « Ajouter des dossiers ». Un fichier donné seul (sélecteur de fichiers, glisser-déposer) ne peut pas être renommé seul, puisqu'un renommeur crée des fichiers à côté de ceux qu'on lui donne : le programme demande le dossier qui le contient. Un dossier déposé depuis le gestionnaire de fichiers est redemandé de la même façon (le gestionnaire le donne en lecture seule, pour la session). Si vous refusez, le fichier est refusé, sans y toucher, et un avertissement s'affiche. Les partages réseau montés par le gestionnaire de fichiers (SMB, NFS) ne sont pas visibles. Le programme n'a pas d'accès au réseau, donc la recherche de nouvelle version n'est pas proposée ; la mise à jour vient de Flathub.
-- L'aide en croate et en tamoul affiche l'anglais pour les pages écrites pour Ant Renamer Qt.

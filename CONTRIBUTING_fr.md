@@ -21,13 +21,13 @@ Pour comprendre où sont les choses et comment un renommage se déroule, lisez [
 
 ## Faire un changement
 
-1. Faites un fork du dépôt et créez une branche depuis `main`.
+1. Faites un fork du dépôt et créez une branche depuis la bonne base. Les branches du dépôt suivent une convention : `fix/X.Y.Z` ne contient que des corrections, `dev/X.Y.0` les fonctionnalités de la prochaine version mineure, `test/...` sert aux essais. Une **nouvelle fonctionnalité** va vers la branche `dev/X.Y.0` en cours (la plus élevée de la liste des branches) ; une **correction** va vers `main`. Un doute ? Posez la question dans l'issue.
 2. Gardez le changement ciblé : un sujet par pull request.
 3. Formatez les fichiers C++ avec `clang-format -i` (les règles sont dans `.clang-format` : 4 espaces, accolades sur tous les `if`/`else`/boucles, 130 colonnes ; `.editorconfig` couvre les autres fichiers). Les commentaires sont en anglais partout (code, CMake, scripts, workflow), aucun marqueur `TODO`/`FIXME`/`HACK` dans le code, et la compilation doit rester sans avertissement (`-Wall -Wextra -Wshadow` sont activés, et `clang-tidy` tourne en CI : voir [docs/BUILDING_fr.md](docs/BUILDING_fr.md)). Pour le reste, suivez le code voisin (noms, densité des commentaires, idiomes).
 4. Ajoutez ou mettez à jour un test quand le moteur change (`tests/test_core.cpp`) : un nouveau cas qui échoue sans votre correctif est la meilleure preuve qu'il fonctionne.
 5. Lancez les tests (`ctest`) avant d'ouvrir la pull request ; le workflow GitHub compile sous Linux et Windows et les lance aussi.
 6. Ajoutez une ligne sous `## [Unreleased]` dans [CHANGELOG.md](CHANGELOG.md) (Added, Changed ou Fixed). Les numéros de version sont donnés par le mainteneur au moment d'une release : ne modifiez pas `VERSION`.
-7. Si le changement est visible par les utilisateurs, ajoutez une ligne à `docs/WHATS_NEW.md` et `docs/WHATS_NEW_fr.md` (sous la section « Upcoming » / « À venir » en tête ; elle prend le numéro de version à la publication) et mettez à jour les pages d'aide et les guides qui décrivent le comportement. Si vous n'écrivez pas en français, dites-le dans la pull request : le mainteneur s'occupera des textes français. Les pages d'aide anglaises et françaises sont toujours complètes ; quand vous modifiez une page d'aide anglaise, la même page des autres langues d'aide (`_hr.md`, `_ta.md`) reçoit le nouveau texte anglais en attendant d'être traduite (voir [docs/TRANSLATING_fr.md](docs/TRANSLATING_fr.md), section 8).
+7. Si le changement est visible par les utilisateurs, ajoutez une ligne à `docs/WHATS_NEW.md` et `docs/WHATS_NEW_fr.md` (sous la section « Upcoming » / « À venir » en tête ; elle prend le numéro de version à la publication) et mettez à jour les pages d'aide et les guides qui décrivent le comportement. Si vous n'écrivez pas en français, dites-le dans la pull request : le mainteneur s'occupera des textes français. L'aide n'existe qu'en anglais et en français, et les deux sont toujours complètes : quand vous modifiez une page d'aide, mettez aussi à jour la page française (ou dites-le dans la pull request). Voir [docs/TRANSLATING_fr.md](docs/TRANSLATING_fr.md), section 8.
 
 ## Comment faire pour...
 
@@ -49,7 +49,7 @@ Pour comprendre où sont les choses et comment un renommage se déroule, lisez [
 
 **Ajouter un fichier source.** Ajouter le `.cpp` à `add_library(rencore ...)` (moteur) ou à `set(SRC ...)` dans `app/CMakeLists.txt` : les listes de sources sont écrites à la main, rien n'est détecté automatiquement. Un fichier oublié se voit par une erreur « undefined reference » à l'édition de liens. Si `test_panel` en a aussi besoin, l'ajouter à sa liste.
 
-**Ajouter une langue ou corriger une traduction.** Suivre [docs/TRANSLATING_fr.md](docs/TRANSLATING_fr.md). Modifier ou ajouter un fichier `.lng` dans `app/Languages/`. Pour l'aide, ajouter les pages `_<code>.md` et le `toc_<code>.md`, et déclarer le code dans `helpLanguageCode()` (`app/lngtranslator.cpp`).
+**Ajouter une langue ou corriger une traduction.** Suivre [docs/TRANSLATING_fr.md](docs/TRANSLATING_fr.md). Modifier ou ajouter un fichier `.lng` dans `app/Languages/`. Pour l'aide (anglais et français seulement aujourd'hui), ajouter les pages `_<code>.md` et le `toc_<code>.md`, et déclarer le code dans `helpLanguageCode()` (`app/lngtranslator.cpp`).
 
 ## À savoir
 
