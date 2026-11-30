@@ -6,6 +6,12 @@ the deliberate differences, what was added): [PRESENTATION.md](PRESENTATION.md).
 
 Current version: **3.4.0-beta.1**.
 
+## Upcoming
+
+| What is new | Since |
+|---|---|
+| **Command line**: `--dry-run` checks a line without renaming anything: it prints `old -> new` for each file, and on the error output why the real run would refuse a file (name already used, empty name, missing file, hidden file). The exit code is the one `-q` would give. Idea and first version by fbrcrsi. | Upcoming |
+
 ## 3.4.0-beta.1
 
 | What is new | Since |

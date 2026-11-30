@@ -265,22 +265,34 @@ void MainWindow::onFinished() {
     statusLabel_->setText(summary);  // stays until the next run: the user sees at once that it is done
     updateAllItems();
     updateSamplePreview();
-    if (dryRun_ && op == Op::Preview) {  // old name -> new name, one line per file that would change
-        int shown = 0, refused = 0;
-        for (size_t i = 0; i < files_.size(); ++i) {
-            const ren::File& f = files_.at(i);
-            if (!f.preview.isEmpty() && f.preview != f.fileName()) {
-                printf("%s -> %s\n", (f.fileFolder() + f.fileName()).toUtf8().constData(), f.preview.toUtf8().constData());
+    if (dryRun_ && op == Op::Preview) {
+        // stdout: "old -> new" for each file that would change. stderr: what the real run would refuse (one line per file, with
+        // the reason) and the totals. The exit code is the one the real run would give: a name already used, given twice,
+        // empty or a missing file is an error (1), an action that leaves a file alone is not.
+        auto out = [](FILE* f, const QString& text) {  // UTF-8 whatever the code page of the console
+            const QByteArray b = (text + u'\n').toUtf8();
+            fwrite(b.constData(), 1, size_t(b.size()), f);
+        };
+        int shown = 0, refused = 0, skipped = 0;
+        for (const ren::DryRunLine& l : ren::dryRunPlan(files_)) {
+            using K = ren::DryRunLine::Kind;
+            if (l.kind == K::Rename) {
+                const bool sameFolder = QFileInfo(l.from).absolutePath() == QFileInfo(l.to).absolutePath();
+                out(stdout, native(l.from) + u" -> "_s + (sameFolder ? QFileInfo(l.to).fileName() : native(l.to)));
                 ++shown;
-            } else if (f.preview.isEmpty() && (f.status() == State::Info || !f.description().isEmpty())) {
+            } else if (l.kind == K::Refused) {
+                out(stderr, u"Refused: %1: %2"_s.arg(native(l.from), l.reason));
                 ++refused;
+                runErrors_ += l.error;
+            } else if (l.kind == K::Skipped) {
+                out(stderr, u"Skipped: %1: %2"_s.arg(native(l.from), l.reason));
+                ++skipped;
             }
         }
-        if (refused) {
-            fprintf(stderr, "Dry run: %d file(s) would be renamed, %d refused, nothing was changed\n", shown, refused);
-        } else {
-            fprintf(stderr, "Dry run: %d file(s) would be renamed, nothing was changed\n", shown);
-        }
+        QString total = u"Dry run: %1 file(s) would be renamed"_s.arg(shown);
+        total += refused ? u", %1 refused"_s.arg(refused) : QString();
+        total += skipped ? u", %1 skipped"_s.arg(skipped) : QString();
+        out(stderr, total + u", nothing was changed"_s);
         fflush(stdout);
     }
     if (exitAfterRun_ && silent_) {

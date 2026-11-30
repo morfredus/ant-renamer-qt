@@ -16,7 +16,8 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 - AppStream metadata (`packaging/flatpak/fr.morfredus.AntRenamerQt.metainfo.xml.in`): donation link (GitHub Sponsors), shown by the AppImage catalog, GNOME Software, KDE Discover and Flathub.
 - README (EN, FR), Download section: link to the community Fedora package on the openSUSE Build Service (not maintained by this project); same for the ALT Linux package (Sisyphus). `docs/TESTED_PLATFORMS` (EN, FR): that RPM (3.3.1) installed and tried on Fedora KDE 45 (renaming, sidecar files, Filter files, history and undo).
-- Command line: `--dry-run` shows what a batch would rename (`old path -> new name` on stdout) without renaming anything, no window.
+- Command line: `--dry-run` shows what a batch would rename (`old path -> new name` on stdout) without renaming anything, no window. Idea and first version by fbrcrsi (pull request #76).
+- `--dry-run` also reports, on stderr and with the reason, what the real run would refuse: a name already used on the disk or given twice in the list (the first file takes it, in list order, as in a real run), an empty new name, a missing file (these are errors: exit code 1, as `-q` would give), an action that leaves a file alone (kept in the new `File::previewNote`) and hidden files. New `ren::dryRunPlan()` and `File::targetPath()` (shared with `File::rename()`), tested in `tests/test_core.cpp` and `tests/test_cli.cpp`.
 - Privacy policy (`docs/PRIVACY.md`, `PRIVACY_fr.md`): what the program keeps on the computer (settings, undo history, optional log), the only network use (the optional update check, off by default) and the Microsoft Store. Needed as a public URL if the program is ever published in the Microsoft Store; linked from the README (EN, FR).
 
 ### Changed

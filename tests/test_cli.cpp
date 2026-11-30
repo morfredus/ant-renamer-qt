@@ -128,6 +128,38 @@ int main(int argc, char** argv) {
     CHECK(r.out.isEmpty());
     CHECK(r.err.contains(u"0 file(s) would be renamed, 3 refused"_s));
 
+    // 6b. what the real run would refuse: a name already used (exit code 1, the reason on stderr), an empty new name (1)
+    const QString dir2 = tmp.filePath(u"files2"_s);
+    QDir().mkpath(dir2);
+    touch(dir2 + u"/x y.txt"_s);
+    touch(dir2 + u"/xy.txt"_s);
+    const QStringList before2 = names(dir2);
+    ActionList noSpace;  // "x y.txt" would become "xy.txt", which is taken
+    auto& ns = static_cast<ActionStringRepl&>(noSpace.add(ActionType::StringRepl));
+    ns.search = u" "_s;
+    ns.replace = QString();
+    const QString noSpaceArb = tmp.filePath(u"nospace.arb"_s);
+    CHECK(noSpace.save(noSpaceArb));
+    r = run({u"--dry-run"_s, u"-b"_s, QDir::toNativeSeparators(noSpaceArb), u"-af"_s, QDir::toNativeSeparators(dir2 + u"/*"_s)},
+            home);
+    CHECK(r.code == 1);
+    CHECK(names(dir2) == before2);
+    CHECK(r.out.isEmpty());
+    CHECK(r.err.contains(u"x y.txt: a file or a folder with this name already exists"_s));
+    CHECK(r.err.contains(u"0 file(s) would be renamed, 1 refused"_s));
+    ActionList wipe;  // the whole name (extension included) replaced by nothing
+    auto& wp = static_cast<ActionStringRepl&>(wipe.add(ActionType::StringRepl));
+    wp.search = u"xy.txt"_s;
+    wp.replace = QString();
+    wp.inclExt = true;
+    const QString wipeArb = tmp.filePath(u"wipe.arb"_s);
+    CHECK(wipe.save(wipeArb));
+    r = run({u"--dry-run"_s, u"-b"_s, QDir::toNativeSeparators(wipeArb), u"-af"_s, QDir::toNativeSeparators(dir2 + u"/*"_s)},
+            home);
+    CHECK(r.code == 1);
+    CHECK(names(dir2) == before2);
+    CHECK(r.err.contains(u"xy.txt: the new name would be empty"_s));
+
     // 7. no file at all: exit code 2
     r = run({u"--dry-run"_s, u"-b"_s, nativeArb}, home);
     CHECK(r.code == 2);
