@@ -27,6 +27,9 @@ Here are some examples:
 - `antrenamer-qt.exe -b d:\test.arb -af c:\data\*.* -g -x`  
 
     This will load the batch file specified, add all files contained in c:\\data folder, start renaming and then exit
+- `antrenamer-qt.exe --dry-run -b d:\test.arb -af c:\data\*.* > plan.txt 2> refused.txt`  
+
+    **Ant Renamer Qt**: the same line, checked first (in a Command Prompt): nothing is renamed, `plan.txt` gets one `old path -> new name` line for each file that would change, `refused.txt` gets the reason for each file the real run would not rename, and the totals. Look at the exit code (`echo %ERRORLEVEL%`), then run the line again with `-g -x`
 - `antrenamer-qt.exe -af c:\data`  
 
     This will add the file called c:\\data

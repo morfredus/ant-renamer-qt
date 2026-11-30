@@ -8,6 +8,10 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+## [3.4.0-beta.2] - 2026-11-30
+
+Second beta of 3.4.0: `--dry-run` on the command line (idea and first version by fbrcrsi), the help in English and French only, and documentation (privacy policy, links to the community packages). The Flatpak MetaInfo has no release line for a beta.
+
 ### Removed
 
 - Help pages in Croatian and Tamil (`app/help/*_hr.md`, `*_ta.md`, 42 files): they had become copies of the English pages. The help is now in English and French; users of the Croatian and Tamil interfaces see the English help, like every other language (`helpLanguageCode()` in `app/lngtranslator.cpp`). The interface texts (`Croatian.lng`, `Tamil.lng`) stay.
@@ -22,6 +26,7 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ### Changed
 
+- Help (EN, FR): `params_*` has an example of `--dry-run` with the output redirected, and `qt_*` lists `--dry-run` among the command-line parameters.
 - `CONTRIBUTING` (EN, FR): the help is English and French only (the Croatian and Tamil pages are gone), and the branch convention is written down (`fix/`, `dev/`, `test/`; a feature goes to the current `dev/X.Y.0` branch, a correction to `main`).
 - Flatpak MetaInfo: the 3.4.0 release line now has a `<description>` (the notes shown by Flathub, which said "No changelog provided" for 3.3.1) and a link to the release page; `BUILDING` (EN, FR) asks for it at each release. The date is a placeholder to set when the tag is made.
 - Documentation: the 3.4 features are now in every place that describes the program: `params_*` (EN, FR: a section "Choosing the files" for `--filter-*` and `--log-keep`, exit code 4), `log_*` (`--log-keep`), `qt_*` (news: only some files when adding, Find in the list, command-line filters), `files_*` (Find in the list, with its picture) and `addfiles_*` (the "Only files named" line, with its picture), `README` and `PRESENTATION` (EN, FR), `USER_RECIPES` (EN, FR: recipe 6.7), `ARCHITECTURE` (EN, FR) and `BUILDING` (EN, FR).

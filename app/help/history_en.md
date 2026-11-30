@@ -2,6 +2,9 @@
 
 Ant Renamer Qt, 3.x versions (C++/Qt 6 port by Frédéric Biron, developed in parallel with the original):
 
+- 3.4.0-beta.2 (30/11/2026)
+  - New: command line, `--dry-run` checks a line without renaming anything: it prints `old path -> new name` for each file that would change and, on the error output, why the real run would refuse a file (a name already used or given twice, an empty new name, a file that is gone, a hidden file). The exit code is the one a real `-q` run would give. Idea and first version by fbrcrsi.
+  - Change: the help exists in English and French only; the Croatian and Tamil interfaces show the English help, like every other language.
 - 3.4.0-beta.1 (28/11/2026)
   - New: Filter files can also look at the name (a list of masks such as `*.jpg;IMG_??.png`, or a regular expression); "Add folders" and the drag and drop window have an "Only files named" line to add only the files whose name fits; Find in the list (Ctrl+F) finds a file by name, folder, date or time and selects it.
   - New: command line, the filters (`--filter-name`, `--filter-regex`, `--filter-date`, `--filter-from`, `--filter-to`, `--filter-time-from`, `--filter-time-to`, `--filter-min-size`, `--filter-max-size`, `--filter-remove`) and `--log-keep` to choose what the log file keeps; exit code 4 for a value that is not understood.

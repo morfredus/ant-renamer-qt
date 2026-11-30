@@ -27,6 +27,9 @@ Voici quelques exemples :
 - `antrenamer-qt.exe -b d:\test.arb -af c:\data\*.* -g -x`  
 
     Ceci chargera le fichier de job spécifié, et ajoutera tous les fichiers contenus dans le dossier c:\\data, démarrera le traitement puis fermera le programme
+- `antrenamer-qt.exe --dry-run -b d:\test.arb -af c:\data\*.* > plan.txt 2> refused.txt`  
+
+    **Ant Renamer Qt** : la même ligne, vérifiée d'abord (dans une invite de commandes) : rien n'est renommé, `plan.txt` reçoit une ligne `ancien chemin -> nouveau nom` pour chaque fichier qui changerait, `refused.txt` reçoit la raison pour chaque fichier que le vrai traitement ne renommerait pas, et les totaux. Regardez le code de sortie (`echo %ERRORLEVEL%`), puis relancez la ligne avec `-g -x`
 - `antrenamer-qt.exe -af c:\data`  
 
     Ceci ajoutera le fichier appelé c:\\data

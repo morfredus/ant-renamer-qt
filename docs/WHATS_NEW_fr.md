@@ -4,13 +4,14 @@
 Pour le détail technique : [CHANGELOG](../CHANGELOG.md). Pour le chemin parcouru depuis le programme d'origine (ce qui est
 conservé, les différences voulues, ce qui a été ajouté) : [PRESENTATION_fr.md](PRESENTATION_fr.md).
 
-Version courante : **3.4.0-beta.1**.
+Version courante : **3.4.0-beta.2**.
 
-## À venir
+## 3.4.0-beta.2
 
 | Nouveauté | Depuis |
 |---|---|
-| **Ligne de commande** : `--dry-run` vérifie une ligne sans rien renommer : il écrit `ancien -> nouveau` pour chaque fichier, et sur la sortie d'erreur pourquoi le vrai traitement refuserait un fichier (nom déjà pris, nom vide, fichier disparu, fichier caché). Le code de sortie est celui que `-q` donnerait. Idée et première version de fbrcrsi. | À venir |
+| **Ligne de commande** : `--dry-run` vérifie une ligne sans rien renommer : il écrit `ancien -> nouveau` pour chaque fichier, et sur la sortie d'erreur pourquoi le vrai traitement refuserait un fichier (nom déjà pris, nom vide, fichier disparu, fichier caché). Le code de sortie est celui que `-q` donnerait. Idée et première version de fbrcrsi. | 3.4.0-beta.2 |
+| **Aide en anglais et en français seulement** : les interfaces croate et tamoule affichent l'aide en anglais, comme toutes les autres langues. | 3.4.0-beta.2 |
 
 ## 3.4.0-beta.1
 
