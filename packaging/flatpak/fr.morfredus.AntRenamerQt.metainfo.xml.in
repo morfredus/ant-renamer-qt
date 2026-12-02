@@ -1,44 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
   <id>fr.morfredus.AntRenamerQt</id>
+
   <name>Ant Renamer Qt</name>
   <summary>Rename many files at once</summary>
+  <summary xml:lang="fr">Renommez plusieurs fichiers en une seule fois</summary>
+
   <developer id="fr.morfredus">
     <name>morfredus</name>
   </developer>
+
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-2.0-or-later</project_license>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#D97706</color>
+    <color type="primary" scheme_preference="dark">#713F12</color>
+  </branding>
+
   <description>
     <p>Ant Renamer Qt renames many files and folders in one go: replace, insert, move or delete text, enumerate, change case, regular expressions, names taken from a list, and tags read from MP3 files (ID3) and from images (EXIF, IPTC, XMP).</p>
+    <p xml:lang="fr">Ant Renamer Qt permet de renommer plusieurs fichiers et dossiers en une seule opération : remplacer, insérer, déplacer ou supprimer du texte, numéroter, modifier la casse, utiliser des expressions régulières, appliquer des noms issus d'une liste ou récupérer des informations depuis les fichiers MP3 (ID3) et les images (EXIF, IPTC, XMP).</p>
+
     <p>It is the C++/Qt 6 port of Ant Renamer by Antoine Potten, developed alongside the original program, with its language files and help.</p>
+    <p xml:lang="fr">Il s'agit du portage en C++/Qt 6 d'Ant Renamer, créé par Antoine Potten. Le développement se poursuit parallèlement au programme original, en conservant ses fichiers de langue et son aide.</p>
   </description>
+
   <launchable type="desktop-id">@ANTRENAMER_DESKTOP_ID@.desktop</launchable>
+
   <url type="homepage">https://github.com/morfredus/ant-renamer-qt</url>
   <url type="bugtracker">https://github.com/morfredus/ant-renamer-qt/issues</url>
   <url type="vcs-browser">https://github.com/morfredus/ant-renamer-qt</url>
   <url type="donation">https://github.com/sponsors/morfredus</url>
+
+  <keywords>
+    <keyword>rename</keyword>
+    <keyword>renaming</keyword>
+    <keyword>files</keyword>
+    <keyword>folders</keyword>
+    <keyword>batch</keyword>
+    <keyword>metadata</keyword>
+    <keyword>EXIF</keyword>
+    <keyword>ID3</keyword>
+    <keyword xml:lang="fr">renommer</keyword>
+    <keyword xml:lang="fr">renommage</keyword>
+    <keyword xml:lang="fr">fichiers</keyword>
+    <keyword xml:lang="fr">dossiers</keyword>
+    <keyword xml:lang="fr">métadonnées</keyword>
+  </keywords>
+
   <screenshots>
     <screenshot type="default">
-      <image xml:lang="en">https://github.com/morfredus/ant-renamer-qt/blob/3901f85d97e5ae4e2946e0b8d7d50d0673184f72/docs/screenshots/English/modern-ui-dark-single-screen-bands.png</image>
+      <image xml:lang="en">https://raw.githubusercontent.com/morfredus/ant-renamer-qt/main/docs/screenshots/English/modern-ui-dark-single-screen-bands.png</image>
       <caption>The modern layout: files, actions and log on one screen - dark mode</caption>
+      <caption xml:lang="fr">Interface moderne : fichiers, actions et journal sur un seul écran - thème sombre</caption>
     </screenshot>
+
     <screenshot>
-      <image xml:lang="en">https://github.com/morfredus/ant-renamer-qt/blob/3901f85d97e5ae4e2946e0b8d7d50d0673184f72/docs/screenshots/English/modern-ui-light-single-screen-bands.png</image>
+      <image xml:lang="en">https://raw.githubusercontent.com/morfredus/ant-renamer-qt/main/docs/screenshots/English/modern-ui-light-single-screen-bands.png</image>
       <caption>The modern layout: files, actions and log on one screen - light mode</caption>
+      <caption xml:lang="fr">Interface moderne : fichiers, actions et journal sur un seul écran - thème clair</caption>
     </screenshot>
+
     <screenshot>
-      <image xml:lang="en">https://github.com/morfredus/ant-renamer-qt/blob/3901f85d97e5ae4e2946e0b8d7d50d0673184f72/docs/screenshots/English/options-light.png</image>
+      <image xml:lang="en">https://raw.githubusercontent.com/morfredus/ant-renamer-qt/main/docs/screenshots/English/options-light.png</image>
       <caption>Options panel - light mode</caption>
+      <caption xml:lang="fr">Panneau des options - thème clair</caption>
     </screenshot>
   </screenshots>
+
   <categories>
     <category>Utility</category>
     <category>FileTools</category>
   </categories>
+
   <provides>
     <binary>antrenamer-qt</binary>
   </provides>
+
   <content_rating type="oars-1.1"/>
+
   <releases>
     <release version="3.4.0" date="2026-12-02">
       <description>
@@ -50,9 +91,19 @@
           <li>New command line option --dry-run: checks a line and prints what would be renamed, without renaming anything.</li>
           <li>Folders already given to the program are no longer asked again.</li>
         </ul>
+
+        <p xml:lang="fr">Sélection des fichiers :</p>
+        <ul xml:lang="fr">
+          <li>Filtrage des fichiers par nom (masque ou expression régulière), en complément des critères de date, d'heure et de taille.</li>
+          <li>Même possibilité lors de l'ajout de dossiers : seuls les fichiers correspondant au filtre sont ajoutés.</li>
+          <li>Nouvelle fenêtre de recherche dans la liste (Ctrl+F).</li>
+          <li>Nouvelle option de ligne de commande --dry-run : vérifie une ligne et affiche les renommages prévus sans modifier les fichiers.</li>
+          <li>Les dossiers déjà transmis au programme ne sont plus demandés une seconde fois.</li>
+        </ul>
       </description>
       <url type="details">https://github.com/morfredus/ant-renamer-qt/releases/tag/v3.4.0</url>
     </release>
+
     <release version="3.3.1" date="2026-11-25"/>
     <release version="3.3.0" date="2026-11-24"/>
     <release version="3.2.0" date="2026-11-20"/>
