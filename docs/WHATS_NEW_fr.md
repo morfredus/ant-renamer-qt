@@ -4,7 +4,13 @@
 Pour le détail technique : [CHANGELOG](../CHANGELOG.md). Pour le chemin parcouru depuis le programme d'origine (ce qui est
 conservé, les différences voulues, ce qui a été ajouté) : [PRESENTATION_fr.md](PRESENTATION_fr.md).
 
-Version courante : **3.4.0-beta.2**.
+Version courante : **3.4.0**.
+
+## 3.4.0
+
+| Nouveauté | Depuis |
+|---|---|
+| **Version finale** : tout ce qu'ont apporté la 3.4.0-beta.1 et la beta.2 (filtre par nom, seulement les fichiers nommés à l'ajout, Rechercher dans la liste, les filtres et `--log-keep` en ligne de commande, `--dry-run`, le Flatpak qui ne redemande plus un dossier déjà donné, aide en anglais et en français seulement). | 3.4.0 |
 
 ## 3.4.0-beta.2
 

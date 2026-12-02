@@ -4,7 +4,13 @@
 For the technical detail: [CHANGELOG](../CHANGELOG.md). For the road travelled since the original program (what is kept,
 the deliberate differences, what was added): [PRESENTATION.md](PRESENTATION.md).
 
-Current version: **3.4.0-beta.2**.
+Current version: **3.4.0**.
+
+## 3.4.0
+
+| What is new | Since |
+|---|---|
+| **Final version**: everything of 3.4.0-beta.1 and beta.2 (filter by name, only files named when adding, Find in the list, the filters and `--log-keep` on the command line, `--dry-run`, the Flatpak that no longer asks again for a given folder, help in English and French only). | 3.4.0 |
 
 ## 3.4.0-beta.2
 

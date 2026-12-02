@@ -2,6 +2,8 @@
 
 Ant Renamer Qt, versions 3.x (portage C++/Qt 6 par Frédéric Biron, développé en parallèle de l'original) :
 
+- 3.4.0 (02/12/2026)
+  - Version finale de la 3.4.0 : choisir les fichiers (Filtrer les fichiers par nom, « Seulement les fichiers nommés » à l'ajout, Rechercher dans la liste, les filtres en ligne de commande, `--log-keep`), `--dry-run` pour vérifier une ligne de commande sans rien renommer, le Flatpak ne redemande plus un dossier déjà donné, aide en anglais et en français seulement (3.4.0-beta.1 et beta.2).
 - 3.4.0-beta.2 (30/11/2026)
   - Nouveau : ligne de commande, `--dry-run` vérifie une ligne sans rien renommer : il écrit `ancien chemin -> nouveau nom` pour chaque fichier qui changerait et, sur la sortie d'erreur, pourquoi le vrai traitement refuserait un fichier (un nom déjà pris ou donné deux fois, un nouveau nom vide, un fichier disparu, un fichier caché). Le code de sortie est celui que donnerait un vrai `-q`. Idée et première version de fbrcrsi.
   - Changement : l'aide existe en anglais et en français seulement ; les interfaces croate et tamoule affichent l'aide en anglais, comme toutes les autres langues.
