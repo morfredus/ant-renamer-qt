@@ -19,12 +19,16 @@
   <url type="donation">https://github.com/sponsors/morfredus</url>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/morfredus/ant-renamer-qt/main/app/help/img/modern_bands_en.png</image>
-      <caption>The modern layout: files, actions and log on one screen</caption>
+      <image xml:lang="en">https://github.com/morfredus/ant-renamer-qt/blob/3901f85d97e5ae4e2946e0b8d7d50d0673184f72/docs/screenshots/English/modern-ui-dark-single-screen-bands.png</image>
+      <caption>The modern layout: files, actions and log on one screen - dark mode</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/morfredus/ant-renamer-qt/main/app/help/img/files_page_en.png</image>
-      <caption>The list of files to rename</caption>
+      <image xml:lang="en">https://github.com/morfredus/ant-renamer-qt/blob/3901f85d97e5ae4e2946e0b8d7d50d0673184f72/docs/screenshots/English/modern-ui-light-single-screen-bands.png</image>
+      <caption>The modern layout: files, actions and log on one screen - light mode</caption>
+    </screenshot>
+    <screenshot>
+      <image xml:lang="en">https://github.com/morfredus/ant-renamer-qt/blob/3901f85d97e5ae4e2946e0b8d7d50d0673184f72/docs/screenshots/English/options-light.png</image>
+      <caption>Options panel - light mode</caption>
     </screenshot>
   </screenshots>
   <categories>
