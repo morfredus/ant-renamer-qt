@@ -2,6 +2,8 @@
 
 Ant Renamer Qt, 3.x versions (C++/Qt 6 port by Frédéric Biron, developed in parallel with the original):
 
+- 3.4.0 (02/12/2026)
+  - Final version of 3.4.0: choosing the files (Filter files by name, "Only files named" when adding, Find in the list, the filters on the command line, `--log-keep`), `--dry-run` to check a command line without renaming anything, Flatpak no longer asks again for a folder already given, help in English and French only (3.4.0-beta.1 and beta.2).
 - 3.4.0-beta.2 (30/11/2026)
   - New: command line, `--dry-run` checks a line without renaming anything: it prints `old path -> new name` for each file that would change and, on the error output, why the real run would refuse a file (a name already used or given twice, an empty new name, a file that is gone, a hidden file). The exit code is the one a real `-q` run would give. Idea and first version by fbrcrsi.
   - Change: the help exists in English and French only; the Croatian and Tamil interfaces show the English help, like every other language.

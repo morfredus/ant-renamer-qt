@@ -8,6 +8,15 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-02
+
+Final version of 3.4.0. Everything the two betas brought (3.4.0-beta.1 and beta.2, below): "choosing the files" (filter by name, the same choice when adding files, Find in the list, the filters on the command line), `--dry-run`, the Flatpak that no longer asks again for a folder already given, the help in English and French only. Since beta.2: only the release files (`TESTED_PLATFORMS`, MetaInfo, release notes, version).
+
+### Changed
+
+- `docs/TESTED_PLATFORMS` (EN, FR): Windows 11, `--dry-run` of 3.4.0-beta.2 tried on the test folders (a name already used, 7 files renamed with `-q` and put back with Undo).
+- Flatpak MetaInfo: release 3.4.0 dated 2026-12-02, with the `--dry-run` line in its description.
+
 ## [3.4.0-beta.2] - 2026-11-30
 
 Second beta of 3.4.0: `--dry-run` on the command line (idea and first version by fbrcrsi), the help in English and French only, and documentation (privacy policy, links to the community packages). The Flatpak MetaInfo has no release line for a beta.

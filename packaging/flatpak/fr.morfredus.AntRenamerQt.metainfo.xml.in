@@ -36,13 +36,14 @@
   </provides>
   <content_rating type="oars-1.1"/>
   <releases>
-    <release version="3.4.0" date="2026-12-01">
+    <release version="3.4.0" date="2026-12-02">
       <description>
         <p>Choosing the files:</p>
         <ul>
           <li>Filter files by name (masks or a regular expression), next to the date, time and size criteria.</li>
           <li>The same choice when adding folders: only the files whose name fits are added.</li>
           <li>New Find window for the list (Ctrl+F).</li>
+          <li>New command line option --dry-run: checks a line and prints what would be renamed, without renaming anything.</li>
           <li>Folders already given to the program are no longer asked again.</li>
         </ul>
       </description>
