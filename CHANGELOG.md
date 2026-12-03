@@ -8,6 +8,10 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+## [3.5.0-beta.1] - 2026-12-03
+
+First beta of 3.5.0. It changes nothing in the program: it checks the publication chain. The Linux ARM64 package is now built by the continuous integration on a real ARM64 machine, and the release script takes it from there instead of cross-compiling it on the developer's computer.
+
 ### Added
 
 - CI: job `Linux ARM64 (build + tests)` on the `ubuntu-24.04-arm` runner: native build with `-Werror`, tests, arm64 `.deb` built, installed with `apt` and checked, artifact `linux-arm64-deb`. The arm64 package of a release no longer needs the cross build on the developer machine.

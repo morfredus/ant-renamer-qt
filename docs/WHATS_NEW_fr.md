@@ -4,7 +4,13 @@
 Pour le détail technique : [CHANGELOG](../CHANGELOG.md). Pour le chemin parcouru depuis le programme d'origine (ce qui est
 conservé, les différences voulues, ce qui a été ajouté) : [PRESENTATION_fr.md](PRESENTATION_fr.md).
 
-Version courante : **3.4.0**.
+Version courante : **3.5.0-beta.1**.
+
+## 3.5.0-beta.1
+
+| Nouveauté | Depuis |
+|---|---|
+| **Rien ne change dans le programme.** Le paquet Linux ARM64 est maintenant construit par l'intégration continue sur une machine ARM64 au lieu d'être compilé en croisé ; cette bêta vérifie surtout la chaîne de publication. | 3.5.0-beta.1 |
 
 ## 3.4.0
 

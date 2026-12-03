@@ -4,7 +4,13 @@
 For the technical detail: [CHANGELOG](../CHANGELOG.md). For the road travelled since the original program (what is kept,
 the deliberate differences, what was added): [PRESENTATION.md](PRESENTATION.md).
 
-Current version: **3.4.0**.
+Current version: **3.5.0-beta.1**.
+
+## 3.5.0-beta.1
+
+| What is new | Since |
+|---|---|
+| **Nothing changes in the program.** The Linux ARM64 package is now built by the continuous integration on an ARM64 machine instead of being cross-compiled; this beta mainly checks the publication chain. | 3.5.0-beta.1 |
 
 ## 3.4.0
 
