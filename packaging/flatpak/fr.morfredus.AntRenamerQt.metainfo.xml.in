@@ -93,12 +93,12 @@
         </ul>
 
         <p xml:lang="fr">Sélection des fichiers :</p>
-        <ul xml:lang="fr">
-          <li>Filtrage des fichiers par nom (masque ou expression régulière), en complément des critères de date, d'heure et de taille.</li>
-          <li>Même possibilité lors de l'ajout de dossiers : seuls les fichiers correspondant au filtre sont ajoutés.</li>
-          <li>Nouvelle fenêtre de recherche dans la liste (Ctrl+F).</li>
-          <li>Nouvelle option de ligne de commande --dry-run : vérifie une ligne et affiche les renommages prévus sans modifier les fichiers.</li>
-          <li>Les dossiers déjà transmis au programme ne sont plus demandés une seconde fois.</li>
+        <ul>
+          <li xml:lang="fr">Filtrage des fichiers par nom (masque ou expression régulière), en complément des critères de date, d'heure et de taille.</li>
+          <li xml:lang="fr">Même possibilité lors de l'ajout de dossiers : seuls les fichiers correspondant au filtre sont ajoutés.</li>
+          <li xml:lang="fr">Nouvelle fenêtre de recherche dans la liste (Ctrl+F).</li>
+          <li xml:lang="fr">Nouvelle option de ligne de commande --dry-run : vérifie une ligne et affiche les renommages prévus sans modifier les fichiers.</li>
+          <li xml:lang="fr">Les dossiers déjà transmis au programme ne sont plus demandés une seconde fois.</li>
         </ul>
       </description>
       <url type="details">https://github.com/morfredus/ant-renamer-qt/releases/tag/v3.4.0</url>
