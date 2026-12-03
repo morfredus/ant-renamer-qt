@@ -8,6 +8,12 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+### Changed
+
+- `docs/TESTED_PLATFORMS.md` and `_fr`: 3.5.0-beta.1 tried on the Raspberry Pi 4 (Debian 13): the `.deb` of the release installed as an update over 3.4.0, program tried by hand.
+- `docs/TESTED_PLATFORMS.md` and `_fr`: 3.5.0-beta.1 tried on Windows 11 Home: the update was reported by the program and installed over 3.4.0 with the setup.
+- `docs/TODO.md` and `_fr`: brought in line with what is published (3.3.0, 3.3.1, 3.4.0, 3.5.0-beta.1), the 3.3 and 3.4 sections marked as published, the ARM64 CI job, the Microsoft Store submission, and two ideas studied on 2026-12-03 (GPG signature by the CI, build attestations).
+
 ## [3.5.0-beta.1] - 2026-12-03
 
 First beta of 3.5.0. It changes nothing in the program: it checks the publication chain. The Linux ARM64 package is now built by the continuous integration on a real ARM64 machine, and the release script takes it from there instead of cross-compiling it on the developer's computer.
