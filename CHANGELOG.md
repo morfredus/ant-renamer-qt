@@ -8,6 +8,10 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+### Added
+
+- CI: job `Linux ARM64 (build + tests)` on the `ubuntu-24.04-arm` runner: native build with `-Werror`, tests, arm64 `.deb` built, installed with `apt` and checked, artifact `linux-arm64-deb`. The arm64 package of a release no longer needs the cross build on the developer machine.
+
 ### Changed
 
 - Screenshots: the four "About" pictures of `docs/screenshots` (English and French, light and dark) show version 3.4.0.
