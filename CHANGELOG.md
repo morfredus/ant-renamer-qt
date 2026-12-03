@@ -8,6 +8,11 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+### Changed
+
+- Screenshots: the four "About" pictures of `docs/screenshots` (English and French, light and dark) show version 3.4.0.
+- Flatpak MetaInfo: the screenshots have a default image (English, no `xml:lang`) and a French one (`xml:lang="fr"`, from `docs/screenshots/French`), so a French user does not see none. The screenshot links point to the tag `v3.4.0` instead of `main`, so the pictures of the Flathub page no longer change by themselves.
+
 ## [3.4.0] - 2026-12-02
 
 Final version of 3.4.0. Everything the two betas brought (3.4.0-beta.1 and beta.2, below): "choosing the files" (filter by name, the same choice when adding files, Find in the list, the filters on the command line), `--dry-run`, the Flatpak that no longer asks again for a folder already given, the help in English and French only. Since beta.2: only the release files (`TESTED_PLATFORMS`, MetaInfo, release notes, version).

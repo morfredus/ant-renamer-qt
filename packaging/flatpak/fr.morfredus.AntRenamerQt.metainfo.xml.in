@@ -51,19 +51,22 @@
 
   <screenshots>
     <screenshot type="default">
-      <image xml:lang="en">https://raw.githubusercontent.com/morfredus/ant-renamer-qt/main/docs/screenshots/English/modern-ui-dark-single-screen-bands.png</image>
+      <image>https://raw.githubusercontent.com/morfredus/ant-renamer-qt/v3.4.0/docs/screenshots/English/modern-ui-dark-single-screen-bands.png</image>
+      <image xml:lang="fr">https://raw.githubusercontent.com/morfredus/ant-renamer-qt/v3.4.0/docs/screenshots/French/modern-ui-dark-single-screen-bands.png</image>
       <caption>The modern layout: files, actions and log on one screen - dark mode</caption>
       <caption xml:lang="fr">Interface moderne : fichiers, actions et journal sur un seul écran - thème sombre</caption>
     </screenshot>
 
     <screenshot>
-      <image xml:lang="en">https://raw.githubusercontent.com/morfredus/ant-renamer-qt/main/docs/screenshots/English/modern-ui-light-single-screen-bands.png</image>
+      <image>https://raw.githubusercontent.com/morfredus/ant-renamer-qt/v3.4.0/docs/screenshots/English/modern-ui-light-single-screen-bands.png</image>
+      <image xml:lang="fr">https://raw.githubusercontent.com/morfredus/ant-renamer-qt/v3.4.0/docs/screenshots/French/modern-ui-light-single-screen-bands.png</image>
       <caption>The modern layout: files, actions and log on one screen - light mode</caption>
       <caption xml:lang="fr">Interface moderne : fichiers, actions et journal sur un seul écran - thème clair</caption>
     </screenshot>
 
     <screenshot>
-      <image xml:lang="en">https://raw.githubusercontent.com/morfredus/ant-renamer-qt/main/docs/screenshots/English/options-light.png</image>
+      <image>https://raw.githubusercontent.com/morfredus/ant-renamer-qt/v3.4.0/docs/screenshots/English/options-light.png</image>
+      <image xml:lang="fr">https://raw.githubusercontent.com/morfredus/ant-renamer-qt/v3.4.0/docs/screenshots/French/options-light.png</image>
       <caption>Options panel - light mode</caption>
       <caption xml:lang="fr">Panneau des options - thème clair</caption>
     </screenshot>
