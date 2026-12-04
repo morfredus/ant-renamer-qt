@@ -9,32 +9,24 @@ These are ideas, not promises: some may never be done, and nothing here is froze
 - The sources of the requests: the "Comments" forum of the original program, forum.antp.be (120 topics read on 2026-10-22), then the issues and discussions of this project.
 - Nothing is written for an idea that nobody needs: an idea waits for a real request or a real problem.
 
-## Where we are (2026-11-25)
+## Where we are (2026-12-03)
 
-- **3.2.0** published on 2026-11-20: the "Use EPUB info" action, no more empty-looking names (EPUB, MP3, EXIF), the Explorer menu asking what to add, files left alone shown in orange in the preview, the update notice showing the release notes, help and credits cleaned up, links to the online help, a new Flatpak manifest built with `cmake --install`.
-- **Distribution**: the application is on Flathub since 2026-11-22 (updates by pull request on `flathub/fr.morfredus.AntRenamerQt`, with `publish-antrenamer-flatpak.sh`), in AppImageHub and Portable Linux Apps; a winget pull request is waiting for a moderator.
-- **3.3.0-beta.1** published on 2026-11-22 (Filter files, undo of copies, shared history), tried on Ubuntu, Fedora and Windows 11 and 10. **3.3.0-beta.2** published on 2026-11-23 as a pre-release from `dev/3.3.0` (Set dates from EXIF with the sidecar files following, `--set-dates-from-exif`, the .deb home page); the CI of the branch (build, tests, clang-tidy, `appstreamcli validate`, packages) was green on the released commit. Not tried by hand yet: the undo of the dates on real files, the function on Linux, the 3.3.0-beta.2 packages installed.
-- **3.3.0** final prepared on `dev/3.3.0` (2026-11-24), waiting for the merge into `main`, the tag and the packages. It adds to beta.2: the Flatpak fix (files given one by one vanished, found on Fedora KDE), `--filesystem=home`, advice for synchronized folders. To do after the tag: `tag` and `commit` of the Flathub manifest, then `publish-antrenamer-flatpak.sh`.
-- **3.3.1** prepared on `dev/3.3.1` (2026-11-25), corrective: the Flatpak without `--filesystem=home` (refused by Flathub), the folder asked with the FileChooser portal, the Flatpak messages in French. Tried on Fedora KDE (Dolphin) from the local manifest. To do after the tag: `tag` and `commit` of the Flathub manifest, then `publish-antrenamer-flatpak.sh`.
-- The branch `dev/3.3.0` carries the corrections that were planned for a 3.2.1.
+- **3.4.0** published on 2026-12-02 (betas of 2026-11-28 and 2026-11-30): choosing the files (Filter files by name, "Only files named" when adding files, Find in the list, the `--filter-*` options, `--log-keep`), `--dry-run` to check a command line, help in English and French only, a privacy policy. Before it: **3.3.0** (2026-11-24: Filter files, Set dates from EXIF, undo of copies, shared history) and **3.3.1** (2026-11-25: the Flatpak without `--filesystem=home`, the folder asked with the FileChooser portal); **3.2.0** on 2026-11-20.
+- **3.5.0-beta.1** published on 2026-12-03 from `dev/3.5.0`: nothing changes in the program, it validated the publication chain. The Linux ARM64 `.deb` is now built, tested and checked by the CI on an ARM64 runner (job `linux-arm64`, artifact `linux-arm64-deb`), and the release script takes it from the CI run of the tagged commit like the other packages (`--local-arm64` keeps the cross build). Tried on a Raspberry Pi 4 (update over 3.4.0) and on Windows 11 (update reported by the program itself). No feature of 3.5 is started yet.
+- **Distribution**: Flathub (the 3.4.0 update was merged on 2026-12-02), AppImageHub and Portable Linux Apps. The Microsoft Store submission was sent on 2026-11-29 and the answer is awaited. A winget pull request was waiting for a moderator on 2026-11-25 (not checked again since).
+- **CI and signing**: Linux x86-64, Linux ARM64, AppImage (Ubuntu 22.04) and Windows jobs run on every pull request, every push to `main`, `dev/**` and `fix/**`, and every tag. The sandbox repository is private and has no Actions: the CI runs in the production repository. The Linux files carry a detached GPG signature made on the developer's computer; a signature made by the CI was studied on 2026-12-03 and not done (see "Ideas to evaluate"). The Windows files are not signed.
 
 ## Next versions, in order
 
-### 3.3: corrections and the dates of the files
+### 3.3: corrections and the dates of the files (published in 3.3.0 and 3.3.1)
 
 No separate 3.2.1: the corrections wait for 3.3 so that one release carries them all instead of a series of small ones. The functional problems come first, then the oldest request of the forums.
 
-**Corrections and loose ends carried over from 3.2.1**
-- **Known functional limits to look at again**:
-  - Done in `dev/3.3.0`: a `-q` run and an open window no longer overwrite each other's history (each takes in the passes of the other).
-  - Done in `dev/3.3.0`: the undo deletes the files copied with "Copy instead of rename" if they are unchanged (same size and date as right after the copy), and keeps them with a message otherwise.
-- **Release loose ends**: check the first update of the Flathub repository with `publish-antrenamer-flatpak.sh` (a real update, not only a dry run). The release line of the version must be in the MetaInfo before the tag is made (3.2.0 was missing, so Flathub still shows 3.1.1; it is listed in `dev/3.3.0`). Done: the "EPUB is in the beta" mention is out of the online help, and the CI economy (no build on a push to `main`, the Linux release script waiting for the running CI) is tried.
-- **AppImage**: the 3.3.0-beta.1 AppImage was run on Fedora and Ubuntu with the expected behaviour (2026-11-23). The metainfo of the AppImage (`--appimage-extract`, `usr/share/metainfo/fr.morfredus.AntRenamerQt.metainfo.xml`) is there and `appstreamcli validate` passes (2026-11-23, Ubuntu); `--pedantic` only notes the capital letters of the component ID, which stays as it is since it is the Flathub ID. `appstreamcli validate` is in the CI (Linux job, 2026-11-23). Still to do: check the screenshots on the AppImageHub page.
-- **Screenshots**: remake them if the interface changed (the Filter files and Set dates from EXIF dialogs are new).
+**Done** (see the CHANGELOG): the corrections carried over from the planned 3.2.1 (a `-q` run and an open window no longer overwrite each other's history; the undo deletes the files copied with "Copy instead of rename" if they are unchanged, and keeps them with a message otherwise), the first real update of the Flathub repository, the checks of the AppImage and of its metainfo, and the screenshots of the new dialogs (Filter files, Set dates from EXIF).
 
 **The dates of the files**
 
-- **Bring the modification date of a file back in line with its EXIF shooting date** (done in `dev/3.3.0`, right-click "Set dates from EXIF...", `--set-dates-from-exif`; asked many times, "on the to-do list" of the original since 2005). Typical case: photos that were copied and whose file system date was overwritten. Only the modification date is concerned: it is changed the same way on Windows and on Linux. The creation date is excluded: it cannot be changed on Linux with the standard tools (to check), and a plain copy resets it. Dates read from a file name would come later, only on request.
+- **Bring the modification date of a file back in line with its EXIF shooting date** (published in 3.3.0, right-click "Set dates from EXIF...", `--set-dates-from-exif`; asked many times, "on the to-do list" of the original since 2005). Typical case: photos that were copied and whose file system date was overwritten. Only the modification date is concerned: it is changed the same way on Windows and on Linux. The creation date is excluded: it cannot be changed on Linux with the standard tools (to check), and a plain copy resets it. Dates read from a file name would come later, only on request.
   **Deliberate choice, with safeguards** (the originals of photos must not be falsified by accident, nor easily):
   - The date comes from the file itself (EXIF). No date typed by hand and no invented date: a file without an EXIF date is left alone and the log says so.
   - The program changes only the date of the file system, never the content of the file: the EXIF shooting date and the tags are not touched.
@@ -42,17 +34,20 @@ No separate 3.2.1: the corrections wait for 3.3 so that one release carries them
   - The log keeps the old and the new date, and the history can undo it.
   - On the command line, the function needs its own explicit option.
   - The documentation (guide, help, README) says that the modification date is not a proof of authenticity and that, for originals that are evidence, one should work on copies (the "Copy instead of rename" option).
-- **Filter by date and/or time** (done in `dev/3.3.0`, right-click "Filter files..."; the same filters on the command line are done in `dev/3.4.0`): keep the files whose modification date, creation date or EXIF shooting date falls in a period or in a time of day ("everything shot between 14:00 and 15:00"), also by size.
+- **Filter by date and/or time** (published in 3.3.0, right-click "Filter files..."; the same filters on the command line are published in 3.4.0): keep the files whose modification date, creation date or EXIF shooting date falls in a period or in a time of day ("everything shot between 14:00 and 15:00"), also by size.
 
-### 3.4: choosing the files
+### 3.4: choosing the files (published in 3.4.0)
 
-Done in `dev/3.4.0` (2026-11-28, tried on Windows with the unit tests and the command line; by hand on Windows 11 and on Fedora (Flatpak): the mask when adding folders and in the drag and drop window, the Filter files name criterion and Find in the list all work):
+Published on 2026-12-02 (betas of 2026-11-28 and 2026-11-30), tried on Windows 11 and on Fedora (Flatpak):
 - **Filter by mask or regular expression**: a "Name matches" criterion in Filter files, and an "Only files named" line in Add folders and the drag and drop window (before adding).
 - **Find a file** in the list (Ctrl+F): by name, folder, date or time, with Next, Previous and Select all.
 - Command line: the same filters (`--filter-*`), and the choice of what the log file keeps (`--log-keep`); a value not understood gives exit code 4.
+- Command line: `--dry-run` checks a line without renaming anything (idea and first version by fbrcrsi).
 Left for later: the "Only files named" line is for files only (folders are not masked), and a mask or an expression is not saved with the other options.
 
 ### 3.5: reusing and fixing names
+
+In progress on `dev/3.5.0`: 3.5.0-beta.1 (2026-12-03) changes nothing in the program, it validated the publication chain. None of the ideas below is started.
 
 - **Presets for every action**: name and save the settings of any action ("Photos: date + counter"), as the grid of action 3 can already be.
 - **New tags**: `%size%` and other file attributes; checksums (`%crc32%`, `%md5%`, `%sha1%`).
@@ -85,14 +80,14 @@ Not a version: a set of checks, made on a schedule and on events, that keeps the
 | What | When | What is checked |
 |---|---|---|
 | **New Qt version** (6.x minor, new LTS) | at each release of Qt, and before raising or dropping the minimum Qt | Build and tests on Windows (MSYS2), Ubuntu, the Raspberry Pi; look at the deprecation warnings; high-DPI, dark theme and the Windows 11 style; the minimum Qt of the AppImage (built on Ubuntu 22.04, Qt 6.5) and the Flathub runtime. |
-| **Toolchain and CI** | every quarter | MSYS2: the CI and the scripts use UCRT64 (MINGW64 is deprecated), on trial in the branch `test/ucrt64`; GitHub runner images (an old Ubuntu image is removed one day); clang-tidy version; the compiler warnings of a new GCC/Clang. |
+| **Toolchain and CI** | every quarter | MSYS2: the CI and the scripts use UCRT64 (MINGW64 is deprecated), on trial in the branch `test/ucrt64`; GitHub runner images (an old Ubuntu image is removed one day); clang-tidy version; the compiler warnings of a new GCC/Clang. The ARM64 job runs on `ubuntu-24.04-arm`, free for public repositories only. |
 | **Linux distributions** | each new Ubuntu LTS or Debian stable | `.deb` install and start, AppImage start (glibc), Flatpak; the packages the `.deb` depends on. |
 | **Sidecars** | each major version of the photo software, and on a user report | See below. The rule: a sidecar must follow its photo when it is renamed, and a sidecar the program does not know is left alone, never corrupted. |
 | **EXIF and metadata** | every six months, and for each new camera a user reports | New or changed tags (Exif 3.0, UTF-8 strings), new RAW formats and maker notes, sub-second fields, time zones (`OffsetTime`). One test file per format in the tests. |
 | **Photo software** | on a user report | What a photographer uses beside the program: Lightroom, Capture One, DxO, darktable, RawTherapee, ON1, digiKam, the camera makers' own software. For each: its sidecars (`.xmp`, `.dop`, `.cos`, `.pp3`...), the catalog that breaks when a file is renamed (and what to tell the user about it). |
 | **Translations** | at each new text | `.lng` files in step with `English.lng`, `ANTREN_MISSING=1` on every dialog, help pages in EN and FR only (the Croatian and Tamil pages were removed in 3.4). |
 | **Documents** | at each release | CHANGELOG, WHATS_NEW, USER_GUIDE and the French versions, BUILDING / ARCHITECTURE / CONTRIBUTING when the structure changes, screenshots when the interface changes, the release line in the MetaInfo. |
-| **Packaging and distribution** | at each release | Windows installer and portable, `.deb` amd64 and arm64, AppImage with its `.zsync`, Flathub (pull request on `flathub/fr.morfredus.AntRenamerQt`, `master` is protected). The winget pull request, the listings (AppImageHub, Softpedia and others: see the visibility log). To evaluate: Scoop, Chocolatey, an AUR package (only if someone asks and maintains it). |
+| **Packaging and distribution** | at each release | Windows installer and portable, `.deb` amd64 and arm64, AppImage with its `.zsync`, Flathub (pull request on `flathub/fr.morfredus.AntRenamerQt`, `master` is protected). The winget pull request, the listings (AppImageHub, Softpedia and others: see the visibility log). To evaluate: Scoop, Chocolatey, an AUR package (only if someone asks and maintains it). The Linux files (`.deb` amd64 and arm64, AppImage) come from the CI run of the tagged commit; only the checksums and the GPG signature are made on the developer's computer. The Microsoft Store submission (3.3.1, sent on 2026-11-29): note whether an unsigned installer is accepted; if so, each version needs a new submission. |
 | **Licences** | when a dependency or a contribution comes in | The port is GPL v2 or later. Moving to GPL v3 is allowed, but only with a real reason (a dependency or a contribution under a licence that is not compatible with v2). It touches `LICENSE`, the About box, `README`, `CONTRIBUTING`, `docs/PRESENTATION`, the `.deb` copyright, the Flatpak MetaInfo and the installer licence file. |
 | **Security** | on each report, and at each Qt update | `SECURITY.md`; the CSV export (formula injection, done in 3.1.0-rc.3), paths and file names from outside. |
 
@@ -107,6 +102,8 @@ No version yet; each waits for a real need.
 - **Creation date of the files**: only if a user asks, and only where the system allows it (Windows).
 - **Windows 11 modern context menu**, on demand.
 - **Optional code quality** (low value): `std::span` for `exportPreview`, `qScopeGuard` for `LocalFree` in `lastSysError()`, naming rule (`readability-identifier-naming`) now that clang-tidy is in place.
+- **GPG signature of the Linux packages by the CI** (studied on 2026-12-03, not done: the signature stays local). It would need a signing subkey `[S]` on the project key (today the primary key signs and has only an encryption subkey), exported alone, kept as a secret in a protected GitHub environment (tags and manual runs only, with an approval), a republished public key (`docs/antrenamer-qt-public.asc`), and the local signature kept for the `--local-*` options. A signature would then mean "made by the workflow" instead of "made on the developer's computer".
+- **Build provenance attestations** (Sigstore, `actions/attest-build-provenance`): no key to keep, checked with `gh attestation verify`. Only a complement to the GPG signature, which is the check promised in the README.
 
 ## Set aside
 

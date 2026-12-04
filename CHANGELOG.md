@@ -8,6 +8,25 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+### Changed
+
+- `docs/TESTED_PLATFORMS.md` and `_fr`: 3.5.0-beta.1 tried on the Raspberry Pi 4 (Debian 13): the `.deb` of the release installed as an update over 3.4.0, program tried by hand.
+- `docs/TESTED_PLATFORMS.md` and `_fr`: 3.5.0-beta.1 tried on Windows 11 Home: the update was reported by the program and installed over 3.4.0 with the setup.
+- `docs/TODO.md` and `_fr`: brought in line with what is published (3.3.0, 3.3.1, 3.4.0, 3.5.0-beta.1), the 3.3 and 3.4 sections marked as published, the ARM64 CI job, the Microsoft Store submission, and two ideas studied on 2026-12-03 (GPG signature by the CI, build attestations).
+
+## [3.5.0-beta.1] - 2026-12-03
+
+First beta of 3.5.0. It changes nothing in the program: it checks the publication chain. The Linux ARM64 package is now built by the continuous integration on a real ARM64 machine, and the release script takes it from there instead of cross-compiling it on the developer's computer.
+
+### Added
+
+- CI: job `Linux ARM64 (build + tests)` on the `ubuntu-24.04-arm` runner: native build with `-Werror`, tests, arm64 `.deb` built, installed with `apt` and checked, artifact `linux-arm64-deb`. The arm64 package of a release no longer needs the cross build on the developer machine.
+
+### Changed
+
+- Screenshots: the four "About" pictures of `docs/screenshots` (English and French, light and dark) show version 3.4.0.
+- Flatpak MetaInfo: the screenshots have a default image (English, no `xml:lang`) and a French one (`xml:lang="fr"`, from `docs/screenshots/French`), so a French user does not see none. The screenshot links point to the tag `v3.4.0` instead of `main`, so the pictures of the Flathub page no longer change by themselves.
+
 ## [3.4.0] - 2026-12-02
 
 Final version of 3.4.0. Everything the two betas brought (3.4.0-beta.1 and beta.2, below): "choosing the files" (filter by name, the same choice when adding files, Find in the list, the filters on the command line), `--dry-run`, the Flatpak that no longer asks again for a folder already given, the help in English and French only. Since beta.2: only the release files (`TESTED_PLATFORMS`, MetaInfo, release notes, version).

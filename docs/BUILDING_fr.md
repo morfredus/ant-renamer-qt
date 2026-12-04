@@ -59,7 +59,7 @@ Ne partagez pas un dossier de build entre deux systèmes (par exemple configuré
 
 ### Compilation croisée ARM64
 
-`cmake --preset linux-arm64-cross` demande un sysroot ARM64 contenant Qt 6, indiqué par la variable d'environnement `ARM64_SYSROOT` (voir `cmake/toolchains/linux-aarch64.cmake`). Facultatives : `ARM64_CROSS_PREFIX` (par défaut `aarch64-linux-gnu-`) et `ARM64_QT_HOST_PATH` (un Qt 6 hôte de même version, pour que moc et rcc s'exécutent nativement). Compiler directement sur une machine ARM64 avec le preset `linux-arm64` est bien plus simple.
+`cmake --preset linux-arm64-cross` demande un sysroot ARM64 contenant Qt 6, indiqué par la variable d'environnement `ARM64_SYSROOT` (voir `cmake/toolchains/linux-aarch64.cmake`). Facultatives : `ARM64_CROSS_PREFIX` (par défaut `aarch64-linux-gnu-`) et `ARM64_QT_HOST_PATH` (un Qt 6 hôte de même version, pour que moc et rcc s'exécutent nativement). Compiler directement sur une machine ARM64 avec le preset `linux-arm64` est bien plus simple. La CI le fait sur un runner ARM64 (job `linux-arm64`, artefact `linux-arm64-deb`), et le script de release y prend le `.deb` arm64 ; la compilation croisée ne sert plus qu'avec `--local-arm64`.
 
 ## Ce que fait une compilation
 

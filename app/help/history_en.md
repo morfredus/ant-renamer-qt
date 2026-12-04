@@ -2,6 +2,8 @@
 
 Ant Renamer Qt, 3.x versions (C++/Qt 6 port by Frédéric Biron, developed in parallel with the original):
 
+- 3.5.0-beta.1 (03/12/2026)
+  - Change: no change in the program. The Linux ARM64 package is built by the continuous integration on an ARM64 machine (it was cross-compiled); the screenshots of the About window show version 3.4.0.
 - 3.4.0 (02/12/2026)
   - Final version of 3.4.0: choosing the files (Filter files by name, "Only files named" when adding, Find in the list, the filters on the command line, `--log-keep`), `--dry-run` to check a command line without renaming anything, Flatpak no longer asks again for a folder already given, help in English and French only (3.4.0-beta.1 and beta.2).
 - 3.4.0-beta.2 (30/11/2026)

@@ -59,7 +59,7 @@ Do not share a build folder between systems (for example one configured from WSL
 
 ### ARM64 cross-compilation
 
-`cmake --preset linux-arm64-cross` needs an ARM64 sysroot that contains Qt 6, given by the `ARM64_SYSROOT` environment variable (see `cmake/toolchains/linux-aarch64.cmake`). Optionally `ARM64_CROSS_PREFIX` (default `aarch64-linux-gnu-`) and `ARM64_QT_HOST_PATH` (a host Qt 6 of the same version, so moc and rcc run natively). Building natively on an ARM64 machine with the `linux-arm64` preset is much simpler.
+`cmake --preset linux-arm64-cross` needs an ARM64 sysroot that contains Qt 6, given by the `ARM64_SYSROOT` environment variable (see `cmake/toolchains/linux-aarch64.cmake`). Optionally `ARM64_CROSS_PREFIX` (default `aarch64-linux-gnu-`) and `ARM64_QT_HOST_PATH` (a host Qt 6 of the same version, so moc and rcc run natively). Building natively on an ARM64 machine with the `linux-arm64` preset is much simpler. The CI does it on an ARM64 runner (job `linux-arm64`, artifact `linux-arm64-deb`), and the release script takes the arm64 `.deb` from there; the cross build is only used with `--local-arm64`.
 
 ## What a build does
 

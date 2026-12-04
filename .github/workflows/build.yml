@@ -45,6 +45,35 @@ jobs:
           name: linux-deb
           path: dist/*.deb
 
+  linux-arm64:
+    # Native ARM64 build (public repositories only): the arm64 .deb of the release comes from here, no cross build needed.
+    # clang-tidy and the AppStream check run once, in the x86_64 job.
+    name: Linux ARM64 (build + tests)
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Dependencies
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build g++ qt6-base-dev libgl1-mesa-dev appstream
+      - name: Build
+        run: cmake --preset linux-arm64 -DANTREN_WERROR=ON && cmake --build --preset linux-arm64
+      - name: Tests
+        run: ctest --test-dir build-arm64 --output-on-failure
+        env:
+          QT_QPA_PLATFORM: offscreen
+      - name: .deb package
+        run: scripts/linux/package-deb.sh --build build-arm64
+      - name: Install the .deb (dependencies resolved by apt)
+        run: |
+          sudo apt-get install -y ./dist/*.deb
+          test -x /usr/bin/antrenamer-qt
+          ! ldd /usr/bin/antrenamer-qt | grep 'not found'
+          test -f /usr/share/antrenamer-qt/Languages/English.lng
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux-arm64-deb
+          path: dist/*.deb
+
   appimage:
     # Oldest Ubuntu LTS runner: an AppImage uses the glibc of the machine that runs it. Qt 6.5 comes from install-qt-action
     # because Ubuntu 22.04 ships Qt 6.2 and the project needs 6.4.
