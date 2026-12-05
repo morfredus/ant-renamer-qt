@@ -3,6 +3,7 @@
 /build-arm64/
 /build-arm64-cross/
 /build-mingw/
+/build-store/
 /out/
 # Sorties locales
 *.user

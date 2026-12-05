@@ -1,5 +1,7 @@
 #include "shellmenu.h"
 
+#include "appsettings.h"
+
 #include <QCoreApplication>
 #include <QDir>
 
@@ -30,6 +32,9 @@ bool shellMenuInstalled() {
 }
 
 bool setShellMenu(bool on, const QString& label) {
+    if (on && isPortable()) {  // portable mode writes nothing outside the program folder, the registry included
+        return false;
+    }
     bool ok = true;
     const QString exe = QDir::toNativeSeparators(QCoreApplication::applicationFilePath());
     for (const wchar_t* path : kTargets) {

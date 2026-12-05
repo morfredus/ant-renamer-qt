@@ -35,7 +35,7 @@ The "Icon set" list offers four sets: "Scrows", "Windows XP", "Windows XP Large"
 - **Launch file on double click** : If this option is enabled, when you double-click on a file from the Files list it will be opened like if you double-clicked it in the file manager.
 - **The Undo button** : undoes the last pass (default) or opens the [history](main_en.md) of the passes, where you choose how far to go back. The History button (Shift+F12) always opens the history.
 - **Include hidden and system files when adding a folder** : If this option is enabled, adding a folder also adds its hidden and system files (`desktop.ini`, `.git`...). It is disabled by default. Files you pick or drop one by one are always added. A warning is shown before a renaming if the list contains hidden or system files.
-- **Add "Add to Ant Renamer Qt" to the context menu of files and folders** : (Windows only) Adds or removes the entry of the context menu of Windows Explorer, see [adding files & folders](addfiles_en.md#explorer). On Windows 11 the entry is in "Show more options" (or Shift+F10).
+- **Add "Add to Ant Renamer Qt" to the context menu of files and folders** : (Windows only) Adds or removes the entry of the context menu of Windows Explorer, see [adding files & folders](addfiles_en.md#explorer). On Windows 11 the entry is in "Show more options" (or Shift+F10). It writes in the registry, so it cannot be added in portable mode (an existing entry can still be removed).
 
 ## Processing {#processing}
 

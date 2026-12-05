@@ -1,4 +1,5 @@
 #include "devaids.h"
+#include "appsettings.h"
 #include "dialogs.h"
 #include "icons.h"
 #include "lngtranslator.h"
@@ -8,6 +9,7 @@
 #include <QApplication>
 #include <QDir>
 #include <QElapsedTimer>
+#include <QFileInfo>
 #include <QIcon>
 #include <QLocalServer>
 #include <QLocalSocket>
@@ -57,7 +59,10 @@ int main(int argc, char** argv) {
 
     // Explorer context menu: `--shell <path>` adds the path to the window that is already open.
     const QStringList args = QCoreApplication::arguments().mid(1);
-    QLockFile lock(QDir::temp().filePath(QStringLiteral("AntRenamerQt-instance.lock")));
+    // Portable mode keeps the lock in the program folder too (the system temp folder otherwise, or if that folder is read-only).
+    const QString appDir = QCoreApplication::applicationDirPath();
+    const QString lockDir = isPortable() && QFileInfo(appDir).isWritable() ? appDir : QDir::tempPath();
+    QLockFile lock(QDir(lockDir).filePath(QStringLiteral("AntRenamerQt-instance.lock")));
     // no window: neither the instance lock nor the Explorer server
     const bool silent = args.contains(QStringLiteral("-q")) || args.contains(QStringLiteral("--dry-run"));
     const bool primary = !silent && lock.tryLock(0);
