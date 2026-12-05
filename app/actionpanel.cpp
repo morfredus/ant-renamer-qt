@@ -370,7 +370,7 @@ void ActionPanel::applyPreset(const QString& name) {
     const QString prefix = pageNames_[size_t(page)] + u'/';
     s.beginGroup(u"presets/"_s + pageNames_[size_t(page)] + u'/' + presetId(name));
     QVariantMap builtin;
-    if (!s.childKeys().size()) {  // not saved by the user: maybe one shipped with the program
+    if (s.childKeys().empty()) {  // not saved by the user: maybe one shipped with the program
         for (const auto& b : builtinPresets(pageNames_[size_t(page)])) {
             if (b.name == name.trimmed()) {
                 builtin = b.values;
