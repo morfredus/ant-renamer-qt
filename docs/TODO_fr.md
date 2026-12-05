@@ -47,17 +47,18 @@ Laissé pour plus tard : la ligne « Seulement les fichiers nommés » ne concer
 
 ### 3.5 : réutiliser et réparer les noms
 
-En cours sur `dev/3.5.0` : la 3.5.0-beta.1 (03/12/2026) ne change rien dans le programme, elle a validé la chaîne de publication. Aucune des idées ci-dessous n'est commencée.
+En cours sur `dev/3.5.0` : la 3.5.0-beta.1 (03/12/2026) ne change rien dans le programme, elle a validé la chaîne de publication. Faits depuis, sur `dev/3.5.0` (pas encore publiés) : préréglages, balises, réparation d'encodage, lettres, noms aléatoires. Pas commencé : le changement de casse.
 
-- **Préréglages pour toutes les actions** : nommer et enregistrer les réglages de n'importe quelle action (« Photos : date + compteur »), comme la grille de l'action 3 peut déjà l'être.
-- **Nouvelles balises** : `%size%` et d'autres attributs de fichier ; sommes de contrôle (`%crc32%`, `%md5%`, `%sha1%`).
-- **Réparer les noms mal encodés** (UTF-8 lu comme ISO-8859-1 après un aller-retour Linux/Windows), en option au lieu d'une grille de remplacement.
-- **Énumération par lettres** (`AA`, `AB`...).
-- **« Copier au lieu de renommer » par action** du lot (aujourd'hui une option globale).
-- **Noms aléatoires, plus d'options** : aujourd'hui un masque et trois méthodes de tirage seulement. Ajouter les jeux de caractères précis où tirer (chiffres, minuscules/majuscules, liste personnalisée, exclusion des caractères qui se ressemblent comme `0/O`, `1/l`) et des règles de préfixe/suffixe. Remarque fondée reçue d'un lecteur.
+- **Préréglages pour toutes les actions** (fait) : nommer et enregistrer les réglages de n'importe quelle action (« Photos : date + compteur »), comme la grille de l'action 3 peut déjà l'être.
+- **Nouvelles balises** (fait) : `%size%` et d'autres attributs de fichier ; sommes de contrôle (`%crc32%`, `%md5%`, `%sha1%`).
+- **Réparer les noms mal encodés** (fait, option du remplacement de chaînes multiples) (UTF-8 lu comme ISO-8859-1 après un aller-retour Linux/Windows), en option au lieu d'une grille de remplacement.
+- **Énumération par lettres** (fait ; `A`...`Z`, `AA`, `AB`...).
+- **Noms aléatoires, plus d'options** (fait, et les noms sont uniques dans tout un lot) : aujourd'hui un masque et trois méthodes de tirage seulement. Ajouter les jeux de caractères précis où tirer (chiffres, minuscules/majuscules, liste personnalisée, exclusion des caractères qui se ressemblent comme `0/O`, `1/l`) et des règles de préfixe/suffixe. Remarque fondée reçue d'un lecteur.
 
 ### 3.6 : métadonnées des photos, davantage
 
+- **« Copier au lieu de renommer » par action** du lot (aujourd'hui une option globale).
+  (déplacé depuis la 3.5 le 05/12/2026 : cela touche le moteur de renommage et le journal d'annulation, pas seulement l'interface)
 - **IPTC** : lire plus de champs, et l'IPTC des fichiers TIFF (le bloc IPTC est lu dans les JPEG aujourd'hui).
 - **EXIF** : les balises GPS (latitude, longitude), plus de 36 balises, la MakerNote (objectif, numéro de série).
 - **Formats récents** : HEIC/HEIF, AVIF, JPEG XL ; RAW des boîtiers récents (à vérifier pour chaque nouveau boîtier : date, sous-secondes, orientation).

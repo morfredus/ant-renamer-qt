@@ -47,18 +47,19 @@ Left for later: the "Only files named" line is for files only (folders are not m
 
 ### 3.5: reusing and fixing names
 
-In progress on `dev/3.5.0`: 3.5.0-beta.1 (2026-12-03) changes nothing in the program, it validated the publication chain. None of the ideas below is started.
+In progress on `dev/3.5.0`: 3.5.0-beta.1 (2026-12-03) changes nothing in the program, it validated the publication chain. Done since, on `dev/3.5.0` (not released yet): presets, tags, encoding repair, letters, random names. Not started: the case change.
 
-- **Presets for every action**: name and save the settings of any action ("Photos: date + counter"), as the grid of action 3 can already be.
-- **New tags**: `%size%` and other file attributes; checksums (`%crc32%`, `%md5%`, `%sha1%`).
-- **Fix names with a wrong encoding** (UTF-8 read as ISO-8859-1 after a Linux/Windows trip), as an option instead of a replacement grid.
-- **Enumeration by letters** (`AA`, `AB`...).
-- **"Copy instead of rename" per action** of the batch (today one global option).
+- **Presets for every action** (done): name and save the settings of any action ("Photos: date + counter"), as the grid of action 3 can already be.
+- **New tags** (done): `%size%` and other file attributes; checksums (`%crc32%`, `%md5%`, `%sha1%`).
+- **Fix names with a wrong encoding** (done, option of the multiple string replacement) (UTF-8 read as ISO-8859-1 after a Linux/Windows trip), as an option instead of a replacement grid.
+- **Enumeration by letters** (done; `A`...`Z`, `AA`, `AB`...).
 - **Case change**: capital letter at a given position.
-- **Random names, more options**: today a mask and three randomisation methods only. Add the exact character sets to draw from (digits, lower/upper case, custom list, excluded look-alike characters such as `0/O`, `1/l`) and prefix/suffix rules. A fair remark received from a reader.
+- **Random names, more options** (done, names are also unique in a whole run): before, a mask and three randomisation methods only. Add the exact character sets to draw from (digits, lower/upper case, custom list, excluded look-alike characters such as `0/O`, `1/l`) and prefix/suffix rules. A fair remark received from a reader.
 
 ### 3.6: photo metadata, more of it
 
+- **"Copy instead of rename" per action** of the batch (today one global option).
+  (moved from 3.5 on 2026-12-05: it touches the rename engine and the undo journal, not only the interface)
 - **IPTC**: read more fields, and IPTC from TIFF files (the IPTC block is read from JPEG today).
 - **EXIF**: the GPS tags (latitude, longitude), more than 36 tags, the MakerNote (lens, serial number).
 - **Newer formats**: HEIC/HEIF, AVIF, JPEG XL; RAW of recent cameras (check each new body: date, sub-seconds, orientation).

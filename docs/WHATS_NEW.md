@@ -4,7 +4,18 @@
 For the technical detail: [CHANGELOG](../CHANGELOG.md). For the road travelled since the original program (what is kept,
 the deliberate differences, what was added): [PRESENTATION.md](PRESENTATION.md).
 
-Current version: **3.5.0-beta.1**.
+Current version: **3.5.0-beta.2**.
+
+## 3.5.0-beta.2
+
+| What is new | Since |
+|---|---|
+| **Presets for every action**: name the settings of an action ("Photos: date + counter"), pick them later from the list under the settings. About thirty ready-made presets come with the program, taken from the recipes (spaces to underscores, numbering, date in front, EXIF names, regular expressions for common cleanups...). | 3.5.0-beta.2 |
+| **Mask tags** `%size%` (size in bytes) and `%crc32%`, `%md5%`, `%sha1%` (checksum of the content). | 3.5.0-beta.2 |
+| **Repair badly encoded names** (`CafÃ©` becomes `Café`): option of the multiple string replacement. | 3.5.0-beta.2 |
+| **Enumeration by letters** (`A`...`Z`, `AA`, `AB`...). | 3.5.0-beta.2 |
+| **Random names from chosen characters** (digits, lower case, capitals, your own, without look-alikes, length, prefix, suffix); a random name is never given twice in a run, even in different folders. | 3.5.0-beta.2 |
+| Portable mode: the single-instance lock file stays in the program folder; no Explorer context menu can be added. | 3.5.0-beta.2 |
 
 ## 3.5.0-beta.1
 

@@ -2,6 +2,9 @@
 
 Ant Renamer Qt, 3.x versions (C++/Qt 6 port by Frédéric Biron, developed in parallel with the original):
 
+- 3.5.0-beta.2 (05/12/2026)
+  - New: presets for every action (a name for the settings, Save / Delete under the settings, and about thirty ready-made ones taken from the recipes); mask tags `%size%`, `%crc32%`, `%md5%`, `%sha1%`; option to repair UTF-8 names read as ISO-8859-1 in the multiple string replacement; enumeration by letters (A, B... Z, AA, AB...); random names with chosen character sets, prefix and suffix, and a name is never given twice in a run.
+  - Fixed: in portable mode the single-instance lock file is kept in the program folder, and the Explorer context menu can no longer be added.
 - 3.5.0-beta.1 (03/12/2026)
   - Change: no change in the program. The Linux ARM64 package is built by the continuous integration on an ARM64 machine (it was cross-compiled); the screenshots of the About window show version 3.4.0.
 - 3.4.0 (02/12/2026)

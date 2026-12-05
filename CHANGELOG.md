@@ -8,8 +8,24 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+## [3.5.0-beta.2] - 2026-12-05
+
+Second beta of 3.5.0: the first one with changes in the program. Names can be reused and fixed more easily: presets for every action, new mask tags, repair of badly encoded names, enumeration by letters, and random names with chosen character sets (never the same name twice in a run).
+
+### Added
+
+- Translations: the new texts of 3.5 (presets and their names, number style, random character sets, encoding repair) are in the `<QtPort>` section of `English.lng` and in French (46 items); the Random names notes say that a name is never given twice. Other languages show them in English until a translator adds the keys.
+- Presets shipped with the program, taken from the recipes of the user guide: spaces to underscores, suffix or prefix, remove the first characters, numbering (`File 001`, restart per folder, countdown, letters), dates in front, year/month folders, EXIF names, `Artist - Title`, anonymising, capital letters, lower case extension, and seven regular expressions (numeric prefix, multiple spaces, dots, swap Artist - Title, year first, camera number, text in brackets), those that name a file type working with any extension. A test applies every shipped preset to realistic names. They appear in the *Presets* list of each action, marked with a star, after your own; a preset of yours with the same name takes the place of the shipped one.
+- Actions page: **Presets** under the settings of every action (except the multiple string replacement, which keeps its own sets): name the current settings, *Save*, pick the name later to get them back (the first, empty line of the list lets go of the chosen preset), *Delete*. Kept in the program settings, one list per action.
+- Random names: new type *Characters drawn from a set*: digits, lower case, capital letters and your own characters, an option to leave out look-alike characters (`0 O o 1 l I`), a length (1 to 64) and a text before and after. Whatever the type, a random name is now never given twice in a run, even to files of different folders (a set that is too small makes the name longer). Saved in the batch file as `Digits`, `Lower`, `Upper`, `NoLookalike`, `Custom`, `Length`, `Prefix`, `Suffix`.
+- Enumeration: the number can be written as letters (`A`, `B`... `Z`, `AA`, `AB`..., capital or lower case) instead of digits. *Start at* gives the first letter (27 = `AA`); *Number of digits* does not apply. Saved in the batch file as `Style`.
+- Multiple string replacement: option *Repair names written in UTF-8 but read as ISO-8859-1* (`CafÃ©` becomes `Café`), done before the grid; a name that is not such a mistake is left alone. Saved in the batch file as `RepairEncoding`.
+- New mask tags `%size%` (size in bytes) and `%crc32%`, `%md5%`, `%sha1%` (checksum of the content, lower case hexadecimal), available in every action that uses a mask. The file is read only when the tag is used.
+
 ### Fixed
 
+- Modern layout, single screen (bands and columns): the three bands can always be resized. In a window that was not very high, the Actions band sat at its minimum height, so the Files and Log bands had nobody to take room from and their separators looked stuck; the minimum heights of the three bands are smaller (Files 90, Actions 175, Log 70 pixels). The sizes you choose were already kept in the settings, for both arrangements.
+- Presets: the empty *Presets* field no longer shows a star before anything is chosen.
 - Portable mode: the single-instance lock file is kept in the program folder (not the system temp folder), and the Explorer context menu can no longer be added (it writes in the registry); an existing entry can still be removed.
 
 ### Changed

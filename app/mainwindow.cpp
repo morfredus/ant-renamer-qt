@@ -959,9 +959,10 @@ void MainWindow::buildSingleScreen() {
         p = stack_->widget(0);
         stack_->removeWidget(p);
     }
-    panes_[0]->setMinimumSize(300, 120);
-    panes_[1]->setMinimumSize(380, 220);
-    panes_[2]->setMinimumSize(200, 80);
+    // Small minimums: a band at its minimum cannot give room to its neighbours, which then look stuck. The user decides.
+    panes_[0]->setMinimumSize(300, 90);
+    panes_[1]->setMinimumSize(380, 175);
+    panes_[2]->setMinimumSize(200, 70);
     actionsSplit_->setSizes({190, 560});  // less room for the plan: the editor needs it (a saved state replaces this)
     singleHost_ = new QWidget;
     auto* l = new QVBoxLayout(singleHost_);
