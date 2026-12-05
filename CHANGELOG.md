@@ -30,6 +30,7 @@ Second beta of 3.5.0: the first one with changes in the program. Names can be re
 
 ### Changed
 
+- `docs/TESTED_PLATFORMS.md` and `_fr`: 3.5.0-beta.2 tried by hand on Windows 11 Home, Linux Mint 22.3 (`.deb`) and Fedora KDE 45 (AppImage).
 - `.github/pull_request_template.md`: pull requests are pre-filled with a short checklist taken from `CONTRIBUTING.md`.
 - `docs/TESTED_PLATFORMS.md` and `_fr`: 3.5.0-beta.1 tried on the Raspberry Pi 4 (Debian 13): the `.deb` of the release installed as an update over 3.4.0, program tried by hand.
 - `docs/TESTED_PLATFORMS.md` and `_fr`: 3.5.0-beta.1 tried on Windows 11 Home: the update was reported by the program and installed over 3.4.0 with the setup.
