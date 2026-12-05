@@ -647,6 +647,8 @@ OptionsDialog::OptionsDialog(QWidget* parent) : QDialog(parent), ui_(std::make_u
             box(l, tr("Add \"Add to Ant Renamer Qt\" to the context menu of files and folders"), shellMenuInstalled());
 #ifdef Q_OS_WIN
         l->addWidget(new QLabel(tr("On Windows 11 the entry is in \"Show more options\" (or Shift+F10).")));
+        // portable mode writes nothing in the registry: the entry can only be removed there, not added
+        ui_->shellMenu->setEnabled(!isPortable() || shellMenuInstalled());
 #else
         ui_->shellMenu->setEnabled(false);
 #endif

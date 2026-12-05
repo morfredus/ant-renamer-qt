@@ -35,7 +35,7 @@ La liste « Set d'icônes » propose quatre sets : « Scrows », « Windows XP �
 - **Exécuter le fichier lors d'un double clic** : Si cette option est activée, lorsque vous double-cliquez sur un fichier de la liste des Fichiers il sera ouvert comme si vous aviez double-cliqué dessus dans le gestionnaire de fichiers.
 - **Le bouton Annuler** : annule la dernière passe (par défaut) ou ouvre l'[historique](main_fr.md) des passes, où vous choisissez jusqu'où revenir en arrière. Le bouton Historique (Maj+F12) ouvre toujours l'historique.
 - **Inclure les fichiers cachés et système à l'ajout d'un dossier** : Si cette option est activée, l'ajout d'un dossier ajoute aussi ses fichiers cachés et système (`desktop.ini`, `.git`...). Elle est désactivée par défaut. Les fichiers choisis ou déposés un par un sont toujours ajoutés. Un avertissement s'affiche avant un renommage si la liste contient des fichiers cachés ou système.
-- **Ajouter « Ajouter à Ant Renamer Qt » au menu contextuel des fichiers et dossiers** : (Windows uniquement) Ajoute ou retire l'entrée du menu contextuel de l'Explorateur Windows, voir [ajout de fichiers & dossiers](addfiles_fr.md#explorer). Sous Windows 11, l'entrée est dans « Afficher plus d'options » (ou Maj+F10).
+- **Ajouter « Ajouter à Ant Renamer Qt » au menu contextuel des fichiers et dossiers** : (Windows uniquement) Ajoute ou retire l'entrée du menu contextuel de l'Explorateur Windows, voir [ajout de fichiers & dossiers](addfiles_fr.md#explorer). Sous Windows 11, l'entrée est dans « Afficher plus d'options » (ou Maj+F10). Elle écrit dans le registre : elle ne peut donc pas être ajoutée en mode portable (une entrée existante peut toujours être retirée).
 
 ## Traitement {#processing}
 
