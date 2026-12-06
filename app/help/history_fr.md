@@ -2,6 +2,8 @@
 
 Ant Renamer Qt, versions 3.x (portage C++/Qt 6 par Frédéric Biron, développé en parallèle de l'original) :
 
+- 3.5.0-beta.3 (06/12/2026)
+  - Changement : rien ne change dans ce que fait le programme. L'aide des tags EPUB et MP3 prévient qu'un nom de fichier est limité en octets, pas en caractères (255 octets sur la plupart des systèmes de fichiers Linux, 3 octets par caractère chinois, japonais ou coréen).
 - 3.5.0-beta.2 (05/12/2026)
   - Nouveau : préréglages pour toutes les opérations (un nom pour les réglages, Sauver / Supprimer sous les réglages, et une trentaine de tout faits tirés des recettes) ; balises de masque `%size%`, `%crc32%`, `%md5%`, `%sha1%` ; option pour réparer les noms UTF-8 lus en ISO-8859-1 dans le remplacement de chaînes multiples ; énumération par lettres (A, B... Z, AA, AB...) ; noms aléatoires avec des jeux de caractères choisis, préfixe et suffixe, et un nom n'est jamais donné deux fois dans un lot.
   - Corrigé : en mode portable, le fichier de verrou de l'instance unique reste dans le dossier du programme, et le menu contextuel de l'Explorateur ne peut plus être ajouté.

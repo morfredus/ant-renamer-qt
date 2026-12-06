@@ -60,6 +60,7 @@ In progress on `dev/3.5.0`: 3.5.0-beta.1 (2026-12-03) changes nothing in the pro
 
 - **"Copy instead of rename" per action** of the batch (today one global option).
   (moved from 3.5 on 2026-12-05: it touches the rename engine and the undo journal, not only the interface)
+- **Preview warning for names too long**: flag in colour a new name longer than 255 bytes (UTF-8) before the rename, today it fails at the destination on Linux (CJK titles, 3 bytes per character). Received from a reader on 2026-12-06; the help only has a note for now (#87). Wanted too: a fallback that shortens the name (keep the extension, cut on a UTF-8 character boundary, names kept unique), chosen by the user (#88).
 - **IPTC**: read more fields, and IPTC from TIFF files (the IPTC block is read from JPEG today).
 - **EXIF**: the GPS tags (latitude, longitude), more than 36 tags, the MakerNote (lens, serial number).
 - **Newer formats**: HEIC/HEIF, AVIF, JPEG XL; RAW of recent cameras (check each new body: date, sub-seconds, orientation).

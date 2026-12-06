@@ -8,6 +8,14 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+## [3.5.0-beta.3] - 2026-12-06
+
+Third beta of 3.5.0: nothing changes in what the program does, the help warns about the length of file names in bytes. Same code as 3.5.0-beta.2.
+
+### Documentation
+
+- Help, pages "EPUB tags" and "MP3 tags" (EN, FR): note on the length of a name in bytes (255 bytes on most Linux file systems, 3 bytes per CJK character), with the check through Export preview → Text file. Suggested by @chcbz (#87, closed by this beta). Preview warning and fallback for names too long added to `docs/TODO` for 3.6 (#88).
+
 ## [3.5.0-beta.2] - 2026-12-05
 
 Second beta of 3.5.0: the first one with changes in the program. Names can be reused and fixed more easily: presets for every action, new mask tags, repair of badly encoded names, enumeration by letters, and random names with chosen character sets (never the same name twice in a run).

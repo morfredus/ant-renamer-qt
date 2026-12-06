@@ -59,6 +59,7 @@ En cours sur `dev/3.5.0` : la 3.5.0-beta.1 (03/12/2026) ne change rien dans le p
 
 - **« Copier au lieu de renommer » par action** du lot (aujourd'hui une option globale).
   (déplacé depuis la 3.5 le 05/12/2026 : cela touche le moteur de renommage et le journal d'annulation, pas seulement l'interface)
+- **Avertissement d'aperçu pour les noms trop longs** : signaler en couleur un nouveau nom de plus de 255 octets (UTF-8) avant le renommage, aujourd'hui il échoue à destination sous Linux (titres CJK, 3 octets par caractère). Reçu d'un lecteur le 06/12/2026 ; l'aide n'a qu'une note pour l'instant (#87). Voulu aussi : un repli qui raccourcit le nom (extension gardée, coupe à une limite de caractère UTF-8, noms toujours uniques), au choix de l'utilisateur (#88).
 - **IPTC** : lire plus de champs, et l'IPTC des fichiers TIFF (le bloc IPTC est lu dans les JPEG aujourd'hui).
 - **EXIF** : les balises GPS (latitude, longitude), plus de 36 balises, la MakerNote (objectif, numéro de série).
 - **Formats récents** : HEIC/HEIF, AVIF, JPEG XL ; RAW des boîtiers récents (à vérifier pour chaque nouveau boîtier : date, sous-secondes, orientation).

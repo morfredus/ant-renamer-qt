@@ -2,6 +2,8 @@
 
 Ant Renamer Qt, 3.x versions (C++/Qt 6 port by Frédéric Biron, developed in parallel with the original):
 
+- 3.5.0-beta.3 (06/12/2026)
+  - Change: nothing changes in what the program does. The help of the EPUB and MP3 tags warns that a file name is limited in bytes, not in characters (255 bytes on most Linux file systems, 3 bytes per Chinese, Japanese or Korean character).
 - 3.5.0-beta.2 (05/12/2026)
   - New: presets for every action (a name for the settings, Save / Delete under the settings, and about thirty ready-made ones taken from the recipes); mask tags `%size%`, `%crc32%`, `%md5%`, `%sha1%`; option to repair UTF-8 names read as ISO-8859-1 in the multiple string replacement; enumeration by letters (A, B... Z, AA, AB...); random names with chosen character sets, prefix and suffix, and a name is never given twice in a run.
   - Fixed: in portable mode the single-instance lock file is kept in the program folder, and the Explorer context menu can no longer be added.

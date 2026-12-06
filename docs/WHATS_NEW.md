@@ -4,7 +4,13 @@
 For the technical detail: [CHANGELOG](../CHANGELOG.md). For the road travelled since the original program (what is kept,
 the deliberate differences, what was added): [PRESENTATION.md](PRESENTATION.md).
 
-Current version: **3.5.0-beta.2**.
+Current version: **3.5.0-beta.3**.
+
+## 3.5.0-beta.3
+
+| What is new | Since |
+|---|---|
+| **Help**: the EPUB and MP3 tags pages warn that a file name is limited in bytes, not in characters (255 bytes on most Linux file systems, 3 bytes per Chinese, Japanese or Korean character), and show how to check the names before a big batch. Nothing else changes in the program. | 3.5.0-beta.3 |
 
 ## 3.5.0-beta.2
 

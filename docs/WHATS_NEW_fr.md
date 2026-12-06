@@ -4,7 +4,13 @@
 Pour le détail technique : [CHANGELOG](../CHANGELOG.md). Pour le chemin parcouru depuis le programme d'origine (ce qui est
 conservé, les différences voulues, ce qui a été ajouté) : [PRESENTATION_fr.md](PRESENTATION_fr.md).
 
-Version courante : **3.5.0-beta.2**.
+Version courante : **3.5.0-beta.3**.
+
+## 3.5.0-beta.3
+
+| Nouveauté | Depuis |
+|---|---|
+| **Aide** : les pages des tags EPUB et MP3 préviennent qu'un nom de fichier est limité en octets, pas en caractères (255 octets sur la plupart des systèmes de fichiers Linux, 3 octets par caractère chinois, japonais ou coréen), et montrent comment vérifier les noms avant un gros lot. Rien d'autre ne change dans le programme. | 3.5.0-beta.3 |
 
 ## 3.5.0-beta.2
 
