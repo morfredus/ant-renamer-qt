@@ -8,6 +8,10 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+### Documentation
+
+- `TESTED_PLATFORMS` (EN, FR): 3.5.0-beta.4 tried by hand on Windows 11 Home (package downloaded from the release: font at start-up and on the fly, renaming, undo, history) and on Linux Mint (`.deb` and AppImage).
+
 ## [3.5.0-beta.4] - 2026-12-07
 
 Fourth beta of 3.5.0: one fix, the font and size chosen in the options now apply to the whole window at start-up.
