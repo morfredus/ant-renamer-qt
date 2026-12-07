@@ -4,7 +4,7 @@ Où Ant Renamer Qt a été compilé et lancé. « Testé » veut dire qu'une per
 
 Si vous essayez un autre système, merci de donner le résultat dans les [discussions](https://github.com/morfredus/ant-renamer-qt/discussions) (ça marche ou non, avec la version et le système).
 
-La 3.5.0-beta.3 a le même code de programme que la 3.5.0-beta.2 (seules les pages d'aide et la documentation changent), donc les essais de la 3.5.0-beta.2 ci-dessous s'appliquent aussi à elle. La 3.5.0-beta.4 n'en diffère que par une correction (la police des options appliquée au démarrage, `main.cpp`) : les essais de la 3.5.0-beta.2 s'appliquent aussi à elle, sauf la police au démarrage, vérifiée sur une capture seulement.
+La 3.5.0-beta.3 a le même code de programme que la 3.5.0-beta.2 (seules les pages d'aide et la documentation changent), donc les essais de la 3.5.0-beta.2 ci-dessous s'appliquent aussi à elle. La 3.5.0-beta.4 n'en diffère que par une correction (la police des options appliquée au démarrage, `main.cpp`) : les essais de la 3.5.0-beta.2 s'appliquent aussi à elle, sauf la correction de la police (démarrage et changement de taille en cours d'exécution), essayée à la main sous Windows 11 avec un build local et vérifiée sur des captures.
 
 | Système | Architecture | Version | Ce qui a été testé |
 |---|---|---|---|

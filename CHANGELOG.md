@@ -19,6 +19,7 @@ Fourth beta of 3.5.0: one fix, the font and size chosen in the options now apply
 
 ### Documentation
 
+- `docs/TODO` (EN, FR): names too long for the destination (#88) split in two lots for 3.6.0 (warning and clear message first, shortening chosen by the user after), with the estimate.
 - `docs/TODO` (EN, FR): portable zip that does not overwrite the user's settings (no `.ini` in the zip, another portable signal, backup of the `.ini` before it is rewritten) planned for 3.6 (#91, reported by @RobyOne77).
 - `TESTED_PLATFORMS` (EN, FR): Fedora KDE 45, 3.4.0 Flatpak updated from Flathub and tried by hand.
 - `TESTED_PLATFORMS` (EN, FR): 3.5.0-beta.3 has the same program code as 3.5.0-beta.2, so the tests of 3.5.0-beta.2 apply to it.

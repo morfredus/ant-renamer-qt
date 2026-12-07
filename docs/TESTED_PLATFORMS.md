@@ -4,7 +4,7 @@ Where Ant Renamer Qt has been built and run. "Tested" means a person ran the pro
 
 If you try another system, please report the result in the [discussions](https://github.com/morfredus/ant-renamer-qt/discussions) (works or not, with the version and the system).
 
-3.5.0-beta.3 has the same program code as 3.5.0-beta.2 (only the help pages and the documentation changed), so the tests of 3.5.0-beta.2 below apply to it. 3.5.0-beta.4 differs from it by one fix only (the font of the options applied at start-up, `main.cpp`): the tests of 3.5.0-beta.2 apply to it too, except the start-up font, checked on a screenshot only.
+3.5.0-beta.3 has the same program code as 3.5.0-beta.2 (only the help pages and the documentation changed), so the tests of 3.5.0-beta.2 below apply to it. 3.5.0-beta.4 differs from it by one fix only (the font of the options applied at start-up, `main.cpp`): the tests of 3.5.0-beta.2 apply to it too, except the font fix (start-up and size change while running), tried by hand on Windows 11 with a local build and checked on screenshots.
 
 | System | Architecture | Version | What was tested |
 |---|---|---|---|
