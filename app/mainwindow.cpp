@@ -886,7 +886,14 @@ void MainWindow::applyOptionsLive() {
     for (QToolBar* t : findChildren<QToolBar*>()) {
         t->setIconSize(QSize(iconCell(), iconCell()));
     }
+    const QFont fontBefore = QApplication::font();
     o.applyFont();
+    if (QApplication::font() != fontBefore) {
+        // Widgets under a style sheet keep the font they were polished with: clear and set the sheet again (as for the theme).
+        const QString sheet = styleSheet();
+        setStyleSheet(QString());
+        setStyleSheet(sheet);
+    }
     fileView_->header()->setSectionResizeMode(o.resizeCols ? QHeaderView::Stretch : QHeaderView::Interactive);
     panel_->applyOptions();
     updateAllItems();

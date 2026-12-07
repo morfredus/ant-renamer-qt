@@ -15,6 +15,7 @@ Fourth beta of 3.5.0: one fix, the font and size chosen in the options now apply
 ### Fixed
 
 - The font and size chosen in the options are applied at start-up to the whole window (toolbars, tabs, lists), not only after a theme switch. The window was made with the default font and handed it to its children; the options are now loaded and the font applied before the window exists (`main.cpp`). Reported by @RobyOne77 (#90).
+- Changing the font size in the options now updates the open window at once (toolbars, tabs, lists): the style sheet is set again when the font changes, as for the theme. Before, the new size only showed after a restart.
 
 ### Documentation
 
