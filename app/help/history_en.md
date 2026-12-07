@@ -2,6 +2,8 @@
 
 Ant Renamer Qt, 3.x versions (C++/Qt 6 port by Frédéric Biron, developed in parallel with the original):
 
+- 3.5.0-beta.4 (07/12/2026)
+  - Fixed: the font and size chosen in the options now apply to the whole window at start-up (toolbars, tabs, lists), not only after switching the theme.
 - 3.5.0-beta.3 (06/12/2026)
   - Change: nothing changes in what the program does. The help of the EPUB and MP3 tags warns that a file name is limited in bytes, not in characters (255 bytes on most Linux file systems, 3 bytes per Chinese, Japanese or Korean character).
 - 3.5.0-beta.2 (05/12/2026)

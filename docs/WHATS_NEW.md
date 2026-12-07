@@ -4,7 +4,13 @@
 For the technical detail: [CHANGELOG](../CHANGELOG.md). For the road travelled since the original program (what is kept,
 the deliberate differences, what was added): [PRESENTATION.md](PRESENTATION.md).
 
-Current version: **3.5.0-beta.3**.
+Current version: **3.5.0-beta.4**.
+
+## 3.5.0-beta.4
+
+| What is new | Since |
+|---|---|
+| **Fixed**: the font and size chosen in the options (Options > Display) now apply to the whole window when the program starts (toolbars, tabs, lists), not only after switching the theme. Reported by @RobyOne77 (#90). | 3.5.0-beta.4 |
 
 ## 3.5.0-beta.3
 

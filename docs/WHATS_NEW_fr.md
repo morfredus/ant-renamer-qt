@@ -4,7 +4,13 @@
 Pour le détail technique : [CHANGELOG](../CHANGELOG.md). Pour le chemin parcouru depuis le programme d'origine (ce qui est
 conservé, les différences voulues, ce qui a été ajouté) : [PRESENTATION_fr.md](PRESENTATION_fr.md).
 
-Version courante : **3.5.0-beta.3**.
+Version courante : **3.5.0-beta.4**.
+
+## 3.5.0-beta.4
+
+| Nouveauté | Depuis |
+|---|---|
+| **Corrigé** : la police et la taille choisies dans les options (Options > Affichage) s'appliquent maintenant à toute la fenêtre au démarrage du programme (barres d'outils, onglets, listes), et plus seulement après un changement de thème. Signalé par @RobyOne77 (#90). | 3.5.0-beta.4 |
 
 ## 3.5.0-beta.3
 

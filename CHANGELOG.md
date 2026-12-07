@@ -8,6 +8,20 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+## [3.5.0-beta.4] - 2026-12-07
+
+Fourth beta of 3.5.0: one fix, the font and size chosen in the options now apply to the whole window at start-up.
+
+### Fixed
+
+- The font and size chosen in the options are applied at start-up to the whole window (toolbars, tabs, lists), not only after a theme switch. The window was made with the default font and handed it to its children; the options are now loaded and the font applied before the window exists (`main.cpp`). Reported by @RobyOne77 (#90).
+
+### Documentation
+
+- `docs/TODO` (EN, FR): portable zip that does not overwrite the user's settings (no `.ini` in the zip, another portable signal, backup of the `.ini` before it is rewritten) planned for 3.6 (#91, reported by @RobyOne77).
+- `TESTED_PLATFORMS` (EN, FR): Fedora KDE 45, 3.4.0 Flatpak updated from Flathub and tried by hand.
+- `TESTED_PLATFORMS` (EN, FR): 3.5.0-beta.3 has the same program code as 3.5.0-beta.2, so the tests of 3.5.0-beta.2 apply to it.
+
 ## [3.5.0-beta.3] - 2026-12-06
 
 Third beta of 3.5.0: nothing changes in what the program does, the help warns about the length of file names in bytes. Same code as 3.5.0-beta.2.

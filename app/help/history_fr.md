@@ -2,6 +2,8 @@
 
 Ant Renamer Qt, versions 3.x (portage C++/Qt 6 par Frédéric Biron, développé en parallèle de l'original) :
 
+- 3.5.0-beta.4 (07/12/2026)
+  - Corrigé : la police et la taille choisies dans les options s'appliquent maintenant à toute la fenêtre au démarrage (barres d'outils, onglets, listes), et plus seulement après un changement de thème.
 - 3.5.0-beta.3 (06/12/2026)
   - Changement : rien ne change dans ce que fait le programme. L'aide des tags EPUB et MP3 prévient qu'un nom de fichier est limité en octets, pas en caractères (255 octets sur la plupart des systèmes de fichiers Linux, 3 octets par caractère chinois, japonais ou coréen).
 - 3.5.0-beta.2 (05/12/2026)
