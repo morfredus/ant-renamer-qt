@@ -609,6 +609,7 @@ Si m ou mm suit h ou hh, il est interprété comme minutes plutôt que mois]]>
     <Item Name="newNameInvalidChar" Value="le nouveau nom contient un caractère non valide"/>
     <Item Name="nameTooLongBytes" Value="nom trop long (%1 octets, limite %2)"/>
     <Item Name="nameTooLongChars" Value="nom trop long (%1 caractères, limite %2)"/>
+    <Item Name="shortenNames" Value="Raccourcir les noms trop longs pour la destination (la fin du nom est coupée, l'extension est conservée)"/>
     <Item Name="trayHeader" Value="Zone de notification"/>
     <Item Name="startMinimized" Value="Démarrer réduit"/>
     <Item Name="minToTray" Value="Réduire dans la zone de notification"/>

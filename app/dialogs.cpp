@@ -499,7 +499,7 @@ bool FilterDialog::putBack() const {
 // --- Options ---
 struct OptionsDialog::Ui {
     QCheckBox *realtime, *resizeCols, *icons, *forceFont, *autoComplete, *dragNoAsk, *launch, *addHidden, *naturalSort, *newUi,
-        *forceDir, *detectAbs, *copy, *genLog, *folderExt, *sidecar, *numDup, *dst, *portable, *shellMenu;
+        *forceDir, *detectAbs, *copy, *genLog, *folderExt, *sidecar, *numDup, *shorten, *dst, *portable, *shellMenu;
     QCheckBox *dropFiles, *dropFolders, *dropRecursive;
     QComboBox* pageLayout = nullptr;
     QComboBox* undoButton = nullptr;
@@ -675,6 +675,7 @@ OptionsDialog::OptionsDialog(QWidget* parent) : QDialog(parent), ui_(std::make_u
         ui_->dst = box(l, tr("DST offset related to file date"), o.dstRelativeToFile);
         ui_->sidecar = box(l, tr("Also rename the sidecar files (.xmp, .dop) of a renamed picture"), o.renameSidecar);
         ui_->numDup = box(l, tr("Number files given the same name by Date and time or EXIF (_01, _02...)"), o.numberDuplicates);
+        ui_->shorten = box(l, tr("Shorten names too long for the destination (the end of the name is cut, the extension is kept)"), o.shortenNames);
         header(l, tr("Folder rules"));
         ui_->forceDir = box(l, tr("Force directories (allows to create folders if \"\\\" are found in names)"), o.forceDir);
         ui_->detectAbs =
@@ -820,6 +821,7 @@ void OptionsDialog::accept() {
     o.dstRelativeToFile = ui_->dst->isChecked();
     o.renameSidecar = ui_->sidecar->isChecked();
     o.numberDuplicates = ui_->numDup->isChecked();
+    o.shortenNames = ui_->shorten->isChecked();
     o.folderExt = ui_->folderExt->isChecked();
     o.startSwitch = ui_->startSwitch->isChecked() ? ui_->startTab->currentIndex() : -1;
     o.startClearLog = ui_->startClearLog->isChecked();

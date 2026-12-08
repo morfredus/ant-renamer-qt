@@ -29,7 +29,7 @@ A file that is not a valid EPUB (not a ZIP, no `container.xml`, no OPF file) is 
 - **Year.** The first `dc:date` is used. Some e-books give the date of the conversion instead of the date of the first publication.
 - **Spaces.** Line breaks and repeated spaces in a value are replaced by a single space.
 - **Forbidden characters.** The values are cleaned like every file name: `/ \ : * ? " < > |` are replaced.
-- **Length of the name, in bytes.** On Linux most file systems refuse a name longer than 255 **bytes**, not characters. A title in Chinese, Japanese or Korean takes 3 bytes per character (`界` repeated 84 times plus `.epub` is 257 bytes). The preview marks such a name in red, with the length and the limit in the tooltip of the cell, and the rename of that file is refused with the same reason ("name too long (N bytes, limit M)"). The limit is the one of the destination folder: 255 bytes on most Linux file systems, 255 characters on Windows. The program does not shorten the name for you yet: shorten the title or the mask.
+- **Length of the name, in bytes.** On Linux most file systems refuse a name longer than 255 **bytes**, not characters. A title in Chinese, Japanese or Korean takes 3 bytes per character (`界` repeated 84 times plus `.epub` is 257 bytes). The preview marks such a name in red, with the length and the limit in the tooltip of the cell, and the rename of that file is refused with the same reason ("name too long (N bytes, limit M)"). The limit is the one of the destination folder: 255 bytes on most Linux file systems, 255 characters on Windows. To have the end of the name cut for you (the extension is kept), tick *Shorten names too long for the destination* in the Processing options.
 
 ## Examples
 

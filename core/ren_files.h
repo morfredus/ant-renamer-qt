@@ -36,6 +36,7 @@ struct Options {
     bool dstRelativeToFile = true;  // file times use the DST rule of the date itself (else today's offset)
     bool renameSidecar = true;      // a renamed picture takes its sidecars (IMG.xmp, IMG.CR2.xmp, IMG.dop...) along
     bool numberDuplicates = true;   // Date and time / EXIF: files given the same name are numbered _01, _02... (see numberDuplicates())
+    bool shortenNames = false;      // a new name too long for the destination is cut, extension kept (see shortenedName()); else refused
 };
 // Text of the core in the language of the program (context "Ren"), for the messages of the log.
 QString tr(const char* s);
@@ -123,6 +124,13 @@ private:
 // "name too long (N bytes, limit M)". The limit is the one of the folder (pathconf NAME_MAX, in bytes of UTF-8, on Linux; 255
 // UTF-16 units on Windows). The preview and the rename both ask it. Not covered: the whole-path limit of Windows (MAX_PATH).
 QString nameTooLongReason(const QString& targetPath);
+
+// `newName` (a name, or a path with an absolute or relative folder part) with its last component cut so that it fits the
+// destination folder `folder` (the same limit as nameTooLongReason), when options().shortenNames is on; unchanged otherwise or
+// if it already fits. The end of the base name goes, never a character in two (UTF-8 and surrogate pairs are cut whole), the
+// extension stays (a folder has none unless options().folderExt), trailing spaces and dots are dropped.
+// `reserve` units (ASCII) are kept free before the extension for what the caller adds there (the _01 of a duplicate).
+QString shortenedName(const QString& folder, const QString& newName, bool isFolder, int reserve = 0);
 
 class File {
 public:

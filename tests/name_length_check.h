@@ -31,4 +31,47 @@ static void nameLengthCheck() {
                  : f.description(),
              u"clear"_s);
     CHECK_EQ(QFileInfo::exists(d + u"short.txt"_s) ? u"still there"_s : u"gone"_s, u"still there"_s);
+
+    // lot 2: the option cuts the end of the base name and keeps the extension; off by default, nothing changes
+    auto fits = [&](const QString& n) { return nameTooLongReason(dir + n).isEmpty() ? u"fits"_s : u"too long"_s; };
+    const QString longTxt = QString(300, u'a') + u".txt"_s;
+    options().shortenNames = false;
+    CHECK_EQ(shortenedName(dir, longTxt, false) == longTxt ? u"same"_s : u"changed"_s, u"same"_s);
+    options().shortenNames = true;
+    QString cut = shortenedName(dir, longTxt, false);
+    CHECK_EQ(fits(cut), u"fits"_s);
+    CHECK_EQ(cut.endsWith(u".txt"_s) && cut.startsWith(QString(200, u'a')) ? u"kept"_s : cut, u"kept"_s);
+    CHECK_EQ(shortenedName(dir, u"court.txt"_s, false), u"court.txt"_s);  // fits: untouched
+    // a folder part is kept, and only the last component is cut
+    CHECK_EQ(shortenedName(dir, u"sub/"_s + longTxt, false).startsWith(u"sub/aaa"_s) ? u"ok"_s : u"bad"_s, u"ok"_s);
+    // a character outside the BMP (two UTF-16 units) is cut whole, never in the middle
+    const QString emoji = QString::fromUcs4(U"😀").repeated(200) + u".png"_s;
+    cut = shortenedName(dir, emoji, false);
+    bool paired = true;
+    for (qsizetype i = 0; i < cut.size(); ++i) {
+        if (cut.at(i).isHighSurrogate()) {
+            paired = paired && i + 1 < cut.size() && cut.at(i + 1).isLowSurrogate();
+            ++i;
+        } else if (cut.at(i).isLowSurrogate()) {
+            paired = false;
+        }
+    }
+    CHECK_EQ(paired && cut.endsWith(u".png"_s) ? u"whole"_s : u"broken"_s, u"whole"_s);
+    CHECK_EQ(fits(cut), u"fits"_s);
+    // a folder has no extension to keep (unless the option says so), a trailing space or dot is dropped
+    cut = shortenedName(dir, QString(300, u'd') + u".v2"_s, true);
+    CHECK_EQ(fits(cut), u"fits"_s);
+    CHECK_EQ(cut.endsWith(u".v2"_s) ? u"ext kept"_s : u"cut"_s, u"cut"_s);
+    cut = shortenedName(dir, QString(254, u'a') + u" . "_s + u".txt"_s, false);
+    CHECK_EQ(cut.endsWith(u" .txt"_s) || cut.endsWith(u"..txt"_s) ? u"trailing"_s : u"clean"_s, u"clean"_s);
+
+    // two names that become identical once cut are numbered, and the number is never the part that is cut
+    std::vector<DupItem> items{{dir, shortenedName(dir, QString(300, u'q') + u".jpg"_s, false), dir + u"s1.jpg"_s},
+                               {dir, shortenedName(dir, QString(300, u'q') + u".jpg"_s, false), dir + u"s2.jpg"_s}};
+    numberDuplicates(items);
+    CHECK_EQ(items[0].name != items[1].name ? u"distinct"_s : u"same"_s, u"distinct"_s);
+    CHECK_EQ(fits(items[0].name) + u"/"_s + fits(items[1].name), u"fits/fits"_s);
+    CHECK_EQ(items[0].name.endsWith(u"_01.jpg"_s) && items[1].name.endsWith(u"_02.jpg"_s) ? u"numbered"_s : items[0].name.right(12),
+             u"numbered"_s);
+    options().shortenNames = false;
 }

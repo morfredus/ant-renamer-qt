@@ -152,26 +152,80 @@ quint64 nextId() {
     return ++n;
 }
 
-QString nameTooLongReason(const QString& targetPath) {
-    const QString name = extractFileName(targetPath);
+namespace {
+// Size of a name for the destination: UTF-16 units on Windows, bytes of UTF-8 elsewhere.
+qsizetype nameSize(const QString& n) {
 #ifdef Q_OS_WIN
-    const qsizetype n = name.size(), limit = 255;  // UTF-16 units
-    if (n > limit) {
-        return tr("name too long (%1 characters, limit %2)").arg(n).arg(limit);
-    }
+    return n.size();
+#else
+    return n.toUtf8().size();
+#endif
+}
+
+// Longest name the folder `dir` accepts, in nameSize() units.
+long nameLimit(const QString& dir) {
+#ifdef Q_OS_WIN
+    Q_UNUSED(dir)
+    return 255;
 #else
     // ponytail: pathconf at each call, not cached per folder; cache it if a very large list makes the preview slow
-    const QString folder = extractFilePath(targetPath);
-    long limit = pathconf(QFile::encodeName(folder.isEmpty() ? QStringLiteral(".") : folder).constData(), _PC_NAME_MAX);
-    if (limit <= 0) {
-        limit = 255;  // folder not created yet, or no answer: the usual limit
-    }
-    const qsizetype n = name.toUtf8().size();
-    if (n > limit) {
-        return tr("name too long (%1 bytes, limit %2)").arg(n).arg(limit);
-    }
+    const long limit = pathconf(QFile::encodeName(dir.isEmpty() ? QStringLiteral(".") : dir).constData(), _PC_NAME_MAX);
+    return limit > 0 ? limit : 255;  // folder not created yet, or no answer: the usual limit
 #endif
-    return {};
+}
+
+bool isAbsoluteName(const QString& newName) {
+#ifdef Q_OS_WIN
+    return options().detectAbsDir && (newName.mid(1, 2) == u":\\" || newName.left(2) == u"\\\\");
+#else
+    return options().detectAbsDir && newName.startsWith(u'/');
+#endif
+}
+}  // namespace
+
+QString nameTooLongReason(const QString& targetPath) {
+    const QString name = extractFileName(targetPath);
+    const qsizetype n = nameSize(name);
+    const long limit = nameLimit(extractFilePath(targetPath));
+    if (n <= limit) {
+        return {};
+    }
+#ifdef Q_OS_WIN
+    return tr("name too long (%1 characters, limit %2)").arg(n).arg(limit);
+#else
+    return tr("name too long (%1 bytes, limit %2)").arg(n).arg(limit);
+#endif
+}
+
+QString shortenedName(const QString& folder, const QString& newName, bool isFolder, int reserve) {
+    if (!options().shortenNames || newName.isEmpty()) {
+        return newName;
+    }
+    const qsizetype cut = qMax(newName.lastIndexOf(u'/'), newName.lastIndexOf(u'\\'));
+    const QString head = newName.left(cut + 1), name = newName.mid(cut + 1);
+    const long limit = qMax(1L, nameLimit(isAbsoluteName(newName) ? head : folder + head) - reserve);
+    if (nameSize(name) <= limit) {
+        return newName;
+    }
+    QString ext = isFolder && !options().folderExt ? QString() : extractFileExt(name);
+    if (nameSize(ext) >= limit) {  // an extension that long is not one: cut the whole name
+        ext.clear();
+    }
+    QString base = name.left(name.size() - ext.size());
+    while (!base.isEmpty() && nameSize(base) + nameSize(ext) > limit) {
+        base.chop(base.size() > 1 && base.at(base.size() - 1).isLowSurrogate() && base.at(base.size() - 2).isHighSurrogate() ? 2 : 1);
+    }
+    while (base.endsWith(u' ') || base.endsWith(u'.')) {  // Windows refuses a name ending so
+        base.chop(1);
+    }
+    if (base.isEmpty()) {  // nothing left but an extension: keep the start of the whole name instead
+        base = name;
+        ext.clear();
+        while (!base.isEmpty() && nameSize(base) > limit) {
+            base.chop(base.size() > 1 && base.at(base.size() - 1).isLowSurrogate() && base.at(base.size() - 2).isHighSurrogate() ? 2 : 1);
+        }
+    }
+    return head + base + ext;
 }
 
 File::File(const QString& path)
@@ -192,12 +246,7 @@ QDateTime File::modifiedDate() const {
 }
 
 QString File::targetPath(const QString& newName) const {
-#ifdef Q_OS_WIN
-    const bool absolute = options().detectAbsDir && (newName.mid(1, 2) == u":\\" || newName.left(2) == u"\\\\");
-#else
-    const bool absolute = options().detectAbsDir && newName.startsWith(u'/');
-#endif
-    return absolute ? newName : folder_ + newName;
+    return isAbsoluteName(newName) ? newName : folder_ + newName;
 }
 
 bool File::rename(QString newName) {
