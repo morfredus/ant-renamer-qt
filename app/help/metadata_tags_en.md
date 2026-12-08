@@ -38,6 +38,9 @@ Tag names are not case-sensitive. A tag that the file does not contain gives an 
 | `%ExposureBiasValue%` | Exposure compensation (EV) |
 | `%ShutterSpeedValue%` | Shutter speed, APEX value |
 | `%ApertureValue%` | Aperture, APEX value |
+| `%GPSLatitude%` | Latitude in decimal degrees (south is negative), e.g. 48.85833 |
+| `%GPSLongitude%` | Longitude in decimal degrees (west is negative) |
+| `%GPSAltitude%` | Altitude in metres (below sea level is negative) |
 | `%ExposureProgram%` | Exposure program (code) |
 | `%ExposureMode%` | Exposure mode (code) |
 | `%MeteringMode%` | Metering mode (code) |

@@ -290,6 +290,34 @@ int main(int argc, char** argv) {
         CHECK_EQ(isKnownExifTag(u"xmpkeywords"_s) && isKnownExifTag(u"IptcCity"_s) ? u"ok"_s : u"no"_s, u"ok"_s);
     }
 
+    // GPS: bare TIFF (little endian), IFD0 -> GPS IFD with 48 51 30 N and 2 21 8 W, altitude 35.5 m
+    {
+        QByteArray t("II*    ", 8);
+        auto le16 = [](int v) { return QByteArray().append(char(v & 255)).append(char(v >> 8)); };
+        auto le32 = [](int v) { return QByteArray().append(char(v & 255)).append(char((v >> 8) & 255)).append(char(v >> 16)).append(char(0)); };
+        auto entry = [&](int tag, int type, int count, const QByteArray& val4) {
+            return le16(tag) + le16(type) + le32(count) + (val4 + QByteArray(4, ' ')).left(4);
+        };
+        t += le16(1) + entry(0x8825, 4, 1, le32(26)) + le32(0);
+        // 5 entries: 2 + 60 + 4 = 66 bytes, data from 26 + 66 = 92
+        t += le16(5) + entry(1, 2, 2, QByteArray("N ", 2)) + entry(2, 5, 3, le32(92)) + entry(3, 2, 2, QByteArray("W ", 2)) +
+             entry(4, 5, 3, le32(116)) + entry(6, 5, 1, le32(140)) + le32(0);
+        auto rat = [&](int n, int d) { return le32(n) + le32(d); };
+        t += rat(48, 1) + rat(51, 1) + rat(30, 1) + rat(2, 1) + rat(21, 1) + rat(8, 1) + rat(71, 2);
+        QTemporaryDir gd;
+        QFile gf(gd.filePath(u"g.tif"_s));
+        if (gf.open(QIODevice::WriteOnly)) {
+            gf.write(t);
+        }
+        gf.close();
+        QMap<QString, QString> g;
+        CHECK_EQ(readExif(gf.fileName(), g) ? u"ok"_s : u"none"_s, u"ok"_s);
+        CHECK_EQ(g.value(u"GPSLatitude"_s), u"48.85833"_s);
+        CHECK_EQ(g.value(u"GPSLongitude"_s), u"-2.35222"_s);
+        CHECK_EQ(g.value(u"GPSAltitude"_s), u"35.5"_s);
+        CHECK_EQ(isKnownExifTag(u"gpslatitude"_s) ? u"ok"_s : u"no"_s, u"ok"_s);
+    }
+
     // Sidecars: they follow their picture (IMG.xmp, IMG.CR2.xmp, IMG.dop), come back on revert, and are read first
     {
         QTemporaryDir sd;

@@ -280,6 +280,50 @@ struct Reader {
         }
     }
 
+    double rational(qint64 o) const {
+        const quint32 den = u32(o + 4);
+        return den ? double(u32(o)) / den : 0;
+    }
+
+    // GPS IFD: GPSLatitude / GPSLongitude as signed decimal degrees (S and W negative), GPSAltitude in metres (below sea level negative).
+    void gps(qint64 off, QMap<QString, QString>& out) const {
+        if (off <= 0) {
+            return;
+        }
+        QString latRef, lonRef;
+        double alt = 0, lat = 0, lon = 0;
+        bool hasAlt = false, hasLat = false, hasLon = false, below = false;
+        const int n = u16(base + off);
+        for (int i = 0; i < n && i < 64; ++i) {
+            const qint64 e = base + off + 2 + qint64(i) * 12;
+            if (!has(e, 12)) {
+                break;
+            }
+            const int tag = u16(e), type = u16(e + 2);
+            const quint32 count = u32(e + 4);
+            const qint64 o = base + qint64(u32(e + 8));
+            const bool dms = type == 5 && count == 3 && has(o, 24);
+            switch (tag) {
+                case 1: latRef = value(type, count, e); break;
+                case 3: lonRef = value(type, count, e); break;
+                case 2: if (dms) { lat = rational(o) + rational(o + 8) / 60 + rational(o + 16) / 3600; hasLat = true; } break;
+                case 4: if (dms) { lon = rational(o) + rational(o + 8) / 60 + rational(o + 16) / 3600; hasLon = true; } break;
+                case 5: below = type == 1 && has(e + 8, 1) && d.at(e + 8) == 1; break;
+                case 6: if (type == 5 && count == 1 && has(o, 8)) { alt = rational(o); hasAlt = true; } break;
+                default: break;
+            }
+        }
+        if (hasLat) {
+            out.insert(QStringLiteral("GPSLatitude"), QString::number(latRef.startsWith(u'S', Qt::CaseInsensitive) ? -lat : lat, 'f', 5));
+        }
+        if (hasLon) {
+            out.insert(QStringLiteral("GPSLongitude"), QString::number(lonRef.startsWith(u'W', Qt::CaseInsensitive) ? -lon : lon, 'f', 5));
+        }
+        if (hasAlt) {
+            out.insert(QStringLiteral("GPSAltitude"), QString::number(below ? -alt : alt, 'f', 1));
+        }
+    }
+
     void ifd(qint64 off, QMap<QString, QString>& out, int depth = 0) const {
         if (depth > 2 || off <= 0) {
             return;
@@ -294,6 +338,10 @@ struct Reader {
             const quint32 count = u32(e + 4);
             if (tag == 0x8769) {
                 ifd(qint64(u32(e + 8)), out, depth + 1);
+                continue;
+            }
+            if (tag == 0x8825) {
+                gps(qint64(u32(e + 8)), out);
                 continue;
             }
             auto it = tagNames().constFind(tag);
@@ -316,6 +364,11 @@ struct Reader {
 }  // namespace
 
 bool isKnownExifTag(const QString& name) {
+    for (const char* g : {"GPSLatitude", "GPSLongitude", "GPSAltitude"}) {
+        if (name.compare(QLatin1String(g), Qt::CaseInsensitive) == 0) {
+            return true;
+        }
+    }
     for (const QString& n : tagNames()) {
         if (n.compare(name, Qt::CaseInsensitive) == 0) {
             return true;

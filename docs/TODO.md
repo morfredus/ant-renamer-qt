@@ -58,8 +58,6 @@ In progress on `dev/3.5.0`: 3.5.0-beta.1 (2026-12-03) changes nothing in the pro
 
 ### 3.6: photo metadata, more of it
 
-- **"Copy instead of rename" per action** of the batch (today one global option).
-  (moved from 3.5 on 2026-12-05: it touches the rename engine and the undo journal, not only the interface)
 - **Names too long for the destination (#88), in two lots.** Received from a reader on 2026-12-06 (CJK titles, 3 bytes per character, a name over 255 bytes fails at the destination on Linux); the help only has a note for now (#87). Estimate 2 days with tests and docs.
   - *Lot 1, warning and clear message* (done on `dev/3.6.0`, 2026-12-08) (about half a day, 3.6.0-beta.1): one check after the new name is computed, in `core`, so the preview and the rename share it. The limit comes from the destination folder (`pathconf(_PC_NAME_MAX)` on Linux, cached per folder; 255 UTF-16 units on Windows). The preview flags the row (colour, tooltip with the length in bytes and the limit); `File::rename` says "name too long (N bytes, limit M)" instead of the system text (check the text Qt gives for `ENAMETOOLONG`). Tests: names of 254 and 257 bytes, limit per folder. Not covered: the whole-path limit of Windows (`MAX_PATH`).
   - *Lot 2, shortening chosen by the user* (done on `dev/3.6.0` as 3.6.0-dev.4, as an option; tried by hand on Windows 2026-12-08, Linux to try) (about one day, after lot 1): keep the extension, cut on a UTF-8 character boundary, off by default (option and/or "shorten the flagged names" button in the preview, also for the command line). Shortened names can become identical: `numberDuplicates` then adds `_01`, which lengthens the name, so shorten and number again until stable, in both passes (preview and rename) or the preview would lie. Touches the Options dialog, `AppOptions`, the `.lng` files (EN, FR), the help (EPUB and MP3 tags pages, options, preview).
@@ -67,7 +65,7 @@ In progress on `dev/3.5.0`: 3.5.0-beta.1 (2026-12-03) changes nothing in the pro
 - **Tray icon (PortableApps.com tester, 2026-12-08), done on `dev/3.6.0` as 3.6.0-dev.2, not tried by hand yet**: a notification area icon with three options, all off by default: start minimized, minimize to the tray, and the close button (X) hiding the window into the tray. Needs `QSystemTrayIcon`, a menu (show, quit), a guard so a running rename is not interrupted, the options in the dialog and in `AppOptions`, the `.lng` files (EN, FR) and the help. The portable package cannot add this: it is program code.
 - **More languages and right-to-left (PortableApps.com tester, 2026-12-08)**: the tester points to translators in the PortableApps.com Localizations sub-forum who can supply more `.lng` files (same format as Ant Renamer's), including right-to-left ones. The files can be added without code. Right-to-left (Arabic, Hebrew) needs code: `Qt::RightToLeft` layout direction chosen from the language, and a check of every dialog and the preview table. Review each file before adding it (encoding, the `LocalName` header, no missing keys) and credit the translators in `Authors`.
 - **IPTC**: read more fields, and IPTC from TIFF files (the IPTC block is read from JPEG today).
-- **EXIF**: the GPS tags (latitude, longitude), more than 36 tags, the MakerNote (lens, serial number).
+- **EXIF**: GPS tags done on `dev/3.6.0` (3.6.0-dev.9: latitude, longitude, altitude); still to do: more than 36 tags, the MakerNote (lens, serial number).
 - **Newer formats**: HEIC/HEIF, AVIF, JPEG XL; RAW of recent cameras (check each new body: date, sub-seconds, orientation).
 - **XMP**: the `exif:` attributes of a sidecar (date, GPS) and the `crs:` (Camera Raw) settings, not mapped yet.
 - **Sidecars of new photo software**: see the maintenance track.
@@ -75,6 +73,9 @@ In progress on `dev/3.5.0`: 3.5.0-beta.1 (2026-12-03) changes nothing in the pro
 ### 3.7: audio
 
 Tags FLAC, OGG, M4A (the first limit of the user guide; Vorbis comments first, M4A last), the duration and the bit rate of MP3 files, folders named from the tags they contain ("artist - album").
+
+- **"Copy instead of rename" per action** of the batch (today one global option).
+  (moved from 3.5 on 2026-12-05: it touches the rename engine and the undo journal, not only the interface) Moved from 3.6 to 3.7 on 2026-12-08 (3.6 already carries enough changes).
 
 ### 3.8: video and documents
 

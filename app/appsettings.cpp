@@ -27,6 +27,11 @@ static QString portableFile() {
 }
 
 static QString profileFile() {
+    // Developer aid (tests): a folder that replaces the user profile. APPDATA / XDG_* are not enough on Windows, where Qt asks the
+    // system for the folder and ignores the environment: the tests of the command line were writing in the real profile.
+    if (const QString dir = qEnvironmentVariable("ANTREN_PROFILE_DIR"); !dir.isEmpty()) {
+        return QDir(dir).filePath(u"antrenamer-qt.ini"_s);
+    }
     return QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).filePath(u"antrenamer-qt.ini"_s);
 }
 
