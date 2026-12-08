@@ -16,6 +16,7 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ### Changed
 
+- The portable Windows zip no longer contains an `antrenamer-qt.ini`, so unzipping a new version over an existing copy keeps the user's settings and history (#91). It carries an empty `antrenamer-qt.portable` marker instead, which turns portable mode on; the program creates the `.ini` itself at the first save. An `.ini` next to the program still turns portable mode on (older zips, PortableApps.com package). Turning the option off removes the marker too.
 - `README` (EN, FR): the Download section lists the official channels (GitHub Releases, Flathub, and now the Microsoft Store, MSIX package signed by Microsoft) and the ALT Linux package, made by the distribution, which follows the final versions; the link to the personal openSUSE Build Service project (Fedora) is removed.
 
 ### Documentation

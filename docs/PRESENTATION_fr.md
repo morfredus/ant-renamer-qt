@@ -126,7 +126,7 @@ Ce sont les endroits où le portage ne fait pas exactement ce que fait la 2.13. 
   l'installeur). Les éléments sélectionnés ensemble arrivent dans la fenêtre déjà ouverte (instance unique via un
   socket local et un fichier verrou). C'est l'entrée du menu classique : sous Windows 11 elle se trouve dans
   « Afficher plus d'options ».
-- **Mode portable** : un fichier `antrenamer-qt.ini` vide à côté du programme garde tout dans ce dossier ; sinon les
+- **Mode portable** : un fichier `antrenamer-qt.portable` vide (ou `antrenamer-qt.ini`) à côté du programme garde tout dans ce dossier ; sinon les
   réglages vont dans `%APPDATA%`. Une case déplace les réglages de l'un à l'autre.
 - **Prêt pour Windows 10/11** : manifeste d'application avec chemins longs (plus de 260 caractères), page de code
   UTF-8, DPI par écran v2 et contrôles communs v6 ; Qt gère le thème sombre et la haute résolution.

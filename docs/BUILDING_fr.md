@@ -81,7 +81,7 @@ app/Languages + app/help ── copie ──────────> à côté 
 
 - **Langues et aide** : `Languages/` et `help/` à côté de l'exécutable (Windows, dossier de build), sinon `<préfixe>/share/antrenamer-qt/` (paquets Linux).
 - **Images et `default.xml`** : à l'intérieur de l'exécutable (ressources Qt).
-- **Réglages** : `antrenamer-qt.ini` à côté de l'exécutable si ce fichier existe (mode portable, ce que contient le zip), sinon dans le dossier de données utilisateur de Qt : `%APPDATA%\AntRenamerQt\Ant Renamer Qt\` sous Windows, `~/.local/share/AntRenamerQt/Ant Renamer Qt/` sous Linux.
+- **Réglages** : `antrenamer-qt.ini` à côté de l'exécutable si ce fichier existe (mode portable) ; le zip contient à la place un marqueur vide `antrenamer-qt.portable`, qui active aussi le mode portable, pour que le décompresser par-dessus une copie existante n'écrase jamais les réglages, sinon dans le dossier de données utilisateur de Qt : `%APPDATA%\AntRenamerQt\Ant Renamer Qt\` sous Windows, `~/.local/share/AntRenamerQt/Ant Renamer Qt/` sous Linux.
 
 ## Paquets
 

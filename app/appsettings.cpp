@@ -25,8 +25,14 @@ static QString profileFile() {
     return QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).filePath(u"antrenamer-qt.ini"_s);
 }
 
+// The portable zip carries this empty marker instead of a settings file, so unzipping it over an existing copy never overwrites the
+// user's settings. The settings file next to the program still turns portable mode on (older zips, PortableApps package).
+static QString portableMarker() {
+    return QDir(QCoreApplication::applicationDirPath()).filePath(u"antrenamer-qt.portable"_s);
+}
+
 bool isPortable() {
-    return QFileInfo::exists(portableFile());
+    return QFileInfo::exists(portableFile()) || QFileInfo::exists(portableMarker());
 }
 
 QSettings appSettings() {
@@ -66,8 +72,11 @@ bool setPortable(bool on) {
         QFile::remove(histTo);
         QFile::rename(histFrom, histTo);
     }
-    // The old file is what decides the mode while it exists: if it cannot be removed the switch did not happen.
-    return QFile::remove(from) || !QFileInfo::exists(from);
+    // The old file (and the zip's marker) decide the mode while they exist: if one cannot be removed the switch did not happen.
+    if (!on) {
+        QFile::remove(portableMarker());
+    }
+    return (QFile::remove(from) || !QFileInfo::exists(from)) && isPortable() == on;
 }
 
 // --- options ---

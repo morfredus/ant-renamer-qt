@@ -81,7 +81,7 @@ app/Languages + app/help ── copy ───────> next to the executab
 
 - **Languages and help**: `Languages/` and `help/` next to the executable (Windows, build folder), otherwise `<prefix>/share/antrenamer-qt/` (Linux packages).
 - **Images and `default.xml`**: inside the executable (Qt resources).
-- **Settings**: `antrenamer-qt.ini` next to the executable when that file exists (portable mode, which is what the zip contains), otherwise Qt's user data folder: `%APPDATA%\AntRenamerQt\Ant Renamer Qt\` on Windows, `~/.local/share/AntRenamerQt/Ant Renamer Qt/` on Linux.
+- **Settings**: `antrenamer-qt.ini` next to the executable when that file exists (portable mode); the zip contains an empty `antrenamer-qt.portable` marker instead, which also turns portable mode on, so that unzipping over an existing copy never overwrites the settings, otherwise Qt's user data folder: `%APPDATA%\AntRenamerQt\Ant Renamer Qt\` on Windows, `~/.local/share/AntRenamerQt/Ant Renamer Qt/` on Linux.
 
 ## Packaging
 
