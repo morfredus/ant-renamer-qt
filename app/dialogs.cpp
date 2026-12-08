@@ -630,6 +630,17 @@ OptionsDialog::OptionsDialog(QWidget* parent) : QDialog(parent), ui_(std::make_u
         l->addLayout(ir);
         header(l, tr("Settings storage"));
         ui_->portable = box(l, tr("Portable mode: keep the settings in the program folder"), isPortable());
+        auto* imp = new QPushButton(tr("Import from the installed version..."));
+        imp->setToolTip(tr("Brings the settings and history and/or the presets of the version installed on this computer"));
+        imp->setEnabled(canImportFromInstalled());
+        connect(imp, &QPushButton::clicked, this, [this] {
+            if (importFromInstalled(this)) {
+                appOptions().load();  // the presets are read live; the rest is applied at the next start
+                QMessageBox::information(this, windowTitle(), tr("Data imported. Restart the program to apply the settings."));
+                reject();
+            }
+        });
+        l->addWidget(imp, 0, Qt::AlignLeft);
         l->addStretch();
     }
     {  // Files & folders

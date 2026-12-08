@@ -8,6 +8,9 @@
 
 QSettings appSettings();
 bool isPortable();
+bool canImportFromInstalled();         // portable copy and a version installed on the system
+bool importFromInstalled(QWidget* parent);  // asks what to bring (settings and history, presets) and copies it
+void offerSettingsImport();  // first start of a portable copy without settings: import them from a previous copy
 // Undo history file, next to the settings.
 QString historyFile();
 // Moves the settings between the program folder and the user profile. False if the target is not writable.

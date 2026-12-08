@@ -705,5 +705,11 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
     <Item Name="presetReImg" Value="Keep only the number of IMG_0042_x"/>
     <Item Name="presetShippedTip" Value="Ready-made preset, supplied with the program"/>
     <Item Name="presetReBrackets" Value="Remove text in brackets"/>
+    <Item Name="importAsk" Value="A version of Ant Renamer Qt is installed on this computer. Do you want to bring its data into this portable copy?"/>
+    <Item Name="importSettings" Value="Settings and history"/>
+    <Item Name="importPresets" Value="My presets"/>
+    <Item Name="importBtn" Value="Import from the installed version..."/>
+    <Item Name="importTip" Value="Brings the settings and history and/or the presets of the version installed on this computer"/>
+    <Item Name="importDone" Value="Data imported. Restart the program to apply the settings."/>
   </QtPort>
 </Application>

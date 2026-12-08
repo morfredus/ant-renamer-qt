@@ -6,7 +6,12 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QCheckBox>
+#include <QDialog>
+#include <QDialogButtonBox>
 #include <QFont>
+#include <QLabel>
+#include <QVBoxLayout>
 #include <QStandardPaths>
 
 using namespace Qt::StringLiterals;
@@ -35,13 +40,70 @@ bool isPortable() {
     return QFileInfo::exists(portableFile()) || QFileInfo::exists(portableMarker());
 }
 
+static const QString historyName = u"antrenamer-qt-history.json"_s;
+
+bool canImportFromInstalled() {
+    return isPortable() && QFileInfo::exists(profileFile());
+}
+
+// Brings the settings and history and/or the presets of the version installed on the system (its settings are in the user
+// profile, the keys are known) into this portable copy. No search anywhere else: a previous portable copy keeps its file in its
+// own folder, which is the one this copy runs from. Returns true when something was copied.
+bool importFromInstalled(QWidget* parent) {
+    if (!canImportFromInstalled()) {
+        return false;
+    }
+    const auto tr = [](const char* s) { return QCoreApplication::translate("Ren", s); };
+    QDialog dlg(parent);
+    dlg.setWindowTitle(u"Ant Renamer Qt"_s);
+    auto* l = new QVBoxLayout(&dlg);
+    l->addWidget(new QLabel(tr("A version of Ant Renamer Qt is installed on this computer. Do you want to bring its data into this "
+                               "portable copy?")));
+    auto* opts = new QCheckBox(tr("Settings and history"));
+    auto* presets = new QCheckBox(tr("My presets"));
+    opts->setChecked(true);
+    presets->setChecked(true);
+    l->addWidget(opts);
+    l->addWidget(presets);
+    auto* bb = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
+    QObject::connect(bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+    QObject::connect(bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+    l->addWidget(bb);
+    if (dlg.exec() != QDialog::Accepted || (!opts->isChecked() && !presets->isChecked())) {
+        return false;
+    }
+    QSettings src(profileFile(), QSettings::IniFormat);
+    QSettings dst(portableFile(), QSettings::IniFormat);
+    for (const QString& k : src.allKeys()) {
+        if (k.startsWith(u"presets/"_s) ? presets->isChecked() : opts->isChecked()) {
+            dst.setValue(k, src.value(k));
+        }
+    }
+    dst.sync();
+    const QString hist = QFileInfo(profileFile()).absolutePath() + u'/' + historyName;
+    if (opts->isChecked() && QFileInfo::exists(hist)) {
+        QFile::copy(hist, QFileInfo(portableFile()).absolutePath() + u'/' + historyName);
+    }
+    return true;
+}
+
+// First start of a portable copy that has no settings yet (the zip carries only the marker): the question is asked once. Whatever
+// the answer, the settings file is created with a flag, so the window does not come back; the Options dialog can redo it.
+void offerSettingsImport() {
+    if (QFileInfo::exists(portableFile()) || !QFileInfo::exists(portableMarker())) {
+        return;
+    }
+    importFromInstalled(nullptr);
+    QSettings s(portableFile(), QSettings::IniFormat);
+    s.setValue(u"portable/importAsked"_s, true);
+    s.sync();
+}
+
 QSettings appSettings() {
     const QString path = isPortable() ? portableFile() : profileFile();
     QDir().mkpath(QFileInfo(path).absolutePath());
     return QSettings(path, QSettings::IniFormat);
 }
-
-static const QString historyName = u"antrenamer-qt-history.json"_s;
 
 QString historyFile() {
     return QFileInfo(appSettings().fileName()).absolutePath() + u'/' + historyName;
@@ -91,6 +153,7 @@ void AppOptions::load() {
     QStringList keys = s.allKeys();
     keys.removeAll(u"options/checkUpdates"_s);
     keys.removeAll(u"options/checkPrereleases"_s);
+    keys.removeAll(u"portable/importAsked"_s);
     if (keys.isEmpty()) {
         newUi = true;
         pageLayout = 1;

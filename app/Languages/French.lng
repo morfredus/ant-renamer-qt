@@ -701,5 +701,11 @@ Si m ou mm suit h ou hh, il est interprété comme minutes plutôt que mois]]>
     <Item Name="presetReImg" Value="Garder seulement le num&#233;ro de IMG_0042_x"/>
     <Item Name="presetShippedTip" Value="Pr&#233;r&#233;glage tout fait, fourni avec le programme"/>
     <Item Name="presetReBrackets" Value="Retirer le texte entre crochets ou parenth&#232;ses"/>
+    <Item Name="importAsk" Value="Une version de Ant Renamer Qt est installée sur cet ordinateur. Voulez-vous reprendre ses données dans cette copie portable ?"/>
+    <Item Name="importSettings" Value="Réglages et historique"/>
+    <Item Name="importPresets" Value="Mes préréglages"/>
+    <Item Name="importBtn" Value="Importer depuis la version installée..."/>
+    <Item Name="importTip" Value="Reprend les réglages et l'historique et/ou les préréglages de la version installée sur cet ordinateur"/>
+    <Item Name="importDone" Value="Données importées. Redémarrez le programme pour appliquer les réglages."/>
   </QtPort>
 </Application>
