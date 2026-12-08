@@ -309,7 +309,9 @@ int main(int argc, char** argv) {
             FileList fl;
             for (const char* f : {"a.jpg", "b.jpg", "c.jpg", "d.jpg", "e.jpg"}) {
                 QFile w(td.path() + u'/' + QString::fromLatin1(f));
-                w.open(QIODevice::WriteOnly);
+                if (!w.open(QIODevice::WriteOnly)) {
+                    continue;  // a file that cannot be created is simply missing from the list
+                }
                 w.write("x");
                 fl.add(w.fileName());
             }
