@@ -46,6 +46,8 @@ struct AppOptions {
     int startSwitch = -1, finishSwitch = -1;
     bool startClearLog = true, finishClearFiles = false, finishClearBatch = false;
     bool saveLog = false, saveLogAppend = true;
+    // Notification area (all off by default): start minimized; minimize hides the window in the tray; the close button (X) does too
+    bool startMinimized = false, minimizeToTray = false, closeToTray = false;
     QString saveLogFile;
 
     void load();

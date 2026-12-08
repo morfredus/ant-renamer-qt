@@ -90,8 +90,9 @@ int main(int argc, char** argv) {
 
     // Only paths, no switch (a file dropped on the program or its shortcut, "Open with", `Exec=antrenamer-qt %F`): they
     // go to the window that is already open, like `--shell`, instead of being refused.
+    // (no argument at all too: the open window, maybe hidden in the notification area, comes to the front instead of a message)
     const bool onlyPaths =
-        !args.isEmpty() && std::none_of(args.cbegin(), args.cend(), [](const QString& a) { return a.startsWith(u'-'); });
+        args.isEmpty() || std::none_of(args.cbegin(), args.cend(), [](const QString& a) { return a.startsWith(u'-'); });
     if (!silent && !primary && onlyPaths && forwardToRunningInstance(args, 5000)) {
         return 0;
     }
@@ -125,13 +126,14 @@ int main(int argc, char** argv) {
                 QObject::connect(s, &QLocalSocket::disconnected, &w, [s, &w] {
                     const QByteArray data = s->property("buf").toByteArray() + s->readAll();
                     s->deleteLater();
+                    w.showFromTray();  // hidden in the notification area or minimized: the second launch brings it back
                     w.addShellPaths(QString::fromUtf8(data).split(u'\n', Qt::SkipEmptyParts));
                 });
             }
         });
     }
     if (!silent) {
-        w.show();
+        w.showAtStart();
     }
     w.processCommandLine(args);
     if (!silent) {

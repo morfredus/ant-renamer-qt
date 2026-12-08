@@ -8,6 +8,7 @@
 
 #include <QApplication>
 #include <QCheckBox>
+#include <QSystemTrayIcon>
 #include <QClipboard>
 #include <QComboBox>
 #include <QDateTimeEdit>
@@ -505,6 +506,7 @@ struct OptionsDialog::Ui {
     QSpinBox *historyMax, *fontSize;
     QComboBox* theme;
     QCheckBox *checkUpdates, *checkPre;
+    QCheckBox *startMin, *minTray, *closeTray;
     QFontComboBox* font;
     QComboBox* iconSet;
     QCheckBox *startSwitch, *startClearLog, *finishSwitch, *finishClearFiles, *finishClearBatch, *saveLog, *saveLogAppend;
@@ -568,6 +570,17 @@ OptionsDialog::OptionsDialog(QWidget* parent) : QDialog(parent), ui_(std::make_u
         th->addWidget(ui_->theme);
         th->addStretch();
         l->addLayout(th);
+
+        header(l, tr("Notification area"));
+        ui_->startMin = box(l, tr("Start minimized"), o.startMinimized);
+        ui_->minTray = box(l, tr("Minimizing hides the window in the notification area (click the icon to show it again)"), o.minimizeToTray);
+        ui_->closeTray = box(l, tr("The close button (X) hides the window in the notification area (Exit quits the program)"), o.closeToTray);
+        if (!QSystemTrayIcon::isSystemTrayAvailable()) {  // never hide the window when nothing can bring it back
+            for (QCheckBox* c : {ui_->minTray, ui_->closeTray}) {
+                c->setEnabled(false);
+                c->setToolTip(tr("No notification area was found on this desktop: this option does nothing here"));
+            }
+        }
 
         if (!runsInFlatpak()) {
             header(l, tr("Updates"));
@@ -780,6 +793,9 @@ void OptionsDialog::accept() {
     o.theme = ui_->theme->currentIndex();
     o.checkUpdates = ui_->checkUpdates->isChecked();
     o.checkPrereleases = ui_->checkPre->isChecked();
+    o.startMinimized = ui_->startMin->isChecked();
+    o.minimizeToTray = ui_->minTray->isChecked();
+    o.closeToTray = ui_->closeTray->isChecked();
     o.realtime = ui_->realtime->isChecked();
     o.resizeCols = ui_->resizeCols->isChecked();
     o.fileIcons = ui_->icons->isChecked();

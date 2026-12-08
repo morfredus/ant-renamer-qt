@@ -609,6 +609,12 @@ Si m ou mm suit h ou hh, il est interprété comme minutes plutôt que mois]]>
     <Item Name="newNameInvalidChar" Value="le nouveau nom contient un caractère non valide"/>
     <Item Name="nameTooLongBytes" Value="nom trop long (%1 octets, limite %2)"/>
     <Item Name="nameTooLongChars" Value="nom trop long (%1 caractères, limite %2)"/>
+    <Item Name="trayHeader" Value="Zone de notification"/>
+    <Item Name="startMinimized" Value="Démarrer réduit"/>
+    <Item Name="minToTray" Value="Réduire masque la fenêtre dans la zone de notification (cliquer sur l'icône pour la réafficher)"/>
+    <Item Name="closeToTray" Value="Le bouton de fermeture (X) masque la fenêtre dans la zone de notification (Quitter ferme le programme)"/>
+    <Item Name="noTrayHere" Value="Aucune zone de notification sur ce bureau : cette option ne fait rien ici"/>
+    <Item Name="trayShow" Value="Afficher Ant Renamer Qt"/>
     <Item Name="renameSummary" Value="Fichiers renommés : %1, erreurs : %2"/>
     <Item Name="pasteFolder" Value="Coller depuis le presse-papiers"/>
     <Item Name="addFolderButton" Value="Ajouter un dossier..."/>
