@@ -41,3 +41,6 @@ LngTranslator* lngTranslator();
 void setLngTranslator(LngTranslator* t);
 // Loads `language` in the installed translator (installs one if the program started in English).
 void switchLanguage(const QString& language);
+// Mirrors the interface (Qt::RightToLeft) for a right-to-left language (header line `Direction=RTL`, or Arabic, Hebrew, Persian, Urdu by name).
+bool isRightToLeft(const QString& language);
+void applyLayoutDirection(const QString& language);

@@ -143,12 +143,36 @@ void setLngTranslator(LngTranslator* t) {
     g_translator = t;
 }
 
+// A language is right-to-left when its file header says `Direction=RTL`, or (files that do not say) by the name of the language.
+bool isRightToLeft(const QString& language) {
+    QFile f(QDir(languageDir()).filePath(language + u".lng"_s));
+    if (f.open(QIODevice::ReadOnly)) {
+        QByteArray raw = f.read(2500);
+        raw.truncate(raw.lastIndexOf(10));
+        const auto m = QRegularExpression(u"^Direction=([^\r\n]*)"_s, QRegularExpression::MultilineOption).match(decodeLng(raw));
+        if (m.hasMatch()) {
+            return m.captured(1).trimmed().compare(u"RTL"_s, Qt::CaseInsensitive) == 0;
+        }
+    }
+    for (const char* n : {"Arabic", "Hebrew", "Persian", "Farsi", "Urdu"}) {
+        if (language.startsWith(QLatin1String(n), Qt::CaseInsensitive)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void applyLayoutDirection(const QString& language) {
+    QGuiApplication::setLayoutDirection(isRightToLeft(language) ? Qt::RightToLeft : Qt::LeftToRight);
+}
+
 void switchLanguage(const QString& language) {
     if (!g_translator) {
         g_translator = new LngTranslator;
         QCoreApplication::installTranslator(g_translator);
     }
     g_translator->loadLanguage(languageDir(), language);  // English: nothing loaded, the texts stay as written in the code
+    applyLayoutDirection(language);
 }
 
 // Data folders (Languages, help) sit next to the program (Windows zip, build folder) or, in a Linux package,
