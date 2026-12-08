@@ -8,6 +8,10 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+### Added
+
+- A new name the destination cannot hold is flagged (#88, first lot): the preview shows the cell in red with the length and the limit in its tooltip (`name too long (258 bytes, limit 255)`), the rename of that file is refused with the same text instead of the system one, and `--dry-run` reports it as a refusal. The limit is the one of the destination folder (`pathconf` NAME_MAX in bytes of UTF-8 on Linux, 255 UTF-16 units on Windows). One function in `core` (`nameTooLongReason`) serves the three. Not covered: the whole-path limit of Windows (`MAX_PATH`). The help of the EPUB and MP3 tags says so. Shortening the names is the second lot.
+
 ### Changed
 
 - `README` (EN, FR): the Download section lists the official channels (GitHub Releases, Flathub, and now the Microsoft Store, MSIX package signed by Microsoft) and the ALT Linux package, made by the distribution, which follows the final versions; the link to the personal openSUSE Build Service project (Fedora) is removed.

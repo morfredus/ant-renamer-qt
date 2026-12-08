@@ -611,6 +611,8 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
     <Item Name="logReverted" Value="Reverted"/>
     <Item Name="helpNotFound" Value="The help files were not found in:&#10;%1&#10;&#10;Open the online help instead?"/>
     <Item Name="newNameInvalidChar" Value="the new name contains an invalid character"/>
+    <Item Name="nameTooLongBytes" Value="name too long (%1 bytes, limit %2)"/>
+    <Item Name="nameTooLongChars" Value="name too long (%1 characters, limit %2)"/>
     <Item Name="renameSummary" Value="Files renamed: %1, errors: %2"/>
     <Item Name="pasteFolder" Value="Paste from clipboard"/>
     <Item Name="addFolderButton" Value="Add folder..."/>

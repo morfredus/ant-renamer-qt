@@ -16,6 +16,8 @@
 
 #ifdef Q_OS_WIN
 #include <windows.h>
+#else
+#include <unistd.h>
 #endif
 
 using namespace Qt::StringLiterals;
@@ -150,6 +152,28 @@ quint64 nextId() {
     return ++n;
 }
 
+QString nameTooLongReason(const QString& targetPath) {
+    const QString name = extractFileName(targetPath);
+#ifdef Q_OS_WIN
+    const qsizetype n = name.size(), limit = 255;  // UTF-16 units
+    if (n > limit) {
+        return tr("name too long (%1 characters, limit %2)").arg(n).arg(limit);
+    }
+#else
+    // ponytail: pathconf at each call, not cached per folder; cache it if a very large list makes the preview slow
+    const QString folder = extractFilePath(targetPath);
+    long limit = pathconf(QFile::encodeName(folder.isEmpty() ? QStringLiteral(".") : folder).constData(), _PC_NAME_MAX);
+    if (limit <= 0) {
+        limit = 255;  // folder not created yet, or no answer: the usual limit
+    }
+    const qsizetype n = name.toUtf8().size();
+    if (n > limit) {
+        return tr("name too long (%1 bytes, limit %2)").arg(n).arg(limit);
+    }
+#endif
+    return {};
+}
+
 File::File(const QString& path)
     : folder_(extractFilePath(path)), name_(extractFileName(path)), isFolder_(QFileInfo(path).isDir()) {}
 
@@ -188,6 +212,11 @@ bool File::rename(QString newName) {
     if (newName.contains(QChar(0))) {  // the system would cut the name at the NUL: refuse instead of renaming to something else
         description_ = tr("Could not rename %1 to %2: %3")
                            .arg(source, newName.remove(QChar(0)), tr("the new name contains an invalid character"));
+        status_ = State::Error;
+        return false;
+    }
+    if (const QString tooLong = nameTooLongReason(newName); !tooLong.isEmpty()) {  // the system text would not say why
+        description_ = tr("Could not rename %1 to %2: %3").arg(source, newName, tooLong);
         status_ = State::Error;
         return false;
     }
@@ -990,6 +1019,8 @@ std::vector<DryRunLine> dryRunPlan(FileList& files) {
                 l.reason = u"the new name is the same as the old name"_s;
             } else if (target.contains(QChar(0))) {
                 refuse(u"the new name contains an invalid character"_s, true);
+            } else if (const QString tooLong = nameTooLongReason(target); !tooLong.isEmpty()) {
+                refuse(tooLong, true);
             } else if (key(target) != key(l.from) &&
                        ((pathExists(target) && !freed.count(key(target))) || taken.count(key(target)))) {
                 refuse(taken.count(key(target)) ? u"another file of the list gets this name first"_s

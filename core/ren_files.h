@@ -119,6 +119,11 @@ private:
     static constexpr int max_ = 50;  // passes kept
 };
 
+// Empty if the last component of `targetPath` fits what the destination folder accepts, else the reason, ready to show:
+// "name too long (N bytes, limit M)". The limit is the one of the folder (pathconf NAME_MAX, in bytes of UTF-8, on Linux; 255
+// UTF-16 units on Windows). The preview and the rename both ask it. Not covered: the whole-path limit of Windows (MAX_PATH).
+QString nameTooLongReason(const QString& targetPath);
+
 class File {
 public:
     explicit File(const QString& path);
