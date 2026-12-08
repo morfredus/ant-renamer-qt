@@ -573,8 +573,8 @@ OptionsDialog::OptionsDialog(QWidget* parent) : QDialog(parent), ui_(std::make_u
 
         header(l, tr("Notification area"));
         ui_->startMin = box(l, tr("Start minimized"), o.startMinimized);
-        ui_->minTray = box(l, tr("Minimizing hides the window in the notification area (click the icon to show it again)"), o.minimizeToTray);
-        ui_->closeTray = box(l, tr("The close button (X) hides the window in the notification area (Exit quits the program)"), o.closeToTray);
+        ui_->minTray = box(l, tr("Minimize to the notification area"), o.minimizeToTray);
+        ui_->closeTray = box(l, tr("Close button (X): hide in the notification area instead of quitting"), o.closeToTray);
         if (!QSystemTrayIcon::isSystemTrayAvailable()) {  // never hide the window when nothing can bring it back
             for (QCheckBox* c : {ui_->minTray, ui_->closeTray}) {
                 c->setEnabled(false);

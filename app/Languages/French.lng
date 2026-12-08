@@ -611,8 +611,8 @@ Si m ou mm suit h ou hh, il est interprété comme minutes plutôt que mois]]>
     <Item Name="nameTooLongChars" Value="nom trop long (%1 caractères, limite %2)"/>
     <Item Name="trayHeader" Value="Zone de notification"/>
     <Item Name="startMinimized" Value="Démarrer réduit"/>
-    <Item Name="minToTray" Value="Réduire masque la fenêtre dans la zone de notification (cliquer sur l'icône pour la réafficher)"/>
-    <Item Name="closeToTray" Value="Le bouton de fermeture (X) masque la fenêtre dans la zone de notification (Quitter ferme le programme)"/>
+    <Item Name="minToTray" Value="Réduire dans la zone de notification"/>
+    <Item Name="closeToTray" Value="Bouton de fermeture (X) : masquer dans la zone de notification au lieu de quitter"/>
     <Item Name="noTrayHere" Value="Aucune zone de notification sur ce bureau : cette option ne fait rien ici"/>
     <Item Name="trayShow" Value="Afficher Ant Renamer Qt"/>
     <Item Name="renameSummary" Value="Fichiers renommés : %1, erreurs : %2"/>

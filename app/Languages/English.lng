@@ -615,8 +615,8 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
     <Item Name="nameTooLongChars" Value="name too long (%1 characters, limit %2)"/>
     <Item Name="trayHeader" Value="Notification area"/>
     <Item Name="startMinimized" Value="Start minimized"/>
-    <Item Name="minToTray" Value="Minimizing hides the window in the notification area (click the icon to show it again)"/>
-    <Item Name="closeToTray" Value="The close button (X) hides the window in the notification area (Exit quits the program)"/>
+    <Item Name="minToTray" Value="Minimize to the notification area"/>
+    <Item Name="closeToTray" Value="Close button (X): hide in the notification area instead of quitting"/>
     <Item Name="noTrayHere" Value="No notification area was found on this desktop: this option does nothing here"/>
     <Item Name="trayShow" Value="Show Ant Renamer Qt"/>
     <Item Name="renameSummary" Value="Files renamed: %1, errors: %2"/>
