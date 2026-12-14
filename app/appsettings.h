@@ -8,6 +8,9 @@
 
 QSettings appSettings();
 bool isPortable();
+bool canImportFromInstalled();         // portable copy and a version installed on the system
+bool importFromInstalled(QWidget* parent);  // asks what to bring (settings and history, presets) and copies it
+void offerSettingsImport();  // first start of a portable copy without settings: import them from a previous copy
 // Undo history file, next to the settings.
 QString historyFile();
 // Moves the settings between the program folder and the user profile. False if the target is not writable.
@@ -41,11 +44,14 @@ struct AppOptions {
     bool forceDir = true, detectAbsDir = true, folderExt = false, copy = false, genLog = true;
     bool renameSidecar = true;  // a renamed picture takes its sidecars (.xmp, .dop) along
     bool numberDuplicates = true;  // Date and time / EXIF: same new name for several files -> _01, _02...
+    bool shortenNames = false;     // a new name too long for the destination is cut (extension kept) instead of refused
     bool dstRelativeToFile = true;
     // Events: tab index (0 files, 1 actions, 2 log) or -1 for "do nothing"
     int startSwitch = -1, finishSwitch = -1;
     bool startClearLog = true, finishClearFiles = false, finishClearBatch = false;
     bool saveLog = false, saveLogAppend = true;
+    // Notification area (all off by default): start minimized; minimize hides the window in the tray; the close button (X) does too
+    bool startMinimized = false, minimizeToTray = false, closeToTray = false;
     QString saveLogFile;
 
     void load();

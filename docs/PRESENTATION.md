@@ -123,7 +123,7 @@ These are the places where the port does not do exactly what version 2.13 does. 
 - **Windows Explorer context menu** "Add to Ant Renamer Qt" on files and folders (Options, or installer task).
   Items selected together arrive in the window that is already open (single instance through a local
   socket and a lock file). It is the classic menu entry: on Windows 11 it sits under "Show more options".
-- **Portable mode**: an empty `antrenamer-qt.ini` next to the program keeps everything in that folder;
+- **Portable mode**: an empty `antrenamer-qt.portable` (or `antrenamer-qt.ini`) next to the program keeps everything in that folder;
   otherwise settings go to `%APPDATA%`. A checkbox moves the settings from one to the other.
 - **Windows 10/11 readiness**: application manifest with long paths (over 260 characters), UTF-8 code
   page, per-monitor DPI v2 and common controls v6; Qt handles the dark theme and high DPI.

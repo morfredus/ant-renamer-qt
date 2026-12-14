@@ -117,6 +117,14 @@ Le programme n'utilise pas le réseau, sauf pour la recherche de nouvelle versio
 
 Texte complet : [docs/PRIVACY_fr.md](docs/PRIVACY_fr.md).
 
+## Politique de signature du code
+
+Signature de code gratuite fournie par [SignPath.io](https://signpath.io), certificat de la [SignPath Foundation](https://signpath.org) (demande envoyée, pas encore accordée). Tant qu'elle n'est pas accordée, les fichiers Windows ne sont pas signés.
+
+- **Rôles de l'équipe.** Le projet n'a qu'un seul mainteneur, Frédéric Biron ([morfredus](https://github.com/morfredus)), qui est l'auteur et le contributeur, le relecteur et l'approbateur de chaque version. L'authentification à deux facteurs est activée sur GitHub.
+- **Ce qui sera signé.** L'installeur Windows et les fichiers du programme construits par ce projet, produits à partir du code source étiqueté par le workflow GitHub Actions. Chaque version est approuvée à la main. Les bibliothèques tierces fournies avec le programme (Qt) ne sont pas re-signées.
+- **Confidentialité.** Ce programme ne transmet aucune information à d'autres systèmes en réseau sans demande expresse de l'utilisateur ou de la personne qui l'installe ou l'exploite. Voir [Confidentialité](#confidentialité).
+
 ## Assistance
 
 L'assistance pour Ant Renamer Qt se fait sur GitHub : [Issues](https://github.com/morfredus/ant-renamer-qt/issues) (bugs, demandes de fonctions) et [Discussions](https://github.com/morfredus/ant-renamer-qt/discussions) (questions, idées). Merci de ne pas signaler les problèmes d'Ant Renamer Qt à l'auteur du programme d'origine. Sans compte GitHub, écrivez à [ant-renamer-qt@morfredus.fr](mailto:ant-renamer-qt@morfredus.fr).

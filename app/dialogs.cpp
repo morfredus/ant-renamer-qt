@@ -8,6 +8,7 @@
 
 #include <QApplication>
 #include <QCheckBox>
+#include <QSystemTrayIcon>
 #include <QClipboard>
 #include <QComboBox>
 #include <QDateTimeEdit>
@@ -498,13 +499,14 @@ bool FilterDialog::putBack() const {
 // --- Options ---
 struct OptionsDialog::Ui {
     QCheckBox *realtime, *resizeCols, *icons, *forceFont, *autoComplete, *dragNoAsk, *launch, *addHidden, *naturalSort, *newUi,
-        *forceDir, *detectAbs, *copy, *genLog, *folderExt, *sidecar, *numDup, *dst, *portable, *shellMenu;
+        *forceDir, *detectAbs, *copy, *genLog, *folderExt, *sidecar, *numDup, *shorten, *dst, *portable, *shellMenu;
     QCheckBox *dropFiles, *dropFolders, *dropRecursive;
     QComboBox* pageLayout = nullptr;
     QComboBox* undoButton = nullptr;
     QSpinBox *historyMax, *fontSize;
     QComboBox* theme;
     QCheckBox *checkUpdates, *checkPre;
+    QCheckBox *startMin, *minTray, *closeTray;
     QFontComboBox* font;
     QComboBox* iconSet;
     QCheckBox *startSwitch, *startClearLog, *finishSwitch, *finishClearFiles, *finishClearBatch, *saveLog, *saveLogAppend;
@@ -569,6 +571,17 @@ OptionsDialog::OptionsDialog(QWidget* parent) : QDialog(parent), ui_(std::make_u
         th->addStretch();
         l->addLayout(th);
 
+        header(l, tr("Notification area"));
+        ui_->startMin = box(l, tr("Start minimized"), o.startMinimized);
+        ui_->minTray = box(l, tr("Minimize to the notification area"), o.minimizeToTray);
+        ui_->closeTray = box(l, tr("Close button (X): hide in the notification area instead of quitting"), o.closeToTray);
+        if (!QSystemTrayIcon::isSystemTrayAvailable()) {  // never hide the window when nothing can bring it back
+            for (QCheckBox* c : {ui_->minTray, ui_->closeTray}) {
+                c->setEnabled(false);
+                c->setToolTip(tr("No notification area was found on this desktop: this option does nothing here"));
+            }
+        }
+
         if (!runsInFlatpak()) {
             header(l, tr("Updates"));
         }
@@ -617,6 +630,17 @@ OptionsDialog::OptionsDialog(QWidget* parent) : QDialog(parent), ui_(std::make_u
         l->addLayout(ir);
         header(l, tr("Settings storage"));
         ui_->portable = box(l, tr("Portable mode: keep the settings in the program folder"), isPortable());
+        auto* imp = new QPushButton(tr("Import from the installed version..."));
+        imp->setToolTip(tr("Brings the settings and history and/or the presets of the version installed on this computer"));
+        imp->setEnabled(canImportFromInstalled());
+        connect(imp, &QPushButton::clicked, this, [this] {
+            if (importFromInstalled(this)) {
+                appOptions().load();  // the presets are read live; the rest is applied at the next start
+                QMessageBox::information(this, windowTitle(), tr("Data imported. Restart the program to apply the settings."));
+                reject();
+            }
+        });
+        l->addWidget(imp, 0, Qt::AlignLeft);
         l->addStretch();
     }
     {  // Files & folders
@@ -662,6 +686,7 @@ OptionsDialog::OptionsDialog(QWidget* parent) : QDialog(parent), ui_(std::make_u
         ui_->dst = box(l, tr("DST offset related to file date"), o.dstRelativeToFile);
         ui_->sidecar = box(l, tr("Also rename the sidecar files (.xmp, .dop) of a renamed picture"), o.renameSidecar);
         ui_->numDup = box(l, tr("Number files given the same name by Date and time or EXIF (_01, _02...)"), o.numberDuplicates);
+        ui_->shorten = box(l, tr("Shorten names too long for the destination (the end of the name is cut, the extension is kept)"), o.shortenNames);
         header(l, tr("Folder rules"));
         ui_->forceDir = box(l, tr("Force directories (allows to create folders if \"\\\" are found in names)"), o.forceDir);
         ui_->detectAbs =
@@ -780,6 +805,9 @@ void OptionsDialog::accept() {
     o.theme = ui_->theme->currentIndex();
     o.checkUpdates = ui_->checkUpdates->isChecked();
     o.checkPrereleases = ui_->checkPre->isChecked();
+    o.startMinimized = ui_->startMin->isChecked();
+    o.minimizeToTray = ui_->minTray->isChecked();
+    o.closeToTray = ui_->closeTray->isChecked();
     o.realtime = ui_->realtime->isChecked();
     o.resizeCols = ui_->resizeCols->isChecked();
     o.fileIcons = ui_->icons->isChecked();
@@ -804,6 +832,7 @@ void OptionsDialog::accept() {
     o.dstRelativeToFile = ui_->dst->isChecked();
     o.renameSidecar = ui_->sidecar->isChecked();
     o.numberDuplicates = ui_->numDup->isChecked();
+    o.shortenNames = ui_->shorten->isChecked();
     o.folderExt = ui_->folderExt->isChecked();
     o.startSwitch = ui_->startSwitch->isChecked() ? ui_->startTab->currentIndex() : -1;
     o.startClearLog = ui_->startClearLog->isChecked();

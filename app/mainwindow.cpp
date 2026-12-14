@@ -875,6 +875,7 @@ void MainWindow::applyOptionsLive() {
         }
         rebuildLog();  // the colours of the lines depend on the theme
     }
+    updateTray();
     setIconSet(o.iconSet);
     for (QAction* a : findChildren<QAction*>()) {
         bool ok = false;
@@ -928,7 +929,78 @@ void MainWindow::saveSettings() {
     appOptions().save();
 }
 
+// The tray icon exists only while an option needs it AND the desktop has a notification area: the window is never hidden when
+// nothing could bring it back.
+bool MainWindow::trayOn() const {
+    return tray_ && tray_->isVisible();
+}
+
+void MainWindow::updateTray() {
+    const AppOptions& o = appOptions();
+    const bool need = (o.minimizeToTray || o.closeToTray) && QSystemTrayIcon::isSystemTrayAvailable();
+    if (!need) {
+        if (tray_) {
+            tray_->hide();
+        }
+        if (!isVisible()) {  // the option was switched off while the window was hidden
+            showFromTray();
+        }
+        return;
+    }
+    if (!tray_) {
+        tray_ = new QSystemTrayIcon(windowIcon().isNull() ? QApplication::windowIcon() : windowIcon(), this);
+        tray_->setToolTip(tr_("Ant Renamer Qt"));
+        auto* menu = new QMenu(this);
+        menu->addAction(tr_("Show Ant Renamer Qt"), this, &MainWindow::showFromTray);
+        menu->addAction(tr_("Exit"), this, &QWidget::close);  // not a click on X: really quits
+        tray_->setContextMenu(menu);
+        connect(tray_, &QSystemTrayIcon::activated, this, [this](QSystemTrayIcon::ActivationReason r) {
+            if (r == QSystemTrayIcon::Trigger || r == QSystemTrayIcon::DoubleClick) {
+                if (isVisible() && !isMinimized()) {
+                    hide();
+                } else {
+                    showFromTray();
+                }
+            }
+        });
+    }
+    tray_->show();
+}
+
+void MainWindow::showFromTray() {
+    setWindowState(windowState() & ~Qt::WindowMinimized);
+    show();
+    raise();
+    activateWindow();
+}
+
+void MainWindow::showAtStart() {
+    updateTray();
+    const AppOptions& o = appOptions();
+    if (!o.startMinimized) {
+        show();
+    } else if (trayOn() && o.minimizeToTray) {
+        // stays hidden: the icon is the way back
+    } else {
+        showMinimized();
+    }
+}
+
+void MainWindow::changeEvent(QEvent* e) {
+    QMainWindow::changeEvent(e);
+    if (e->type() == QEvent::WindowStateChange && isMinimized() && trayOn() && appOptions().minimizeToTray) {
+        QTimer::singleShot(0, this, [this] { hide(); });  // after the event: hiding inside it confuses some window managers
+    }
+}
+
 void MainWindow::closeEvent(QCloseEvent* e) {
+    // The X button, Alt+F4 or the taskbar are "spontaneous"; Exit, the tray menu and -x call close() themselves and really quit.
+    // A shutdown of the session must not be stopped.
+    if (e->spontaneous() && appOptions().closeToTray && trayOn() && !qGuiApp->isSavingSession()) {
+        hide();  // a run in progress goes on in the background
+        e->ignore();
+        return;
+    }
     if (worker_) {
         QMessageBox::information(this, windowTitle(), tr_("Application is busy: Renaming operation in progress."));
         e->ignore();

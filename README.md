@@ -116,6 +116,14 @@ The program does not use the network, except for the new-version check, which is
 
 Full text: [docs/PRIVACY.md](docs/PRIVACY.md).
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org) (application sent, not granted yet). Until it is granted, the Windows files are not signed.
+
+- **Team roles.** The project has a single maintainer, Frédéric Biron ([morfredus](https://github.com/morfredus)), who is the author and committer, the reviewer and the approver of every release. Two-factor authentication is enabled on GitHub.
+- **What will be signed.** The Windows installer and the program files built by this project, produced from the tagged source by the GitHub Actions workflow. Every release is approved by hand. Third-party libraries shipped with the program (Qt) are not re-signed.
+- **Privacy.** This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. See [Privacy](#privacy).
+
 ## Support
 
 Support for Ant Renamer Qt is provided on GitHub: [Issues](https://github.com/morfredus/ant-renamer-qt/issues) (bugs, feature requests) and [Discussions](https://github.com/morfredus/ant-renamer-qt/discussions) (questions, ideas). Please do not report Ant Renamer Qt problems to the author of the original program. Without a GitHub account, write to [ant-renamer-qt@morfredus.fr](mailto:ant-renamer-qt@morfredus.fr).

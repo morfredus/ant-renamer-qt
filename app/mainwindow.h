@@ -7,6 +7,7 @@
 #include <QMainWindow>
 #include <QPersistentModelIndex>
 #include <QPointer>
+#include <QSystemTrayIcon>
 #include <QThread>
 #include <QTreeWidget>
 
@@ -80,9 +81,14 @@ public:
     void processCommandLine(const QStringList& args);
     void showTab(int tab);
     void addShellPaths(const QStringList& paths);  // from the Explorer context menu: asked once, like a drop
+    // First display, after the options are loaded: the window, minimized, or hidden in the notification area (see the options).
+    void showAtStart();
+    // Brings the window back (from the notification area or the taskbar) and in front: a second launch of the program does it too.
+    void showFromTray();
 
 protected:
     void closeEvent(QCloseEvent*) override;
+    void changeEvent(QEvent*) override;
     void resizeEvent(QResizeEvent*) override;
     void dragEnterEvent(QDragEnterEvent*) override;
     void dropEvent(QDropEvent*) override;
@@ -221,6 +227,9 @@ private:
     bool exitAfterRun_ = false;
     QStringList shellPaths_;        // paths of the Explorer menu, waiting for the last one before the question
     QTimer* shellTimer_ = nullptr;
+    QSystemTrayIcon* tray_ = nullptr;  // made when an option needs it and the desktop has a notification area
+    void updateTray();
+    bool trayOn() const;
     bool dryRun_ = false;  // --dry-run: silent preview, the new names go to stdout, nothing is renamed
     bool silent_ = false;  // -q: no window, no dialog; the result is the exit code (0 done, 1 some file failed, 2 nothing done)
     int runErrors_ = 0;    // files that failed during the run in progress

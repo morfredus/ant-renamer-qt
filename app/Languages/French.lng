@@ -607,6 +607,15 @@ Si m ou mm suit h ou hh, il est interprété comme minutes plutôt que mois]]>
     <Item Name="logReverted" Value="Rétabli"/>
     <Item Name="helpNotFound" Value="Les fichiers d'aide sont introuvables dans :&#10;%1&#10;&#10;Ouvrir plutôt l'aide en ligne ?"/>
     <Item Name="newNameInvalidChar" Value="le nouveau nom contient un caractère non valide"/>
+    <Item Name="nameTooLongBytes" Value="nom trop long (%1 octets, limite %2)"/>
+    <Item Name="nameTooLongChars" Value="nom trop long (%1 caractères, limite %2)"/>
+    <Item Name="shortenNames" Value="Raccourcir les noms trop longs pour la destination (la fin du nom est coupée, l'extension est conservée)"/>
+    <Item Name="trayHeader" Value="Zone de notification"/>
+    <Item Name="startMinimized" Value="Démarrer réduit"/>
+    <Item Name="minToTray" Value="Réduire dans la zone de notification"/>
+    <Item Name="closeToTray" Value="Bouton de fermeture (X) : masquer dans la zone de notification au lieu de quitter"/>
+    <Item Name="noTrayHere" Value="Aucune zone de notification sur ce bureau : cette option ne fait rien ici"/>
+    <Item Name="trayShow" Value="Afficher Ant Renamer Qt"/>
     <Item Name="renameSummary" Value="Fichiers renommés : %1, erreurs : %2"/>
     <Item Name="pasteFolder" Value="Coller depuis le presse-papiers"/>
     <Item Name="addFolderButton" Value="Ajouter un dossier..."/>
@@ -692,5 +701,11 @@ Si m ou mm suit h ou hh, il est interprété comme minutes plutôt que mois]]>
     <Item Name="presetReImg" Value="Garder seulement le num&#233;ro de IMG_0042_x"/>
     <Item Name="presetShippedTip" Value="Pr&#233;r&#233;glage tout fait, fourni avec le programme"/>
     <Item Name="presetReBrackets" Value="Retirer le texte entre crochets ou parenth&#232;ses"/>
+    <Item Name="importAsk" Value="Une version de Ant Renamer Qt est installée sur cet ordinateur. Voulez-vous reprendre ses données dans cette copie portable ?"/>
+    <Item Name="importSettings" Value="Réglages et historique"/>
+    <Item Name="importPresets" Value="Mes préréglages"/>
+    <Item Name="importBtn" Value="Importer depuis la version installée..."/>
+    <Item Name="importTip" Value="Reprend les réglages et l'historique et/ou les préréglages de la version installée sur cet ordinateur"/>
+    <Item Name="importDone" Value="Données importées. Redémarrez le programme pour appliquer les réglages."/>
   </QtPort>
 </Application>

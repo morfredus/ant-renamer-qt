@@ -44,6 +44,7 @@ static Result run(const QStringList& args, const QString& home) {
     env.insert(u"XDG_DATA_HOME"_s, home);
     env.insert(u"XDG_CONFIG_HOME"_s, home);
     env.insert(u"APPDATA"_s, home);
+    env.insert(u"ANTREN_PROFILE_DIR"_s, home);  // the only one that holds on Windows
     p.setProcessEnvironment(env);
     p.start(QStringLiteral(ANTREN_EXE), args);
     Result r;

@@ -6,7 +6,12 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QCheckBox>
+#include <QDialog>
+#include <QDialogButtonBox>
 #include <QFont>
+#include <QLabel>
+#include <QVBoxLayout>
 #include <QStandardPaths>
 
 using namespace Qt::StringLiterals;
@@ -22,11 +27,81 @@ static QString portableFile() {
 }
 
 static QString profileFile() {
+    // Developer aid (tests): a folder that replaces the user profile. APPDATA / XDG_* are not enough on Windows, where Qt asks the
+    // system for the folder and ignores the environment: the tests of the command line were writing in the real profile.
+    if (const QString dir = qEnvironmentVariable("ANTREN_PROFILE_DIR"); !dir.isEmpty()) {
+        return QDir(dir).filePath(u"antrenamer-qt.ini"_s);
+    }
     return QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).filePath(u"antrenamer-qt.ini"_s);
 }
 
+// The portable zip carries this empty marker instead of a settings file, so unzipping it over an existing copy never overwrites the
+// user's settings. The settings file next to the program still turns portable mode on (older zips, PortableApps package).
+static QString portableMarker() {
+    return QDir(QCoreApplication::applicationDirPath()).filePath(u"antrenamer-qt.portable"_s);
+}
+
 bool isPortable() {
-    return QFileInfo::exists(portableFile());
+    return QFileInfo::exists(portableFile()) || QFileInfo::exists(portableMarker());
+}
+
+static const QString historyName = u"antrenamer-qt-history.json"_s;
+
+bool canImportFromInstalled() {
+    return isPortable() && QFileInfo::exists(profileFile());
+}
+
+// Brings the settings and history and/or the presets of the version installed on the system (its settings are in the user
+// profile, the keys are known) into this portable copy. No search anywhere else: a previous portable copy keeps its file in its
+// own folder, which is the one this copy runs from. Returns true when something was copied.
+bool importFromInstalled(QWidget* parent) {
+    if (!canImportFromInstalled()) {
+        return false;
+    }
+    const auto tr = [](const char* s) { return QCoreApplication::translate("Ren", s); };
+    QDialog dlg(parent);
+    dlg.setWindowTitle(u"Ant Renamer Qt"_s);
+    auto* l = new QVBoxLayout(&dlg);
+    l->addWidget(new QLabel(tr("A version of Ant Renamer Qt is installed on this computer. Do you want to bring its data into this "
+                               "portable copy?")));
+    auto* opts = new QCheckBox(tr("Settings and history"));
+    auto* presets = new QCheckBox(tr("My presets"));
+    opts->setChecked(true);
+    presets->setChecked(true);
+    l->addWidget(opts);
+    l->addWidget(presets);
+    auto* bb = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
+    QObject::connect(bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+    QObject::connect(bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+    l->addWidget(bb);
+    if (dlg.exec() != QDialog::Accepted || (!opts->isChecked() && !presets->isChecked())) {
+        return false;
+    }
+    QSettings src(profileFile(), QSettings::IniFormat);
+    QSettings dst(portableFile(), QSettings::IniFormat);
+    for (const QString& k : src.allKeys()) {
+        if (k.startsWith(u"presets/"_s) ? presets->isChecked() : opts->isChecked()) {
+            dst.setValue(k, src.value(k));
+        }
+    }
+    dst.sync();
+    const QString hist = QFileInfo(profileFile()).absolutePath() + u'/' + historyName;
+    if (opts->isChecked() && QFileInfo::exists(hist)) {
+        QFile::copy(hist, QFileInfo(portableFile()).absolutePath() + u'/' + historyName);
+    }
+    return true;
+}
+
+// First start of a portable copy that has no settings yet (the zip carries only the marker): the question is asked once. Whatever
+// the answer, the settings file is created with a flag, so the window does not come back; the Options dialog can redo it.
+void offerSettingsImport() {
+    if (QFileInfo::exists(portableFile()) || !QFileInfo::exists(portableMarker())) {
+        return;
+    }
+    importFromInstalled(nullptr);
+    QSettings s(portableFile(), QSettings::IniFormat);
+    s.setValue(u"portable/importAsked"_s, true);
+    s.sync();
 }
 
 QSettings appSettings() {
@@ -34,8 +109,6 @@ QSettings appSettings() {
     QDir().mkpath(QFileInfo(path).absolutePath());
     return QSettings(path, QSettings::IniFormat);
 }
-
-static const QString historyName = u"antrenamer-qt-history.json"_s;
 
 QString historyFile() {
     return QFileInfo(appSettings().fileName()).absolutePath() + u'/' + historyName;
@@ -66,13 +139,16 @@ bool setPortable(bool on) {
         QFile::remove(histTo);
         QFile::rename(histFrom, histTo);
     }
-    // The old file is what decides the mode while it exists: if it cannot be removed the switch did not happen.
-    return QFile::remove(from) || !QFileInfo::exists(from);
+    // The old file (and the zip's marker) decide the mode while they exist: if one cannot be removed the switch did not happen.
+    if (!on) {
+        QFile::remove(portableMarker());
+    }
+    return (QFile::remove(from) || !QFileInfo::exists(from)) && isPortable() == on;
 }
 
 // --- options ---
 // clang-format off
-#define KEYS(X)     X(realtime) X(resizeCols) X(fileIcons) X(forceFont) X(fontName) X(fontSize) X(iconSet) X(historyMax)     X(autoComplete) X(dragNoAsk) X(launchFile) X(addHidden) X(naturalSort) X(undoButton) X(newUi)     X(pageLayout) X(theme) X(checkUpdates) X(checkPrereleases) X(lastUpdateCheck) X(addFiles) X(addFolders)     X(recursive) X(forceDir) X(detectAbsDir) X(folderExt) X(renameSidecar) X(numberDuplicates) X(copy) X(genLog)     X(dstRelativeToFile) X(startSwitch) X(finishSwitch) X(startClearLog) X(finishClearFiles)     X(finishClearBatch) X(saveLog) X(saveLogAppend) X(saveLogFile)
+#define KEYS(X)     X(realtime) X(resizeCols) X(fileIcons) X(forceFont) X(fontName) X(fontSize) X(iconSet) X(historyMax)     X(autoComplete) X(dragNoAsk) X(launchFile) X(addHidden) X(naturalSort) X(undoButton) X(newUi)     X(pageLayout) X(theme) X(checkUpdates) X(checkPrereleases) X(lastUpdateCheck) X(addFiles) X(addFolders)     X(recursive) X(forceDir) X(detectAbsDir) X(folderExt) X(renameSidecar) X(numberDuplicates) X(copy) X(genLog)     X(dstRelativeToFile) X(startSwitch) X(finishSwitch) X(startClearLog) X(finishClearFiles)     X(finishClearBatch) X(shortenNames) X(startMinimized) X(minimizeToTray) X(closeToTray) X(saveLog) X(saveLogAppend) X(saveLogFile)
 // clang-format on
 
 void AppOptions::load() {
@@ -82,6 +158,7 @@ void AppOptions::load() {
     QStringList keys = s.allKeys();
     keys.removeAll(u"options/checkUpdates"_s);
     keys.removeAll(u"options/checkPrereleases"_s);
+    keys.removeAll(u"portable/importAsked"_s);
     if (keys.isEmpty()) {
         newUi = true;
         pageLayout = 1;
@@ -122,6 +199,7 @@ void AppOptions::applyToCore() const {
     o.folderExt = folderExt;
     o.renameSidecar = renameSidecar;
     o.numberDuplicates = numberDuplicates;
+    o.shortenNames = shortenNames;
     o.copy = copy;
     o.dstRelativeToFile = dstRelativeToFile;
 }

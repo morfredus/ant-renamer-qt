@@ -38,6 +38,9 @@ Les noms de tags ne tiennent pas compte des majuscules. Un tag absent du fichier
 | `%ExposureBiasValue%` | Correction d'exposition (IL) |
 | `%ShutterSpeedValue%` | Vitesse d'obturation, valeur APEX |
 | `%ApertureValue%` | Ouverture, valeur APEX |
+| `%GPSLatitude%` | Latitude en degrés décimaux (le sud est négatif), ex. 48.85833 |
+| `%GPSLongitude%` | Longitude en degrés décimaux (l'ouest est négatif) |
+| `%GPSAltitude%` | Altitude en mètres (sous le niveau de la mer : négative) |
 | `%ExposureProgram%` | Programme d'exposition (code) |
 | `%ExposureMode%` | Mode d'exposition (code) |
 | `%MeteringMode%` | Mode de mesure (code) |
