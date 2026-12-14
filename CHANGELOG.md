@@ -23,6 +23,8 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ### Documentation
 
+- README (EN, FR): "Code signing policy" section (SignPath Foundation application: team roles, what will be signed, privacy). It says plainly that the Windows files stay unsigned until the certificate is granted.
+- `TESTED_PLATFORMS` (EN, FR): 3.5.0 from the Microsoft Store (MSIX package) tried by hand on Windows 11 Home: the Store shows 3.5.0 and the program starts and works.
 - `TESTED_PLATFORMS` (EN, FR): 3.5.0-beta.4 tried by hand on Windows 11 Home (setup downloaded from the release: font at start-up and on the fly, renaming, undo, history) and on Linux Mint (`.deb` and AppImage).
 
 ## [3.5.0-beta.4] - 2026-12-07
