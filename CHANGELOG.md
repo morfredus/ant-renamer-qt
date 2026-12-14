@@ -20,6 +20,8 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 - The command-line tests no longer write in the real user profile on Windows (Qt ignores `APPDATA` there): a developer variable `ANTREN_PROFILE_DIR` redirects the settings and the history, and the tests set it. Before, a local test run replaced the undo history and the mask history of an installed version with the test's own.
 - The portable Windows zip no longer contains an `antrenamer-qt.ini`, so unzipping a new version over an existing copy keeps the user's settings and history (#91). It carries an empty `antrenamer-qt.portable` marker instead, which turns portable mode on; the program creates the `.ini` itself at the first save. An `.ini` next to the program still turns portable mode on (older zips, PortableApps.com package). Turning the option off removes the marker too. At the first start of such a copy (marker, no settings file) when a version is installed on the system, the program offers to bring its settings and history and/or its own presets (two boxes). The question is asked once: whatever the answer, the settings file is created with a flag, and *Options > Display > Import from the installed version...* redoes it on demand (restart to apply the settings; presets are available at once). Nothing is searched anywhere else: a previous portable copy keeps its file in its own folder.
 - `README` (EN, FR): the Download section lists the official channels (GitHub Releases, Flathub, and now the Microsoft Store, MSIX package signed by Microsoft) and the ALT Linux package, made by the distribution, which follows the final versions; the link to the personal openSUSE Build Service project (Fedora) is removed.
+- Flatpak MetaInfo: release 3.5.0 dated 2026-12-14, with its description, and the screenshot links pinned to the tag `v3.5.0`.
+- `README` (EN, FR): winget added to the Download section (`winget install morfredus.AntRenamerQt`, package merged on 2026-12-13, 3.4.0 tried by hand).
 
 ### Documentation
 
@@ -38,6 +40,7 @@ Fourth beta of 3.5.0: one fix, the font and size chosen in the options now apply
 
 ### Documentation
 
+- About screenshots (English and French, light and dark) remade with version 3.5.0.
 - `docs/TODO` (EN, FR): names too long for the destination (#88) split in two lots for 3.6.0 (warning and clear message first, shortening chosen by the user after), with the estimate.
 - `docs/TODO` (EN, FR): portable zip that does not overwrite the user's settings (no `.ini` in the zip, another portable signal, backup of the `.ini` before it is rewritten) planned for 3.6 (#91, reported by @RobyOne77).
 - `TESTED_PLATFORMS` (EN, FR): Fedora KDE 45, 3.4.0 Flatpak updated from Flathub and tried by hand.
@@ -49,6 +52,7 @@ Third beta of 3.5.0: nothing changes in what the program does, the help warns ab
 
 ### Documentation
 
+- About screenshots (English and French, light and dark) remade with version 3.5.0.
 - Help, pages "EPUB tags" and "MP3 tags" (EN, FR): note on the length of a name in bytes (255 bytes on most Linux file systems, 3 bytes per CJK character), with the check through Export preview → Text file. Suggested by @chcbz (#87, closed by this beta). Preview warning and fallback for names too long added to `docs/TODO` for 3.6 (#88).
 
 ## [3.5.0-beta.2] - 2026-12-05
