@@ -8,6 +8,7 @@
 #include <QPalette>
 #include <QPixmap>
 #include <QPolygonF>
+#include <QTransform>
 
 namespace {
 
@@ -364,14 +365,18 @@ void drawVectorIcon(QPainter& p, int index, QIcon::Mode mode) {
 
 class VectorIconEngine : public QIconEngine {
 public:
-    explicit VectorIconEngine(int index) : index_(index) {}
-    QIconEngine* clone() const override { return new VectorIconEngine(index_); }
+    explicit VectorIconEngine(int index, bool mirror = false) : index_(index), mirror_(mirror) {}
+    QIconEngine* clone() const override { return new VectorIconEngine(index_, mirror_); }
     void paint(QPainter* p, const QRect& r, QIcon::Mode mode, QIcon::State) override {
         p->save();
         p->setRenderHint(QPainter::Antialiasing);
         p->translate(r.topLeft());
         const qreal s = qMin(r.width(), r.height()) / 24.0;
         p->scale(s, s);
+        if (mirror_) {  // right-to-left: the arrow points the other way
+            p->translate(24, 0);
+            p->scale(-1, 1);
+        }
         drawVectorIcon(*p, index_, mode);
         p->restore();
     }
@@ -385,6 +390,7 @@ public:
 
 private:
     int index_;
+    bool mirror_;
 };
 
 }  // namespace
@@ -403,9 +409,12 @@ int iconCell() {
 }
 
 QIcon tbIcon(int index) {
+    // Exit and Undo draw an arrow: mirrored in a right-to-left language (the icons are rebuilt when the interface is).
+    const bool mirror = (index == TbExit || index == TbUndo) && QGuiApplication::layoutDirection() == Qt::RightToLeft;
     if (g_set == kVectorSet || index >= TbTheme) {
-        return QIcon(new VectorIconEngine(index));
+        return QIcon(new VectorIconEngine(index, mirror));
     }
     const Strip& s = strip(g_set);
-    return QIcon(QPixmap::fromImage(s.image.copy(index * s.cell, 0, s.cell, s.cell)));
+    const QImage cell = s.image.copy(index * s.cell, 0, s.cell, s.cell);
+    return QIcon(QPixmap::fromImage(mirror ? cell.transformed(QTransform::fromScale(-1, 1)) : cell));
 }
