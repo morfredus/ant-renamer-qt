@@ -23,6 +23,7 @@ More screenshots (classic and modern interface, light and dark theme, Filter fil
 
 Windows installer and portable zip, Linux `.deb` (x86_64, arm64) and AppImage: [Releases](https://github.com/morfredus/ant-renamer-qt/releases).
 Windows, Microsoft Store (MSIX package, signed by Microsoft): [Ant Renamer Qt](https://apps.microsoft.com/detail/9n51489rvrtp).
+Windows, winget (final versions; a new version reaches winget some time after its release): `winget install morfredus.AntRenamerQt`.
 Linux, Flatpak: [Flathub](https://flathub.org/apps/fr.morfredus.AntRenamerQt) (`flatpak install flathub fr.morfredus.AntRenamerQt`); final versions only, a new version reaches Flathub some time after its release.
 Linux, ALT Linux (package made by the distribution, not by this project; it follows the final versions): [Sisyphus](https://packages.altlinux.org/en/sisyphus/srpms/ant-renamer-qt/).
 
@@ -114,14 +115,6 @@ only some of the added files, `--log-keep` chooses what the log file keeps (see 
 The program does not use the network, except for the new-version check, which is **off by default** (Options > Display): when you turn it on, it asks `api.github.com` once a day for the list of releases of this project, and nothing else is sent. If GitHub cannot be reached, nothing happens and the program works as usual.
 
 Full text: [docs/PRIVACY.md](docs/PRIVACY.md).
-
-## Code signing policy
-
-Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org) (application sent, not granted yet). Until it is granted, the Windows files are not signed.
-
-- **Team roles.** The project has a single maintainer, Frédéric Biron ([morfredus](https://github.com/morfredus)), who is the author and committer, the reviewer and the approver of every release. Two-factor authentication is enabled on GitHub.
-- **What will be signed.** The Windows installer and the program files built by this project, produced from the tagged source by the GitHub Actions workflow. Every release is approved by hand. Third-party libraries shipped with the program (Qt) are not re-signed.
-- **Privacy.** This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. See [Privacy](#privacy).
 
 ## Support
 

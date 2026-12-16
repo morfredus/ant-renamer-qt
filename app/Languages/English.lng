@@ -501,6 +501,7 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
     <Item Name="components" Value="Components:"/>
     <Item Name="icons" Value="Icons:"/>
     <Item Name="thanksAuthorOriginal" Value="author of the original program"/>
+    <Item Name="thanksChineseOriginal" Value="original Chinese (Simplified) translation"/>
     <Item Name="thanksChineseUpdate" Value="update of the Chinese (Simplified) translation"/>
     <Item Name="translations" Value="Translations:"/>
     <Item Name="thanksTo" Value="Thanks to:"/>

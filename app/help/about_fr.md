@@ -41,7 +41,8 @@ Utilisés par Ant Renamer Qt, pour le construire et le publier :
 ## Merci à
 
 - Antoine Potten, auteur du programme d'origine
-- 大眼仔~旭, pour la mise à jour de la traduction en chinois simplifié
+- 大眼仔~旭, pour la traduction d'origine en chinois simplifié
+- wcxu21, pour la mise à jour de la traduction en chinois simplifié
 
 ## Traductions
 

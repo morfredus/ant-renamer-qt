@@ -22,6 +22,7 @@ Ant Renamer Qt does not use Qt `.ts` files. It reads the language files of the o
    |---|---|
    | `Name` | Name of the language in English |
    | `LocalName` | Name of the language in itself (`Français`, `Deutsch`...), shown in the list |
+   | `Direction` | Optional. `RTL` for a right-to-left language (Arabic, Hebrew, Persian, Urdu): the interface is mirrored. Without it, those four language names are recognised anyway (3.7 branch) |
    | `Version` / `VersionFormat` | Version of the file, e.g. `3.1` (`VersionFormat` stays as in the model) |
    | `Comments` | Free text; `|` starts a new line |
    | `Authors` | Name(s) of the translator(s); `|` separates several values |

@@ -77,6 +77,7 @@ int main(int argc, char** argv) {
     app.setFont(base);
 
     auto* lng = new LngTranslator;
+    applyLayoutDirection(defaultLanguage());
     if (lng->loadLanguage(languageDir(), defaultLanguage())) {
         app.installTranslator(lng);
         setLngTranslator(lng);

@@ -23,6 +23,7 @@ D'autres captures (interface classique et moderne, thème clair et sombre, Filtr
 
 Installeur et zip portable Windows, `.deb` Linux (x86_64, arm64) et AppImage : [Releases](https://github.com/morfredus/ant-renamer-qt/releases).
 Windows, Microsoft Store (paquet MSIX, signé par Microsoft) : [Ant Renamer Qt](https://apps.microsoft.com/detail/9n51489rvrtp).
+Windows, winget (versions finales ; une nouvelle version arrive sur winget un certain temps après sa publication) : `winget install morfredus.AntRenamerQt`.
 Linux, Flatpak : [Flathub](https://flathub.org/apps/fr.morfredus.AntRenamerQt) (`flatpak install flathub fr.morfredus.AntRenamerQt`) ; versions finales seulement, une nouvelle version arrive sur Flathub un certain temps après sa publication.
 Linux, ALT Linux (paquet fait par la distribution, pas par ce projet ; il suit les versions finales) : [Sisyphus](https://packages.altlinux.org/en/sisyphus/srpms/ant-renamer-qt/).
 
@@ -115,14 +116,6 @@ EXIF des photos comme date de modification au lieu de renommer (avec `-g` ou `-q
 Le programme n'utilise pas le réseau, sauf pour la recherche de nouvelle version, **désactivée par défaut** (Options > Affichage) : si vous l'activez, il interroge `api.github.com` une fois par jour pour obtenir la liste des versions de ce projet, et rien d'autre n'est envoyé. Si GitHub est inaccessible, il ne se passe rien et le programme fonctionne comme d'habitude.
 
 Texte complet : [docs/PRIVACY_fr.md](docs/PRIVACY_fr.md).
-
-## Politique de signature du code
-
-Signature de code gratuite fournie par [SignPath.io](https://signpath.io), certificat de la [SignPath Foundation](https://signpath.org) (demande envoyée, pas encore accordée). Tant qu'elle n'est pas accordée, les fichiers Windows ne sont pas signés.
-
-- **Rôles de l'équipe.** Le projet n'a qu'un seul mainteneur, Frédéric Biron ([morfredus](https://github.com/morfredus)), qui est l'auteur et le contributeur, le relecteur et l'approbateur de chaque version. L'authentification à deux facteurs est activée sur GitHub.
-- **Ce qui sera signé.** L'installeur Windows et les fichiers du programme construits par ce projet, produits à partir du code source étiqueté par le workflow GitHub Actions. Chaque version est approuvée à la main. Les bibliothèques tierces fournies avec le programme (Qt) ne sont pas re-signées.
-- **Confidentialité.** Ce programme ne transmet aucune information à d'autres systèmes en réseau sans demande expresse de l'utilisateur ou de la personne qui l'installe ou l'exploite. Voir [Confidentialité](#confidentialité).
 
 ## Assistance
 

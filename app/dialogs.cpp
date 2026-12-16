@@ -903,7 +903,8 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
         browser(
             u"<b>"_s + tr("Port:") + u"</b><br>"_s + tr("C++/Qt 6 port and Linux port: ") + u"Frédéric Biron<br><br>"_s +
             u"<b>"_s + tr("Thanks to:") + u"</b><br>Antoine Potten, "_s + tr("author of the original program") +
-            u"<br>大眼仔~旭, "_s + tr("update of the Chinese (Simplified) translation") + u"<br><br><b>"_s + tr("Translations:") +
+            u"<br>大眼仔~旭, "_s + tr("original Chinese (Simplified) translation") +
+            u"<br>wcxu21, "_s + tr("update of the Chinese (Simplified) translation") + u"<br><br><b>"_s + tr("Translations:") +
             u"</b><br>"_s +
             u"Arek Czak, Asabukuro, Carlos A Medina R, Damir13, Denny, dzmitry[li], elega, GVG, Hiro5, Ivo Blaauw, Jim Liu, "
             u"Kari Eveli, Karin Andersson, Lin Fan (林繁), N.Nedelev, Nazar Tychkivskyi, Roberto Paiva, Salvatore Meschini, "
