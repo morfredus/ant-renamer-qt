@@ -3,6 +3,8 @@
 *Comment ajouter une langue au programme, ou corriger une traduction existante.*
 English version: [TRANSLATING.md](TRANSLATING.md). Vue d'ensemble du code : [ARCHITECTURE_fr.md](ARCHITECTURE_fr.md), règles de contribution : [CONTRIBUTING_fr.md](../CONTRIBUTING_fr.md).
 
+Langue de droite à gauche (arabe, hébreu, persan, ourdou) ? Partez d'un gabarit prêt à remplir : [HELP-WANTED-RTL_fr.md](HELP-WANTED-RTL_fr.md).
+
 ## 1. Le principe, en bref
 
 Ant Renamer Qt n'utilise pas les fichiers `.ts` de Qt. Il lit les fichiers de langue du programme d'origine : `app/Languages/*.lng` (fichiers texte XML, un par langue). Les textes du programme sont écrits en anglais dans le code source ; à l'exécution, chaque texte anglais est cherché dans la traduction.

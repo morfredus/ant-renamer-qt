@@ -2,6 +2,10 @@
 
 Ant Renamer Qt, 3.x versions (C++/Qt 6 port by Frédéric Biron, developed in parallel with the original):
 
+- 3.6.0-beta.1 (17/12/2026)
+  - New: tags `%GPSLatitude%`, `%GPSLongitude%`, `%GPSAltitude%` (EXIF GPS); a new name too long for the destination is flagged in the preview and refused with a clear message, with an option to shorten it instead (Options > Processing); notification area icon (three options in Options > Display, off by default); right-to-left interface for languages written that way (Arabic, Hebrew, Persian, Urdu: no translation yet, templates and a guide are provided).
+  - Change: the portable Windows zip no longer contains a settings file, so unzipping it over an old copy keeps the settings and the history; the first start of a new portable copy can import them from the installed version (Options > Display > Import from the installed version...).
+  - Fixed: French, the question asked at the first start of a portable copy.
 - 3.5.0 (14/12/2026)
   - Final version of 3.5.0: presets for every action, mask tags `%size%`, `%crc32%`, `%md5%`, `%sha1%`, repair of badly encoded names, enumeration by letters, random names from chosen characters, and the font and size of the options applied to the whole window at start-up.
 - 3.5.0-beta.4 (07/12/2026)

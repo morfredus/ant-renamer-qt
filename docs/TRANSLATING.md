@@ -3,6 +3,8 @@
 *How to add a language to the program, or fix an existing translation.*
 French version: [TRANSLATING_fr.md](TRANSLATING_fr.md). Overview of the code: [ARCHITECTURE.md](ARCHITECTURE.md), contribution rules: [CONTRIBUTING.md](../CONTRIBUTING.md).
 
+Right-to-left language (Arabic, Hebrew, Persian, Urdu)? Start from a ready template: [HELP-WANTED-RTL.md](HELP-WANTED-RTL.md).
+
 ## 1. How it works, in short
 
 Ant Renamer Qt does not use Qt `.ts` files. It reads the language files of the original program: `app/Languages/*.lng` (XML text files, one per language). The texts of the program are written in English in the source code; at run time each English text is looked up in the translation.

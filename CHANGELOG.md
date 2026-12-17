@@ -8,8 +8,13 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+## [3.6.0-beta.1] - 2026-12-17
+
+First beta of 3.6.0: photo metadata (GPS tags), names too long for the destination (flagged, and optionally shortened), a notification area icon, a portable zip that keeps the settings of the previous copy, and the first step of right-to-left languages (the interface is mirrored; no translation ships yet). Tried by hand on Windows and Fedora; the complete tests come as the beta goes on.
+
 ### Added
 
+- Help for right-to-left translators: ready-to-fill language file templates for Arabic, Hebrew, Persian and Urdu (`docs/translation-templates/`, kept out of `app/Languages` so they do not show in the language list) and a short guide to send a translation as an issue attachment, no pull request needed (`docs/HELP-WANTED-RTL.md`, EN and FR).
 - Right-to-left languages, first step: a language file whose header has `Direction=RTL` (or Arabic, Hebrew, Persian, Urdu by name) mirrors the whole interface, applied at once when the language is chosen and at start. Nothing ships in these languages yet; layout checks are still to be done dialog by dialog. In a right-to-left language the arrows of the Exit and Undo icons are mirrored too (all icon sets).
 - EXIF GPS tags: `%GPSLatitude%`, `%GPSLongitude%` (signed decimal degrees, 5 decimals, south and west negative) and `%GPSAltitude%` (metres), usable like the other metadata tags (EXIF actions, filter). Read from the GPS block of JPEG and TIFF/RAW files; files without GPS give an empty tag.
 - Shortening names too long for the destination (#88, second lot): option *Shorten names too long for the destination (the end of the name is cut, the extension is kept)* in *Options > Processing*, off by default. On, the preview shows the cut name and the file is renamed instead of refused. One function in `core` (`shortenedName`, same limit as `nameTooLongReason`): the end of the base name goes, a character is never cut in two (UTF-8 bytes on Linux, UTF-16 pairs on Windows), the extension stays (a folder has none unless the option says so), a trailing space or dot is dropped. Names that become identical once cut are numbered after the cut (`numberDuplicates`), so the number is never the part that goes. Preview and rename use the same function. Texts in `English.lng` and `French.lng`, help (options, EPUB and MP3 tags) in EN and FR, tests in `tests/name_length_check.h`. The command line reads the option from the settings file (no switch of its own).

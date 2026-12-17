@@ -2,6 +2,10 @@
 
 Ant Renamer Qt, versions 3.x (portage C++/Qt 6 par Frédéric Biron, développé en parallèle de l'original) :
 
+- 3.6.0-beta.1 (17/12/2026)
+  - Nouveau : balises `%GPSLatitude%`, `%GPSLongitude%`, `%GPSAltitude%` (GPS EXIF) ; un nouveau nom trop long pour la destination est signalé dans l'aperçu et refusé avec un message clair, avec une option pour le raccourcir à la place (Options > Traitement) ; icône dans la zone de notification (trois options dans Options > Affichage, désactivées par défaut) ; interface de droite à gauche pour les langues écrites ainsi (arabe, hébreu, persan, ourdou : pas encore de traduction, des gabarits et un guide sont fournis).
+  - Changement : le zip portable Windows ne contient plus de fichier de réglages : le décompresser sur une ancienne copie garde les réglages et l'historique ; au premier démarrage d'une nouvelle copie portable, on peut les importer depuis la version installée (Options > Affichage > Importer depuis la version installée...).
+  - Corrigé : français, la question posée au premier démarrage d'une copie portable.
 - 3.5.0 (14/12/2026)
   - Version finale de la 3.5.0 : préréglages pour toutes les opérations, balises de masque `%size%`, `%crc32%`, `%md5%`, `%sha1%`, réparation des noms mal encodés, énumération par lettres, noms aléatoires à partir de caractères choisis, et police et taille des options appliquées à toute la fenêtre au démarrage.
 - 3.5.0-beta.4 (07/12/2026)

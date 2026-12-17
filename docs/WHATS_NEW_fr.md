@@ -4,7 +4,17 @@
 Pour le détail technique : [CHANGELOG](../CHANGELOG.md). Pour le chemin parcouru depuis le programme d'origine (ce qui est
 conservé, les différences voulues, ce qui a été ajouté) : [PRESENTATION_fr.md](PRESENTATION_fr.md).
 
-Version courante : **3.5.0**.
+Version courante : **3.6.0-beta.1**.
+
+## 3.6.0-beta.1
+
+| Nouveauté | Depuis |
+|---|---|
+| **Balises GPS** `%GPSLatitude%`, `%GPSLongitude%` (degrés décimaux) et `%GPSAltitude%` (mètres), pour les opérations EXIF et le filtre. | 3.6.0-beta.1 |
+| **Noms trop longs pour la destination** : l'aperçu les montre en rouge avec la longueur et la limite, le renommage est refusé avec ce texte ; option pour raccourcir la fin du nom à la place (Options > Traitement, désactivée par défaut). | 3.6.0-beta.1 |
+| **Icône dans la zone de notification** : démarrer réduit, réduire ou fermer vers la zone de notification (Options > Affichage, tout désactivé par défaut). Un second lancement ramène la fenêtre ouverte au premier plan. | 3.6.0-beta.1 |
+| **Zip portable** : le décompresser sur une ancienne copie garde les réglages et l'historique ; une nouvelle copie portable peut les importer depuis la version installée. | 3.6.0-beta.1 |
+| **Interface de droite à gauche** pour l'arabe, l'hébreu, le persan et l'ourdou (fenêtre inversée, flèches de Quitter et d'Annuler comprises). Pas encore de traduction : des [gabarits et un guide](HELP-WANTED-RTL_fr.md) sont fournis. | 3.6.0-beta.1 |
 
 ## 3.5.0
 
