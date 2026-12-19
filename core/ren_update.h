@@ -2,6 +2,7 @@
 // New-version check, the part that needs no network: comparing versions and reading the list of GitHub releases.
 #include <QByteArray>
 #include <QString>
+#include <QStringList>
 
 #include <optional>
 
@@ -15,7 +16,12 @@ struct Release {
     QString version;  // as tagged, without the leading "v"
     QString url;      // page of the release
     QString notes;    // the release text (Markdown), what changes
+    QStringList assets;  // download addresses of the attached files (https://github.com/ only)
 };
+
+// The file of the release made for this kind of installation, or empty. kind: "win-setup", "win-portable",
+// "linux-appimage", "linux-deb-amd64", "linux-deb-arm64".
+QString pickAsset(const QStringList& assets, const QString& kind);
 
 // `json` is the answer of GET /repos/<owner>/<repo>/releases. Returns the newest published release that is newer than
 // `current`. Candidates (beta, rc) are only considered when `current` is one itself or when `includePrereleases` is set

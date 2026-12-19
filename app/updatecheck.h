@@ -15,7 +15,8 @@ public:
     void check(bool includePrereleases = false);  // true: also announce beta and rc
 signals:
     // ok = the answer was read; version empty = nothing newer. error is set when ok is false.
-    void finished(bool ok, const QString& version, const QString& url, const QString& notes, const QString& error);
+    void finished(bool ok, const QString& version, const QString& url, const QString& notes, const QString& error,
+                  const QString& download);  // download = file made for this system, empty when unknown
 
 private:
     QNetworkAccessManager* net_;
@@ -23,7 +24,7 @@ private:
 
 // Tells the user what the check found, with the release text. `manual`: also report "up to date" and errors.
 void reportUpdate(QWidget* parent, bool ok, const QString& version, const QString& url, const QString& notes, const QString& error,
-                  bool manual);
+                  bool manual, const QString& download = {});
 
 // Flatpak: the store updates the program, so the check is neither run nor offered.
 inline bool runsInFlatpak() {

@@ -58,6 +58,7 @@ Utilisés par Ant Renamer Qt, pour le construire et le publier :
 - Finnois : Kari Eveli
 - Français : Antoine Potten
 - Grec : Wasilis Mandratzis
+- Hébreu : John Sunday ([johntranslate10](https://github.com/johntranslate10))
 - Hongrois : Zoltán Danhauser
 - Italien : Salvatore Meschini
 - Japonais : 日本語 (Asabukuro)

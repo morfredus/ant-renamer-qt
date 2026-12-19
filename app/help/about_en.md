@@ -58,6 +58,7 @@ Used by Ant Renamer Qt, to build it and to publish it:
 - French: Antoine Potten
 - German: Volker Schmidt
 - Greek: Wasilis Mandratzis
+- Hebrew: John Sunday ([johntranslate10](https://github.com/johntranslate10))
 - Hungarian: Zoltán Danhauser
 - Italian: Salvatore Meschini
 - Japanese: 日本語 (Asabukuro)

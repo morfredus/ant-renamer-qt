@@ -4,7 +4,14 @@
 For the technical detail: [CHANGELOG](../CHANGELOG.md). For the road travelled since the original program (what is kept,
 the deliberate differences, what was added): [PRESENTATION.md](PRESENTATION.md).
 
-Current version: **3.6.0-beta.1**.
+Current version: **3.6.0-beta.2**.
+
+## 3.6.0-beta.2
+
+| What is new | Since |
+|---|---|
+| **Hebrew**: first part of the translation, by John Sunday (main window: toolbar, actions, file columns, list of actions); the rest shows in English for now. The window is mirrored from version 3.6.0 (in older versions the Hebrew texts show but the layout stays left to right). | 3.6.0-beta.2 |
+| **Update window**: a "Download for my system" button starts the download of the installer, portable zip, AppImage or `.deb` that matches the running installation. | 3.6.0-beta.2 |
 
 ## 3.6.0-beta.1
 
@@ -14,7 +21,7 @@ Current version: **3.6.0-beta.1**.
 | **Names too long for the destination**: the preview shows them in red with the length and the limit, the rename is refused with that text; option to shorten the end of the name instead (Options > Processing, off by default). | 3.6.0-beta.1 |
 | **Notification area icon**: start minimized, minimize or close to the notification area (Options > Display, all off by default). A second launch brings the open window to the front. | 3.6.0-beta.1 |
 | **Portable zip**: unzipping a new version over an old copy keeps the settings and the history; a new portable copy can import them from the installed version. | 3.6.0-beta.1 |
-| **Right-to-left interface** for Arabic, Hebrew, Persian and Urdu (mirrored window, Exit and Undo arrows included). No translation ships yet: [templates and a guide](HELP-WANTED-RTL.md) are provided. | 3.6.0-beta.1 |
+| **Right-to-left interface** for Arabic, Hebrew, Persian and Urdu (mirrored window, Exit and Undo arrows included). A first part of the Hebrew translation ships since 3.6.0-beta.2; for the others, [templates and a guide](HELP-WANTED-RTL.md) are provided. | 3.6.0-beta.1 |
 
 ## 3.5.0
 

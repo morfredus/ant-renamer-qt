@@ -199,7 +199,7 @@ Users of Ant Renamer 2.x asked for a number of things on the forum of the origin
 - Only ID3 tags; no other audio tag formats.
 - Set dates from EXIF changes the modification date only (the creation date cannot be changed the same way on Linux) and reads `DateTimeOriginal` (or the XMP sidecar); no date comes from a file name.
 - The Windows 11 short context menu needs a packaged COM component and a signed package, not done.
-- The executable is not code-signed, so SmartScreen may warn on the first download.
+- The executable is not code-signed, so SmartScreen may warn on the first download, and an antivirus may flag a new file by mistake. The Microsoft Store package (signed by Microsoft) and `winget install morfredus.AntRenamerQt` avoid this.
 - The interface is translated through the original `.lng` files; the strings added by the port (About text,
   portable mode, Explorer menu, theme) are in the `<QtPort>` section of the language files, translated in English and French so far (the other languages show them in English until a translator adds the lines).
 

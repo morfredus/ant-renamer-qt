@@ -8,6 +8,21 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+## [3.6.0-beta.2] - 2026-12-19
+
+Second beta of 3.6.0: a first language written right to left (the first part of the Hebrew translation, by John Sunday), a "Download for my system" button in the update window, and clearer notes about the unsigned Windows files. Nothing else changes from the first beta.
+
+### Added
+
+- Hebrew language file (`app/Languages/Hebrew.lng`), first part by John Sunday: 87 of the 304 entries of `English.lng` (main window: toolbar, actions, file columns, list of actions); the rest shows in English for now. The file is shipped as received. It declares `Direction=RTL`, so the window is mirrored from this version; in 3.5.0 and earlier the Hebrew texts show but the window stays left to right.
+- Update window: a "Download for my system" button next to the release page button. It starts the download of the file made for the running installation (Windows installer or portable zip, AppImage, or the .deb of the right architecture); hidden when no matching file is found. Translated in English and French only.
+
+### Changed
+
+- README (EN, FR) and PRESENTATION (EN, FR): the note on unsigned Windows files now says that an antivirus may flag a new file by mistake (Microsoft Defender did so for the 3.5.0 portable zip) and recommends the Microsoft Store package (signed by Microsoft) or winget to avoid the warnings, with the checksums as a third way.
+- Credits: John Sunday (GitHub: johntranslate10, with a link to the profile, as he asked), author of the first part of the Hebrew translation, is named in the About window (Credits tab), in the help credits page (EN, FR) and in the release notes.
+- Search visibility: README opens with a plain sentence (free and open source batch file renamer for Windows and Linux, Linux alternative to Ant Renamer, C++20 and Qt 6); MetaInfo keywords added (bulk rename, batch renamer, regex, photos, music).
+
 ## [3.6.0-beta.1] - 2026-12-17
 
 First beta of 3.6.0: photo metadata (GPS tags), names too long for the destination (flagged, and optionally shortened), a notification area icon, a portable zip that keeps the settings of the previous copy, and the first step of right-to-left languages (the interface is mirrored; no translation ships yet). Tried by hand on Windows and Fedora; the complete tests come as the beta goes on.

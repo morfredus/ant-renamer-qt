@@ -906,7 +906,7 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
             u"<br>大眼仔~旭, "_s + tr("original Chinese (Simplified) translation") +
             u"<br>wcxu21, "_s + tr("update of the Chinese (Simplified) translation") + u"<br><br><b>"_s + tr("Translations:") +
             u"</b><br>"_s +
-            u"Arek Czak, Asabukuro, Carlos A Medina R, Damir13, Denny, dzmitry[li], elega, GVG, Hiro5, Ivo Blaauw, Jim Liu, "
+            u"Arek Czak, Asabukuro, Carlos A Medina R, Damir13, Denny, dzmitry[li], elega, GVG, Hiro5, Ivo Blaauw, Jim Liu, John Sunday (<a href='https://github.com/johntranslate10'>johntranslate10</a>), "
             u"Kari Eveli, Karin Andersson, Lin Fan (林繁), N.Nedelev, Nazar Tychkivskyi, Roberto Paiva, Salvatore Meschini, "
             u"Sepp Winkler, Seunghoe Yang, Ulisses F Braga, Vico//Koby, Volker Schmidt, Wasilis Mandratzis, Zoltán Danhauser, "
             u"大眼仔~旭, 无名用户, தமிழ்நேரக்குழு<br><br><b>"_s +
@@ -935,10 +935,11 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
         upd->setEnabled(false);
         auto* c = new UpdateChecker(this);
         connect(c, &UpdateChecker::finished, this,
-                [this, upd, c](bool ok, const QString& version, const QString& url, const QString& notes, const QString& error) {
+                [this, upd, c](bool ok, const QString& version, const QString& url, const QString& notes, const QString& error,
+                    const QString& download) {
                     c->deleteLater();
                     upd->setEnabled(true);
-                    reportUpdate(this, ok, version, url, notes, error, true);
+                    reportUpdate(this, ok, version, url, notes, error, true, download);
                 });
         c->check(appOptions().checkPrereleases);
     });

@@ -11,6 +11,8 @@ GPL v2 or later). Batch file renaming: replace, insert, move, delete, enumerate,
 expressions, names from a list, file date, MP3 tags (ID3v1/v2), EXIF / IPTC / XMP, EPUB metadata. Also: filter the list by name (masks or regular expression), date,
 time of the day and size, find a file in the list, and put the shooting date of photos back as their modification date (with safeguards).
 
+Free and open source batch file renamer for Windows and Linux, written in C++20 and Qt 6: a native Linux alternative to Ant Renamer, with the same workflow, the same language files and the same help.
+
 **Ant Renamer Qt** is the official name of this port, agreed with the author of the original program. It is
 developed in parallel with the original Ant Renamer and has its own executable, installation folder, settings and
 package names, so both can be installed side by side without confusion.
@@ -34,7 +36,7 @@ gpg --import antrenamer-qt-public.asc
 gpg --verify AntRenamerQt-X.Y.Z-linux-amd64.deb.asc AntRenamerQt-X.Y.Z-linux-amd64.deb
 ```
 
-The Windows files are not digitally signed: Windows may show a warning (SmartScreen) the first time you run the installer. The checksums are in `SHA256SUMS.txt`.
+The Windows files of the GitHub releases are not digitally signed: Windows may show a warning (SmartScreen) the first time you run the installer, and an antivirus may now and then flag a new file by mistake (a false positive, the source code is public). To avoid this, install from the Microsoft Store (the package is signed by Microsoft) or with winget (the installer is checked against the hash published in the winget manifest, and a file installed this way does not trigger the SmartScreen warning). You can also compare the file with the checksums in `SHA256SUMS.txt`.
 
 Build requirements: Qt 6 and a C++20 compiler, nothing else.
 

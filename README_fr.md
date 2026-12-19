@@ -34,7 +34,7 @@ gpg --import antrenamer-qt-public.asc
 gpg --verify AntRenamerQt-X.Y.Z-linux-amd64.deb.asc AntRenamerQt-X.Y.Z-linux-amd64.deb
 ```
 
-Les fichiers Windows ne sont pas signés numériquement : Windows peut afficher un avertissement (SmartScreen) au premier lancement de l'installeur. Les sommes de contrôle sont dans `SHA256SUMS.txt`.
+Les fichiers Windows des releases GitHub ne sont pas signés numériquement : Windows peut afficher un avertissement (SmartScreen) au premier lancement de l'installeur, et un antivirus peut de temps en temps signaler à tort un nouveau fichier (un faux positif, le code source est public). Pour l'éviter, installez depuis le Microsoft Store (le paquet est signé par Microsoft) ou avec winget (l'installeur est vérifié d'après l'empreinte publiée dans le manifeste winget, et un fichier installé ainsi ne déclenche pas l'avertissement SmartScreen). Vous pouvez aussi comparer le fichier avec les sommes de contrôle de `SHA256SUMS.txt`.
 
 Pour compiler : Qt 6 et un compilateur C++20, rien d'autre.
 
