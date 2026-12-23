@@ -8,6 +8,14 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+### Added
+
+- At the first start of a new version, the settings file is copied to `antrenamer-qt.ini.bak`, next to it, before the program changes it (#91, promised to @RobyOne77).
+
+### Changed
+
+- [HELP-WANTED-RTL](docs/HELP-WANTED-RTL.md) (EN, FR): translators now answer in [discussion 101](https://github.com/morfredus/ant-renamer-qt/discussions/101) or send their file by e-mail, instead of opening an issue.
+
 ## [3.6.0-beta.3] - 2026-12-23
 
 Third beta of 3.6.0: the language files are completed with the help of an online translator, and the help of the date formats is translated.

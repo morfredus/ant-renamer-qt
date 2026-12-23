@@ -197,7 +197,7 @@ Les changements s'appliquent en cliquant sur OK ; la langue et la disposition mo
 | **Événements** | au début d'une exécution : basculer vers une page, vider le journal ; à la fin : basculer vers une page, vider la liste de fichiers, vider le job, stocker le journal dans un fichier (avec « ajouter ») |
 | **Langue** | langue de l'interface (27 fichiers `.lng` ; traducteur et version affichés) |
 
-Les réglages sont stockés dans votre profil (`%APPDATA%\AntRenamerQt` sous Windows, `~/.local/share/AntRenamerQt` sous Linux). Mode portable : un fichier `antrenamer-qt.ini` à côté du programme garde tous les réglages dans ce dossier (la case d'Options > Affichage le crée ou le supprime ; un fichier vide suffit).
+Les réglages sont stockés dans votre profil (`%APPDATA%\AntRenamerQt` sous Windows, `~/.local/share/AntRenamerQt` sous Linux). Mode portable : un fichier `antrenamer-qt.ini` à côté du programme garde tous les réglages dans ce dossier (la case d'Options > Affichage le crée ou le supprime ; un fichier vide suffit). Au premier lancement d'une nouvelle version, le programme copie le fichier de réglages en `antrenamer-qt.ini.bak`, à côté, avant de le modifier.
 
 ## 11. Disposition moderne
 

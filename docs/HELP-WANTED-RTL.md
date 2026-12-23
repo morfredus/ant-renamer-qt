@@ -2,7 +2,7 @@
 
 French version: [HELP-WANTED-RTL_fr.md](HELP-WANTED-RTL_fr.md). Full translation guide: [TRANSLATING.md](TRANSLATING.md).
 
-Ant Renamer Qt 3.6 mirrors its interface for right-to-left languages, but **no translation exists yet** for Arabic, Persian or Urdu. For Hebrew, a first part by John Sunday ships since 3.6.0-beta.2; the rest is still in English. Whatever the language, please open an issue first, so that nobody translates the same sections twice. If you read one of these languages, you can help without Git, without a pull request and without compiling anything.
+Ant Renamer Qt 3.6 mirrors its interface for right-to-left languages, but **no translation exists yet** for Arabic, Persian or Urdu. For Hebrew, a first part by John Sunday ships since 3.6.0-beta.2; the rest is still in English. Whatever the language, please reply first in [discussion 101](https://github.com/morfredus/ant-renamer-qt/discussions/101), so that nobody translates the same sections twice. If you read one of these languages, you can help without Git, without a pull request and without compiling anything.
 
 ## What you do
 
@@ -10,7 +10,7 @@ Ant Renamer Qt 3.6 mirrors its interface for right-to-left languages, but **no t
 2. Open it in a text editor that saves **UTF-8** (VS Code, Notepad++). Do not use Word.
 3. Replace the English values (`Caption="..."`, `Hint="..."`, `Text="..."`, `Value="..."`) by your translation. Change nothing else.
 4. In the header at the top, put your name after `Authors=` (it is shown in the program and in the credits).
-5. Send the file as an **attachment to a new issue** on [github.com/morfredus/ant-renamer-qt](https://github.com/morfredus/ant-renamer-qt/issues), and say which language it is. A partial translation is welcome: texts you leave in English simply stay in English.
+5. Send the file as an **attachment to a reply** in [discussion 101](https://github.com/morfredus/ant-renamer-qt/discussions/101) (in a zip file if GitHub refuses the `.lng` file), or by e-mail to ant-renamer-qt@morfredus.fr (no GitHub account needed), and say which language it is. A partial translation is welcome: texts you leave in English simply stay in English.
 
 ## What to leave alone
 
@@ -26,7 +26,7 @@ The `|` character in some hints separates parts of a text; keep it. More details
 1. Download the **portable** version of the program from the [latest release](https://github.com/morfredus/ant-renamer-qt/releases/latest) and unzip it.
 2. Put your file in its `Languages` folder.
 3. Next to the program, create a file `antrenamer-qt.ini` containing the line `language=Arabic` (the file name without `.lng`).
-4. Start the program and look at every page: Files, Actions, Log, Options. If you can, attach 3 screenshots to your issue (Files, Actions, Options).
+4. Start the program and look at every page: Files, Actions, Log, Options. If you can, send 3 screenshots with your file (Files, Actions, Options).
 
 ## What to check on a right-to-left interface
 
@@ -34,7 +34,7 @@ The `|` character in some hints separates parts of a text; keep it. More details
 - Lists, menus, tabs and buttons are mirrored, and nothing is cut off.
 - Punctuation and quotation marks follow the usual typography of your language.
 
-If something looks wrong in the layout (not in the text), say so in the issue: that is a program bug, not your mistake.
+If something looks wrong in the layout (not in the text), say so in the discussion: that is a program bug, not your mistake.
 
 ## And then
 

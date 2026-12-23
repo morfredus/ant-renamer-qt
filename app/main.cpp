@@ -116,6 +116,7 @@ int main(int argc, char** argv) {
     if (!silent) {
         offerSettingsImport();
     }
+    backupSettingsForNewVersion();
     appOptions().load();
     appOptions().applyFont();
     MainWindow w;

@@ -197,7 +197,7 @@ Changes apply when you click OK; the language and the modern layout too, without
 | **Events** | at the start of a run: switch to a page, clear the log; at the end: switch to a page, clear the files list, clear the batch, save the log to a file (with "append") |
 | **Language** | interface language (27 `.lng` files; translator and version shown) |
 
-Settings are stored in your profile (`%APPDATA%\AntRenamerQt` on Windows, `~/.local/share/AntRenamerQt` on Linux). Portable mode: an `antrenamer-qt.ini` file next to the program keeps all settings in that folder (the checkbox in Options > Display creates or removes it; an empty file is enough).
+Settings are stored in your profile (`%APPDATA%\AntRenamerQt` on Windows, `~/.local/share/AntRenamerQt` on Linux). Portable mode: an `antrenamer-qt.ini` file next to the program keeps all settings in that folder (the checkbox in Options > Display creates or removes it; an empty file is enough). At the first start of a new version, the program copies the settings file to `antrenamer-qt.ini.bak`, next to it, before changing it.
 
 ## 11. Modern layout
 

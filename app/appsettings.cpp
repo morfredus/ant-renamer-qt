@@ -110,6 +110,22 @@ QSettings appSettings() {
     return QSettings(path, QSettings::IniFormat);
 }
 
+void backupSettingsForNewVersion() {
+    QSettings s = appSettings();
+    const QString version = QCoreApplication::applicationVersion();
+    if (s.value(u"version"_s).toString() == version) {
+        return;
+    }
+    const QString file = s.fileName();
+    if (QFileInfo::exists(file)) {  // nothing to keep on a first start
+        QFile::remove(file + u".bak"_s);
+        if (!QFile::copy(file, file + u".bak"_s)) {
+            return;  // the version is not recorded: tried again at the next start
+        }
+    }
+    s.setValue(u"version"_s, version);
+}
+
 QString historyFile() {
     return QFileInfo(appSettings().fileName()).absolutePath() + u'/' + historyName;
 }
@@ -159,6 +175,7 @@ void AppOptions::load() {
     keys.removeAll(u"options/checkUpdates"_s);
     keys.removeAll(u"options/checkPrereleases"_s);
     keys.removeAll(u"portable/importAsked"_s);
+    keys.removeAll(u"version"_s);
     if (keys.isEmpty()) {
         newUi = true;
         pageLayout = 1;
