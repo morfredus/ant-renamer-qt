@@ -2,6 +2,9 @@
 
 Ant Renamer Qt, versions 3.x (portage C++/Qt 6 par Frédéric Biron, développé en parallèle de l'original) :
 
+- 3.6.0-beta.3 (23/12/2026)
+  - Nouveau : la plupart des textes affichés en anglais sont traduits, à l'aide d'un traducteur en ligne (toutes les langues sauf l'hébreu) ; les signalements des locuteurs natifs sont bienvenus.
+  - Correction : la liste des formats de date (action Date et heure) restait en anglais dans toutes les langues.
 - 3.6.0-beta.2 (19/12/2026)
   - Nouveau : première partie de la traduction en hébreu (par John Sunday ; les textes pas encore traduits restent en anglais), première langue écrite de droite à gauche livrée ; bouton « Télécharger pour mon système » dans la fenêtre de mise à jour.
 - 3.6.0-beta.1 (17/12/2026)

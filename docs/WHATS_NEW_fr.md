@@ -4,13 +4,19 @@
 Pour le détail technique : [CHANGELOG](../CHANGELOG.md). Pour le chemin parcouru depuis le programme d'origine (ce qui est
 conservé, les différences voulues, ce qui a été ajouté) : [PRESENTATION_fr.md](PRESENTATION_fr.md).
 
-Version courante : **3.6.0-beta.2**.
+Version courante : **3.6.0-beta.3**.
+
+## 3.6.0-beta.3
+
+| Nouveauté | Depuis |
+|---|---|
+| **Traductions** : la plupart des textes affichés en anglais sont désormais traduits, à l'aide d'un traducteur en ligne, dans toutes les langues sauf l'hébreu ; les [signalements des locuteurs natifs](https://github.com/morfredus/ant-renamer-qt/issues) sont bienvenus. [Mise à jour manuelle pour la 3.5.x](UPDATE-LANGUAGES_fr.md). | 3.6.0-beta.3 |
+| **Aide des formats de date** (action Date et heure) traduite ; elle restait en anglais. | 3.6.0-beta.3 |
 
 ## 3.6.0-beta.2
 
 | Nouveauté | Depuis |
 |---|---|
-| **Traductions** : la plupart des textes affichés en anglais sont désormais traduits, à l'aide d'un traducteur en ligne, dans toutes les langues sauf l'hébreu ; les [signalements des locuteurs natifs](https://github.com/morfredus/ant-renamer-qt/issues) sont bienvenus. [Mise à jour manuelle pour la 3.5.x](UPDATE-LANGUAGES_fr.md). | 3.6.0-beta.2 |
 | **Hébreu** : première partie de la traduction, par John Sunday (fenêtre principale : barre d'outils, actions, colonnes des fichiers, liste des actions) ; le reste s'affiche en anglais pour l'instant. La fenêtre est inversée à partir de la version 3.6.0 (dans les versions plus anciennes, les textes hébreux s'affichent mais la disposition reste de gauche à droite). | 3.6.0-beta.2 |
 | **Fenêtre de mise à jour** : un bouton « Télécharger pour mon système » lance le téléchargement de l'installeur, du zip portable, de l'AppImage ou du `.deb` qui correspond à l'installation en cours. | 3.6.0-beta.2 |
 

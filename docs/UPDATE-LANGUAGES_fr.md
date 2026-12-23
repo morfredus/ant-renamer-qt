@@ -18,7 +18,7 @@ Une partie de ces textes a été traduite à l'aide d'un traducteur en ligne. Es
 
 ## Les étapes
 
-1. Sur la [page des versions](https://github.com/morfredus/ant-renamer-qt/releases), prenez la 3.6.0-beta.2 ou une plus récente et téléchargez **Source code (zip)**. Ouvrez l'archive : les fichiers sont dans `app/Languages`.
+1. Sur la [page des versions](https://github.com/morfredus/ant-renamer-qt/releases), prenez la 3.6.0-beta.3 ou une plus récente et téléchargez **Source code (zip)**. Ouvrez l'archive : les fichiers sont dans `app/Languages`.
 2. Fermez Ant Renamer Qt.
 3. Copiez votre dossier `Languages` ailleurs, **en dehors** du dossier du programme. C'est votre sauvegarde.
 4. Copiez le fichier `.lng` de votre langue dans le dossier `Languages` en remplaçant l'ancien. Ne remplacez pas `English.lng` : c'est la référence de votre version.

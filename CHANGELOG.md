@@ -8,20 +8,27 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
-## [3.6.0-beta.2] - 2026-12-19
+## [3.6.0-beta.3] - 2026-12-23
 
-Second beta of 3.6.0: a first language written right to left (the first part of the Hebrew translation, by John Sunday), a "Download for my system" button in the update window, and clearer notes about the unsigned Windows files. The other languages are completed with the help of an online translator. Nothing else changes from the first beta.
+Third beta of 3.6.0: the language files are completed with the help of an online translator, and the help of the date formats is translated.
 
 ### Added
 
-- Hebrew language file (`app/Languages/Hebrew.lng`), first part by John Sunday: 87 of the 304 entries of `English.lng` (main window: toolbar, actions, file columns, list of actions); the rest shows in English for now. The file is shipped as received. It declares `Direction=RTL`, so the window is mirrored from this version; in 3.5.0 and earlier the Hebrew texts show but the window stays left to right.
-- Update window: a "Download for my system" button next to the release page button. It starts the download of the file made for the running installation (Windows installer or portable zip, AppImage, or the .deb of the right architecture); hidden when no matching file is found.
 - Translations: the texts still shown in English were added to the 26 language files other than English, French and Hebrew, translated with an online translator. Each file says so in its `Comments` field and asks native speakers to report mistakes. Existing translations are unchanged.
 - [UPDATE-LANGUAGES](docs/UPDATE-LANGUAGES.md) (EN, FR): how to copy the new language files into an installed 3.5.x.
 
 ### Fixed
 
 - The help of the date formats (action Date & time) was shown in English in every language: the program now reads the translated block of the language file. The missing or English lines of that block were completed in 20 files.
+
+## [3.6.0-beta.2] - 2026-12-19
+
+Second beta of 3.6.0: a first language written right to left (the first part of the Hebrew translation, by John Sunday), a "Download for my system" button in the update window, and clearer notes about the unsigned Windows files. Nothing else changes from the first beta.
+
+### Added
+
+- Hebrew language file (`app/Languages/Hebrew.lng`), first part by John Sunday: 87 of the 304 entries of `English.lng` (main window: toolbar, actions, file columns, list of actions); the rest shows in English for now. The file is shipped as received. It declares `Direction=RTL`, so the window is mirrored from this version; in 3.5.0 and earlier the Hebrew texts show but the window stays left to right.
+- Update window: a "Download for my system" button next to the release page button. It starts the download of the file made for the running installation (Windows installer or portable zip, AppImage, or the .deb of the right architecture); hidden when no matching file is found.
 
 ### Changed
 

@@ -2,6 +2,9 @@
 
 Ant Renamer Qt, 3.x versions (C++/Qt 6 port by Frédéric Biron, developed in parallel with the original):
 
+- 3.6.0-beta.3 (23/12/2026)
+  - New: most texts that showed in English are now translated, with the help of an online translator (every language except Hebrew); reports from native speakers are welcome.
+  - Fix: the list of date formats (action Date & time) stayed in English in every language.
 - 3.6.0-beta.2 (19/12/2026)
   - New: first part of the Hebrew translation (by John Sunday; the texts not translated yet show in English), first language written right to left that ships; "Download for my system" button in the update window.
 - 3.6.0-beta.1 (17/12/2026)
