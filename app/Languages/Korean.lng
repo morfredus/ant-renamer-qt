@@ -182,8 +182,8 @@ n	앞에 0이 없는 분 (0-59)
 nn	앞에 0이 있는 분 (00-59)
 s	앞에 0이 없는 초 (0-59)
 ss	앞에 0이 있는 초 (00-59)
-z	Millisecond without a leading zero (0-999)
-zzz	Millisecond with a leading zero (000-999)
+z	앞에 0이 없는 밀리초 (0-999)
+zzz	앞에 0이 있는 밀리초 (000-999)
 am/pm	h 나 hh를 12시간제로 표시
 a/p	h 나 hh를 12시간제로 표시
 'xx'/"xx"	따옴표 안의 문자를 변화없이 표시

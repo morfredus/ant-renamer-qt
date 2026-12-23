@@ -182,8 +182,8 @@ n	Minuta bez zera na pocz¹tku (0-59)
 nn	Minuta z zerem na pocz¹tku (00-59)
 s	Sekunda bez zera na pocz¹tku (0-59)
 ss	Sekunda z zerem na pocz¹tku (00-59)
-z	Millisecond without a leading zero (0-999)
-zzz	Millisecond with a leading zero (000-999)
+z	Milisekunda bez zera na pocz¹tku (0-999)
+zzz	Milisekunda z zerem na pocz¹tku (000-999)
 am/pm     U¿ycie tego skrótu w przypadku 12-godzinego czasu poprzedŸ h lub hh
 a/p	U¿ycie tego skrótu w przypadku 12-godzinego czasu poprzedŸ h lub hh
 'xx'/"xx"	Znaki otoczone pojedynczym lub podwójnym cudzys³owem pozostan¹ niezmienione

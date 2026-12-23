@@ -182,8 +182,8 @@ n	分(0-59)
 nn	分(00-59)
 s	秒(0-59)
 ss	秒(00-59)
-z	Millisecond without a leading zero (0-999)
-zzz	Millisecond with a leading zero (000-999)
+z	毫秒(0-999)
+zzz	毫秒(000-999)
 am/pm	使用12時制
 a/p	使用12時制
 'xx'/"xx"	引號及雙引號中的字串保持不變

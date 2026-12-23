@@ -182,8 +182,8 @@ n	Minuto sin cero inicial (0-59)
 nn	Minuto con cero inicial (00-59)
 s	Segundo sin cero inicial (0-59)
 ss	Segundo con cero inicial (00-59)
-z	Millisecond without a leading zero (0-999)
-zzz	Millisecond with a leading zero (000-999)
+z	Milisegundo sin cero inicial (0-999)
+zzz	Milisegundo con cero inicial (000-999)
 am/pm	Utilizar el reloj de 12 horas precedido por h or hh
 a/p	Utilizar el reloj de 12 horas precedido por h or hh
 'xx'/"xx"	Carácteres simples o dobles no han cambiado

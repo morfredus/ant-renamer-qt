@@ -182,8 +182,8 @@ n	Perc nulla nélkül (0-59)
 nn	Perc nulla nélkül (00-59)
 s	Másodperc nulla nélkül (0-59)
 ss	Másodperc nullával (00-59)
-z	Millisecond without a leading zero (0-999)
-zzz	Millisecond with a leading zero (000-999)
+z	Ezredmásodperc nulla nélkül (0-999)
+zzz	Ezredmásodperc nullával (000-999)
 am/pm	12 órás formátum használata ó vagy óó
 a/p	12 órás formátum használata ó vagy óó
 'xx'/"xx"	A szimpla és dupla idézõjelben lévõ karakterek változatlanul hagyása

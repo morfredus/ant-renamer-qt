@@ -182,8 +182,8 @@ n	Minuto senza lo zero (0-59)
 nn	Minuto con lo zero (00-59)
 s	Secondo senza lo zero (0-59)
 ss	Secondo con lo zero (00-59)
-z	Millisecond without a leading zero (0-999)
-zzz	Millisecond with a leading zero (000-999)
+z	Millisecondo senza zero (0-999)
+zzz	Millisecondo con lo zero (000-999)
 am/pm	Usa il formato a 12-ore per il precedente h o hh
 a/p	Usa il formato a 12-ore per il precedente h o hh
 'xx'/"xx"	I caratteri tra le virgolette non vengono modificati

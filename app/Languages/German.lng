@@ -182,8 +182,8 @@ n	Minute ohne führende Null (0-59)
 nn	Minute mit führender Null (00-59)
 s	Sekunde ohne führende Null (0-59)
 ss	Sekunde mit führender Null (00-59)
-z	Millisecond without a leading zero (0-999)
-zzz	Millisecond with a leading zero (000-999)
+z	Millisekunde ohne führende Null (0-999)
+zzz	Millisekunde mit führender Null (000-999)
 am/pm	12-Stunden Uhr für h or hh
 a/p	12-Stunden Uhr für h or hh
 'xx'/"xx"	Anzahl einschließlichen nicht geänderter Zeichen

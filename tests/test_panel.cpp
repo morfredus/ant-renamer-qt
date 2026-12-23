@@ -116,6 +116,7 @@ static int lngChecks() {
     expect(tr(fr, "Could not read %1"), u"Impossible de lire %1"_s, "real French.lng: message of the batch files");
     expect(tr(fr, "Invalid regular expression: %1"), u"Expression régulière non valide : %1"_s, "real French.lng: regular expression error");
     expect(tr(fr, "Reverted"), u"Rétabli"_s, "real French.lng: log column");
+    expect(fr.control(u"lblDTNotes2"_s, QString()).section(u'\n', 0, 0), u"f\tNom de fichier d'origine (sans extension)"_s, "real French.lng: help of the date format (CDATA block)");
     return bad;
 }
 

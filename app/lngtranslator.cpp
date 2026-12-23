@@ -100,6 +100,8 @@ QHash<QString, QString> parse(const QString& xml, const QString& fileName = {}) 
                 }
                 out.insert(path.join(u'/') + u'/' + a.name().toString(), a.value().toString());
             }
+        } else if (r.isCDATA() && !path.isEmpty()) {  // a block of lines (help of the date format)
+            out.insert(path.join(u'/') + u"/CDATA"_s, r.text().toString().trimmed());
         } else if (r.isEndElement() && !path.isEmpty()) {
             path.removeLast();
         }
@@ -276,6 +278,11 @@ bool LngTranslator::loadLanguage(const QString& dir, const QString& language) {
                 map_.insert(k, toQtPlaceholders(edge(e, true) + f.trimmed() + edge(e, false)));
             }
         };
+        // found by its name, like the other notes: the English text of the file differs a little from the code
+        if (key.endsWith(u"/lblDTNotes2/Lines/CDATA")) {
+            controls_.insert(u"lblDTNotes2"_s, t.value());
+            continue;
+        }
         if (key.endsWith(u"/Hint")) {  // "Short|Long": both halves are used on their own
             const int a = int(it.value().indexOf(u'|')), b = int(t.value().indexOf(u'|'));
             if (a >= 0 && b >= 0) {

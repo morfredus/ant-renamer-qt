@@ -26,4 +26,6 @@ Part of these texts was translated with an online translator. Tested with 3.0.0,
 
 To go back, copy your backup over the folder. A later update or reinstallation of the program replaces these files, which is expected.
 
+The list of date formats (Date & time action) stays in English before 3.6.0: that needed a change in the program.
+
 Hebrew in 3.5.x shows the translated texts but the window stays left to right.

@@ -19,6 +19,10 @@ Second beta of 3.6.0: a first language written right to left (the first part of 
 - Translations: the texts still shown in English were added to the 26 language files other than English, French and Hebrew, translated with an online translator. Each file says so in its `Comments` field and asks native speakers to report mistakes. Existing translations are unchanged.
 - [UPDATE-LANGUAGES](docs/UPDATE-LANGUAGES.md) (EN, FR): how to copy the new language files into an installed 3.5.x.
 
+### Fixed
+
+- The help of the date formats (action Date & time) was shown in English in every language: the program now reads the translated block of the language file. The missing or English lines of that block were completed in 20 files.
+
 ### Changed
 
 - README (EN, FR) and PRESENTATION (EN, FR): the note on unsigned Windows files now says that an antivirus may flag a new file by mistake (Microsoft Defender did so for the 3.5.0 portable zip) and recommends the Microsoft Store package (signed by Microsoft) or winget to avoid the warnings, with the checksums as a third way.

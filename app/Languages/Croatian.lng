@@ -182,8 +182,8 @@ n	Minute bez nule na poèetku (0-59)
 nn	Minute s nulom na poèetku (00-59)
 s	Sekunde bez nule na poèetku (0-59)
 ss	Sekunde s nulom na poèetku (00-59)
-z	Millisecond without a leading zero (0-999)
-zzz	Millisecond with a leading zero (000-999)
+z	Milisekunde bez nule na poèetku (0-999)
+zzz	Milisekunde s nulom na poèetku (000-999)
 am/pm	Koristi 12-satni sat za h ili hh
 a/p	Koristi 12-satni sat za h ili hh
 'xx'/"xx"	Znakovi unutar jednostrukih ili dvostrukih navodnika ostaju nepromijenjeni

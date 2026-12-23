@@ -182,8 +182,8 @@ n	Minuts sense zero inicial (0-59)
 nn	Minuts amb zero inicial (00-59)
 s	Segons sense zero inicial (0-59)
 ss	Segons amb zero inicial (00-59)
-z	Millisecond without a leading zero (0-999)
-zzz	Millisecond with a leading zero (000-999)
+z	Mil·lisegon sense zero inicial (0-999)
+zzz	Mil·lisegon amb zero inicial (000-999)
 am/pm	Fa servir el rellotge de 12 hores per al h o hh precedent
 a/p	Fa servir el rellotge de 12 hores per al h o hh precedent
 'xx'/"xx"	Els caràcters entre cometes senzilles o dobles es mantenen invariables

@@ -182,8 +182,8 @@ n	Minúta bez nuly na zaèiatku (0-59)
 nn	Minúta s nulou na zaèiatku (00-59)
 s	Sekunda bez nuly na zaèiatku (0-59)
 ss	Sekunda s nulou na zaèiatku (00-59)
-z	Millisecond without a leading zero (0-999)
-zzz	Millisecond with a leading zero (000-999)
+z	Milisekunda bez nuly na zaèiatku (0-999)
+zzz	Milisekunda s nulou na zaèiatku (000-999)
 am/pm	12 hodinový formát pred h nebo hh
 a/p	12 hodinový formát pred h nebo hh
 'xx'/"xx"	Znaky zatvorené do uvodzoviek zostanú bez zmeny

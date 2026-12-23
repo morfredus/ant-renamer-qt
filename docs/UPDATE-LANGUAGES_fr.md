@@ -26,4 +26,6 @@ Une partie de ces textes a été traduite à l'aide d'un traducteur en ligne. Es
 
 Pour revenir en arrière, recopiez votre sauvegarde par-dessus le dossier. Une mise à jour ou une réinstallation du programme remplacera ces fichiers, c'est normal.
 
+La liste des formats de date (action Date et heure) reste en anglais avant la 3.6.0 : il fallait modifier le programme.
+
 En 3.5.x, l'hébreu affiche les textes traduits mais la fenêtre reste de gauche à droite.

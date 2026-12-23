@@ -182,8 +182,8 @@ n	Minuut zonder voorlopende nul (0-59)
 nn	Minuut met voorlopende nul (00-59)
 s	Seconde zonder voorlopende nul (0-59)
 ss	Seconde met voorlopende nul (00-59)
-z	Millisecond without a leading zero (0-999)
-zzz	Millisecond with a leading zero (000-999)
+z	Milliseconde zonder voorlopende nul (0-999)
+zzz	Milliseconde met voorlopende nul (000-999)
 am/pm	Gebruikt de 12-uursklok voor de voorafgaande h of hh
 a/p	Gebruikt de 12-uursklok voor de voorafgaande h of hh
 'xx'/"xx"	Karakters omvat met enkele of dubbele aanhalingstekens blijven ongewijzigd
