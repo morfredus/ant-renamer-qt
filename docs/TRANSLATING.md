@@ -38,6 +38,8 @@ Ant Renamer Qt does not use Qt `.ts` files. It reads the language files of the o
 
 Edit the text of the key in the existing `app/Languages/<Language>.lng`, keeping its encoding, then test (section 5). The new texts of a version of the program (new buttons, options) are added to `English.lng` and to French by the project; for the other languages they stay in English until a translator adds the key. To find them: run the program with `ANTREN_MISSING=1` (section 5), or compare the keys of `English.lng` with those of your file with a comparison tool (`diff`, WinMerge, VS Code *Compare*): every line of `English.lng` that has no equivalent in your file is a text to translate.
 
+**Texts translated with an online translator.** Since 3.6.0, the texts that only existed in English and French have been translated with an online translator, in every language except Hebrew; the `Comments` field of each file says so. Native speakers are welcome to correct them, by a pull request or an [issue](https://github.com/morfredus/ant-renamer-qt/issues). To bring these files into an installed 3.5.x: [UPDATE-LANGUAGES.md](UPDATE-LANGUAGES.md).
+
 ## 4. Rules for the texts
 
 - **Placeholders**: keep `%s`, `%d`, `%1`, `%2`... exactly as they are, you may only move them. `%s`/`%d` (original program) and `%1`...`%9` (Qt) are both understood; the order of several `%s` is the order in the English text.

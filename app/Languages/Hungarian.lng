@@ -5,7 +5,7 @@ Name=Hungarian
 LocalName=Magyar
 Version=2.08
 VersionFormat=2.13
-Comments= Köszönet a szerzõnek
+Comments= Köszönet a szerzõnek|Egy része online fordítóval készült. Kérjük, jelezze a hibákat vagy furcsa megfogalmazásokat: https://github.com/morfredus/ant-renamer-qt/issues
 Authors=Zoltán Danhauser|danhauser.zoltan@ghibli.hu
 -->
 <!--
@@ -14,12 +14,12 @@ Replace the English text by the correct translation, and once done you can send 
 -->
 <Application>
   <MainForm>
-<n/>    <tbTabs Caption="Pages"/>
-<n/>    <tbProgram Caption="Program"/>
-<n/>    <tbFiles Caption="Files"/>
-<n/>    <tbMove Caption="Move Items"/>
-<n/>    <tbActions Caption="Actions"/>
-<n/>    <tbLog Caption="Log"/>
+    <tbTabs Caption="Oldalak"/>
+    <tbProgram Caption="Program"/>
+    <tbFiles Caption="Fájlok"/>
+    <tbMove Caption="Elemek mozgatása"/>
+    <tbActions Caption="Mûveletek"/>
+    <tbLog Caption="Napló"/>
     <ActionBatchAddAction Caption="Hozzáadás a kötegel munkához" Hint="Hozzávétel a köteghez|Kijelölt mûveletek és beállítások hozzávétele a köteghez"/>
     <ActionBatchOpen Caption="Megnyitás..." Hint="Megnyitás|Kötegfájl megnyitása"/>
     <ActionBatchSaveAs Caption="Save..." Hint="Mentés|Kötegfájl mentése más néven"/>
@@ -36,8 +36,8 @@ Replace the English text by the correct translation, and once done you can send 
     <ActionFromListOpen Caption="Megnyitás..." Hint="Megnyitás|Lista betöltése fájlból"/>
     <ActionFromListSave Caption="Mentés..." Hint="Mentés|Lista mentése fájlba"/>
     <ActionMultistrReplClear Caption="Mátrix törlése" Hint="Törli a bejegyzéseket a rácsból"/>
-<n/>    <ActionMultistrReplCopy Caption="Copy/Export" Hint="|Copy the whole string table to the clipboard as tab-delimited text for importing in Excel or text editors"/>
-<n/>    <ActionMultistrReplPaste Caption="Paste/Import" Hint="|Paste the whole string table from the clipboard as tab-delimited text, for importing from Excel or text editors"/>
+    <ActionMultistrReplCopy Caption="Másolás/Exportálás" Hint="|A teljes szövegtábla másolása a vágólapra tabulátorral tagolt szövegként, Excelbe vagy szövegszerkesztõbe importáláshoz"/>
+    <ActionMultistrReplPaste Caption="Beillesztés/Importálás" Hint="|A teljes szövegtábla beillesztése a vágólapról tabulátorral tagolt szövegként, Excelbõl vagy szövegszerkesztõbõl importáláshoz"/>
     <ActionMultistrReplSave Caption="Mentés" Hint="|Jelenlegi beállítások mentése más néven"/>
     <ActionMultistrReplDelete Caption="Töröl" Hint="|Beállítás törlése"/>
     <ActionMoveUp Caption="Fel" Hint="Felfelé|Kijelölt elemek felfelé mozgatása"/>
@@ -99,8 +99,9 @@ Replace the English text by the correct translation, and once done you can send 
         <Item Index="9" Value="Véletlenszerû nevek"/>
         <Item Index="10" Value="Karakterek kiemelése"/>
         <Item Index="11" Value="Nevek egy listáról"/>
-<n/>        <Item Index="12" Value="Regular expression"/>
-<n/>        <Item Index="13" Value="Use EXIF info"/>
+        <Item Index="12" Value="Reguláris kifejezés"/>
+        <Item Index="13" Value="EXIF-adatok használata"/>
+        <Item Name="14" Value="EPUB-adatok használata"/>
       </Items>
     </lstActions>
     <lblChangeExt Caption="Kiterjesztés cseréje erre:"/>
@@ -137,7 +138,7 @@ Replace the English text by the correct translation, and once done you can send 
     <rbtCharDelBegin Caption="Elejétõl"/>
     <rbtCharDelEnd Caption="Végétõl"/>
     <rbtCharDelStr Caption="Eddig a szóig:"/>
-    <rbtCharDelStr2 Caption="Before the string:"/>
+    <rbtCharDelStr2 Caption="A karakterlánc elé:"/>
     <cbxCharDelExt Caption="Kiterjesztés hozzávétele"/>
     <lblCharDelNotes Caption="Megjegyzés:&lt;BR&gt;- Hogy törölj egy karaktersorozatot, használd a &lt;LINK&gt;Karakter csere&lt;/LINK&gt; mûveletet és cserélj ki egy sorozatot akár egy üres mezõre is"/>
     <lblEnumMask Caption="Maszk:"/>
@@ -155,8 +156,8 @@ Replace the English text by the correct translation, and once done you can send 
     <lblDTWhich Caption="Dátum használata:"/>
     <rbtDTWhichCreation Caption="Létrehozás"/>
     <rbtDTWhichModif Caption="Utolsó módosítása"/>
-<n/>    <lblDTOffset Caption="Offset:"/>
-<n/>    <lblDTOffsetSec Caption="seconds"/>
+    <lblDTOffset Caption="Eltolás:"/>
+    <lblDTOffsetSec Caption="másodperc"/>
     <lblDTNotes Caption="Megyjegyzés:"/>
     <lblDTNotes2>
       <Lines>
@@ -206,12 +207,12 @@ Ha m vagy mm közvetlenül h vagy hh után következik, hónap helyett percként értel
     <cbxFromListExt Caption="Eredeti kiterjesztés hozzávétele a fájlnévhez"/>
     <cbxFromListOnlyExt Caption="Kiterjesztések használata a nevek helyett"/>
     <lblFromListNotes Caption="Megjegyzés:&lt;BR&gt;- Minden sor a listáról egy fájl neve kiterjesztés nélkül. Az elemek egymás után használják a sorokat&lt;BR&gt;- Ha egy sor üres vagy nincs elegendõ sor, a lemaradó fájlok nem lesznek átnevezve"/>
-<n/>    <lblRegexp Caption="Expression:"/>
-<n/>    <lblRegexpRepl Caption="New name:"/>
-<n/>    <lblRegexpNotes Caption="Notes:&lt;BR&gt;- \ character can be used to escape special characters (like $ and others), use a \\ for a simple \ in new name (if you want to target the new name to another folder)&lt;BR&gt;- Use ^ to indicate the beginning of the name and $ for the end of name&lt;BR&gt;- The new name must contain $1, $2, etc. to specify where found characters will come&lt;BR&gt;see &lt;LINK&gt;Help&lt;/LINK&gt; for more information on regular expressions"/>
-<n/>    <lblExifMask Caption="Mask:"/>
-<n/>    <lblExifOffset Caption="Offset:"/>
-<n/>    <lblExifOffsetSec Caption="seconds"/>
+    <lblRegexp Caption="Kifejezés:"/>
+    <lblRegexpRepl Caption="Új név:"/>
+    <lblRegexpNotes Caption="Megjegyzések:&lt;BR&gt;- A \ karakterrel a különleges karakterek (pl. $) szó szerint adhatók meg; az új névben egyszerû \ jelhez használjon \\ jelet (ha az új név másik mappára mutat)&lt;BR&gt;- A ^ a név elejét, a $ a végét jelöli&lt;BR&gt;- Az új névnek tartalmaznia kell a $1, $2 stb. jelöléseket, hogy hová kerüljenek a talált karakterek&lt;BR&gt;további információ a reguláris kifejezésekrõl: &lt;LINK&gt;Help&lt;/LINK&gt;"/>
+    <lblExifMask Caption="Maszk:"/>
+    <lblExifOffset Caption="Eltolás:"/>
+    <lblExifOffsetSec Caption="másodperc"/>
 <n/>    <lblExifNotes Caption="Notes:&lt;BR&gt;- %name% = Original file name (without extension)&lt;BR&gt;- %ext% = Original extension (including the dot)&lt;BR&gt;- %datetimeoriginal% or %datetime% = Original date and time of the picture&lt;BR&gt;- %orientation% = Picture orientation&lt;BR&gt;- %flash% = Flash was on or off&lt;BR&gt;- %% = % character&lt;BR&gt;see &lt;LINK&gt;Help&lt;/LINK&gt; for more information and for complete list of EXIF tags"/>
     <lstLog Hint="|Log"/>
     <VarMessages>
@@ -243,11 +244,11 @@ Ha m vagy mm közvetlenül h vagy hh után következik, hónap helyett percként értel
       <Item Name="stradStringReplCase" Value=", betû érzékeny"/>
       <Item Name="stradMultstrRepl" Value="Több karakter cseréje &#34;%s&#34;"/>
       <Item Name="stradStringIns" Value="Beillesztés %s pozicióhoz %d"/>
-<n/>      <Item Name="stradMoveStr" Value="Move %d characters from position %d%s, to position %d%s"/>
+      <Item Name="stradMoveStr" Value="%d karakter áthelyezése a(z) %d%s pozícióról a(z) %d%s pozícióra"/>
       <Item Name="stradCharDel" Value=" %d Karakterek törlése"/>
       <Item Name="stradCharDelPos" Value=" %d pozicióig"/>
       <Item Name="stradCharDelStr" Value=" %s karaktersorozat után"/>
-<n/>      <Item Name="stradCharDelStr2" Value=" before the string &#34;%s&#34;"/>
+      <Item Name="stradCharDelStr2" Value=" a(z) &quot;%s&quot; karakterlánc elé"/>
       <Item Name="stradEnum" Value="Fájlok számozásának létrehozása a következõ séma szerint %s  %d tó(õ)l %d ig %d tó(õ)lkezdõdõen"/>
       <Item Name="stradMP3" Value="Fájlnév készítése MP3 tag-ból, %s maszk alapján"/>
       <Item Name="stradMP3TwoDigit" Value=", beilleszt egy '0'-át a sáv számhoz ha szükséges"/>
@@ -255,10 +256,10 @@ Ha m vagy mm közvetlenül h vagy hh után következik, hónap helyett percként értel
       <Item Name="stradFromBegin" Value=", az elejétõl"/>
       <Item Name="stradFromEnd" Value=", a végétõl"/>
       <Item Name="stradDateTime" Value="Fájlnevek készítése'' dátum és idõ, %s maszk alapján"/>
-<n/>      <Item Name="stradDateTimeCreat" Value=" using creation date"/>
-<n/>      <Item Name="stradDateTimeModif" Value=" using last modification date"/>
+      <Item Name="stradDateTimeCreat" Value=" a létrehozás dátumával"/>
+      <Item Name="stradDateTimeModif" Value=" az utolsó módosítás dátumával"/>
       <Item Name="stradDateTimeSuffix" Value=", utótag hozzáadása ha szükséges"/>
-<n/>      <Item Name="stradDateTimeOffset" Value=" with %d s offset"/>
+      <Item Name="stradDateTimeOffset" Value=" %d mp eltolással"/>
       <Item Name="stradRandom" Value="Véletlen szerû nevek készítése %s alapján"/>
       <Item Name="stradRandomNumbers" Value=", számoktól"/>
       <Item Name="stradRandomTick" Value=", Windows tick'' számláló használata"/>
@@ -272,11 +273,11 @@ Ha m vagy mm közvetlenül h vagy hh után következik, hónap helyett percként értel
       <Item Name="stradFromList" Value="Fájlok átnevezése lista használatával"/>
       <Item Name="stradFromListExt" Value=", eredeti kiterjesztés hozzávétele"/>
       <Item Name="stradFromListOnlyExt" Value=", használata név helyett kiterjesztésként"/>
-<n/>      <Item Name="stradRegexp" Value="Rename files using a regular expression"/>
+      <Item Name="stradRegexp" Value="Fájlok átnevezése reguláris kifejezéssel"/>
 <n/>      <Item Name="stradExif" Value="Generate namees with EXIF info, based on the mask &#34;%s&#34;"/>
       <Item Name="straeFromListEmpty" Value="Üres sor"/>
       <Item Name="straeFromListEnd" Value="Lista vége"/>
-<n/>      <Item Name="straeExifNoInfo" Value="No EXIF info found"/>
+      <Item Name="straeExifNoInfo" Value="Nem található EXIF-adat"/>
       <Item Name="strfsNotRenamed" Value="%s nem lett átnevezve : %s"/>
       <Item Name="strfsRenamed" Value="%s átnevezve %s"/>
       <Item Name="strfsReverted" Value="%s neve visszaállítva %s"/>
@@ -287,7 +288,23 @@ Ha m vagy mm közvetlenül h vagy hh után következik, hónap helyett percként értel
       <Item Name="strfeIdentical" Value="a módosítás megegyezne a régi névvel ezért nem kell átnevezni"/>
       <Item Name="strhintNotAgain" Value="Ez a tipp nem jeleníthetõ meg újra"/>
       <Item Name="strhintShowPreview" Value="Az elõnézeti oszlop látható. Ha el akarod rejteni, kattints jobb egérgombbal az oszlop fejlécére."/>
+      <Item Name="stradStringReplWild" Value=", helyettesítõ karakterekkel"/>
+      <Item Name="stradStringReplBegin" Value=", csak az elején"/>
+      <Item Name="stradStringReplEnd" Value=", csak a végén"/>
+      <Item Name="stradEpub" Value="Nevek készítése az EPUB metaadataiból a(z) &quot;%s&quot; maszk szerint"/>
+      <Item Name="stradEpubTwoDigit" Value=", '0' beszúrása a sorozatszámba, ha szükséges"/>
+      <Item Name="straeNoUsableTag" Value="Nincs használható címke: az új név üres lenne"/>
+      <Item Name="straeDateTimeNoDate" Value="A fájl dátuma nem olvasható"/>
     </VarMessages>
+    <ActionChangedOnly Caption="Csak a változók" Hint="Csak a változók|Csak azoknak a fájloknak a megjelenítése, amelyek neve változik az elõnézetben"/>
+    <cbxStrReplWildcards Caption="Helyettesítõ karakterek használata (* = bármilyen szöveg, ? = bármilyen karakter)"/>
+    <rbtStrReplAnywhere Caption="A név bármely részén"/>
+    <rbtStrReplBegin Caption="Csak az elején"/>
+    <rbtStrReplEnd Caption="Csak a végén"/>
+    <cbxEnumSharePairs Caption="Azonos szám az azonos nevû, eltérõ kiterjesztésû fájloknak (pl. JPG + RAW + XMP)"/>
+    <cbxExifNumSharePairs Caption="Azonos szám az azonos nevû, eltérõ kiterjesztésû fájloknak (pl. JPG + RAW + XMP)"/>
+    <cbxEpubTwoDigit Caption="Kétjegyû sorozatszám (szükség esetén '0' beszúrása a szám elé)"/>
+    <lblEpubNotes Caption="Megjegyzések:&lt;BR&gt;- %author% = Szerzõ (több szerzõt &quot; &amp; &quot; köt össze)&lt;BR&gt;- %title% = Cím&lt;BR&gt;- %year% = Kiadás éve&lt;BR&gt;- %publisher% = Kiadó&lt;BR&gt;- %lang% = Nyelv&lt;BR&gt;- %isbn% = ISBN&lt;BR&gt;- %series% = Sorozat&lt;BR&gt;- %seriesnum% = Sorszám a sorozatban&lt;BR&gt;- %name% = Eredeti fájlnév (kiterjesztés nélkül)&lt;BR&gt;- %ext% = Eredeti kiterjesztés (ponttal)&lt;BR&gt;- %folderN% = Mappanév, ahol N a szint (1 = aktuális, 2 = szülõ stb.)&lt;BR&gt;- %% = % karakter&lt;BR&gt;- $if(feltétel,érték-ha-igaz,érték-ha-hamis)&lt;BR&gt;Példa felesleges kötõjel nélkül, ha nincs sorszám: %author% - %title%$if(%seriesnum%, - %seriesnum%,)%ext%&lt;BR&gt;további információ: &lt;LINK&gt;Help&lt;/LINK&gt;"/>
   </MainForm>
   <AboutForm Caption="A programról">
     <btn1 Caption="Elõzmények"/>
@@ -323,7 +340,7 @@ Ha m vagy mm közvetlenül h vagy hh után következik, hónap helyett percként értel
     <tshDisplay Caption="Megjelenítés"/>
     <tshAdding Caption="Fájlok &#38;&#38; Mappák"/>
     <tshProcessing Caption="Feldolgozás"/>
-<n/>    <tshEvents Caption="Events"/>
+    <tshEvents Caption="Események"/>
     <tshLanguage Caption="Nyelv"/>
     <lbhLists Caption="Listák"/>
     <cbxRealtimeUpdate Caption="Valós idejû frissítés átnevezés közben"/>
@@ -365,12 +382,12 @@ Ha m vagy mm közvetlenül h vagy hh után következik, hónap helyett percként értel
     <lbhRenaming Caption="Fájl átnevezés"/>
     <cbxCopy Caption="Átnevezés helyett másolás"/>
     <cbxGenerLog Caption="Napló készítése"/>
-<n/>    <cbxDSTRelativeToFile Caption="DST offset related to file date"/> <!-- note for translators: DST = daylight saving time -->
-<n/>    <lbhFoldersRules Caption="Folder rules"/>
+    <cbxDSTRelativeToFile Caption="Nyári idõszámítás eltolása a fájl dátuma szerint"/> <!-- note for translators: DST = daylight saving time -->
+    <lbhFoldersRules Caption="Mappaszabályok"/>
     <cbxForceDir Caption="Mappák létrehozásának engedélyezése"/>
     <cbxDetectAbsdir Caption="&#34;:\&#34; vagy &#34;\\&#34; jel automatikus értelmezése az elérési útvonalban"/>
-<n/>    <cbxFolderExt Caption="Consider the last &#34;.&#34; in a folder name as extension delimiter, like for files"/>
-<n/>    <lbhWhenStarted Caption="When renaming starts"/>
+    <cbxFolderExt Caption="A mappanév utolsó &quot;.&quot; jelét kiterjesztés-elválasztónak tekinti, mint a fájloknál"/>
+    <lbhWhenStarted Caption="Átnevezés kezdetekor"/>
     <cbxStartSwitch Caption="Váltás:"/>
     <cmbStartSwitch>
       <Items>
@@ -380,7 +397,7 @@ Ha m vagy mm közvetlenül h vagy hh után következik, hónap helyett percként értel
       </Items>
     </cmbStartSwitch>
     <cbxStartClearLog Caption="Napló törlése"/>
-<n/>    <lbhWhenFinished Caption="When renaming ends"/>
+    <lbhWhenFinished Caption="Átnevezés végén"/>
     <cbxFinishSwitch Caption="Váltás:"/>
     <cmbFinishSwitch>
       <Items>
@@ -430,4 +447,260 @@ Ha m vagy mm közvetlenül h vagy hh után következik, hónap helyett percként értel
     </Options>
     <cbxNotAgain Caption="Nem mutassa ezt az ablakot legközelebb (a kiválasztott beállítások megtartása))"/>
   </DragdropOptionsForm>
+  <QtPort>
+    <Item Name="portableModeKeepThe" Value="Hordozható mód: a beállítások a program mappájában maradnak"/>
+    <Item Name="settingsStorage" Value="A beállítások tárolása"/>
+    <Item Name="couldNotWriteThe" Value="A beállítások nem írhatók a program mappájába."/>
+    <Item Name="theNewLanguageIs" Value="Az új nyelv a program következõ indításakor lép érvénybe."/>
+    <Item Name="naturalSortInFiles" Value="Természetes rendezés a fájllistában (2 a 10 elõtt) betûrend helyett"/>
+    <Item Name="modernInterfaceLayoutUsed" Value="Modern felület"/>
+    <Item Name="theNewInterfaceIs" Value="Az új felület a program következõ indításakor lép érvénybe."/>
+    <Item Name="modify" Value="Módosítás"/>
+    <Item Name="pagesLayoutModernInterface" Value="Oldalak elrendezése (modern felület):"/>
+    <Item Name="tabs" Value="Lapfülek"/>
+    <Item Name="theme" Value="Téma:"/>
+    <Item Name="followTheSystem" Value="A rendszer szerint"/>
+    <Item Name="light" Value="Világos"/>
+    <Item Name="dark" Value="Sötét"/>
+    <Item Name="lightDark" Value="Világos / sötét"/>
+    <Item Name="switchBetweenTheLight" Value="Váltás a világos és a sötét téma között"/>
+    <Item Name="singleScreenInBands" Value="Egy képernyõ, sávokban"/>
+    <Item Name="singleScreenInColumns" Value="Egy képernyõ, oszlopokban"/>
+    <Item Name="validateTheModification" Value="Módosítás jóváhagyása"/>
+    <Item Name="cancelTheModification" Value="Módosítás elvetése"/>
+    <Item Name="modificationOfAction" Value="A(z) %1. mûvelet módosítása"/>
+    <Item Name="replaceTheSelectedAction" Value="A kijelölt mûvelet cseréje a jelenlegi beállításokra (dupla kattintás egy mûveleten betölti a beállításait)"/>
+    <Item Name="settingsLoadedChangeThem" Value="Beállítások betöltve: módosítsa õket, majd hagyja jóvá"/>
+    <Item Name="windowsExplorer" Value="Windows Intézõ"/>
+    <Item Name="addToAntRenamer" Value="Hozzáadás az Ant Renamer Qt-hez"/>
+    <Item Name="addAddToAnt" Value="A &quot;Hozzáadás az Ant Renamer Qt-hez&quot; felvétele a fájlok és mappák helyi menüjébe"/>
+    <Item Name="onWindowsTheEntry" Value="Windows 11 alatt a bejegyzés a &quot;További lehetõségek megjelenítése&quot; alatt van (vagy Shift+F10)."/>
+    <Item Name="couldNotChangeThe" Value="Az Intézõ helyi menüje nem módosítható."/>
+    <Item Name="alsoRenameTheSidecar" Value="Az átnevezett kép kísérõfájljainak (.xmp, .dop) átnevezése is"/>
+    <Item Name="numberFilesGivenThe" Value="A dátum és idõ vagy EXIF alapján azonos nevet kapó fájlok számozása (_01, _02...)"/>
+    <Item Name="sidecarFileRenamedTo" Value="a(z) %1 kísérõfájl új neve: %2"/>
+    <Item Name="sidecarFileNotRenamed" Value="a(z) %1 kísérõfájl nem lett átnevezve: %2"/>
+    <Item Name="noFileFoundIn" Value="Nincs fájl itt: %1"/>
+    <Item Name="alreadyRunning" Value="Az Ant Renamer Qt már fut: egyszerre csak egy példány lehet nyitva."/>
+    <Item Name="iptckeywordsXmptitleIptcAnd" Value="%IptcKeywords%, %XmpTitle%... = IPTC- és XMP-adatok (kulcsszavak, cím, szerzõ, hely...)"/>
+    <Item Name="position" Value="Pozíció:"/>
+    <Item Name="string" Value="Karakterlánc:"/>
+    <Item Name="license" Value="Licenc:"/>
+    <Item Name="webSiteAddress" Value="Weboldal:"/>
+    <Item Name="eMailAddress" Value="E-mail-cím:"/>
+    <Item Name="antRenamerQtIs" Value="Az Ant Renamer Qt Antoine Potten Ant Renamer programjának C++/Qt változata, amely az eredeti programmal párhuzamosan készül. Átültetés (Windows és Linux): Frédéric Biron."/>
+    <Item Name="antRenamerQtSupport" Value="Ant Renamer Qt támogatás:"/>
+    <Item Name="issuesAndDiscussions" Value="hibajelentések és beszélgetések"/>
+    <Item Name="supportByEmail" Value="Támogatás e-mailben (GitHub-fiók nem szükséges):"/>
+    <Item Name="port" Value="Átültetés:"/>
+    <Item Name="cQtPortAnd" Value="C++/Qt 6 és Linux változat:"/>
+    <Item Name="components" Value="Összetevõk:"/>
+    <Item Name="icons" Value="Ikonok:"/>
+    <Item Name="thanksAuthorOriginal" Value="az eredeti program szerzõje"/>
+    <Item Name="thanksChineseOriginal" Value="eredeti fordítás (egyszerûsített) kínai nyelvre"/>
+    <Item Name="thanksChineseUpdate" Value="az (egyszerûsített) kínai fordítás frissítése"/>
+    <Item Name="translations" Value="Fordítások:"/>
+    <Item Name="thanksTo" Value="Köszönet:"/>
+    <Item Name="andAllThePeople" Value="...és mindenkinek, aki javaslatot vagy észrevételt küldött"/>
+    <Item Name="thisProgramIsFree" Value="Ez a program szabad szoftver; terjeszthetõ és/vagy módosítható a Free Software Foundation által kiadott GNU General Public License feltételei szerint, a licenc 2. vagy (tetszés szerint) bármely késõbbi változata alapján. A programot abban a reményben terjesztjük, hogy hasznos lesz, de MINDENFÉLE GARANCIA NÉLKÜL, az ELADHATÓSÁGRA vagy EGY ADOTT CÉLRA VALÓ ALKALMASSÁGRA vonatkozó vélelmezett garancia nélkül is. Részletek: &lt;a href='https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'&gt;GNU General Public License&lt;/a&gt;."/>
+    <Item Name="updatesHeader" Value="Frissítések"/>
+    <Item Name="updatesCheckAtStart" Value="Új verzió keresése indításkor (naponta egyszer, a GitHubot kérdezi; mást nem küld)"/>
+    <Item Name="updatesIncludePre" Value="Béta- és kiadásjelölt verziókról is szóljon (különben csak a végleges verziókról)"/>
+    <Item Name="updatesCheckButton" Value="Frissítések keresése"/>
+    <Item Name="updatesTitle" Value="Frissítés ellenõrzése"/>
+    <Item Name="updatesError" Value="A frissítések keresése nem sikerült: %1"/>
+    <Item Name="updatesUpToDate" Value="Ez a verzió naprakész."/>
+    <Item Name="updatesAvailable" Value="Új verzió érhetõ el: %1 (az Öné: %2). Megnyissa a letöltési oldalt?"/>
+    <Item Name="updatesDownloadForSystem" Value="Letöltés a rendszeremhez"/>
+    <Item Name="addHiddenFiles" Value="Rejtett és rendszerfájlok felvétele mappa hozzáadásakor"/>
+    <Item Name="renameHiddenWarning" Value="A listában %1 rejtett vagy rendszerfájl van, ezek át lesznek nevezve. Ez kárt okozhat programokban vagy a rendszerben. Folytatja?"/>
+    <Item Name="showHiddenCaption" Value="Rejtett fájlok"/>
+    <Item Name="showHiddenHint" Value="A lista rejtett és rendszerfájljainak megjelenítése; elrejtve nem lesznek átnevezve"/>
+    <Item Name="undoHistoryHint" Value="Átnevezési menetek: visszatérés egy adott menethez"/>
+    <Item Name="undoHistoryTitle" Value="Átnevezési elõzmények"/>
+    <Item Name="undoHistoryInfo" Value="Menetek a legújabbtól, munkamenetenként (a program bezárása után is megmaradnak). Egy munkameneten belül a menetek egymás után, az utolsótól vonhatók vissza: egy menet kiválasztása azt és az utána következõket vonja vissza ugyanabban a munkamenetben. A többi munkamenet nem változik."/>
+    <Item Name="undoHistorySession" Value="Munkamenet: %1"/>
+    <Item Name="undoHistoryRow" Value="#%1  %2  -  %3 áthelyezés  -  %4"/>
+    <Item Name="undoHistoryButton" Value="Visszavonás eddig a menetig"/>
+    <Item Name="undoHistoryConfirm" Value="Visszavon %1 menetet?"/>
+    <Item Name="undoNothing" Value="Nincs mit visszavonni: az elõzményekben nincs átnevezési menet."/>
+    <Item Name="undoHistoryClear" Value="Elõzmények törlése"/>
+    <Item Name="undoHistoryClearConfirm" Value="Elfelejti az összes menetet? Többé nem lehet visszavonni õket."/>
+    <Item Name="undoChanged" Value="A fájlt az átnevezés után módosították"/>
+    <Item Name="undoCopyNotDeleted" Value="A(z) %1 másolat nem törölhetõ"/>
+    <Item Name="undoCopyDeleted" Value="A(z) %1 másolat törölve"/>
+    <Item Name="dateChangeFailed" Value="A(z) %1 dátuma nem módosítható: %2"/>
+    <Item Name="dateChanged" Value="%1: módosítás dátuma %2 helyett %3"/>
+    <Item Name="dateUndone" Value="%1: módosítás dátuma visszaállítva: %2"/>
+    <Item Name="datePassSummary" Value="Módosítás dátumának beállítása az EXIF felvételi dátumból"/>
+    <Item Name="dateNotChanged" Value="%1 nem változott: %2"/>
+    <Item Name="dateAlready" Value="a módosítás dátuma már az EXIF felvételi dátum"/>
+    <Item Name="dateNoExif" Value="nincs EXIF felvételi dátum"/>
+    <Item Name="dateFolder" Value="a mappának nincs EXIF dátuma"/>
+    <Item Name="dateHidden" Value="rejtett fájl"/>
+    <Item Name="dateAlreadyIs" Value="%1: a módosítás dátuma már %2"/>
+    <Item Name="dateSidecarsFollowed" Value="(%1 kísérõfájl ugyanezt a dátumot kapta)"/>
+    <Item Name="dateFollows" Value="a képét követi"/>
+    <Item Name="dateWillChangeSidecars" Value="módosulni fog, %1 kísérõfájllal"/>
+    <Item Name="dateMenu" Value="Dátumok az EXIF-bõl..."/>
+    <Item Name="dateMenuHint" Value="Az EXIF felvételi dátum beállítása a fájlok módosítási dátumaként"/>
+    <Item Name="dateDlgTitle" Value="Dátumok beállítása az EXIF-bõl"/>
+    <Item Name="dateNoFiles" Value="Nincs fájl: elõbb adjon hozzá fájlokat."/>
+    <Item Name="dateIntro" Value="Az alábbi fájlok módosítási dátuma az EXIF-adatokban szereplõ felvételi dátum lesz. Csak a fájlrendszer által tárolt dátum változik: a fájl tartalma, EXIF-adatai és címkéi érintetlenek maradnak. Az EXIF felvételi dátum nélküli fájl nem változik.&#10;&#10;A módosítás dátuma nem bizonyítja a hitelességet. Ha az eredetiknek bizonyítékként kell megmaradniuk, dolgozzon másolatokon (&quot;Másolás átnevezés helyett&quot; beállítás). A mûvelet az elõzményekbõl visszavonható."/>
+    <Item Name="dateColFile" Value="Fájl"/>
+    <Item Name="dateColCurrent" Value="Módosítás dátuma"/>
+    <Item Name="dateColShot" Value="EXIF felvételi dátum"/>
+    <Item Name="dateColResult" Value="Eredmény"/>
+    <Item Name="dateWillChange" Value="módosulni fog"/>
+    <Item Name="dateAlreadyRight" Value="már helyes"/>
+    <Item Name="dateCount" Value="%1 fájl kap új módosítási dátumot."/>
+    <Item Name="dateGo" Value="Dátumok beállítása"/>
+    <Item Name="dateLogStart" Value="Módosítási dátumok beállítása az EXIF felvételi dátumokból"/>
+    <Item Name="dateLogEnd" Value="A dátumok beállítása befejezõdött"/>
+    <Item Name="dateLogSummary" Value="Módosított dátumok: %1, hibák: %2"/>
+    <Item Name="undoLogStart" Value="Az utolsó átnevezési menetek visszavonása"/>
+    <Item Name="undoOptHeader" Value="Visszavonás gomb"/>
+    <Item Name="undoOptLabel" Value="A Visszavonás gomb:"/>
+    <Item Name="undoOptLast" Value="visszavonja az utolsó menetet"/>
+    <Item Name="undoOptHistory" Value="megnyitja a menetek elõzményeit"/>
+    <Item Name="saveLogCaption" Value="Napló mentése"/>
+    <Item Name="textFilesTxtAll" Value="Szövegfájlok (*.txt);;Minden fájl (*.*)"/>
+    <Item Name="textFilesLog" Value="Szövegfájlok (*.log *.txt)"/>
+    <Item Name="versionNumber" Value="%1 verzió"/>
+    <Item Name="helpBack" Value="Vissza"/>
+    <Item Name="helpForward" Value="Elõre"/>
+    <Item Name="exportPreviewMenu" Value="Elõnézet exportálása..."/>
+    <Item Name="filterMenu" Value="Fájlok szûrése..."/>
+    <Item Name="filterTitle" Value="Fájlok szûrése"/>
+    <Item Name="filterDateKind" Value="Vizsgált dátum:"/>
+    <Item Name="filterModified" Value="Módosítás dátuma"/>
+    <Item Name="filterCreated" Value="Létrehozás dátuma"/>
+    <Item Name="filterShot" Value="Felvételi dátum (EXIF; egyébként módosítás dátuma)"/>
+    <Item Name="filterFrom" Value="Ettõl"/>
+    <Item Name="filterTo" Value="Eddig"/>
+    <Item Name="filterTimeFrom" Value="Napszak, ettõl"/>
+    <Item Name="filterTimeTo" Value="eddig"/>
+    <Item Name="filterMin" Value="Méret legalább"/>
+    <Item Name="filterMax" Value="Méret legfeljebb"/>
+    <Item Name="filterKeep" Value="Az egyezõ fájlok megtartása"/>
+    <Item Name="filterRemove" Value="Az egyezõ fájlok eltávolítása"/>
+    <Item Name="filterNothing" Value="Nincs mit szûrni: jelöljön be legalább egy feltételt."/>
+    <Item Name="filterCount" Value="%1 fájl, %2 rejtve a szûrõ miatt"/>
+    <Item Name="filterActiveHint" Value="A szûrõ %1 fájlt rejt el a listából. Nyomja meg a javításához vagy törléséhez."/>
+    <Item Name="filterClear" Value="Szûrõ törlése"/>
+    <Item Name="filterHint" Value="A lista fájljainak megtartása vagy eltávolítása név, dátum, napszak és méret szerint"/>
+    <Item Name="filterPutBack" Value="Elõbb állítsa vissza az elõzõ szûrõvel eltávolított %1 fájlt"/>
+    <Item Name="filterNoFile" Value="Nincs szûrhetõ fájl: elõbb adjon hozzá fájlokat."/>
+    <Item Name="exportPreview" Value="Elõnézet exportálása"/>
+    <Item Name="exportPreviewCsv" Value="CSV-fájl, jelenlegi és új nevek (*.csv)"/>
+    <Item Name="saveLogCsv" Value="CSV-fájl (*.csv)"/>
+    <Item Name="exportPreviewTxt" Value="Szövegfájl, csak az új nevek (*.txt)"/>
+    <Item Name="typeFolderPath" Value="Vagy írja be egy mappa elérési útját"/>
+    <Item Name="webSiteQt" Value="Az Ant Renamer Qt weboldala:"/>
+    <Item Name="onlineHelp" Value="Online súgó:"/>
+    <Item Name="webSiteOriginal" Value="Az eredeti program weboldala (Antoine Potten):"/>
+    <Item Name="batchFilterXml" Value="Ant Renamer kötegfájlok (*.arb *.xml)"/>
+    <Item Name="batchFilter" Value="Ant Renamer kötegfájlok (*.arb)"/>
+    <Item Name="couldNotRead" Value="Nem olvasható: %1"/>
+    <Item Name="couldNotWriteFile" Value="Nem írható: %1"/>
+    <Item Name="invalidRegexp" Value="Érvénytelen reguláris kifejezés: %1"/>
+    <Item Name="logReverted" Value="Visszaállítva"/>
+    <Item Name="helpNotFound" Value="A súgófájlok nem találhatók itt:&#10;%1&#10;&#10;Megnyissa helyette az online súgót?"/>
+    <Item Name="newNameInvalidChar" Value="az új név érvénytelen karaktert tartalmaz"/>
+    <Item Name="nameTooLongBytes" Value="a név túl hosszú (%1 bájt, korlát %2)"/>
+    <Item Name="nameTooLongChars" Value="a név túl hosszú (%1 karakter, korlát %2)"/>
+    <Item Name="shortenNames" Value="A célhelyhez túl hosszú nevek rövidítése (a név vége levágódik, a kiterjesztés megmarad)"/>
+    <Item Name="trayHeader" Value="Értesítési terület"/>
+    <Item Name="startMinimized" Value="Indítás kis méretben"/>
+    <Item Name="minToTray" Value="Kis méretre zárás az értesítési területre"/>
+    <Item Name="closeToTray" Value="Bezárás gomb (X): elrejtés az értesítési területre kilépés helyett"/>
+    <Item Name="noTrayHere" Value="Ezen az asztalon nincs értesítési terület: ez a beállítás itt hatástalan"/>
+    <Item Name="trayShow" Value="Ant Renamer Qt megjelenítése"/>
+    <Item Name="renameSummary" Value="Átnevezett fájlok: %1, hibák: %2"/>
+    <Item Name="pasteFolder" Value="Beillesztés a vágólapról"/>
+    <Item Name="addFolderButton" Value="Mappa hozzáadása..."/>
+    <Item Name="whatChanges" Value="Mi változik:"/>
+    <Item Name="flatpakSingleFilesWarning" Value="A Flatpak homokozónak egyenként átadott fájlok (fogd és vidd, fájlválasztó) nem nevezhetõk át: a program megtagadja, semmi sem változik. Adja hozzá inkább az õket tartalmazó mappát (Mappák hozzáadása, vagy húzza be a mappát)."/>
+    <Item Name="flatpakAskFileFolder" Value="A Flatpak homokozónak egyenként átadott fájlok nem nevezhetõk át. Hozzáférést ad a programnak az õket tartalmazó mappához (a rendszer megõrzi az engedélyt)?"/>
+    <Item Name="flatpakDropInvisible" Value="A Flatpak homokozó nem látja, amit ez a fájlkezelõ behúzott. Használja a Mappák hozzáadása vagy a Fájlok hozzáadása parancsot."/>
+    <Item Name="flatpakAskDroppedFolder" Value="A(z) &quot;%1&quot; mappát behúzással kapta meg a Flatpak homokozó: olvasható, de az átnevezés meghiúsulhat. Újra kijelöli, hogy a program tartós hozzáférést kapjon (a rendszer megõrzi az engedélyt)?"/>
+    <Item Name="flatpakNotSameFolder" Value="Ez nem ugyanaz a mappa: a behúzott mappa marad."/>
+    <Item Name="flatpakSingleFileRefused" Value="a Flatpak homokozónak önmagában átadott fájl (fogd és vidd, fájlválasztó): nem nevezhetõ át, semmi sem változott. Adja hozzá inkább az azt tartalmazó mappát (Mappák hozzáadása, vagy húzza be a mappát)"/>
+    <Item Name="findAction" Value="Keresés a listában..."/>
+    <Item Name="findHint" Value="Fájl keresése a listában név, mappa, dátum vagy idõ szerint, és kijelölése"/>
+    <Item Name="findTitle" Value="Keresés a listában"/>
+    <Item Name="findPlaceholder" Value="Név, mappa, dátum (2024-05-01) vagy idõ (14:30)"/>
+    <Item Name="findPrevious" Value="Elõzõ"/>
+    <Item Name="findNext" Value="Következõ"/>
+    <Item Name="findNone" Value="Nincs találat"/>
+    <Item Name="findCount" Value="%1 fájl található"/>
+    <Item Name="findAt" Value="%1 / %2"/>
+    <Item Name="findSelected" Value="%1 fájl kijelölve"/>
+    <Item Name="maskPlaceholder" Value="pl. *.jpg;*.png (üres: minden fájl)"/>
+    <Item Name="maskTip" Value="Csak a megfelelõ nevû fájlok kerülnek be (a mappákat nem érinti). Maszkok: * és ?, több is megadható ; jellel elválasztva. Bejelölt négyzettel: reguláris kifejezés, a név bármely részén keresve. A következõ hozzáadásnál nem marad meg."/>
+    <Item Name="maskLabel" Value="Csak ilyen nevû fájlok:"/>
+    <Item Name="badRegex" Value="Ez a reguláris kifejezés érvénytelen: %1"/>
+    <Item Name="filterNameMatches" Value="A név megfelel ennek"/>
+    <Item Name="filterNamePlaceholder" Value="pl. *.jpg;*.png"/>
+    <Item Name="filterNameMasks" Value="Maszkok (* és ?, több is ; jellel elválasztva)"/>
+    <Item Name="filterNameRegex" Value="Reguláris kifejezés (a név bármely részén keresve)"/>
+    <Item Name="cliNeedsValue" Value="%1 értéket igényel"/>
+    <Item Name="cliUnknown" Value="Ismeretlen kapcsoló: %1"/>
+    <Item Name="cliBadValue" Value="%1: a(z) &quot;%2&quot; érték nem értelmezhetõ"/>
+    <Item Name="cliFilterGone" Value="Szûrõ: %1 fájl kivéve a listából"/>
+    <Item Name="presetsLabel" Value="Elõbeállítások:"/>
+    <Item Name="numberAsLabel" Value="Számozás:"/>
+    <Item Name="styleDigits" Value="Számjegyek"/>
+    <Item Name="styleCapitals" Value="Nagybetûk (A, B... Z, AA, AB...)"/>
+    <Item Name="styleLower" Value="Kisbetûk (a, b... z, aa, ab...)"/>
+    <Item Name="repairEncoding" Value="UTF-8-ban írt, de ISO-8859-1-ként olvasott nevek javítása (Caf&#195;© helyett Café)"/>
+    <Item Name="repairEncodingDesc" Value=", ISO-8859-1-ként olvasott UTF-8 nevek javítása"/>
+    <Item Name="randomSetMethod" Value="Karakterek egy készletbõl (alább)"/>
+    <Item Name="randomSetDesc" Value=", %1 karakter a választott készletbõl"/>
+    <Item Name="randomDigits" Value="Számjegyek"/>
+    <Item Name="randomLower" Value="Kisbetûk"/>
+    <Item Name="randomUpper" Value="Nagybetûk"/>
+    <Item Name="randomOther" Value="Egyéb karakterek:"/>
+    <Item Name="randomNoLookalike" Value="Az összetéveszthetõ karakterek kihagyása (0 O o 1 l I)"/>
+    <Item Name="randomLength" Value="Karakterek száma:"/>
+    <Item Name="randomBefore" Value="Szöveg elé:"/>
+    <Item Name="randomAfter" Value="Szöveg mögé:"/>
+    <Item Name="presetSpacesToUnderscores" Value="Szóközök aláhúzássá"/>
+    <Item Name="presetUnderscoresToSpaces" Value="Aláhúzások szóközzé"/>
+    <Item Name="presetSuffixWeb" Value="_web utótag a kiterjesztés elé"/>
+    <Item Name="presetPrefixParent" Value="A szülõmappa neve az elejére"/>
+    <Item Name="presetRemoveFirst5" Value="Az elsõ 5 karakter törlése"/>
+    <Item Name="presetAppendBak" Value=".bak a név végére"/>
+    <Item Name="presetEnumKeepName" Value="Név megtartása, _001 hozzáadása"/>
+    <Item Name="presetEnumRestart" Value="Minden mappában 1-tõl"/>
+    <Item Name="presetEnumCountdown" Value="Visszaszámlálás 100-tól"/>
+    <Item Name="presetEnumLetters" Value="Betûk: név_A, név_B..."/>
+    <Item Name="presetDateFront" Value="Fájl dátuma elöl: 2026-10-15_név"/>
+    <Item Name="presetDateTimeFront" Value="Dátum és idõ elöl: 20261015_223515_név"/>
+    <Item Name="presetYearMonth" Value="Év/hónap mappák: 2026/10/név"/>
+    <Item Name="presetExifDate" Value="Felvétel dátuma"/>
+    <Item Name="presetExifCamera" Value="Fényképezõgép és felvételi dátum"/>
+    <Item Name="presetExifCounter" Value="Felvételi dátum és számláló"/>
+    <Item Name="presetMp3ArtistTitle" Value="Elõadó - Cím"/>
+    <Item Name="presetMp3TrackTitle" Value="Sáv - Cím"/>
+    <Item Name="presetRandomGuid" Value="Névtelenítés GUID-dal"/>
+    <Item Name="presetRandomReadable" Value="Névtelenítés 8 olvasható karakterrel"/>
+    <Item Name="presetCaseWords" Value="Minden szó nagy kezdõbetûvel"/>
+    <Item Name="presetCaseLower" Value="Minden kisbetûvel, a kiterjesztés is"/>
+    <Item Name="presetCaseExt" Value="Kiterjesztés kisbetûvel"/>
+    <Item Name="presetReNumPrefix" Value="Számozott elõtag törlése (001 - )"/>
+    <Item Name="presetReSpaces" Value="Többszörös szóközök összevonása"/>
+    <Item Name="presetReDots" Value="Pontok szóközzé, a kiterjesztésé kivételével"/>
+    <Item Name="presetReSwap" Value="Elõadó - Cím felcserélése"/>
+    <Item Name="presetReYear" Value="Elöl az év: Film (1999)"/>
+    <Item Name="presetReImg" Value="Csak az IMG_0042_x száma maradjon"/>
+    <Item Name="presetShippedTip" Value="A programmal kapott kész elõbeállítás"/>
+    <Item Name="presetReBrackets" Value="Zárójeles szöveg törlése"/>
+    <Item Name="importAsk" Value="Ezen a számítógépen telepítve van egy Ant Renamer Qt. Átvegye az adatait ebbe a hordozható példányba?"/>
+    <Item Name="importSettings" Value="Beállítások és elõzmények"/>
+    <Item Name="importPresets" Value="Saját elõbeállítások"/>
+    <Item Name="importBtn" Value="Importálás a telepített változatból..."/>
+    <Item Name="importTip" Value="Átveszi a számítógépre telepített változat beállításait és elõzményeit és/vagy elõbeállításait"/>
+    <Item Name="importDone" Value="Az adatok importálva. A beállítások alkalmazásához indítsa újra a programot."/>
+  </QtPort>
 </Application>

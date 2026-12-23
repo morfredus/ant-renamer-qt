@@ -10,6 +10,7 @@ Current version: **3.6.0-beta.2**.
 
 | What is new | Since |
 |---|---|
+| **Translations**: most texts that showed in English are now translated, with the help of an online translator, in every language except Hebrew; [reports from native speakers](https://github.com/morfredus/ant-renamer-qt/issues) are welcome. [Manual update for 3.5.x](UPDATE-LANGUAGES.md). | 3.6.0-beta.2 |
 | **Hebrew**: first part of the translation, by John Sunday (main window: toolbar, actions, file columns, list of actions); the rest shows in English for now. The window is mirrored from version 3.6.0 (in older versions the Hebrew texts show but the layout stays left to right). | 3.6.0-beta.2 |
 | **Update window**: a "Download for my system" button starts the download of the installer, portable zip, AppImage or `.deb` that matches the running installation. | 3.6.0-beta.2 |
 

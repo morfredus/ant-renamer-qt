@@ -5,7 +5,7 @@ Name=Korean
 LocalName=한국어
 Version=2.09
 VersionFormat=2.13
-Comments=Ant Renamer 한글
+Comments=Ant Renamer 한글|일부는 온라인 번역기로 번역했습니다. 오류나 어색한 표현이 있으면 알려 주세요: https://github.com/morfredus/ant-renamer-qt/issues
 Authors=Seunghoe YANG|biangle@hotmail.com
 -->
 <!--
@@ -14,12 +14,12 @@ Replace the English text by the correct translation, and once done you can send 
 -->
 <Application>
   <MainForm>
-<n/>    <tbTabs Caption="Pages"/>
-<n/>    <tbProgram Caption="Program"/>
-<n/>    <tbFiles Caption="Files"/>
-<n/>    <tbMove Caption="Move Items"/>
-<n/>    <tbActions Caption="Actions"/>
-<n/>    <tbLog Caption="Log"/>
+    <tbTabs Caption="페이지"/>
+    <tbProgram Caption="프로그램"/>
+    <tbFiles Caption="파일"/>
+    <tbMove Caption="항목 이동"/>
+    <tbActions Caption="작업"/>
+    <tbLog Caption="로그"/>
     <ActionBatchAddAction Caption="묶음 추가" Hint="묶음 추가|선택된 액션과 설정을 묶어서 추가합니다"/>
     <ActionBatchOpen Caption="열기..." Hint="열기|묶음파일을 엽니다"/>
     <ActionBatchSaveAs Caption="저장..." Hint="저장|이 묶음을 하나의 파일로 저장합니다"/>
@@ -36,8 +36,8 @@ Replace the English text by the correct translation, and once done you can send 
     <ActionFromListOpen Caption="열기..." Hint="열기|목록을 파일에서 엽니다"/>
     <ActionFromListSave Caption="저장..." Hint="저장|목록을 파일로 저장합니다"/>
     <ActionMultistrReplClear Caption="눈금 클리어" Hint="문자열 눈금을 클리어합니다"/>
-<n/>    <ActionMultistrReplCopy Caption="Copy/Export" Hint="|Copy the whole string table to the clipboard as tab-delimited text for importing in Excel or text editors"/>
-<n/>    <ActionMultistrReplPaste Caption="Paste/Import" Hint="|Paste the whole string table from the clipboard as tab-delimited text, for importing from Excel or text editors"/>
+    <ActionMultistrReplCopy Caption="복사/내보내기" Hint="|전체 문자열 표를 탭으로 구분된 텍스트로 클립보드에 복사 (Excel 또는 텍스트 편집기로 가져오기용)"/>
+    <ActionMultistrReplPaste Caption="붙여넣기/가져오기" Hint="|클립보드의 탭으로 구분된 텍스트를 전체 문자열 표로 붙여넣기 (Excel 또는 텍스트 편집기에서 가져오기용)"/>
     <ActionMultistrReplSave Caption="저장" Hint="|위에 쓰여진 이름밑에 현재의 설정을 저장합니다"/>
     <ActionMultistrReplDelete Caption="삭제" Hint="|현재 선택된 설정명을 삭제합니다"/>
     <ActionMoveUp Caption="위로" Hint="위로 이동|선택한 항목을 위로 이동합니다"/>
@@ -101,6 +101,7 @@ Replace the English text by the correct translation, and once done you can send 
         <Item Index="11" Value="목록에서 이름을 획득"/>
 <n/>        <Item Index="12" Value="규칙적인 표현"/>
 <n/>        <Item Index="13" Value="EXIF 정보를 사용"/>
+        <Item Name="14" Value="EPUB 정보 사용"/>
       </Items>
     </lstActions>
     <lblChangeExt Caption="확장자 변환:"/>
@@ -155,8 +156,8 @@ Replace the English text by the correct translation, and once done you can send 
     <lblDTWhich Caption="사용할 날짜:"/>
     <rbtDTWhichCreation Caption="만든 날짜"/>
     <rbtDTWhichModif Caption="수정된 날짜"/>
-<n/>    <lblDTOffset Caption="Offset:"/>
-<n/>    <lblDTOffsetSec Caption="seconds"/>
+    <lblDTOffset Caption="시간 차:"/>
+    <lblDTOffsetSec Caption="초"/>
     <lblDTNotes Caption="노트:"/>
     <lblDTNotes2>
       <Lines>
@@ -210,8 +211,8 @@ a/p	h 나 hh를 12시간제로 표시
 <n/>    <lblRegexpRepl Caption="새 이름:"/>
 <n/>    <lblRegexpNotes Caption="노트:&lt;BR&gt;- 문자 \ 는 $ 등과 같은 특수문자로 사용되는 것을 피할 수 있습니다, 새 이름에서 단순히 \를 쓰려면 \\를 사용하세요 (만일 다른 폴더에 새 이름을 지을경우)&lt;BR&gt;- 이름의 시작은 ^를, 이름의 끝에는 $를 써서 나타내세요&lt;BR&gt;- 새 이름은 문자를 어디에서 찾았는지 특정하기위해 $1, $2, 등을 포함해야만 합니다&lt;BR&gt;규칙적인 표현의 자세한 사항은 &lt;LINK&gt;도움말&lt;/LINK&gt;을 보세요"/>
 <n/>    <lblExifMask Caption="마스크:"/>
-<n/>    <lblExifOffset Caption="Offset:"/>
-<n/>    <lblExifOffsetSec Caption="seconds"/>
+    <lblExifOffset Caption="시간 차:"/>
+    <lblExifOffsetSec Caption="초"/>
 <n/>    <lblExifNotes Caption="노트:&lt;BR&gt;- %name% = 원래 파일명 (확장자를 제외)&lt;BR&gt;- %ext% = 원래 확장자 (점을 포함)&lt;BR&gt;- %datetimeoriginal% / %datetime% = 사진의 원래 날짜와 시간&lt;BR&gt;- %orientation% = 사진 오리엔테이션&lt;BR&gt;- %flash% = 플래쉬의 on/off&lt;BR&gt;- %% = 문자 % &lt;BR&gt;EXIF 테크의 완성목록과 자세한 사항은 &lt;LINK&gt;도움말&lt;/LINK&gt;을 보세요"/>
     <lstLog Hint="|로그"/>
     <VarMessages>
@@ -247,7 +248,7 @@ a/p	h 나 hh를 12시간제로 표시
       <Item Name="stradCharDel" Value="%d 문자를 삭제"/>
       <Item Name="stradCharDelPos" Value=" 위치 %d"/>
       <Item Name="stradCharDelStr" Value=" 문자열 &#34;%s&#34; 뒤"/>
-<n/>      <Item Name="stradCharDelStr2" Value=" before the string &#34;%s&#34;"/>
+      <Item Name="stradCharDelStr2" Value=", 문자열 &quot;%s&quot; 앞"/>
       <Item Name="stradEnum" Value="&#34;%s&#34; 에 %d 에서 %d 까지 %d 의 열거를 생성"/>
       <Item Name="stradMP3" Value="MP3 테그로, 마스크 &#34;%s&#34; 를 기본으로 한 이름을 생성"/>
       <Item Name="stradMP3TwoDigit" Value=", 필요하면 트렉 번호에 '0'을 삽입"/>
@@ -258,7 +259,7 @@ a/p	h 나 hh를 12시간제로 표시
 <n/>      <Item Name="stradDateTimeCreat" Value=" 만든 날짜를 사용"/>
 <n/>      <Item Name="stradDateTimeModif" Value=" 수정된 날짜를 사용"/>
       <Item Name="stradDateTimeSuffix" Value=", 필요하면 첨자를 추가"/>
-<n/>      <Item Name="stradDateTimeOffset" Value=" with %d s offset"/>
+      <Item Name="stradDateTimeOffset" Value=", %d초 차이 적용"/>
       <Item Name="stradRandom" Value="마스크 &#34;%s&#34; 를 써서 랜덤 이름을 생성"/>
       <Item Name="stradRandomNumbers" Value=", 번호로"/>
       <Item Name="stradRandomTick" Value=", Windows tick 카운터로"/>
@@ -276,7 +277,7 @@ a/p	h 나 hh를 12시간제로 표시
 <n/>      <Item Name="stradExif" Value="EXIF 정보에, 마스크 &#34;%s&#34; 를 기본으로 한 이름을 생성"/>
       <Item Name="straeFromListEmpty" Value="빈 줄"/>
       <Item Name="straeFromListEnd" Value="목록의 끝"/>
-<n/>      <Item Name="straeExifNoInfo" Value="No EXIF info found"/>
+      <Item Name="straeExifNoInfo" Value="EXIF 정보를 찾을 수 없음"/>
       <Item Name="strfsNotRenamed" Value="%s 는 이름 변경되지 않았습니다: %s"/>
       <Item Name="strfsRenamed" Value="%s 는 %s 로 이름 변경되었습니다"/>
       <Item Name="strfsReverted" Value="%s 는 이전의 이름 %s 로 되돌려졌습니다"/>
@@ -287,7 +288,23 @@ a/p	h 나 hh를 12시간제로 표시
       <Item Name="strfeIdentical" Value="새 이름이 낡은 이름과 같습니다"/>
       <Item Name="strhintNotAgain" Value="이 힌트는 더 이상 보지 않습니다"/>
       <Item Name="strhintShowPreview" Value="이전 단을 볼 수 있습니다. 만일 이것을 숨기고 싶다면, 파일 목록의 헤더 단에서 마우스 오른쪽 버튼을 클릭하세요."/>
+      <Item Name="stradStringReplWild" Value=", 와일드카드 사용"/>
+      <Item Name="stradStringReplBegin" Value=", 처음에서만"/>
+      <Item Name="stradStringReplEnd" Value=", 끝에서만"/>
+      <Item Name="stradEpub" Value="마스크 &quot;%s&quot;에 따라 EPUB 메타데이터로 이름 생성"/>
+      <Item Name="stradEpubTwoDigit" Value=", 필요하면 시리즈 번호에 '0' 삽입"/>
+      <Item Name="straeNoUsableTag" Value="사용할 수 있는 태그 없음: 새 이름이 비게 됩니다"/>
+      <Item Name="straeDateTimeNoDate" Value="파일 날짜를 가져올 수 없음"/>
     </VarMessages>
+    <ActionChangedOnly Caption="변경되는 것만" Hint="변경되는 것만|미리 보기에서 이름이 바뀌는 파일만 표시"/>
+    <cbxStrReplWildcards Caption="와일드카드 사용 (* = 임의의 텍스트, ? = 임의의 문자)"/>
+    <rbtStrReplAnywhere Caption="이름의 어느 곳이나"/>
+    <rbtStrReplBegin Caption="처음에서만"/>
+    <rbtStrReplEnd Caption="끝에서만"/>
+    <cbxEnumSharePairs Caption="이름이 같고 확장자가 다른 파일에는 같은 번호 사용 (예: JPG + RAW + XMP)"/>
+    <cbxExifNumSharePairs Caption="이름이 같고 확장자가 다른 파일에는 같은 번호 사용 (예: JPG + RAW + XMP)"/>
+    <cbxEpubTwoDigit Caption="두 자리 시리즈 번호 (필요하면 숫자 앞에 '0' 삽입)"/>
+    <lblEpubNotes Caption="참고:&lt;BR&gt;- %author% = 저자 (여러 저자는 &quot; &amp; &quot;로 연결)&lt;BR&gt;- %title% = 제목&lt;BR&gt;- %year% = 출판 연도&lt;BR&gt;- %publisher% = 출판사&lt;BR&gt;- %lang% = 언어&lt;BR&gt;- %isbn% = ISBN&lt;BR&gt;- %series% = 시리즈&lt;BR&gt;- %seriesnum% = 시리즈 번호&lt;BR&gt;- %name% = 원래 파일 이름 (확장자 제외)&lt;BR&gt;- %ext% = 원래 확장자 (점 포함)&lt;BR&gt;- %folderN% = 폴더 이름, N은 단계 (1 = 현재, 2 = 상위 등)&lt;BR&gt;- %% = % 문자&lt;BR&gt;- $if(조건,참일때값,거짓일때값)&lt;BR&gt;예 (시리즈 번호가 없을 때 남는 하이픈 없음): %author% - %title%$if(%seriesnum%, - %seriesnum%,)%ext%&lt;BR&gt;자세한 내용은 &lt;LINK&gt;Help&lt;/LINK&gt; 참조"/>
   </MainForm>
   <AboutForm Caption="이 프로그램에 대하여">
     <btn1 Caption="이력"/>
@@ -323,7 +340,7 @@ a/p	h 나 hh를 12시간제로 표시
     <tshDisplay Caption="표시"/>
     <tshAdding Caption="파일 &#38;&#38; 폴더"/>
     <tshProcessing Caption="진행중"/>
-<n/>    <tshEvents Caption="Events"/>
+    <tshEvents Caption="이벤트"/>
     <tshLanguage Caption="언어"/>
     <lbhLists Caption="목록"/>
     <cbxRealtimeUpdate Caption="이름 변경을 실시간 업데이트"/>
@@ -333,7 +350,7 @@ a/p	h 나 hh를 12시간제로 표시
     <cbxForceFont Caption="특수문자를 표시하게하는 제어에 다음 폰트를 강요:"/>
     <cmbForceFont>
       <Items>
-        <Item Index="0" Value="Default Windows font"/>
+        <Item Index="0" Value="Windows 기본 글꼴"/>
       </Items>
     </cmbForceFont>
     <lblForceFont Caption="노트: 가능하다면 Noto Sans, DejaVu Sans 또는 Arial Unicode MS 를 강력 추천합니다"/>
@@ -365,12 +382,12 @@ a/p	h 나 hh를 12시간제로 표시
     <lbhRenaming Caption="파일 남김"/>
     <cbxCopy Caption="이름 변경대신 복사"/>
     <cbxGenerLog Caption="로그 생성"/>
-<n/>    <cbxDSTRelativeToFile Caption="DST offset related to file date"/> <!-- note for translators: DST = daylight saving time -->
-<n/>    <lbhFoldersRules Caption="Folder rules"/>
+    <cbxDSTRelativeToFile Caption="파일 날짜에 따른 서머타임 보정"/> <!-- note for translators: DST = daylight saving time -->
+    <lbhFoldersRules Caption="폴더 규칙"/>
     <cbxForceDir Caption="디렉토리 강제 (만일 &#34;\&#34; 가 이름에 있으면 폴더 생성을 허가)"/>
     <cbxDetectAbsdir Caption="&#34;:\&#34; 나 &#34;\\&#34; 를 절대 경로로 검출 (어리로든 파일 이동을 허가)"/>
-<n/>    <cbxFolderExt Caption="Consider the last &#34;.&#34; in a folder name as extension delimiter, like for files"/>
-<n/>    <lbhWhenStarted Caption="When renaming starts"/>
+    <cbxFolderExt Caption="파일처럼 폴더 이름의 마지막 &quot;.&quot;을 확장자 구분자로 간주"/>
+    <lbhWhenStarted Caption="이름 바꾸기를 시작할 때"/>
     <cbxStartSwitch Caption="이동:"/>
     <cmbStartSwitch>
       <Items>
@@ -380,7 +397,7 @@ a/p	h 나 hh를 12시간제로 표시
       </Items>
     </cmbStartSwitch>
     <cbxStartClearLog Caption="로그 클리어"/>
-<n/>    <lbhWhenFinished Caption="When renaming ends"/>
+    <lbhWhenFinished Caption="이름 바꾸기가 끝날 때"/>
     <cbxFinishSwitch Caption="이동:"/>
     <cmbFinishSwitch>
       <Items>
@@ -430,4 +447,260 @@ a/p	h 나 hh를 12시간제로 표시
     </Options>
     <cbxNotAgain Caption="이 창을 다시 보지 않습니다 (다음번에 선택된 옵션을 유지)"/>
   </DragdropOptionsForm>
+  <QtPort>
+    <Item Name="portableModeKeepThe" Value="휴대용 모드: 설정을 프로그램 폴더에 보관"/>
+    <Item Name="settingsStorage" Value="설정 저장 위치"/>
+    <Item Name="couldNotWriteThe" Value="프로그램 폴더에 설정을 쓸 수 없습니다."/>
+    <Item Name="theNewLanguageIs" Value="새 언어는 다음에 프로그램을 시작할 때 적용됩니다."/>
+    <Item Name="naturalSortInFiles" Value="파일 목록을 알파벳순 대신 자연 정렬 (10보다 2가 먼저)"/>
+    <Item Name="modernInterfaceLayoutUsed" Value="현대식 화면 배치"/>
+    <Item Name="theNewInterfaceIs" Value="새 화면은 다음에 프로그램을 시작할 때 적용됩니다."/>
+    <Item Name="modify" Value="수정"/>
+    <Item Name="pagesLayoutModernInterface" Value="페이지 배치 (현대식 화면):"/>
+    <Item Name="tabs" Value="탭"/>
+    <Item Name="theme" Value="테마:"/>
+    <Item Name="followTheSystem" Value="시스템 설정 따름"/>
+    <Item Name="light" Value="밝게"/>
+    <Item Name="dark" Value="어둡게"/>
+    <Item Name="lightDark" Value="밝게 / 어둡게"/>
+    <Item Name="switchBetweenTheLight" Value="밝은 테마와 어두운 테마 전환"/>
+    <Item Name="singleScreenInBands" Value="한 화면, 가로 구획"/>
+    <Item Name="singleScreenInColumns" Value="한 화면, 세로 구획"/>
+    <Item Name="validateTheModification" Value="수정 확인"/>
+    <Item Name="cancelTheModification" Value="수정 취소"/>
+    <Item Name="modificationOfAction" Value="작업 %1 수정"/>
+    <Item Name="replaceTheSelectedAction" Value="선택한 작업을 현재 설정으로 바꿉니다 (작업을 두 번 클릭하면 설정을 불러옵니다)"/>
+    <Item Name="settingsLoadedChangeThem" Value="설정을 불러왔습니다: 변경한 뒤 수정을 확인하세요"/>
+    <Item Name="windowsExplorer" Value="Windows 탐색기"/>
+    <Item Name="addToAntRenamer" Value="Ant Renamer Qt에 추가"/>
+    <Item Name="addAddToAnt" Value="파일과 폴더의 오른쪽 클릭 메뉴에 &quot;Ant Renamer Qt에 추가&quot; 넣기"/>
+    <Item Name="onWindowsTheEntry" Value="Windows 11에서는 &quot;추가 옵션 표시&quot;(또는 Shift+F10)에 있습니다."/>
+    <Item Name="couldNotChangeThe" Value="탐색기의 오른쪽 클릭 메뉴를 변경할 수 없습니다."/>
+    <Item Name="alsoRenameTheSidecar" Value="이름을 바꾼 사진의 부속 파일 (.xmp, .dop)도 이름 바꾸기"/>
+    <Item Name="numberFilesGivenThe" Value="날짜와 시간 또는 EXIF로 같은 이름이 되는 파일에 번호 매기기 (_01, _02...)"/>
+    <Item Name="sidecarFileRenamedTo" Value="부속 파일 %1의 이름을 %2(으)로 바꿈"/>
+    <Item Name="sidecarFileNotRenamed" Value="부속 파일 %1의 이름을 바꾸지 않음: %2"/>
+    <Item Name="noFileFoundIn" Value="%1에서 파일을 찾을 수 없음"/>
+    <Item Name="alreadyRunning" Value="Ant Renamer Qt가 이미 실행 중입니다: 한 번에 하나만 열 수 있습니다."/>
+    <Item Name="iptckeywordsXmptitleIptcAnd" Value="%IptcKeywords%, %XmpTitle%... = IPTC 및 XMP 데이터 (키워드, 제목, 작성자, 장소...)"/>
+    <Item Name="position" Value="위치:"/>
+    <Item Name="string" Value="문자열:"/>
+    <Item Name="license" Value="라이선스:"/>
+    <Item Name="webSiteAddress" Value="웹 사이트:"/>
+    <Item Name="eMailAddress" Value="전자 메일 주소:"/>
+    <Item Name="antRenamerQtIs" Value="Ant Renamer Qt는 Antoine Potten의 Ant Renamer를 C++/Qt로 이식한 것으로, 원본 프로그램과 병행해 개발됩니다. 이식 (Windows 및 Linux): Fr&#233;d&#233;ric Biron."/>
+    <Item Name="antRenamerQtSupport" Value="Ant Renamer Qt 지원:"/>
+    <Item Name="issuesAndDiscussions" Value="문제 보고와 토론"/>
+    <Item Name="supportByEmail" Value="전자 메일 지원 (GitHub 계정 불필요):"/>
+    <Item Name="port" Value="이식:"/>
+    <Item Name="cQtPortAnd" Value="C++/Qt 6 이식 및 Linux 이식:"/>
+    <Item Name="components" Value="구성 요소:"/>
+    <Item Name="icons" Value="아이콘:"/>
+    <Item Name="thanksAuthorOriginal" Value="원본 프로그램 작성자"/>
+    <Item Name="thanksChineseOriginal" Value="최초의 중국어(간체) 번역"/>
+    <Item Name="thanksChineseUpdate" Value="중국어(간체) 번역 갱신"/>
+    <Item Name="translations" Value="번역:"/>
+    <Item Name="thanksTo" Value="감사:"/>
+    <Item Name="andAllThePeople" Value="...그리고 제안과 의견을 보내 주신 모든 분들"/>
+    <Item Name="thisProgramIsFree" Value="이 프로그램은 자유 소프트웨어입니다. Free Software Foundation이 발표한 GNU General Public License 버전 2 또는 (선택에 따라) 그 이후 버전의 조건에 따라 재배포하거나 수정할 수 있습니다. 이 프로그램은 유용하기를 바라며 배포되지만 어떠한 보증도 없으며, 상품성이나 특정 목적 적합성에 대한 묵시적 보증도 없습니다. 자세한 내용은 &lt;a href='https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'&gt;GNU General Public License&lt;/a&gt;를 참조하세요."/>
+    <Item Name="updatesHeader" Value="업데이트"/>
+    <Item Name="updatesCheckAtStart" Value="시작할 때 새 버전 확인 (하루에 한 번 GitHub에 문의하며 그 밖에는 아무것도 보내지 않음)"/>
+    <Item Name="updatesIncludePre" Value="베타 및 릴리스 후보 버전도 알림 (그렇지 않으면 정식 버전만)"/>
+    <Item Name="updatesCheckButton" Value="업데이트 확인"/>
+    <Item Name="updatesTitle" Value="업데이트 확인"/>
+    <Item Name="updatesError" Value="업데이트를 확인할 수 없음: %1"/>
+    <Item Name="updatesUpToDate" Value="최신 버전입니다."/>
+    <Item Name="updatesAvailable" Value="새 버전이 있습니다: %1 (현재 %2). 다운로드 페이지를 열까요?"/>
+    <Item Name="updatesDownloadForSystem" Value="내 시스템용 다운로드"/>
+    <Item Name="addHiddenFiles" Value="폴더를 추가할 때 숨김 파일과 시스템 파일 포함"/>
+    <Item Name="renameHiddenWarning" Value="목록에 있는 숨김 또는 시스템 파일 %1개의 이름이 바뀝니다. 프로그램이나 시스템이 손상될 수 있습니다. 계속할까요?"/>
+    <Item Name="showHiddenCaption" Value="숨김 파일"/>
+    <Item Name="showHiddenHint" Value="목록의 숨김 파일과 시스템 파일 표시. 표시하지 않으면 이름을 바꾸지 않습니다"/>
+    <Item Name="undoHistoryHint" Value="이름 바꾸기 회차: 원하는 회차로 되돌아가기"/>
+    <Item Name="undoHistoryTitle" Value="이름 바꾸기 기록"/>
+    <Item Name="undoHistoryInfo" Value="회차는 세션별로 최신순입니다 (프로그램을 닫아도 유지됨). 한 세션 안에서는 마지막 회차부터 차례로 되돌립니다. 회차를 선택하면 그 회차와 같은 세션에서 이후에 한 회차들이 되돌려집니다. 다른 세션은 그대로입니다."/>
+    <Item Name="undoHistorySession" Value="%1 세션"/>
+    <Item Name="undoHistoryRow" Value="#%1  %2  -  이동 %3건  -  %4"/>
+    <Item Name="undoHistoryButton" Value="이 회차까지 되돌리기"/>
+    <Item Name="undoHistoryConfirm" Value="%1개 회차를 되돌릴까요?"/>
+    <Item Name="undoNothing" Value="되돌릴 것이 없음: 기록에 이름 바꾸기 회차가 없습니다."/>
+    <Item Name="undoHistoryClear" Value="기록 지우기"/>
+    <Item Name="undoHistoryClearConfirm" Value="모든 회차를 잊을까요? 더 이상 되돌릴 수 없습니다."/>
+    <Item Name="undoChanged" Value="이름을 바꾼 뒤 파일이 변경되었습니다"/>
+    <Item Name="undoCopyNotDeleted" Value="복사본 %1을(를) 삭제할 수 없음"/>
+    <Item Name="undoCopyDeleted" Value="복사본 %1 삭제됨"/>
+    <Item Name="dateChangeFailed" Value="%1의 날짜를 변경할 수 없음: %2"/>
+    <Item Name="dateChanged" Value="%1: 수정한 날짜를 %2에서 %3(으)로 변경"/>
+    <Item Name="dateUndone" Value="%1: 수정한 날짜를 %2(으)로 복원"/>
+    <Item Name="datePassSummary" Value="EXIF 촬영 날짜로 수정한 날짜 설정"/>
+    <Item Name="dateNotChanged" Value="%1은(는) 변경되지 않음: %2"/>
+    <Item Name="dateAlready" Value="수정한 날짜가 이미 EXIF 촬영 날짜입니다"/>
+    <Item Name="dateNoExif" Value="EXIF 촬영 날짜 없음"/>
+    <Item Name="dateFolder" Value="폴더에는 EXIF 날짜가 없음"/>
+    <Item Name="dateHidden" Value="숨김 파일"/>
+    <Item Name="dateAlreadyIs" Value="%1: 수정한 날짜가 이미 %2입니다"/>
+    <Item Name="dateSidecarsFollowed" Value="(부속 파일 %1개에 같은 날짜 지정)"/>
+    <Item Name="dateFollows" Value="사진을 따름"/>
+    <Item Name="dateWillChangeSidecars" Value="부속 파일 %1개와 함께 변경됩니다"/>
+    <Item Name="dateMenu" Value="EXIF로 날짜 설정..."/>
+    <Item Name="dateMenuHint" Value="EXIF 촬영 날짜를 파일의 수정한 날짜로 지정"/>
+    <Item Name="dateDlgTitle" Value="EXIF로 날짜 설정"/>
+    <Item Name="dateNoFiles" Value="파일 없음: 먼저 파일을 추가하세요."/>
+    <Item Name="dateIntro" Value="아래 각 파일의 수정한 날짜가 EXIF 데이터에 기록된 촬영 날짜가 됩니다. 파일 시스템이 보관하는 날짜만 바뀌며, 파일 내용과 EXIF 데이터, 태그는 건드리지 않습니다. EXIF 촬영 날짜가 없는 파일은 그대로 둡니다.&#10;&#10;수정한 날짜는 진본 증명이 아닙니다. 증거로 남아야 하는 원본은 복사본으로 작업하세요 (&quot;이름 바꾸기 대신 복사&quot; 옵션). 이 작업은 기록에서 되돌릴 수 있습니다."/>
+    <Item Name="dateColFile" Value="파일"/>
+    <Item Name="dateColCurrent" Value="수정한 날짜"/>
+    <Item Name="dateColShot" Value="EXIF 촬영 날짜"/>
+    <Item Name="dateColResult" Value="결과"/>
+    <Item Name="dateWillChange" Value="변경됩니다"/>
+    <Item Name="dateAlreadyRight" Value="이미 맞음"/>
+    <Item Name="dateCount" Value="파일 %1개의 수정한 날짜가 새로 지정됩니다."/>
+    <Item Name="dateGo" Value="날짜 설정"/>
+    <Item Name="dateLogStart" Value="EXIF 촬영 날짜로 수정한 날짜를 설정하는 중"/>
+    <Item Name="dateLogEnd" Value="날짜 설정 완료"/>
+    <Item Name="dateLogSummary" Value="변경된 날짜: %1, 오류: %2"/>
+    <Item Name="undoLogStart" Value="마지막 이름 바꾸기 회차를 되돌리는 중"/>
+    <Item Name="undoOptHeader" Value="되돌리기 단추"/>
+    <Item Name="undoOptLabel" Value="되돌리기 단추:"/>
+    <Item Name="undoOptLast" Value="마지막 회차를 되돌림"/>
+    <Item Name="undoOptHistory" Value="회차 기록을 엶"/>
+    <Item Name="saveLogCaption" Value="로그 저장"/>
+    <Item Name="textFilesTxtAll" Value="텍스트 파일 (*.txt);;모든 파일 (*.*)"/>
+    <Item Name="textFilesLog" Value="텍스트 파일 (*.log *.txt)"/>
+    <Item Name="versionNumber" Value="버전 %1"/>
+    <Item Name="helpBack" Value="뒤로"/>
+    <Item Name="helpForward" Value="앞으로"/>
+    <Item Name="exportPreviewMenu" Value="미리 보기 내보내기..."/>
+    <Item Name="filterMenu" Value="파일 필터..."/>
+    <Item Name="filterTitle" Value="파일 필터"/>
+    <Item Name="filterDateKind" Value="확인할 날짜:"/>
+    <Item Name="filterModified" Value="수정한 날짜"/>
+    <Item Name="filterCreated" Value="만든 날짜"/>
+    <Item Name="filterShot" Value="촬영 날짜 (EXIF, 없으면 수정한 날짜)"/>
+    <Item Name="filterFrom" Value="시작"/>
+    <Item Name="filterTo" Value="끝"/>
+    <Item Name="filterTimeFrom" Value="하루 중 시간, 시작"/>
+    <Item Name="filterTimeTo" Value="끝"/>
+    <Item Name="filterMin" Value="최소 크기"/>
+    <Item Name="filterMax" Value="최대 크기"/>
+    <Item Name="filterKeep" Value="일치하는 파일 남기기"/>
+    <Item Name="filterRemove" Value="일치하는 파일 제거"/>
+    <Item Name="filterNothing" Value="필터할 조건 없음: 하나 이상 선택하세요."/>
+    <Item Name="filterCount" Value="파일 %1개, 필터로 %2개 숨김"/>
+    <Item Name="filterActiveHint" Value="필터가 목록의 파일 %1개를 숨기고 있습니다. 눌러서 수정하거나 해제하세요."/>
+    <Item Name="filterClear" Value="필터 해제"/>
+    <Item Name="filterHint" Value="이름, 날짜, 시간, 크기로 목록의 파일을 남기거나 제거"/>
+    <Item Name="filterPutBack" Value="먼저 이전 필터가 제거한 파일 %1개를 되돌리세요"/>
+    <Item Name="filterNoFile" Value="필터할 파일 없음: 먼저 파일을 추가하세요."/>
+    <Item Name="exportPreview" Value="미리 보기 내보내기"/>
+    <Item Name="exportPreviewCsv" Value="CSV 파일, 현재 이름과 새 이름 (*.csv)"/>
+    <Item Name="saveLogCsv" Value="CSV 파일 (*.csv)"/>
+    <Item Name="exportPreviewTxt" Value="텍스트 파일, 새 이름만 (*.txt)"/>
+    <Item Name="typeFolderPath" Value="또는 폴더 경로 입력"/>
+    <Item Name="webSiteQt" Value="Ant Renamer Qt 웹 사이트:"/>
+    <Item Name="onlineHelp" Value="온라인 도움말:"/>
+    <Item Name="webSiteOriginal" Value="원본 프로그램 웹 사이트 (Antoine Potten):"/>
+    <Item Name="batchFilterXml" Value="Ant Renamer 일괄 파일 (*.arb *.xml)"/>
+    <Item Name="batchFilter" Value="Ant Renamer 일괄 파일 (*.arb)"/>
+    <Item Name="couldNotRead" Value="%1을(를) 읽을 수 없음"/>
+    <Item Name="couldNotWriteFile" Value="%1에 쓸 수 없음"/>
+    <Item Name="invalidRegexp" Value="잘못된 정규식: %1"/>
+    <Item Name="logReverted" Value="복원됨"/>
+    <Item Name="helpNotFound" Value="다음 위치에서 도움말 파일을 찾을 수 없습니다:&#10;%1&#10;&#10;대신 온라인 도움말을 열까요?"/>
+    <Item Name="newNameInvalidChar" Value="새 이름에 사용할 수 없는 문자가 있음"/>
+    <Item Name="nameTooLongBytes" Value="이름이 너무 김 (%1바이트, 제한 %2)"/>
+    <Item Name="nameTooLongChars" Value="이름이 너무 김 (%1자, 제한 %2)"/>
+    <Item Name="shortenNames" Value="대상에 비해 너무 긴 이름 줄이기 (이름 끝을 자르고 확장자는 유지)"/>
+    <Item Name="trayHeader" Value="알림 영역"/>
+    <Item Name="startMinimized" Value="최소화 상태로 시작"/>
+    <Item Name="minToTray" Value="알림 영역으로 최소화"/>
+    <Item Name="closeToTray" Value="닫기 단추 (X): 종료하지 않고 알림 영역에 숨기기"/>
+    <Item Name="noTrayHere" Value="이 바탕 화면에는 알림 영역이 없음: 이 옵션은 여기서 효과가 없습니다"/>
+    <Item Name="trayShow" Value="Ant Renamer Qt 표시"/>
+    <Item Name="renameSummary" Value="이름 바꾼 파일: %1, 오류: %2"/>
+    <Item Name="pasteFolder" Value="클립보드에서 붙여넣기"/>
+    <Item Name="addFolderButton" Value="폴더 추가..."/>
+    <Item Name="whatChanges" Value="바뀌는 내용:"/>
+    <Item Name="flatpakSingleFilesWarning" Value="Flatpak 샌드박스에 하나씩 전달된 파일(끌어다 놓기, 파일 선택기)은 이름을 바꿀 수 없습니다. 프로그램이 거부하며 아무것도 바뀌지 않습니다. 대신 파일이 들어 있는 폴더를 추가하세요 (폴더 추가 또는 폴더 끌어다 놓기)."/>
+    <Item Name="flatpakAskFileFolder" Value="Flatpak 샌드박스에 하나씩 전달된 파일은 이름을 바꿀 수 없습니다. 파일이 들어 있는 폴더에 대한 접근 권한을 프로그램에 줄까요 (시스템이 권한을 유지합니다)?"/>
+    <Item Name="flatpakDropInvisible" Value="Flatpak 샌드박스는 이 파일 관리자가 놓은 항목을 볼 수 없습니다. &quot;폴더 추가&quot; 또는 &quot;파일 추가&quot;를 사용하세요."/>
+    <Item Name="flatpakAskDroppedFolder" Value="폴더 &quot;%1&quot;이(가) 끌어다 놓기로 Flatpak 샌드박스에 전달되었습니다. 읽을 수는 있지만 이름 바꾸기가 실패할 수 있습니다. 지속적인 접근 권한을 주기 위해 다시 선택할까요 (시스템이 권한을 유지합니다)?"/>
+    <Item Name="flatpakNotSameFolder" Value="같은 폴더가 아닙니다: 놓은 폴더를 유지합니다."/>
+    <Item Name="flatpakSingleFileRefused" Value="Flatpak 샌드박스에 단독으로 전달된 파일(끌어다 놓기, 파일 선택기): 이름을 바꿀 수 없으며 아무것도 변경되지 않았습니다. 대신 파일이 들어 있는 폴더를 추가하세요 (폴더 추가 또는 폴더 끌어다 놓기)"/>
+    <Item Name="findAction" Value="목록에서 찾기..."/>
+    <Item Name="findHint" Value="이름, 폴더, 날짜 또는 시간으로 목록의 파일을 찾아 선택"/>
+    <Item Name="findTitle" Value="목록에서 찾기"/>
+    <Item Name="findPlaceholder" Value="이름, 폴더, 날짜 (2024-05-01) 또는 시간 (14:30)"/>
+    <Item Name="findPrevious" Value="이전"/>
+    <Item Name="findNext" Value="다음"/>
+    <Item Name="findNone" Value="파일을 찾을 수 없음"/>
+    <Item Name="findCount" Value="파일 %1개 찾음"/>
+    <Item Name="findAt" Value="%1 / %2"/>
+    <Item Name="findSelected" Value="파일 %1개 선택됨"/>
+    <Item Name="maskPlaceholder" Value="예: *.jpg;*.png (비움: 모든 파일)"/>
+    <Item Name="maskTip" Value="이름이 일치하는 파일만 추가합니다 (폴더는 해당 없음). 마스크: * 및 ?, 여러 개는 ; 로 구분. 상자를 선택하면 정규식이며 이름 어디에서나 찾습니다. 다음 추가 때는 기억하지 않습니다."/>
+    <Item Name="maskLabel" Value="다음 이름의 파일만:"/>
+    <Item Name="badRegex" Value="잘못된 정규식입니다: %1"/>
+    <Item Name="filterNameMatches" Value="이름 일치"/>
+    <Item Name="filterNamePlaceholder" Value="예: *.jpg;*.png"/>
+    <Item Name="filterNameMasks" Value="마스크 (* 및 ?, 여러 개는 ; 로 구분)"/>
+    <Item Name="filterNameRegex" Value="정규식 (이름 어디에서나 찾음)"/>
+    <Item Name="cliNeedsValue" Value="%1에는 값이 필요합니다"/>
+    <Item Name="cliUnknown" Value="알 수 없는 옵션 %1"/>
+    <Item Name="cliBadValue" Value="%1: 값 &quot;%2&quot;을(를) 이해할 수 없음"/>
+    <Item Name="cliFilterGone" Value="필터: 목록에서 파일 %1개 제외"/>
+    <Item Name="presetsLabel" Value="프리셋:"/>
+    <Item Name="numberAsLabel" Value="번호 형식:"/>
+    <Item Name="styleDigits" Value="숫자"/>
+    <Item Name="styleCapitals" Value="대문자 (A, B... Z, AA, AB...)"/>
+    <Item Name="styleLower" Value="소문자 (a, b... z, aa, ab...)"/>
+    <Item Name="repairEncoding" Value="UTF-8로 쓰였지만 ISO-8859-1로 읽힌 이름 복구 (Caf&#195;&#169; → Caf&#233;)"/>
+    <Item Name="repairEncodingDesc" Value=", ISO-8859-1로 읽힌 UTF-8 이름 복구"/>
+    <Item Name="randomSetMethod" Value="문자 집합에서 뽑은 문자 (아래)"/>
+    <Item Name="randomSetDesc" Value=", 선택한 집합에서 %1자"/>
+    <Item Name="randomDigits" Value="숫자"/>
+    <Item Name="randomLower" Value="소문자"/>
+    <Item Name="randomUpper" Value="대문자"/>
+    <Item Name="randomOther" Value="기타 문자:"/>
+    <Item Name="randomNoLookalike" Value="헷갈리는 문자 제외 (0 O o 1 l I)"/>
+    <Item Name="randomLength" Value="문자 수:"/>
+    <Item Name="randomBefore" Value="앞에 붙일 텍스트:"/>
+    <Item Name="randomAfter" Value="뒤에 붙일 텍스트:"/>
+    <Item Name="presetSpacesToUnderscores" Value="공백을 밑줄로"/>
+    <Item Name="presetUnderscoresToSpaces" Value="밑줄을 공백으로"/>
+    <Item Name="presetSuffixWeb" Value="확장자 앞에 _web 접미사"/>
+    <Item Name="presetPrefixParent" Value="상위 폴더 이름을 앞에 붙이기"/>
+    <Item Name="presetRemoveFirst5" Value="처음 5자 제거"/>
+    <Item Name="presetAppendBak" Value="이름에 .bak 덧붙이기"/>
+    <Item Name="presetEnumKeepName" Value="이름 유지, _001 추가"/>
+    <Item Name="presetEnumRestart" Value="폴더마다 1부터 다시 시작"/>
+    <Item Name="presetEnumCountdown" Value="100부터 거꾸로 세기"/>
+    <Item Name="presetEnumLetters" Value="문자: 이름_A, 이름_B..."/>
+    <Item Name="presetDateFront" Value="파일 날짜를 앞에: 2026-10-15_이름"/>
+    <Item Name="presetDateTimeFront" Value="날짜와 시간을 앞에: 20261015_223515_이름"/>
+    <Item Name="presetYearMonth" Value="연/월 폴더: 2026/10/이름"/>
+    <Item Name="presetExifDate" Value="촬영 날짜"/>
+    <Item Name="presetExifCamera" Value="카메라와 촬영 날짜"/>
+    <Item Name="presetExifCounter" Value="촬영 날짜와 일련번호"/>
+    <Item Name="presetMp3ArtistTitle" Value="아티스트 - 제목"/>
+    <Item Name="presetMp3TrackTitle" Value="트랙 - 제목"/>
+    <Item Name="presetRandomGuid" Value="GUID로 익명화"/>
+    <Item Name="presetRandomReadable" Value="읽기 쉬운 8자로 익명화"/>
+    <Item Name="presetCaseWords" Value="모든 단어의 첫 글자를 대문자로"/>
+    <Item Name="presetCaseLower" Value="확장자 포함 모두 소문자"/>
+    <Item Name="presetCaseExt" Value="확장자를 소문자로"/>
+    <Item Name="presetReNumPrefix" Value="숫자 접두어 제거 (001 - )"/>
+    <Item Name="presetReSpaces" Value="연속된 공백 합치기"/>
+    <Item Name="presetReDots" Value="점을 공백으로 (확장자의 점 제외)"/>
+    <Item Name="presetReSwap" Value="아티스트 - 제목 바꾸기"/>
+    <Item Name="presetReYear" Value="연도 먼저: 영화 (1999)"/>
+    <Item Name="presetReImg" Value="IMG_0042_x의 번호만 남기기"/>
+    <Item Name="presetShippedTip" Value="프로그램에 포함된 기본 프리셋"/>
+    <Item Name="presetReBrackets" Value="괄호 안의 텍스트 제거"/>
+    <Item Name="importAsk" Value="이 컴퓨터에 Ant Renamer Qt가 설치되어 있습니다. 그 데이터를 이 휴대용 사본으로 가져올까요?"/>
+    <Item Name="importSettings" Value="설정과 기록"/>
+    <Item Name="importPresets" Value="내 프리셋"/>
+    <Item Name="importBtn" Value="설치된 버전에서 가져오기..."/>
+    <Item Name="importTip" Value="이 컴퓨터에 설치된 버전의 설정과 기록 및/또는 프리셋을 가져옵니다"/>
+    <Item Name="importDone" Value="데이터를 가져왔습니다. 설정을 적용하려면 프로그램을 다시 시작하세요."/>
+  </QtPort>
 </Application>

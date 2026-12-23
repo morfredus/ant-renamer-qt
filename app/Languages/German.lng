@@ -5,7 +5,7 @@ Name=German
 LocalName=Deutsch
 Version=2.09
 VersionFormat=2.13
-Comments=Every war is a crime !
+Comments=Every war is a crime !|Ein Teil wurde mit einem Online-Übersetzer übersetzt. Fehler oder holprige Formulierungen bitte melden: https://github.com/morfredus/ant-renamer-qt/issues
 Authors=Volker Schmidt     |chumbaba.schmidt@web.de
 -->
 <!--
@@ -14,12 +14,12 @@ Replace the English text by the correct translation, and once done you can send 
 -->
 <Application>
   <MainForm>
-<n/>    <tbTabs Caption="Pages"/>
-<n/>    <tbProgram Caption="Program"/>
-<n/>    <tbFiles Caption="Files"/>
-<n/>    <tbMove Caption="Move Items"/>
-<n/>    <tbActions Caption="Actions"/>
-<n/>    <tbLog Caption="Log"/>
+    <tbTabs Caption="Seiten"/>
+    <tbProgram Caption="Programm"/>
+    <tbFiles Caption="Dateien"/>
+    <tbMove Caption="Einträge verschieben"/>
+    <tbActions Caption="Aktionen"/>
+    <tbLog Caption="Protokoll"/>
     <ActionBatchAddAction Caption="Einfügen" Hint="Aufgabe hinzufügen|Fügt die ausgewählte Aufgabe zur Stapelverarbeitungsliste hinzu"/>
     <ActionBatchOpen Caption="Öffnen" Hint="Öffnen|Öffnet eine Stapel-Datei"/>
     <ActionBatchSaveAs Caption="Speichern als" Hint="Speichern als|Speichert Stapel in eine Datei"/>
@@ -36,8 +36,8 @@ Replace the English text by the correct translation, and once done you can send 
     <ActionFromListOpen Caption="Öffnen" Hint="Öffnen|Läd eine Liste aus einer Datei"/>
     <ActionFromListSave Caption="Speichern" Hint="Speichern|Speichert die Liste in eine Datei"/>
     <ActionMultistrReplClear Caption="Lösche Gitter" Hint="Gitterlinien entfernen"/>
-<n/>    <ActionMultistrReplCopy Caption="Copy/Export" Hint="|Copy the whole string table to the clipboard as tab-delimited text for importing in Excel or text editors"/>
-<n/>    <ActionMultistrReplPaste Caption="Paste/Import" Hint="|Paste the whole string table from the clipboard as tab-delimited text, for importing from Excel or text editors"/>
+    <ActionMultistrReplCopy Caption="Kopieren/Exportieren" Hint="|Die ganze Zeichenfolgentabelle als tabulatorgetrennten Text in die Zwischenablage kopieren, zum Import in Excel oder Texteditoren"/>
+    <ActionMultistrReplPaste Caption="Einfügen/Importieren" Hint="|Die ganze Zeichenfolgentabelle als tabulatorgetrennten Text aus der Zwischenablage einfügen, zum Import aus Excel oder Texteditoren"/>
     <ActionMultistrReplSave Caption="Speichern" Hint="|Speichert Liste unter obigen Namen"/>
     <ActionMultistrReplDelete Caption="Löschen" Hint="|Löscht ausgewählte Namen"/>
     <ActionMoveUp Caption="Auf" Hint="Nach oben|Bewegt ausgewählte Dateien nach oben"/>
@@ -54,7 +54,7 @@ Replace the English text by the correct translation, and once done you can send 
     <ActionLogFilter Caption="Filter" Hint="Log-Filter|Filtert Logeinträge"/>
     <ActionLogFilterOk Caption="Erfolge" Hint="Zeigt umbenannte Files|Show entries corresponding to successfully renamed files"/>
     <ActionLogFilterError Caption="Fehler" Hint="Zeigt Fehler|Show entries corresponding to errors"/>
-    <ActionLogFilterNot Caption="Nicht umbenannt" Hint="Show skipped files|Show entries corresponding to files that were not renamed"/>
+    <ActionLogFilterNot Caption="Nicht umbenannt" Hint="Übersprungene Dateien anzeigen|Einträge zu nicht umbenannten Dateien anzeigen"/>
     <ActionActionGo Caption="Start" Hint="Start|Startet die Umbenennung"/>
     <ActionActionStop Caption="Stop" Hint="Stop|Stopt die Umbenennung"/>
     <ActionOptions Caption="Optionen" Hint="Optionen|Zeigt die Programm-Optionen an"/>
@@ -62,7 +62,7 @@ Replace the English text by the correct translation, and once done you can send 
     <ActionHelpContents Caption="Hilfe" Hint="Hilfe|Öffnet die Hilfe-Datei"/>
     <ActionHelpAbout Caption="Über" Hint="Über|Infos zum Programm"/>
     <ActionExit Caption="Exit" Hint="Ende|Beende das Programm"/>
-    <ActionAlwaysOnTop Caption="On top" Hint="Immer vorn|Fenster bleibt immer im Vordergrund"/>
+    <ActionAlwaysOnTop Caption="Oben" Hint="Immer vorn|Fenster bleibt immer im Vordergrund"/>
     <ActionTabFiles Caption="Datei" Hint="Datei|Zeigt die Liste der Dateien an"/>
     <ActionTabActions Caption="Bearbeiten" Hint="Bearbeiten|Zeigt die Auswahl der möglichen Bearbeitungen an"/>
     <ActionTabLog Caption="Log" Hint="Log|Zeigt Log-Datei"/>
@@ -101,6 +101,7 @@ Replace the English text by the correct translation, and once done you can send 
         <Item Index="11" Value="Namen aus einer Liste"/>
         <Item Index="12" Value="Regulärer Ausdruck"/>
         <Item Index="13" Value="Benutze EXIF-Daten"/>
+        <Item Name="14" Value="EPUB-Infos verwenden"/>
       </Items>
     </lstActions>
     <lblChangeExt Caption="Suffix ändern in:"/>
@@ -155,8 +156,8 @@ Replace the English text by the correct translation, and once done you can send 
     <lblDTWhich Caption="Auswahl:"/>
     <rbtDTWhichCreation Caption="Maske"/>
     <rbtDTWhichModif Caption="Letzte Einstellung"/>
-<n/>    <lblDTOffset Caption="Offset:"/>
-<n/>    <lblDTOffsetSec Caption="seconds"/>
+    <lblDTOffset Caption="Versatz:"/>
+    <lblDTOffsetSec Caption="Sekunden"/>
     <lblDTNotes Caption="  Infos:"/>
     <lblDTNotes2>
       <Lines>
@@ -210,8 +211,8 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
     <lblRegexpRepl Caption="Neuer Name:"/>
     <lblRegexpNotes Caption="Erklärungen:&lt;BR&gt;- \ = ESC-Zeichen für bestimmte Zeichen (wie $ und andere), benutze z.B. \\ für einen einfachen \ im neuen Namen (wenn der neue Name in einem anderen Verzeichnis erscheinen soll)&lt;BR&gt;- Benutze ^ zur Markierung des Namens-Beginns und $ für das Namens-Ende&lt;BR&gt;- Der neue Name muß $1, $2 etc. enthalten, um zu kennzeichnen, wo gefundene Zeichen kommen&lt;BR&gt;siehe &lt;LINK&gt;Hilfe&lt;/LINK&gt; für weitere Informationen über Reguläre Ausdrücke"/>
     <lblExifMask Caption="Maske:"/>
-<n/>    <lblExifOffset Caption="Offset:"/>
-<n/>    <lblExifOffsetSec Caption="seconds"/>
+    <lblExifOffset Caption="Versatz:"/>
+    <lblExifOffsetSec Caption="Sekunden"/>
     <lblExifNotes Caption="Erklärungen:&lt;BR&gt;- %name% = Original Dateiname (ohne Erweiterung)&lt;BR&gt;- %ext% = Original Erweiterung (einschließlich Punkt)&lt;BR&gt;- %datetimeoriginal% / %datetime% = Original Datum und Zeit des Bildes&lt;BR&gt;- %orientation% = Ausrichtung (hoch oder quer)&lt;BR&gt;- %flash% = mit oder ohne Blitz&lt;BR&gt;- %% = % character&lt;BR&gt;siehe &lt;LINK&gt;Hilfe&lt;/LINK&gt; für mehr Infos und komplette Liste der EXIF-tags"/>
     <lstLog Hint="|Log"/>
     <VarMessages>
@@ -247,7 +248,7 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
       <Item Name="stradCharDel" Value="Lösche %d Zeichen"/>
       <Item Name="stradCharDelPos" Value=" ab Position %d"/>
       <Item Name="stradCharDelStr" Value=" nach dem Zeichen %s"/>
-<n/>      <Item Name="stradCharDelStr2" Value=" before the string &#34;%s&#34;"/>
+      <Item Name="stradCharDelStr2" Value=" vor der Zeichenfolge &quot;%s&quot;"/>
       <Item Name="stradEnum" Value="Erzeugt eine Aufzählung mit %s von %d bis %d Schrittweite %d"/>
       <Item Name="stradMP3" Value="Erzeugt einen Namen im MP3 tag, mit der Maske %s"/>
       <Item Name="stradMP3TwoDigit" Value=", füge '0' in Track-Nummer ein"/>
@@ -258,7 +259,7 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
       <Item Name="stradDateTimeCreat" Value=" mit Erstellungs-Datum"/>
       <Item Name="stradDateTimeModif" Value=" mit letztem Änderungs-Datum"/>
       <Item Name="stradDateTimeSuffix" Value=", füge Dateinamen-Erweiterung hinzu wenn notwendig"/>
-<n/>      <Item Name="stradDateTimeOffset" Value=" with %d s offset"/>
+      <Item Name="stradDateTimeOffset" Value=" mit %d s Versatz"/>
       <Item Name="stradRandom" Value="Generiert Zufallsnamen mit Maske %s"/>
       <Item Name="stradRandomNumbers" Value=", mit Zahlen"/>
       <Item Name="stradRandomTick" Value=", mit Windows Schritt Zähler"/>
@@ -276,7 +277,7 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
       <Item Name="stradExif" Value="Generiere Namen aus der EXIF Info, basierend auf der Maske &#34;%s&#34;"/>
       <Item Name="straeFromListEmpty" Value="Leere Zeile"/>
       <Item Name="straeFromListEnd" Value="Ende der Liste"/>
-<n/>      <Item Name="straeExifNoInfo" Value="No EXIF info found"/>
+      <Item Name="straeExifNoInfo" Value="Keine EXIF-Infos gefunden"/>
       <Item Name="strfsNotRenamed" Value="%s wurden nicht umbenannt : %s"/>
       <Item Name="strfsRenamed" Value="%s umbenannt in %s"/>
       <Item Name="strfsReverted" Value="%s zurück zum vorherigen Namen %s"/>
@@ -287,7 +288,23 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
       <Item Name="strfeIdentical" Value="Neuer Name entspricht dem alten Namen"/>
       <Item Name="strhintNotAgain" Value="Diesen Hinweis nicht mehr anzeigen"/>
       <Item Name="strhintShowPreview" Value="Vorschau ist nicht sichtbar. Zum Einschalten der Vorschau mit der rechten Maustaste auf Kopfzeile der Datei-Liste klicken."/>
+      <Item Name="stradStringReplWild" Value=", mit Platzhaltern"/>
+      <Item Name="stradStringReplBegin" Value=", nur am Anfang"/>
+      <Item Name="stradStringReplEnd" Value=", nur am Ende"/>
+      <Item Name="stradEpub" Value="Namen aus EPUB-Metadaten erzeugen, nach der Maske &quot;%s&quot;"/>
+      <Item Name="stradEpubTwoDigit" Value=", bei Bedarf '0' in die Seriennummer einfügen"/>
+      <Item Name="straeNoUsableTag" Value="Kein verwendbarer Tag: Der neue Name wäre leer"/>
+      <Item Name="straeDateTimeNoDate" Value="Dateidatum konnte nicht gelesen werden"/>
     </VarMessages>
+    <ActionChangedOnly Caption="Nur geänderte" Hint="Nur geänderte|Nur die Dateien anzeigen, deren Name sich in der Vorschau ändert"/>
+    <cbxStrReplWildcards Caption="Platzhalter verwenden (* = beliebiger Text, ? = beliebiges Zeichen)"/>
+    <rbtStrReplAnywhere Caption="Überall im Namen"/>
+    <rbtStrReplBegin Caption="Nur am Anfang"/>
+    <rbtStrReplEnd Caption="Nur am Ende"/>
+    <cbxEnumSharePairs Caption="Gleiche Nummer für Dateien mit gleichem Namen und verschiedenen Endungen (z. B. JPG + RAW + XMP)"/>
+    <cbxExifNumSharePairs Caption="Gleiche Nummer für Dateien mit gleichem Namen und verschiedenen Endungen (z. B. JPG + RAW + XMP)"/>
+    <cbxEpubTwoDigit Caption="Zweistellige Seriennummer (bei Bedarf eine '0' vor die Zahl setzen)"/>
+    <lblEpubNotes Caption="Hinweise:&lt;BR&gt;- %author% = Autor (mehrere Autoren werden mit &quot; &amp; &quot; verbunden)&lt;BR&gt;- %title% = Titel&lt;BR&gt;- %year% = Erscheinungsjahr&lt;BR&gt;- %publisher% = Verlag&lt;BR&gt;- %lang% = Sprache&lt;BR&gt;- %isbn% = ISBN&lt;BR&gt;- %series% = Reihe&lt;BR&gt;- %seriesnum% = Nummer in der Reihe&lt;BR&gt;- %name% = Ursprünglicher Dateiname (ohne Endung)&lt;BR&gt;- %ext% = Ursprüngliche Endung (mit Punkt)&lt;BR&gt;- %folderN% = Ordnername, wobei N die Ebene ist (1 = aktueller, 2 = übergeordneter usw.)&lt;BR&gt;- %% = Zeichen %&lt;BR&gt;- $if(Bedingung,Wert-wenn-wahr,Wert-wenn-falsch)&lt;BR&gt;Beispiel ohne überzähligen Bindestrich, wenn es keine Seriennummer gibt: %author% - %title%$if(%seriesnum%, - %seriesnum%,)%ext%&lt;BR&gt;Weitere Informationen in der &lt;LINK&gt;Help&lt;/LINK&gt;"/>
   </MainForm>
   <AboutForm Caption="Über das Programm">
     <btn1 Caption="Historie"/>
@@ -323,7 +340,7 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
     <tshDisplay Caption="Anzeige"/>
     <tshAdding Caption="Dateien &#38;&#38; Ordner"/>
     <tshProcessing Caption="Arbeits-Einstellungen"/>
-<n/>    <tshEvents Caption="Events"/>
+    <tshEvents Caption="Ereignisse"/>
     <tshLanguage Caption="Sprache"/>
     <lbhLists Caption="Listen"/>
     <cbxRealtimeUpdate Caption="Real-time update bei Datei-Umbenennung und erzeuge Log (langsamer)"/>
@@ -341,7 +358,7 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
     <lblDropdownMax Caption="Anzahl von Einträgen in der Log-Datei:"/>
     <cbxDropdownComplete Caption="Autovervollständigung beim Schreiben"/>
     <lbhToolbars Caption="Werkzeugleisten"/>
-    <lblIconSet Caption="Icon set:"/>
+    <lblIconSet Caption="Symbolsatz:"/>
     <lblColorType Caption="Farb Typ:"/>
     <cmbColorType>
       <Items>
@@ -352,7 +369,7 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
         <Item Index="4" Value="Immer farbig"/>
       </Items>
     </cmbColorType>
-    <cbxOfficeXP Caption="Office XP style"/>
+    <cbxOfficeXP Caption="Office-XP-Stil"/>
     <lbhDragdrop Caption="Drag &#38; Drop"/>
     <cbxDragdropNoAsk Caption="Verwende immer die folgenden Einstellungen:"/>
     <DragdropOptions>
@@ -365,12 +382,12 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
     <lbhRenaming Caption="File-Namen-Änderung"/>
     <cbxCopy Caption="Kopiert anstelle der Namensänderung"/>
     <cbxGenerLog Caption="Erzeuge Logdatei"/>
-<n/>    <cbxDSTRelativeToFile Caption="DST offset related to file date"/> <!-- note for translators: DST = daylight saving time -->
-<n/>    <lbhFoldersRules Caption="Folder rules"/>
+    <cbxDSTRelativeToFile Caption="Sommerzeitversatz bezogen auf das Dateidatum"/> <!-- note for translators: DST = daylight saving time -->
+    <lbhFoldersRules Caption="Ordnerregeln"/>
     <cbxForceDir Caption="Erstellt Unterverzeichnisse, wenn &#34;\&#34; im Namen gefunden wurden"/>
     <cbxDetectAbsdir Caption="Erlaube &#34;:\&#34; oder &#34;\\&#34; als absoluten Pfad (Dateien können beliebig bewegt werden)"/>
-<n/>    <cbxFolderExt Caption="Consider the last &#34;.&#34; in a folder name as extension delimiter, like for files"/>
-<n/>    <lbhWhenStarted Caption="When renaming starts"/>
+    <cbxFolderExt Caption="Den letzten &quot;.&quot; im Ordnernamen als Trenner der Endung betrachten, wie bei Dateien"/>
+    <lbhWhenStarted Caption="Beim Start des Umbenennens"/>
     <cbxStartSwitch Caption="Zeige die Ansicht:"/>
     <cmbStartSwitch>
       <Items>
@@ -380,7 +397,7 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
       </Items>
     </cmbStartSwitch>
     <cbxStartClearLog Caption="Lösche Logdatei"/>
-<n/>    <lbhWhenFinished Caption="When renaming ends"/>
+    <lbhWhenFinished Caption="Beim Ende des Umbenennens"/>
     <cbxFinishSwitch Caption="Schalte zur:"/>
     <cmbFinishSwitch>
       <Items>
@@ -403,7 +420,7 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
         </Columns>
       </lstLanguages>
       <lblVersion Caption="Version:"/>
-      <lblMadeby Caption="Made by:"/>
+      <lblMadeby Caption="Erstellt von:"/>
       <lblComments Caption="Kommentar:"/>
     </LanguageFrame>
   </OptionsForm>
@@ -430,4 +447,260 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
     </Options>
     <cbxNotAgain Caption="Dieses Fenster nicht mehr zeigen (Optionen beibehalten)"/>
   </DragdropOptionsForm>
+  <QtPort>
+    <Item Name="portableModeKeepThe" Value="Portabler Modus: Einstellungen im Programmordner speichern"/>
+    <Item Name="settingsStorage" Value="Speicherort der Einstellungen"/>
+    <Item Name="couldNotWriteThe" Value="Die Einstellungen konnten nicht in den Programmordner geschrieben werden."/>
+    <Item Name="theNewLanguageIs" Value="Die neue Sprache wird beim nächsten Programmstart verwendet."/>
+    <Item Name="naturalSortInFiles" Value="Natürliche Sortierung in der Dateiliste (2 vor 10) statt alphabetisch"/>
+    <Item Name="modernInterfaceLayoutUsed" Value="Moderne Oberfläche"/>
+    <Item Name="theNewInterfaceIs" Value="Die neue Oberfläche wird beim nächsten Programmstart verwendet."/>
+    <Item Name="modify" Value="Ändern"/>
+    <Item Name="pagesLayoutModernInterface" Value="Seitenanordnung (moderne Oberfläche):"/>
+    <Item Name="tabs" Value="Registerkarten"/>
+    <Item Name="theme" Value="Design:"/>
+    <Item Name="followTheSystem" Value="Wie das System"/>
+    <Item Name="light" Value="Hell"/>
+    <Item Name="dark" Value="Dunkel"/>
+    <Item Name="lightDark" Value="Hell / dunkel"/>
+    <Item Name="switchBetweenTheLight" Value="Zwischen hellem und dunklem Design wechseln"/>
+    <Item Name="singleScreenInBands" Value="Ein Bildschirm, in Zeilen"/>
+    <Item Name="singleScreenInColumns" Value="Ein Bildschirm, in Spalten"/>
+    <Item Name="validateTheModification" Value="Änderung übernehmen"/>
+    <Item Name="cancelTheModification" Value="Änderung abbrechen"/>
+    <Item Name="modificationOfAction" Value="Änderung der Aktion %1"/>
+    <Item Name="replaceTheSelectedAction" Value="Die ausgewählte Aktion durch die aktuellen Einstellungen ersetzen (Doppelklick auf eine Aktion lädt ihre Einstellungen)"/>
+    <Item Name="settingsLoadedChangeThem" Value="Einstellungen geladen: anpassen, dann die Änderung übernehmen"/>
+    <Item Name="windowsExplorer" Value="Windows-Explorer"/>
+    <Item Name="addToAntRenamer" Value="Zu Ant Renamer Qt hinzufügen"/>
+    <Item Name="addAddToAnt" Value="&quot;Zu Ant Renamer Qt hinzufügen&quot; ins Kontextmenü von Dateien und Ordnern eintragen"/>
+    <Item Name="onWindowsTheEntry" Value="Unter Windows 11 steht der Eintrag unter &quot;Weitere Optionen anzeigen&quot; (oder Umschalt+F10)."/>
+    <Item Name="couldNotChangeThe" Value="Das Kontextmenü des Explorers konnte nicht geändert werden."/>
+    <Item Name="alsoRenameTheSidecar" Value="Auch die Begleitdateien (.xmp, .dop) eines umbenannten Bildes umbenennen"/>
+    <Item Name="numberFilesGivenThe" Value="Dateien nummerieren, die durch Datum und Uhrzeit oder EXIF denselben Namen erhalten (_01, _02...)"/>
+    <Item Name="sidecarFileRenamedTo" Value="Begleitdatei %1 in %2 umbenannt"/>
+    <Item Name="sidecarFileNotRenamed" Value="Begleitdatei %1 nicht umbenannt: %2"/>
+    <Item Name="noFileFoundIn" Value="Keine Datei in %1 gefunden"/>
+    <Item Name="alreadyRunning" Value="Ant Renamer Qt läuft bereits: Es kann nur eine Instanz gleichzeitig geöffnet sein."/>
+    <Item Name="iptckeywordsXmptitleIptcAnd" Value="%IptcKeywords%, %XmpTitle%... = IPTC- und XMP-Daten (Schlagwörter, Titel, Autor, Ort...)"/>
+    <Item Name="position" Value="Position:"/>
+    <Item Name="string" Value="Zeichenfolge:"/>
+    <Item Name="license" Value="Lizenz:"/>
+    <Item Name="webSiteAddress" Value="Website:"/>
+    <Item Name="eMailAddress" Value="E-Mail-Adresse:"/>
+    <Item Name="antRenamerQtIs" Value="Ant Renamer Qt ist eine C++/Qt-Portierung von Ant Renamer von Antoine Potten, parallel zum Originalprogramm entwickelt. Portierung (Windows und Linux): Frédéric Biron."/>
+    <Item Name="antRenamerQtSupport" Value="Unterstützung für Ant Renamer Qt:"/>
+    <Item Name="issuesAndDiscussions" Value="Issues und Diskussionen"/>
+    <Item Name="supportByEmail" Value="Unterstützung per E-Mail (kein GitHub-Konto nötig):"/>
+    <Item Name="port" Value="Portierung:"/>
+    <Item Name="cQtPortAnd" Value="C++/Qt-6-Portierung und Linux-Portierung:"/>
+    <Item Name="components" Value="Komponenten:"/>
+    <Item Name="icons" Value="Symbole:"/>
+    <Item Name="thanksAuthorOriginal" Value="Autor des Originalprogramms"/>
+    <Item Name="thanksChineseOriginal" Value="ursprüngliche Übersetzung in vereinfachtes Chinesisch"/>
+    <Item Name="thanksChineseUpdate" Value="Aktualisierung der Übersetzung in vereinfachtes Chinesisch"/>
+    <Item Name="translations" Value="Übersetzungen:"/>
+    <Item Name="thanksTo" Value="Dank an:"/>
+    <Item Name="andAllThePeople" Value="...und alle, die mir Vorschläge und Kommentare geschickt haben"/>
+    <Item Name="thisProgramIsFree" Value="Dieses Programm ist freie Software. Sie können es unter den Bedingungen der GNU General Public License, wie von der Free Software Foundation veröffentlicht, weitergeben und/oder modifizieren, entweder gemäß Version 2 der Lizenz oder (nach Ihrer Option) jeder späteren Version. Die Veröffentlichung dieses Programms erfolgt in der Hoffnung, dass es Ihnen von Nutzen sein wird, aber OHNE IRGENDEINE GARANTIE, sogar ohne die implizite Garantie der MARKTREIFE oder der VERWENDBARKEIT FÜR EINEN BESTIMMTEN ZWECK. Details finden Sie in der &lt;a href='https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'&gt;GNU General Public License&lt;/a&gt;."/>
+    <Item Name="updatesHeader" Value="Aktualisierungen"/>
+    <Item Name="updatesCheckAtStart" Value="Beim Start nach einer neuen Version suchen (einmal täglich, fragt GitHub ab; sonst wird nichts gesendet)"/>
+    <Item Name="updatesIncludePre" Value="Auch über Beta-Versionen und Release Candidates informieren (sonst nur endgültige Versionen)"/>
+    <Item Name="updatesCheckButton" Value="Nach Updates suchen"/>
+    <Item Name="updatesTitle" Value="Updateprüfung"/>
+    <Item Name="updatesError" Value="Suche nach Updates fehlgeschlagen: %1"/>
+    <Item Name="updatesUpToDate" Value="Diese Version ist aktuell."/>
+    <Item Name="updatesAvailable" Value="Eine neue Version ist verfügbar: %1 (Sie haben %2). Download-Seite öffnen?"/>
+    <Item Name="updatesDownloadForSystem" Value="Für mein System herunterladen"/>
+    <Item Name="addHiddenFiles" Value="Versteckte Dateien und Systemdateien beim Hinzufügen eines Ordners einschließen"/>
+    <Item Name="renameHiddenWarning" Value="%1 versteckte Datei(en) oder Systemdatei(en) stehen in der Liste und werden umbenannt. Das Umbenennen kann Programme oder das System beschädigen. Fortfahren?"/>
+    <Item Name="showHiddenCaption" Value="Versteckte Dateien"/>
+    <Item Name="showHiddenHint" Value="Versteckte Dateien und Systemdateien der Liste anzeigen; ausgeblendet werden sie nicht umbenannt"/>
+    <Item Name="undoHistoryHint" Value="Umbenennungsdurchläufe: zu einem bestimmten Durchlauf zurückkehren"/>
+    <Item Name="undoHistoryTitle" Value="Umbenennungsverlauf"/>
+    <Item Name="undoHistoryInfo" Value="Durchläufe, neueste zuerst, nach Sitzung (bleiben nach dem Schließen des Programms erhalten). Innerhalb einer Sitzung werden Durchläufe nacheinander ab dem letzten rückgängig gemacht: Die Wahl eines Durchlaufs macht ihn und die danach in derselben Sitzung ausgeführten rückgängig. Die anderen Sitzungen bleiben unberührt."/>
+    <Item Name="undoHistorySession" Value="Sitzung vom %1"/>
+    <Item Name="undoHistoryRow" Value="#%1  %2  -  %3 Verschiebung(en)  -  %4"/>
+    <Item Name="undoHistoryButton" Value="Bis zu diesem Durchlauf rückgängig machen"/>
+    <Item Name="undoHistoryConfirm" Value="%1 Durchläufe rückgängig machen?"/>
+    <Item Name="undoNothing" Value="Nichts rückgängig zu machen: kein Umbenennungsdurchlauf im Verlauf."/>
+    <Item Name="undoHistoryClear" Value="Verlauf löschen"/>
+    <Item Name="undoHistoryClearConfirm" Value="Alle Durchläufe vergessen? Sie können dann nicht mehr rückgängig gemacht werden."/>
+    <Item Name="undoChanged" Value="Die Datei wurde nach dem Umbenennen geändert"/>
+    <Item Name="undoCopyNotDeleted" Value="Die Kopie %1 konnte nicht gelöscht werden"/>
+    <Item Name="undoCopyDeleted" Value="Kopie %1 gelöscht"/>
+    <Item Name="dateChangeFailed" Value="Das Datum von %1 konnte nicht geändert werden: %2"/>
+    <Item Name="dateChanged" Value="%1: Änderungsdatum von %2 auf %3 geändert"/>
+    <Item Name="dateUndone" Value="%1: Änderungsdatum wieder auf %2 gesetzt"/>
+    <Item Name="datePassSummary" Value="Änderungsdatum aus dem EXIF-Aufnahmedatum setzen"/>
+    <Item Name="dateNotChanged" Value="%1 wurde nicht geändert: %2"/>
+    <Item Name="dateAlready" Value="das Änderungsdatum ist bereits das EXIF-Aufnahmedatum"/>
+    <Item Name="dateNoExif" Value="kein EXIF-Aufnahmedatum"/>
+    <Item Name="dateFolder" Value="ein Ordner hat kein EXIF-Datum"/>
+    <Item Name="dateHidden" Value="versteckte Datei"/>
+    <Item Name="dateAlreadyIs" Value="%1: Das Änderungsdatum ist bereits %2"/>
+    <Item Name="dateSidecarsFollowed" Value="(%1 Begleitdatei(en) mit demselben Datum versehen)"/>
+    <Item Name="dateFollows" Value="folgt ihrem Bild"/>
+    <Item Name="dateWillChangeSidecars" Value="wird geändert, mit %1 Begleitdatei(en)"/>
+    <Item Name="dateMenu" Value="Daten aus EXIF setzen..."/>
+    <Item Name="dateMenuHint" Value="Den Dateien das EXIF-Aufnahmedatum als Änderungsdatum geben"/>
+    <Item Name="dateDlgTitle" Value="Daten aus EXIF setzen"/>
+    <Item Name="dateNoFiles" Value="Keine Datei: zuerst Dateien hinzufügen."/>
+    <Item Name="dateIntro" Value="Das Änderungsdatum jeder unten aufgeführten Datei wird auf das in den EXIF-Daten gespeicherte Aufnahmedatum gesetzt. Nur das vom Dateisystem geführte Datum ändert sich: Inhalt, EXIF-Daten und Tags der Datei bleiben unberührt. Eine Datei ohne EXIF-Aufnahmedatum wird nicht verändert.&#10;&#10;Das Änderungsdatum ist kein Echtheitsnachweis. Bei Originalen, die als Beweis dienen müssen, arbeiten Sie mit Kopien (Option &quot;Kopieren statt umbenennen&quot;). Dies kann über den Verlauf rückgängig gemacht werden."/>
+    <Item Name="dateColFile" Value="Datei"/>
+    <Item Name="dateColCurrent" Value="Änderungsdatum"/>
+    <Item Name="dateColShot" Value="EXIF-Aufnahmedatum"/>
+    <Item Name="dateColResult" Value="Ergebnis"/>
+    <Item Name="dateWillChange" Value="wird geändert"/>
+    <Item Name="dateAlreadyRight" Value="bereits richtig"/>
+    <Item Name="dateCount" Value="%1 Datei(en) erhalten ein neues Änderungsdatum."/>
+    <Item Name="dateGo" Value="Daten setzen"/>
+    <Item Name="dateLogStart" Value="Änderungsdaten werden aus den EXIF-Aufnahmedaten gesetzt"/>
+    <Item Name="dateLogEnd" Value="Setzen der Daten abgeschlossen"/>
+    <Item Name="dateLogSummary" Value="Geänderte Daten: %1, Fehler: %2"/>
+    <Item Name="undoLogStart" Value="Die letzten Umbenennungsdurchläufe werden rückgängig gemacht"/>
+    <Item Name="undoOptHeader" Value="Schaltfläche Rückgängig"/>
+    <Item Name="undoOptLabel" Value="Die Schaltfläche Rückgängig:"/>
+    <Item Name="undoOptLast" Value="macht den letzten Durchlauf rückgängig"/>
+    <Item Name="undoOptHistory" Value="öffnet den Verlauf der Durchläufe"/>
+    <Item Name="saveLogCaption" Value="Protokoll speichern"/>
+    <Item Name="textFilesTxtAll" Value="Textdateien (*.txt);;Alle Dateien (*.*)"/>
+    <Item Name="textFilesLog" Value="Textdateien (*.log *.txt)"/>
+    <Item Name="versionNumber" Value="Version %1"/>
+    <Item Name="helpBack" Value="Zurück"/>
+    <Item Name="helpForward" Value="Vorwärts"/>
+    <Item Name="exportPreviewMenu" Value="Vorschau exportieren..."/>
+    <Item Name="filterMenu" Value="Dateien filtern..."/>
+    <Item Name="filterTitle" Value="Dateien filtern"/>
+    <Item Name="filterDateKind" Value="Zu prüfendes Datum:"/>
+    <Item Name="filterModified" Value="Änderungsdatum"/>
+    <Item Name="filterCreated" Value="Erstellungsdatum"/>
+    <Item Name="filterShot" Value="Aufnahmedatum (EXIF; sonst Änderungsdatum)"/>
+    <Item Name="filterFrom" Value="Von"/>
+    <Item Name="filterTo" Value="Bis"/>
+    <Item Name="filterTimeFrom" Value="Tageszeit, von"/>
+    <Item Name="filterTimeTo" Value="bis"/>
+    <Item Name="filterMin" Value="Größe mindestens"/>
+    <Item Name="filterMax" Value="Größe höchstens"/>
+    <Item Name="filterKeep" Value="Passende Dateien behalten"/>
+    <Item Name="filterRemove" Value="Passende Dateien entfernen"/>
+    <Item Name="filterNothing" Value="Nichts zu filtern: mindestens ein Kriterium ankreuzen."/>
+    <Item Name="filterCount" Value="%1 Dateien, %2 durch den Filter ausgeblendet"/>
+    <Item Name="filterActiveHint" Value="Ein Filter blendet %1 Datei(en) der Liste aus. Klicken, um ihn zu ändern oder aufzuheben."/>
+    <Item Name="filterClear" Value="Filter aufheben"/>
+    <Item Name="filterHint" Value="Dateien der Liste nach Name, Datum, Tageszeit und Größe behalten oder entfernen"/>
+    <Item Name="filterPutBack" Value="Zuerst die %1 vom vorigen Filter entfernten Datei(en) wiederherstellen"/>
+    <Item Name="filterNoFile" Value="Keine Datei zum Filtern: zuerst Dateien hinzufügen."/>
+    <Item Name="exportPreview" Value="Vorschau exportieren"/>
+    <Item Name="exportPreviewCsv" Value="CSV-Datei, aktuelle und neue Namen (*.csv)"/>
+    <Item Name="saveLogCsv" Value="CSV-Datei (*.csv)"/>
+    <Item Name="exportPreviewTxt" Value="Textdatei, nur neue Namen (*.txt)"/>
+    <Item Name="typeFolderPath" Value="Oder den Pfad eines Ordners eingeben"/>
+    <Item Name="webSiteQt" Value="Website von Ant Renamer Qt:"/>
+    <Item Name="onlineHelp" Value="Online-Hilfe:"/>
+    <Item Name="webSiteOriginal" Value="Website des Originalprogramms (Antoine Potten):"/>
+    <Item Name="batchFilterXml" Value="Ant-Renamer-Stapeldateien (*.arb *.xml)"/>
+    <Item Name="batchFilter" Value="Ant-Renamer-Stapeldateien (*.arb)"/>
+    <Item Name="couldNotRead" Value="%1 konnte nicht gelesen werden"/>
+    <Item Name="couldNotWriteFile" Value="%1 konnte nicht geschrieben werden"/>
+    <Item Name="invalidRegexp" Value="Ungültiger regulärer Ausdruck: %1"/>
+    <Item Name="logReverted" Value="Zurückgesetzt"/>
+    <Item Name="helpNotFound" Value="Die Hilfedateien wurden nicht gefunden in:&#10;%1&#10;&#10;Stattdessen die Online-Hilfe öffnen?"/>
+    <Item Name="newNameInvalidChar" Value="der neue Name enthält ein ungültiges Zeichen"/>
+    <Item Name="nameTooLongBytes" Value="Name zu lang (%1 Bytes, Grenze %2)"/>
+    <Item Name="nameTooLongChars" Value="Name zu lang (%1 Zeichen, Grenze %2)"/>
+    <Item Name="shortenNames" Value="Für das Ziel zu lange Namen kürzen (das Ende des Namens wird abgeschnitten, die Endung bleibt erhalten)"/>
+    <Item Name="trayHeader" Value="Infobereich"/>
+    <Item Name="startMinimized" Value="Minimiert starten"/>
+    <Item Name="minToTray" Value="In den Infobereich minimieren"/>
+    <Item Name="closeToTray" Value="Schließen-Schaltfläche (X): im Infobereich ausblenden statt beenden"/>
+    <Item Name="noTrayHere" Value="Auf diesem Desktop wurde kein Infobereich gefunden: Diese Option bewirkt hier nichts"/>
+    <Item Name="trayShow" Value="Ant Renamer Qt anzeigen"/>
+    <Item Name="renameSummary" Value="Umbenannte Dateien: %1, Fehler: %2"/>
+    <Item Name="pasteFolder" Value="Aus der Zwischenablage einfügen"/>
+    <Item Name="addFolderButton" Value="Ordner hinzufügen..."/>
+    <Item Name="whatChanges" Value="Was sich ändert:"/>
+    <Item Name="flatpakSingleFilesWarning" Value="Einzeln an die Flatpak-Sandbox übergebene Dateien (Ziehen und Ablegen, Dateiauswahl) können nicht umbenannt werden: Das Programm lehnt ab, nichts wird geändert. Fügen Sie stattdessen den Ordner hinzu, der sie enthält (Ordner hinzufügen oder den Ordner hineinziehen)."/>
+    <Item Name="flatpakAskFileFolder" Value="Einzeln an die Flatpak-Sandbox übergebene Dateien können nicht umbenannt werden. Dem Programm Zugriff auf den Ordner geben, der sie enthält (das System merkt sich diese Berechtigung)?"/>
+    <Item Name="flatpakDropInvisible" Value="Die Flatpak-Sandbox kann nicht sehen, was dieser Dateimanager abgelegt hat. Verwenden Sie stattdessen Ordner hinzufügen oder Dateien hinzufügen."/>
+    <Item Name="flatpakAskDroppedFolder" Value="Der Ordner &quot;%1&quot; wurde der Flatpak-Sandbox durch Ziehen und Ablegen übergeben: Er kann gelesen werden, aber das Umbenennen kann fehlschlagen. Erneut auswählen, um dem Programm dauerhaften Zugriff zu geben (das System merkt sich diese Berechtigung)?"/>
+    <Item Name="flatpakNotSameFolder" Value="Das ist nicht derselbe Ordner: Der abgelegte Ordner bleibt erhalten."/>
+    <Item Name="flatpakSingleFileRefused" Value="Datei einzeln an die Flatpak-Sandbox übergeben (Ziehen und Ablegen, Dateiauswahl): Sie kann nicht umbenannt werden, nichts wurde geändert. Fügen Sie stattdessen den Ordner hinzu, der sie enthält (Ordner hinzufügen oder den Ordner hineinziehen)"/>
+    <Item Name="findAction" Value="In der Liste suchen..."/>
+    <Item Name="findHint" Value="Eine Datei der Liste nach Name, Ordner, Datum oder Uhrzeit suchen und auswählen"/>
+    <Item Name="findTitle" Value="In der Liste suchen"/>
+    <Item Name="findPlaceholder" Value="Name, Ordner, Datum (2024-05-01) oder Uhrzeit (14:30)"/>
+    <Item Name="findPrevious" Value="Vorheriger"/>
+    <Item Name="findNext" Value="Nächster"/>
+    <Item Name="findNone" Value="Keine Datei gefunden"/>
+    <Item Name="findCount" Value="%1 Datei(en) gefunden"/>
+    <Item Name="findAt" Value="%1 von %2"/>
+    <Item Name="findSelected" Value="%1 Datei(en) ausgewählt"/>
+    <Item Name="maskPlaceholder" Value="z. B. *.jpg;*.png (leer: alle Dateien)"/>
+    <Item Name="maskTip" Value="Nur Dateien mit passendem Namen werden hinzugefügt (Ordner sind nicht betroffen). Masken: * und ?, mehrere durch ; getrennt. Mit angekreuztem Kästchen: ein regulärer Ausdruck, irgendwo im Namen gesucht. Wird für das nächste Hinzufügen nicht gemerkt."/>
+    <Item Name="maskLabel" Value="Nur Dateien mit Namen:"/>
+    <Item Name="badRegex" Value="Dieser reguläre Ausdruck ist ungültig: %1"/>
+    <Item Name="filterNameMatches" Value="Name passt zu"/>
+    <Item Name="filterNamePlaceholder" Value="z. B. *.jpg;*.png"/>
+    <Item Name="filterNameMasks" Value="Masken (* und ?, mehrere durch ; getrennt)"/>
+    <Item Name="filterNameRegex" Value="Regulärer Ausdruck (irgendwo im Namen gesucht)"/>
+    <Item Name="cliNeedsValue" Value="%1 benötigt einen Wert"/>
+    <Item Name="cliUnknown" Value="Unbekannte Option %1"/>
+    <Item Name="cliBadValue" Value="%1: Der Wert &quot;%2&quot; wird nicht verstanden"/>
+    <Item Name="cliFilterGone" Value="Filter: %1 Datei(en) aus der Liste genommen"/>
+    <Item Name="presetsLabel" Value="Vorlagen:"/>
+    <Item Name="numberAsLabel" Value="Nummerieren mit:"/>
+    <Item Name="styleDigits" Value="Ziffern"/>
+    <Item Name="styleCapitals" Value="Großbuchstaben (A, B... Z, AA, AB...)"/>
+    <Item Name="styleLower" Value="Kleinbuchstaben (a, b... z, aa, ab...)"/>
+    <Item Name="repairEncoding" Value="Namen reparieren, die in UTF-8 geschrieben, aber als ISO-8859-1 gelesen wurden (CafÃ© wird Café)"/>
+    <Item Name="repairEncodingDesc" Value=", als ISO-8859-1 gelesene UTF-8-Namen reparieren"/>
+    <Item Name="randomSetMethod" Value="Zeichen aus einem Zeichensatz (unten)"/>
+    <Item Name="randomSetDesc" Value=", %1 Zeichen aus einem gewählten Zeichensatz"/>
+    <Item Name="randomDigits" Value="Ziffern"/>
+    <Item Name="randomLower" Value="Kleinbuchstaben"/>
+    <Item Name="randomUpper" Value="Großbuchstaben"/>
+    <Item Name="randomOther" Value="Andere Zeichen:"/>
+    <Item Name="randomNoLookalike" Value="Verwechselbare Zeichen auslassen (0 O o 1 l I)"/>
+    <Item Name="randomLength" Value="Anzahl der Zeichen:"/>
+    <Item Name="randomBefore" Value="Text davor:"/>
+    <Item Name="randomAfter" Value="Text danach:"/>
+    <Item Name="presetSpacesToUnderscores" Value="Leerzeichen zu Unterstrichen"/>
+    <Item Name="presetUnderscoresToSpaces" Value="Unterstriche zu Leerzeichen"/>
+    <Item Name="presetSuffixWeb" Value="Suffix _web vor der Endung"/>
+    <Item Name="presetPrefixParent" Value="Name des übergeordneten Ordners voranstellen"/>
+    <Item Name="presetRemoveFirst5" Value="Die ersten 5 Zeichen entfernen"/>
+    <Item Name="presetAppendBak" Value=".bak an den Namen anhängen"/>
+    <Item Name="presetEnumKeepName" Value="Name behalten, _001 anhängen"/>
+    <Item Name="presetEnumRestart" Value="In jedem Ordner wieder bei 1 beginnen"/>
+    <Item Name="presetEnumCountdown" Value="Von 100 herunterzählen"/>
+    <Item Name="presetEnumLetters" Value="Buchstaben: Name_A, Name_B..."/>
+    <Item Name="presetDateFront" Value="Dateidatum voran: 2026-10-15_Name"/>
+    <Item Name="presetDateTimeFront" Value="Datum und Uhrzeit voran: 20261015_223515_Name"/>
+    <Item Name="presetYearMonth" Value="Jahres- und Monatsordner: 2026/10/Name"/>
+    <Item Name="presetExifDate" Value="Aufnahmedatum"/>
+    <Item Name="presetExifCamera" Value="Kamera und Aufnahmedatum"/>
+    <Item Name="presetExifCounter" Value="Aufnahmedatum und Zähler"/>
+    <Item Name="presetMp3ArtistTitle" Value="Interpret - Titel"/>
+    <Item Name="presetMp3TrackTitle" Value="Titelnummer - Titel"/>
+    <Item Name="presetRandomGuid" Value="Mit GUIDs anonymisieren"/>
+    <Item Name="presetRandomReadable" Value="Mit 8 lesbaren Zeichen anonymisieren"/>
+    <Item Name="presetCaseWords" Value="Jedes Wort großschreiben"/>
+    <Item Name="presetCaseLower" Value="Alles klein, auch die Endung"/>
+    <Item Name="presetCaseExt" Value="Endung in Kleinbuchstaben"/>
+    <Item Name="presetReNumPrefix" Value="Zahlenpräfix entfernen (001 - )"/>
+    <Item Name="presetReSpaces" Value="Mehrfache Leerzeichen zusammenfassen"/>
+    <Item Name="presetReDots" Value="Punkte zu Leerzeichen, außer dem der Endung"/>
+    <Item Name="presetReSwap" Value="Interpret - Titel vertauschen"/>
+    <Item Name="presetReYear" Value="Jahr zuerst: Film (1999)"/>
+    <Item Name="presetReImg" Value="Nur die Nummer von IMG_0042_x behalten"/>
+    <Item Name="presetShippedTip" Value="Fertige, mit dem Programm gelieferte Vorlage"/>
+    <Item Name="presetReBrackets" Value="Text in Klammern entfernen"/>
+    <Item Name="importAsk" Value="Auf diesem Computer ist eine Version von Ant Renamer Qt installiert. Sollen ihre Daten in diese portable Kopie übernommen werden?"/>
+    <Item Name="importSettings" Value="Einstellungen und Verlauf"/>
+    <Item Name="importPresets" Value="Meine Vorlagen"/>
+    <Item Name="importBtn" Value="Aus der installierten Version importieren..."/>
+    <Item Name="importTip" Value="Übernimmt die Einstellungen mit Verlauf und/oder die Vorlagen der auf diesem Computer installierten Version"/>
+    <Item Name="importDone" Value="Daten importiert. Starten Sie das Programm neu, um die Einstellungen anzuwenden."/>
+  </QtPort>
 </Application>

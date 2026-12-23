@@ -201,7 +201,7 @@ Users of Ant Renamer 2.x asked for a number of things on the forum of the origin
 - The Windows 11 short context menu needs a packaged COM component and a signed package, not done.
 - The executable is not code-signed, so SmartScreen may warn on the first download, and an antivirus may flag a new file by mistake. The Microsoft Store package (signed by Microsoft) and `winget install morfredus.AntRenamerQt` avoid this.
 - The interface is translated through the original `.lng` files; the strings added by the port (About text,
-  portable mode, Explorer menu, theme) are in the `<QtPort>` section of the language files, translated in English and French so far (the other languages show them in English until a translator adds the lines).
+  portable mode, Explorer menu, theme) are in the `<QtPort>` section of the language files, in every language except Hebrew, partly with the help of an online translator.
 
 ## Licence and credits
 

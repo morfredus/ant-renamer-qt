@@ -5,7 +5,7 @@ Name=Slovak
 LocalName=Slovenèina
 Version=2.09
 VersionFormat=2.13
-Comments=Preložil Sepp Winkler
+Comments=Preložil Sepp Winkler|Èas je preložená online prekladaèom. Chyby alebo neobratné formulácie prosím nahláste: https://github.com/morfredus/ant-renamer-qt/issues
 Authors=Sepp Winkler|sepp.winkler@gmail.com
 -->
 <!--
@@ -14,12 +14,12 @@ Replace the English text by the correct translation, and once done you can send 
 -->
 <Application>
   <MainForm>
-<n/>    <tbTabs Caption="Pages"/>
-<n/>    <tbProgram Caption="Program"/>
-<n/>    <tbFiles Caption="Files"/>
-<n/>    <tbMove Caption="Move Items"/>
-<n/>    <tbActions Caption="Actions"/>
-<n/>    <tbLog Caption="Log"/>
+    <tbTabs Caption="Stránky"/>
+    <tbProgram Caption="Program"/>
+    <tbFiles Caption="Súbory"/>
+    <tbMove Caption="Presunú položky"/>
+    <tbActions Caption="Akcie"/>
+    <tbLog Caption="Protokol"/>
     <ActionBatchAddAction Caption="Prida k dávke" Hint="Prida k dávke|Pridá vybranú akciu a jej nastavenie do dávky"/>
     <ActionBatchOpen Caption="Otvori..." Hint="Otvori|Otvorí súbor s dávkou"/>
     <ActionBatchSaveAs Caption="Uloži ako..." Hint="Uloži ako|Uloží túto dávku do súboru"/>
@@ -36,8 +36,8 @@ Replace the English text by the correct translation, and once done you can send 
     <ActionFromListOpen Caption="Otvori..." Hint="Otvori|Naèíta zoznam zo súboru"/>
     <ActionFromListSave Caption="Uloži..." Hint="Uloži|Uloží zoznam do súboru"/>
     <ActionMultistrReplClear Caption="Nezobrazi mriežku" Hint="Nezobrazí mriežku"/>
-<n/>    <ActionMultistrReplCopy Caption="Copy/Export" Hint="|Copy the whole string table to the clipboard as tab-delimited text for importing in Excel or text editors"/>
-<n/>    <ActionMultistrReplPaste Caption="Paste/Import" Hint="|Paste the whole string table from the clipboard as tab-delimited text, for importing from Excel or text editors"/>
+    <ActionMultistrReplCopy Caption="Kopírova/Exportova" Hint="|Skopírova celú tabu¾ku reazcov do schránky ako text oddelený tabulátormi na import do Excelu alebo textových editorov"/>
+    <ActionMultistrReplPaste Caption="Vloži/Importova" Hint="|Vloži celú tabu¾ku reazcov zo schránky ako text oddelený tabulátormi, na import z Excelu alebo textových editorov"/>
     <ActionMultistrReplSave Caption="Uloži" Hint="|Uloží súèasné nastavenie so zadaným menom"/>
     <ActionMultistrReplDelete Caption="Vymaza" Hint="|Vymaže aktuálne vybrané meno nastavenia"/>
     <ActionMoveUp Caption="Hore" Hint="Presunú hore|Presunie vybrané položky hore"/>
@@ -101,6 +101,7 @@ Replace the English text by the correct translation, and once done you can send 
         <Item Index="11" Value="Použi názvy zo zoznamu"/>
         <Item Index="12" Value="Regulárny výraz"/>
         <Item Index="13" Value="Použi EXIF"/>
+        <Item Name="14" Value="Použi informácie EPUB"/>
       </Items>
     </lstActions>
     <lblChangeExt Caption="Nahradi príponou:"/>
@@ -155,8 +156,8 @@ Replace the English text by the correct translation, and once done you can send 
     <lblDTWhich Caption="Dátum:"/>
     <rbtDTWhichCreation Caption="Vytvorenia"/>
     <rbtDTWhichModif Caption="Poslednej zmeny"/>
-<n/>    <lblDTOffset Caption="Offset:"/>
-<n/>    <lblDTOffsetSec Caption="seconds"/>
+    <lblDTOffset Caption="Posun:"/>
+    <lblDTOffsetSec Caption="sekúnd"/>
     <lblDTNotes Caption="Poznámky:"/>
     <lblDTNotes2>
       <Lines>
@@ -210,8 +211,8 @@ Ak hneï po h alebo hh nasleduje m alebo mm, sú prednostne použité mínúty, nie me
     <lblRegexpRepl Caption="Nový názov:"/>
     <lblRegexpNotes Caption="Poznámky:&lt;BR&gt;- Znak '\' môže by použitý pre špeciálne znaky (ako $ a ïalšie), použite \\ pre jeden znak \ v novom názve (pokia¾ chcete ma názov v inom prieèinku)&lt;BR&gt;- Použite '^' na identifikáciu zaèiatku názvu a '$' pre koniec názvu&lt;BR&gt;- Nový názov musí obsahova $1, $2... pre urèenie, kam budú vložené nahradené znaky&lt;BR&gt;pozrite se do &lt;LINK&gt;Pomocníka&lt;/LINK&gt; pre viac informácií"/>
     <lblExifMask Caption="Maska:"/>
-<n/>    <lblExifOffset Caption="Offset:"/>
-<n/>    <lblExifOffsetSec Caption="seconds"/>
+    <lblExifOffset Caption="Posun:"/>
+    <lblExifOffsetSec Caption="sekúnd"/>
     <lblExifNotes Caption="Poznámky:&lt;BR&gt;- %name% = Pôvodný názov súboru (bez prípony)&lt;BR&gt;- %ext% = Pôvodná prípona (aj s bodkou)&lt;BR&gt;- %datetimeoriginal% / %datetime% = Pôvodný dátum a èas obrázku&lt;BR&gt;- %orientation% = Orientácia obrázku&lt;BR&gt;- %flash% = Zapnutý nebo vypnutý blesk&lt;BR&gt;- %% = Znak '%'&lt;BR&gt;pozrite sa do &lt;LINK&gt;Pomocníka&lt;/LINK&gt; pre viac informácií"/>
     <lstLog Hint="|Denník"/>
     <VarMessages>
@@ -247,7 +248,7 @@ Ak hneï po h alebo hh nasleduje m alebo mm, sú prednostne použité mínúty, nie me
       <Item Name="stradCharDel" Value="Odstráni %d znakov"/>
       <Item Name="stradCharDelPos" Value=" od pozície %d"/>
       <Item Name="stradCharDelStr" Value=" po reazci %s"/>
-<n/>      <Item Name="stradCharDelStr2" Value=" before the string &#34;%s&#34;"/>
+      <Item Name="stradCharDelStr2" Value=" pred reazcom &quot;%s&quot;"/>
       <Item Name="stradEnum" Value="Vypoèíta súbor %s od %d do %d, zvyšova po: %d"/>
       <Item Name="stradMP3" Value="Generova názvy z MP3 tagu pod¾a masky %s"/>
       <Item Name="stradMP3TwoDigit" Value=", vloži '0' do èísla stopy, ak je vyžadované"/>
@@ -258,7 +259,7 @@ Ak hneï po h alebo hh nasleduje m alebo mm, sú prednostne použité mínúty, nie me
       <Item Name="stradDateTimeCreat" Value=" použitím dátumu vytvorenia"/>
       <Item Name="stradDateTimeModif" Value=" použitím dátumu poslednej zmeny"/>
       <Item Name="stradDateTimeSuffix" Value=", prida príponu, ak je vyžadovaná"/>
-<n/>      <Item Name="stradDateTimeOffset" Value=" with %d s offset"/>
+      <Item Name="stradDateTimeOffset" Value=" s posunom %d s"/>
       <Item Name="stradRandom" Value="Generova náhodné názvy pod¾a masky %s"/>
       <Item Name="stradRandomNumbers" Value=", s èíslicami"/>
       <Item Name="stradRandomTick" Value=" použitím poèítania Windows"/>
@@ -276,7 +277,7 @@ Ak hneï po h alebo hh nasleduje m alebo mm, sú prednostne použité mínúty, nie me
       <Item Name="stradExif" Value="Generova názvy z EXIF pod¾a masky &#34;%s&#34;"/>
       <Item Name="straeFromListEmpty" Value="Prázdny riadok"/>
       <Item Name="straeFromListEnd" Value="Koniec zoznamu"/>
-<n/>      <Item Name="straeExifNoInfo" Value="No EXIF info found"/>
+      <Item Name="straeExifNoInfo" Value="Nenašli sa informácie EXIF"/>
       <Item Name="strfsNotRenamed" Value="%s nebol premenovaný: %s"/>
       <Item Name="strfsRenamed" Value="%s premenovaný na %s"/>
       <Item Name="strfsReverted" Value="%s obnovený predchádzajúci názov %s"/>
@@ -287,7 +288,23 @@ Ak hneï po h alebo hh nasleduje m alebo mm, sú prednostne použité mínúty, nie me
       <Item Name="strfeIdentical" Value="nový názov je rovnaký, ako pôvodný"/>
       <Item Name="strhintNotAgain" Value="Nabudúce nezobrazova"/>
       <Item Name="strhintShowPreview" Value="Ståpec náh¾adu je teraz zobrazený. Ak ho chcete skry, kliknite pravým tlaèidlom myši na hlavièku ståpca zoznamu súborov."/>
+      <Item Name="stradStringReplWild" Value=", so zástupnými znakmi"/>
+      <Item Name="stradStringReplBegin" Value=", len na zaèiatku"/>
+      <Item Name="stradStringReplEnd" Value=", len na konci"/>
+      <Item Name="stradEpub" Value="Vytvori názvy z metadát EPUB pod¾a masky &quot;%s&quot;"/>
+      <Item Name="stradEpubTwoDigit" Value=", v prípade potreby vloži '0' do èísla série"/>
+      <Item Name="straeNoUsableTag" Value="Žiadna použite¾ná znaèka: nový názov by bol prázdny"/>
+      <Item Name="straeDateTimeNoDate" Value="Nedá sa zisti dátum súboru"/>
     </VarMessages>
+    <ActionChangedOnly Caption="Len menené" Hint="Len menené|Zobrazi len súbory, ktorých názov sa v náh¾ade mení"/>
+    <cbxStrReplWildcards Caption="Použi zástupné znaky (* = ¾ubovo¾ný text, ? = ¾ubovo¾ný znak)"/>
+    <rbtStrReplAnywhere Caption="Kdeko¾vek v názve"/>
+    <rbtStrReplBegin Caption="Len na zaèiatku"/>
+    <rbtStrReplEnd Caption="Len na konci"/>
+    <cbxEnumSharePairs Caption="Rovnaké èíslo pre súbory s rovnakým názvom a rôznymi príponami (napr. JPG + RAW + XMP)"/>
+    <cbxExifNumSharePairs Caption="Rovnaké èíslo pre súbory s rovnakým názvom a rôznymi príponami (napr. JPG + RAW + XMP)"/>
+    <cbxEpubTwoDigit Caption="Dvojmiestne èíslo v sérii (v prípade potreby vloži pred èíslo '0')"/>
+    <lblEpubNotes Caption="Poznámky:&lt;BR&gt;- %author% = Autor (viacerí autori sa spoja pomocou &quot; &amp; &quot;)&lt;BR&gt;- %title% = Názov&lt;BR&gt;- %year% = Rok vydania&lt;BR&gt;- %publisher% = Vydavate¾&lt;BR&gt;- %lang% = Jazyk&lt;BR&gt;- %isbn% = ISBN&lt;BR&gt;- %series% = Séria&lt;BR&gt;- %seriesnum% = Èíslo v sérii&lt;BR&gt;- %name% = Pôvodný názov súboru (bez prípony)&lt;BR&gt;- %ext% = Pôvodná prípona (s bodkou)&lt;BR&gt;- %folderN% = Názov prieèinka, kde N je úroveò (1 = aktuálny, 2 = nadradený atï.)&lt;BR&gt;- %% = znak %&lt;BR&gt;- $if(podmienka,hodnota-ak-áno,hodnota-ak-nie)&lt;BR&gt;Príklad bez nadbytoènej pomlèky, keï èíslo série chýba: %author% - %title%$if(%seriesnum%, - %seriesnum%,)%ext%&lt;BR&gt;viac pozri &lt;LINK&gt;Help&lt;/LINK&gt;"/>
   </MainForm>
   <AboutForm Caption="O programe Ant Renamer, preklad: sepp.winkler@gmail.com">
     <btn1 Caption="História"/>
@@ -323,7 +340,7 @@ Ak hneï po h alebo hh nasleduje m alebo mm, sú prednostne použité mínúty, nie me
     <tshDisplay Caption="Zobrazenie"/>
     <tshAdding Caption="Súborov a prieèinkov"/>
     <tshProcessing Caption="Spracovanie"/>
-<n/>    <tshEvents Caption="Events"/>
+    <tshEvents Caption="Udalosti"/>
     <tshLanguage Caption="Jazyk"/>
     <lbhLists Caption="Zoznamy"/>
     <cbxRealtimeUpdate Caption="Okamžité aktualizovanie pri premen. súborov a gener. denníka (pomalšie)"/>
@@ -365,12 +382,12 @@ Ak hneï po h alebo hh nasleduje m alebo mm, sú prednostne použité mínúty, nie me
     <lbhRenaming Caption="Premenovanie súboru"/>
     <cbxCopy Caption="Kopírova namiesto premenovania"/>
     <cbxGenerLog Caption="Generova denník"/>
-<n/>    <cbxDSTRelativeToFile Caption="DST offset related to file date"/> <!-- note for translators: DST = daylight saving time -->
-<n/>    <lbhFoldersRules Caption="Folder rules"/>
+    <cbxDSTRelativeToFile Caption="Posun letného èasu vzh¾adom na dátum súboru"/> <!-- note for translators: DST = daylight saving time -->
+    <lbhFoldersRules Caption="Pravidlá pre prieèinky"/>
     <cbxForceDir Caption="V prieèinkoch (povolí vytvorenie prieèinkov, ak je &#34;\&#34; prítomný v názvoch)"/>
     <cbxDetectAbsdir Caption="Detekova &#34;:\&#34; alebo &#34;\\&#34; ako pevnú cestu (povolí kamko¾vek presunú súbory)"/>
-<n/>    <cbxFolderExt Caption="Consider the last &#34;.&#34; in a folder name as extension delimiter, like for files"/>
-<n/>    <lbhWhenStarted Caption="When renaming starts"/>
+    <cbxFolderExt Caption="Považova poslednú &quot;.&quot; v názve prieèinka za odde¾ovaè prípony ako pri súboroch"/>
+    <lbhWhenStarted Caption="Pri zaèatí premenovania"/>
     <cbxStartSwitch Caption="Prepnú do:"/>
     <cmbStartSwitch>
       <Items>
@@ -380,7 +397,7 @@ Ak hneï po h alebo hh nasleduje m alebo mm, sú prednostne použité mínúty, nie me
       </Items>
     </cmbStartSwitch>
     <cbxStartClearLog Caption="Vymaza denník"/>
-<n/>    <lbhWhenFinished Caption="When renaming ends"/>
+    <lbhWhenFinished Caption="Po dokonèení premenovania"/>
     <cbxFinishSwitch Caption="Prepnú do:"/>
     <cmbFinishSwitch>
       <Items>
@@ -430,4 +447,260 @@ Ak hneï po h alebo hh nasleduje m alebo mm, sú prednostne použité mínúty, nie me
     </Options>
     <cbxNotAgain Caption="Toto okno nabudúce nezobrazova (uloži vybrané vo¾by pre budúcu prácu)"/>
   </DragdropOptionsForm>
+  <QtPort>
+    <Item Name="portableModeKeepThe" Value="Prenosný režim: uklada nastavenia do prieèinka programu"/>
+    <Item Name="settingsStorage" Value="Ukladanie nastavení"/>
+    <Item Name="couldNotWriteThe" Value="Nastavenia sa nepodarilo zapísa do prieèinka programu."/>
+    <Item Name="theNewLanguageIs" Value="Nový jazyk sa použije pri ïalšom spustení programu."/>
+    <Item Name="naturalSortInFiles" Value="Prirodzené zoradenie zoznamu súborov (2 pred 10) namiesto abecedného"/>
+    <Item Name="modernInterfaceLayoutUsed" Value="Moderné rozhranie"/>
+    <Item Name="theNewInterfaceIs" Value="Nové rozhranie sa použije pri ïalšom spustení programu."/>
+    <Item Name="modify" Value="Upravi"/>
+    <Item Name="pagesLayoutModernInterface" Value="Rozloženie stránok (moderné rozhranie):"/>
+    <Item Name="tabs" Value="Karty"/>
+    <Item Name="theme" Value="Motív:"/>
+    <Item Name="followTheSystem" Value="Pod¾a systému"/>
+    <Item Name="light" Value="Svetlý"/>
+    <Item Name="dark" Value="Tmavý"/>
+    <Item Name="lightDark" Value="Svetlý / tmavý"/>
+    <Item Name="switchBetweenTheLight" Value="Prepnú medzi svetlým a tmavým motívom"/>
+    <Item Name="singleScreenInBands" Value="Jedna obrazovka, v pásoch"/>
+    <Item Name="singleScreenInColumns" Value="Jedna obrazovka, v ståpcoch"/>
+    <Item Name="validateTheModification" Value="Potvrdi úpravu"/>
+    <Item Name="cancelTheModification" Value="Zruši úpravu"/>
+    <Item Name="modificationOfAction" Value="Úprava akcie %1"/>
+    <Item Name="replaceTheSelectedAction" Value="Nahradi vybranú akciu aktuálnymi nastaveniami (dvojklikom na akciu naèítate jej nastavenia)"/>
+    <Item Name="settingsLoadedChangeThem" Value="Nastavenia naèítané: upravte ich a potom úpravu potvrïte"/>
+    <Item Name="windowsExplorer" Value="Prieskumník Windows"/>
+    <Item Name="addToAntRenamer" Value="Prida do Ant Renamer Qt"/>
+    <Item Name="addAddToAnt" Value="Prida &quot;Prida do Ant Renamer Qt&quot; do kontextovej ponuky súborov a prieèinkov"/>
+    <Item Name="onWindowsTheEntry" Value="Vo Windows 11 je položka v &quot;Zobrazi ïalšie možnosti&quot; (alebo Shift+F10)."/>
+    <Item Name="couldNotChangeThe" Value="Kontextovú ponuku Prieskumníka sa nepodarilo zmeni."/>
+    <Item Name="alsoRenameTheSidecar" Value="Premenova aj sprievodné súbory (.xmp, .dop) premenovanej snímky"/>
+    <Item Name="numberFilesGivenThe" Value="Èíslova súbory, ktoré pod¾a dátumu a èasu alebo EXIF dostanú rovnaký názov (_01, _02...)"/>
+    <Item Name="sidecarFileRenamedTo" Value="sprievodný súbor %1 premenovaný na %2"/>
+    <Item Name="sidecarFileNotRenamed" Value="sprievodný súbor %1 nepremenovaný: %2"/>
+    <Item Name="noFileFoundIn" Value="V %1 sa nenašli žiadne súbory"/>
+    <Item Name="alreadyRunning" Value="Ant Renamer Qt už beží: naraz môže by otvorená len jedna inštancia."/>
+    <Item Name="iptckeywordsXmptitleIptcAnd" Value="%IptcKeywords%, %XmpTitle%... = údaje IPTC a XMP (k¾úèové slová, názov, autor, miesto...)"/>
+    <Item Name="position" Value="Pozícia:"/>
+    <Item Name="string" Value="Reazec:"/>
+    <Item Name="license" Value="Licencia:"/>
+    <Item Name="webSiteAddress" Value="Webová stránka:"/>
+    <Item Name="eMailAddress" Value="E-mailová adresa:"/>
+    <Item Name="antRenamerQtIs" Value="Ant Renamer Qt je verzia programu Ant Renamer od Antoina Pottena v C++/Qt, vyvíjaná súbežne s pôvodným programom. Prevod (Windows a Linux): Frédéric Biron."/>
+    <Item Name="antRenamerQtSupport" Value="Podpora Ant Renamer Qt:"/>
+    <Item Name="issuesAndDiscussions" Value="hlásenia problémov a diskusie"/>
+    <Item Name="supportByEmail" Value="Podpora e-mailom (úèet GitHub nie je potrebný):"/>
+    <Item Name="port" Value="Prevod:"/>
+    <Item Name="cQtPortAnd" Value="Prevod do C++/Qt 6 a pre Linux:"/>
+    <Item Name="components" Value="Súèasti:"/>
+    <Item Name="icons" Value="Ikony:"/>
+    <Item Name="thanksAuthorOriginal" Value="autor pôvodného programu"/>
+    <Item Name="thanksChineseOriginal" Value="pôvodný preklad do èínštiny (zjednodušenej)"/>
+    <Item Name="thanksChineseUpdate" Value="aktualizácia prekladu do èínštiny (zjednodušenej)"/>
+    <Item Name="translations" Value="Preklady:"/>
+    <Item Name="thanksTo" Value="Poïakovanie:"/>
+    <Item Name="andAllThePeople" Value="...a všetkým, ktorí mi poslali návrhy a pripomienky"/>
+    <Item Name="thisProgramIsFree" Value="Tento program je slobodný softvér; môžete ho šíri a/alebo upravova za podmienok licencie GNU General Public License vydanej Free Software Foundation, vo verzii 2 alebo (pod¾a vašej vo¾by) v ktorejko¾vek neskoršej verzii. Program sa šíri v nádeji, že bude užitoèný, ale BEZ AKEJKO¼VEK ZÁRUKY, aj bez predpokladanej záruky PREDAJNOSTI alebo VHODNOSTI NA URÈITÝ ÚÈEL. Podrobnosti pozri v &lt;a href='https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'&gt;GNU General Public License&lt;/a&gt;."/>
+    <Item Name="updatesHeader" Value="Aktualizácie"/>
+    <Item Name="updatesCheckAtStart" Value="Pri spustení h¾ada novú verziu (raz denne, dotaz na GitHub; niè ïalšie sa neodosiela)"/>
+    <Item Name="updatesIncludePre" Value="Upozoròova aj na beta verzie a kandidátov vydania (inak len na koneèné verzie)"/>
+    <Item Name="updatesCheckButton" Value="Skontrolova aktualizácie"/>
+    <Item Name="updatesTitle" Value="Kontrola aktualizácií"/>
+    <Item Name="updatesError" Value="Aktualizácie sa nepodarilo skontrolova: %1"/>
+    <Item Name="updatesUpToDate" Value="Táto verzia je aktuálna."/>
+    <Item Name="updatesAvailable" Value="Je dostupná nová verzia: %1 (máte %2). Otvori stránku na stiahnutie?"/>
+    <Item Name="updatesDownloadForSystem" Value="Stiahnu pre môj systém"/>
+    <Item Name="addHiddenFiles" Value="Zahrnú skryté a systémové súbory pri pridávaní prieèinka"/>
+    <Item Name="renameHiddenWarning" Value="V zozname sú skryté alebo systémové súbory (%1) a budú premenované. Môže to poškodi programy alebo systém. Pokraèova?"/>
+    <Item Name="showHiddenCaption" Value="Skryté súbory"/>
+    <Item Name="showHiddenHint" Value="Zobrazi skryté a systémové súbory zoznamu; skryté sa nepremenujú"/>
+    <Item Name="undoHistoryHint" Value="Prechody premenovania: vráti sa k urèitému prechodu"/>
+    <Item Name="undoHistoryTitle" Value="História premenovaní"/>
+    <Item Name="undoHistoryInfo" Value="Prechody od najnovších, pod¾a relácií (zostávajú po zatvorení programu). V rámci relácie sa prechody vracajú jeden po druhom od posledného: vo¾bou prechodu vrátite jeho aj tie vykonané po òom v tej istej relácii. Ostatné relácie sa nemenia."/>
+    <Item Name="undoHistorySession" Value="Relácia z %1"/>
+    <Item Name="undoHistoryRow" Value="#%1  %2  -  presunov: %3  -  %4"/>
+    <Item Name="undoHistoryButton" Value="Vráti až po tento prechod"/>
+    <Item Name="undoHistoryConfirm" Value="Vráti prechody (%1)?"/>
+    <Item Name="undoNothing" Value="Nie je èo vraca: v histórii nie sú žiadne prechody."/>
+    <Item Name="undoHistoryClear" Value="Vymaza históriu"/>
+    <Item Name="undoHistoryClearConfirm" Value="Zabudnú všetky prechody? Už ich nebude možné vráti."/>
+    <Item Name="undoChanged" Value="Súbor bol po premenovaní zmenený"/>
+    <Item Name="undoCopyNotDeleted" Value="Kópiu %1 sa nepodarilo odstráni"/>
+    <Item Name="undoCopyDeleted" Value="Kópia %1 odstránená"/>
+    <Item Name="dateChangeFailed" Value="Nedá sa zmeni dátum %1: %2"/>
+    <Item Name="dateChanged" Value="%1: dátum zmeny upravený z %2 na %3"/>
+    <Item Name="dateUndone" Value="%1: dátum zmeny vrátený na %2"/>
+    <Item Name="datePassSummary" Value="Nastavi dátum zmeny pod¾a dátumu zhotovenia z EXIF"/>
+    <Item Name="dateNotChanged" Value="%1 nebol zmenený: %2"/>
+    <Item Name="dateAlready" Value="dátum zmeny už zodpovedá dátumu zhotovenia z EXIF"/>
+    <Item Name="dateNoExif" Value="chýba dátum zhotovenia v EXIF"/>
+    <Item Name="dateFolder" Value="prieèinok nemá dátum EXIF"/>
+    <Item Name="dateHidden" Value="skrytý súbor"/>
+    <Item Name="dateAlreadyIs" Value="%1: dátum zmeny už je %2"/>
+    <Item Name="dateSidecarsFollowed" Value="(rovnaký dátum nastavený sprievodným súborom: %1)"/>
+    <Item Name="dateFollows" Value="nasleduje svoju snímku"/>
+    <Item Name="dateWillChangeSidecars" Value="bude zmenený spolu so sprievodnými súbormi: %1"/>
+    <Item Name="dateMenu" Value="Dátumy z EXIF..."/>
+    <Item Name="dateMenuHint" Value="Nastavi súborom dátum zhotovenia z EXIF ako dátum zmeny"/>
+    <Item Name="dateDlgTitle" Value="Nastavi dátumy z EXIF"/>
+    <Item Name="dateNoFiles" Value="Žiadne súbory: najprv ich pridajte."/>
+    <Item Name="dateIntro" Value="Dátumom zmeny každého súboru nižšie sa stane dátum zhotovenia zapísaný v jeho údajoch EXIF. Mení sa len dátum vedený súborovým systémom: obsah súboru, údaje EXIF ani znaèky sa nemenia. Súbor bez dátumu zhotovenia v EXIF zostane bez zmeny.&#10;&#10;Dátum zmeny nie je dôkazom pravosti. Pri originákoch, ktoré majú slúži ako dôkaz, pracujte s kópiami (vo¾ba &quot;Kopírova namiesto premenovania&quot;). Akciu možno vráti z histórie."/>
+    <Item Name="dateColFile" Value="Súbor"/>
+    <Item Name="dateColCurrent" Value="Dátum zmeny"/>
+    <Item Name="dateColShot" Value="Dátum zhotovenia EXIF"/>
+    <Item Name="dateColResult" Value="Výsledok"/>
+    <Item Name="dateWillChange" Value="bude zmenený"/>
+    <Item Name="dateAlreadyRight" Value="už je správny"/>
+    <Item Name="dateCount" Value="Poèet súborov, ktoré dostanú nový dátum zmeny: %1."/>
+    <Item Name="dateGo" Value="Nastavi dátumy"/>
+    <Item Name="dateLogStart" Value="Nastavovanie dátumov zmeny pod¾a dátumov zhotovenia z EXIF"/>
+    <Item Name="dateLogEnd" Value="Nastavenie dátumov dokonèené"/>
+    <Item Name="dateLogSummary" Value="Zmenené dátumy: %1, chyby: %2"/>
+    <Item Name="undoLogStart" Value="Vracanie posledných prechodov premenovania"/>
+    <Item Name="undoOptHeader" Value="Tlaèidlo Spä"/>
+    <Item Name="undoOptLabel" Value="Tlaèidlo Spä:"/>
+    <Item Name="undoOptLast" Value="vráti posledný prechod"/>
+    <Item Name="undoOptHistory" Value="otvorí históriu prechodov"/>
+    <Item Name="saveLogCaption" Value="Uloži protokol"/>
+    <Item Name="textFilesTxtAll" Value="Textové súbory (*.txt);;Všetky súbory (*.*)"/>
+    <Item Name="textFilesLog" Value="Textové súbory (*.log *.txt)"/>
+    <Item Name="versionNumber" Value="Verzia %1"/>
+    <Item Name="helpBack" Value="Spä"/>
+    <Item Name="helpForward" Value="Dopredu"/>
+    <Item Name="exportPreviewMenu" Value="Exportova náh¾ad..."/>
+    <Item Name="filterMenu" Value="Filtrova súbory..."/>
+    <Item Name="filterTitle" Value="Filtrova súbory"/>
+    <Item Name="filterDateKind" Value="Posudzovaný dátum:"/>
+    <Item Name="filterModified" Value="Dátum zmeny"/>
+    <Item Name="filterCreated" Value="Dátum vytvorenia"/>
+    <Item Name="filterShot" Value="Dátum zhotovenia (EXIF; inak dátum zmeny)"/>
+    <Item Name="filterFrom" Value="Od"/>
+    <Item Name="filterTo" Value="Do"/>
+    <Item Name="filterTimeFrom" Value="Denný èas, od"/>
+    <Item Name="filterTimeTo" Value="do"/>
+    <Item Name="filterMin" Value="Ve¾kos aspoò"/>
+    <Item Name="filterMax" Value="Ve¾kos najviac"/>
+    <Item Name="filterKeep" Value="Ponecha vyhovujúce súbory"/>
+    <Item Name="filterRemove" Value="Odobra vyhovujúce súbory"/>
+    <Item Name="filterNothing" Value="Nie je èo filtrova: zaèiarknite aspoò jedno kritérium."/>
+    <Item Name="filterCount" Value="Súborov: %1, skrytých filtrom: %2"/>
+    <Item Name="filterActiveHint" Value="Filter skrýva súbory zo zoznamu: %1. Stlaèením ho upravíte alebo zrušíte."/>
+    <Item Name="filterClear" Value="Zruši filter"/>
+    <Item Name="filterHint" Value="Ponecha alebo odobra súbory zoznamu pod¾a názvu, dátumu, denného èasu a ve¾kosti"/>
+    <Item Name="filterPutBack" Value="Najprv obnovte súbory odobraté predchádzajúcim filtrom: %1"/>
+    <Item Name="filterNoFile" Value="Žiadne súbory na filtrovanie: najprv ich pridajte."/>
+    <Item Name="exportPreview" Value="Export náh¾adu"/>
+    <Item Name="exportPreviewCsv" Value="Súbor CSV, súèasné a nové názvy (*.csv)"/>
+    <Item Name="saveLogCsv" Value="Súbor CSV (*.csv)"/>
+    <Item Name="exportPreviewTxt" Value="Textový súbor, len nové názvy (*.txt)"/>
+    <Item Name="typeFolderPath" Value="Alebo zadajte cestu k prieèinku"/>
+    <Item Name="webSiteQt" Value="Web Ant Renamer Qt:"/>
+    <Item Name="onlineHelp" Value="Pomocník online:"/>
+    <Item Name="webSiteOriginal" Value="Web pôvodného programu (Antoine Potten):"/>
+    <Item Name="batchFilterXml" Value="Dávkové súbory Ant Renamer (*.arb *.xml)"/>
+    <Item Name="batchFilter" Value="Dávkové súbory Ant Renamer (*.arb)"/>
+    <Item Name="couldNotRead" Value="Nedá sa preèíta %1"/>
+    <Item Name="couldNotWriteFile" Value="Nedá sa zapísa %1"/>
+    <Item Name="invalidRegexp" Value="Neplatný regulárny výraz: %1"/>
+    <Item Name="logReverted" Value="Vrátené"/>
+    <Item Name="helpNotFound" Value="Súbory pomocníka sa nenašli v:&#10;%1&#10;&#10;Otvori namiesto toho pomocníka online?"/>
+    <Item Name="newNameInvalidChar" Value="nový názov obsahuje neplatný znak"/>
+    <Item Name="nameTooLongBytes" Value="názov je príliš dlhý (bajtov: %1, limit %2)"/>
+    <Item Name="nameTooLongChars" Value="názov je príliš dlhý (znakov: %1, limit %2)"/>
+    <Item Name="shortenNames" Value="Skracova názvy príliš dlhé pre cie¾ (odreže sa koniec názvu, prípona zostane)"/>
+    <Item Name="trayHeader" Value="Oznamovacia oblas"/>
+    <Item Name="startMinimized" Value="Spúša minimalizovaný"/>
+    <Item Name="minToTray" Value="Minimalizova do oznamovacej oblasti"/>
+    <Item Name="closeToTray" Value="Tlaèidlo Zavrie (X): skry do oznamovacej oblasti namiesto ukonèenia"/>
+    <Item Name="noTrayHere" Value="Na tejto ploche sa nenašla oznamovacia oblas: táto vo¾ba tu niè nerobí"/>
+    <Item Name="trayShow" Value="Zobrazi Ant Renamer Qt"/>
+    <Item Name="renameSummary" Value="Premenované súbory: %1, chyby: %2"/>
+    <Item Name="pasteFolder" Value="Vloži zo schránky"/>
+    <Item Name="addFolderButton" Value="Prida prieèinok..."/>
+    <Item Name="whatChanges" Value="Èo sa mení:"/>
+    <Item Name="flatpakSingleFilesWarning" Value="Súbory odovzdané do sandboxu Flatpak jednotlivo (presunutie myšou, výber súborov) nemožno premenova: program to odmietne a niè sa nezmení. Pridajte namiesto nich prieèinok, ktorý ich obsahuje (Prida prieèinky alebo prieèinok presuòte)."/>
+    <Item Name="flatpakAskFileFolder" Value="Súbory odovzdané do sandboxu Flatpak jednotlivo nemožno premenova. Udeli programu prístup k prieèinku, ktorý ich obsahuje (systém si povolenie zapamätá)?"/>
+    <Item Name="flatpakDropInvisible" Value="Sandbox Flatpak nevidí, èo tento správca súborov presunul. Použite &quot;Prida prieèinky&quot; alebo &quot;Prida súbory&quot;."/>
+    <Item Name="flatpakAskDroppedFolder" Value="Prieèinok &quot;%1&quot; bol do sandboxu Flatpak odovzdaný presunutím: dá sa èíta, ale premenovanie môže zlyha. Vybra ho znova a udeli programu trvalý prístup (systém si povolenie zapamätá)?"/>
+    <Item Name="flatpakNotSameFolder" Value="To nie je ten istý prieèinok: zostáva presunutý prieèinok."/>
+    <Item Name="flatpakSingleFileRefused" Value="súbor odovzdaný do sandboxu Flatpak samostatne (presunutie, výber súborov): nemožno ho premenova, niè sa nezmenilo. Pridajte namiesto neho prieèinok, ktorý ho obsahuje (Prida prieèinky alebo prieèinok presuòte)"/>
+    <Item Name="findAction" Value="Nájs v zozname..."/>
+    <Item Name="findHint" Value="Nájs súbor v zozname pod¾a názvu, prieèinka, dátumu alebo èasu a vybra ho"/>
+    <Item Name="findTitle" Value="Nájs v zozname"/>
+    <Item Name="findPlaceholder" Value="Názov, prieèinok, dátum (2024-05-01) alebo èas (14:30)"/>
+    <Item Name="findPrevious" Value="Predchádzajúci"/>
+    <Item Name="findNext" Value="Ïalší"/>
+    <Item Name="findNone" Value="Nenašiel sa žiadny súbor"/>
+    <Item Name="findCount" Value="Nájdené súbory: %1"/>
+    <Item Name="findAt" Value="%1 z %2"/>
+    <Item Name="findSelected" Value="Vybrané súbory: %1"/>
+    <Item Name="maskPlaceholder" Value="napr. *.jpg;*.png (prázdne: všetky súbory)"/>
+    <Item Name="maskTip" Value="Pridajú sa len súbory s vyhovujúcim názvom (prieèinkov sa to netýka). Masky: * a ?, viaceré oddelené ; . So zaèiarknutým políèkom: regulárny výraz h¾adaný kdeko¾vek v názve. Pre ïalšie pridanie sa neukladá."/>
+    <Item Name="maskLabel" Value="Len súbory s názvom:"/>
+    <Item Name="badRegex" Value="Tento regulárny výraz nie je platný: %1"/>
+    <Item Name="filterNameMatches" Value="Názov zodpovedá"/>
+    <Item Name="filterNamePlaceholder" Value="napr. *.jpg;*.png"/>
+    <Item Name="filterNameMasks" Value="Masky (* a ?, viaceré oddelené ;)"/>
+    <Item Name="filterNameRegex" Value="Regulárny výraz (h¾adá sa kdeko¾vek v názve)"/>
+    <Item Name="cliNeedsValue" Value="%1 vyžaduje hodnotu"/>
+    <Item Name="cliUnknown" Value="Neznáma vo¾ba %1"/>
+    <Item Name="cliBadValue" Value="%1: hodnote &quot;%2&quot; nie je možné porozumie"/>
+    <Item Name="cliFilterGone" Value="Filter: zo zoznamu odobratých súborov: %1"/>
+    <Item Name="presetsLabel" Value="Predvo¾by:"/>
+    <Item Name="numberAsLabel" Value="Èíslova pomocou:"/>
+    <Item Name="styleDigits" Value="Èíslice"/>
+    <Item Name="styleCapitals" Value="Ve¾ké písmená (A, B... Z, AA, AB...)"/>
+    <Item Name="styleLower" Value="Malé písmená (a, b... z, aa, ab...)"/>
+    <Item Name="repairEncoding" Value="Opravi názvy zapísané v UTF-8, ale preèítané ako ISO-8859-1 (Caf&#195;© sa zmení na Café)"/>
+    <Item Name="repairEncodingDesc" Value=", opravi názvy UTF-8 preèítané ako ISO-8859-1"/>
+    <Item Name="randomSetMethod" Value="Znaky zo sady (nižšie)"/>
+    <Item Name="randomSetDesc" Value=", %1 znakov zo zvolenej sady"/>
+    <Item Name="randomDigits" Value="Èíslice"/>
+    <Item Name="randomLower" Value="Malé písmená"/>
+    <Item Name="randomUpper" Value="Ve¾ké písmená"/>
+    <Item Name="randomOther" Value="Iné znaky:"/>
+    <Item Name="randomNoLookalike" Value="Vynecha podobné znaky (0 O o 1 l I)"/>
+    <Item Name="randomLength" Value="Poèet znakov:"/>
+    <Item Name="randomBefore" Value="Text pred:"/>
+    <Item Name="randomAfter" Value="Text za:"/>
+    <Item Name="presetSpacesToUnderscores" Value="Medzery na podèiarkovníky"/>
+    <Item Name="presetUnderscoresToSpaces" Value="Podèiarkovníky na medzery"/>
+    <Item Name="presetSuffixWeb" Value="Prípona _web pred príponou súboru"/>
+    <Item Name="presetPrefixParent" Value="Na zaèiatok názov nadradeného prieèinka"/>
+    <Item Name="presetRemoveFirst5" Value="Odstráni prvých 5 znakov"/>
+    <Item Name="presetAppendBak" Value="Pripoji .bak k názvu"/>
+    <Item Name="presetEnumKeepName" Value="Zachova názov, prida _001"/>
+    <Item Name="presetEnumRestart" Value="V každom prieèinku zaèa od 1"/>
+    <Item Name="presetEnumCountdown" Value="Odpoèítava od 100"/>
+    <Item Name="presetEnumLetters" Value="Písmená: názov_A, názov_B..."/>
+    <Item Name="presetDateFront" Value="Dátum súboru na zaèiatku: 2026-10-15_názov"/>
+    <Item Name="presetDateTimeFront" Value="Dátum a èas na zaèiatku: 20261015_223515_názov"/>
+    <Item Name="presetYearMonth" Value="Prieèinky rok/mesiac: 2026/10/názov"/>
+    <Item Name="presetExifDate" Value="Dátum zhotovenia"/>
+    <Item Name="presetExifCamera" Value="Fotoaparát a dátum zhotovenia"/>
+    <Item Name="presetExifCounter" Value="Dátum zhotovenia a poèítadlo"/>
+    <Item Name="presetMp3ArtistTitle" Value="Interpret - Názov"/>
+    <Item Name="presetMp3TrackTitle" Value="Stopa - Názov"/>
+    <Item Name="presetRandomGuid" Value="Anonymizova pomocou GUID"/>
+    <Item Name="presetRandomReadable" Value="Anonymizova 8 èitate¾nými znakmi"/>
+    <Item Name="presetCaseWords" Value="Ve¾ké písmeno pri každom slove"/>
+    <Item Name="presetCaseLower" Value="Všetko malými písmenami vrátane prípony"/>
+    <Item Name="presetCaseExt" Value="Prípona malými písmenami"/>
+    <Item Name="presetReNumPrefix" Value="Odstráni èíselnú predponu (001 - )"/>
+    <Item Name="presetReSpaces" Value="Zlúèi viacnásobné medzery"/>
+    <Item Name="presetReDots" Value="Bodky na medzery, okrem bodky prípony"/>
+    <Item Name="presetReSwap" Value="Vymeni Interpret - Názov"/>
+    <Item Name="presetReYear" Value="Najprv rok: Film (1999)"/>
+    <Item Name="presetReImg" Value="Ponecha len èíslo z IMG_0042_x"/>
+    <Item Name="presetShippedTip" Value="Hotová predvo¾ba dodávaná s programom"/>
+    <Item Name="presetReBrackets" Value="Odstráni text v zátvorkách"/>
+    <Item Name="importAsk" Value="Na tomto poèítaèi je nainštalovaný Ant Renamer Qt. Chcete jeho údaje prenies do tejto prenosnej kópie?"/>
+    <Item Name="importSettings" Value="Nastavenia a história"/>
+    <Item Name="importPresets" Value="Moje predvo¾by"/>
+    <Item Name="importBtn" Value="Importova z nainštalovanej verzie..."/>
+    <Item Name="importTip" Value="Prenesie nastavenia s históriou a/alebo predvo¾by verzie nainštalovanej na tomto poèítaèi"/>
+    <Item Name="importDone" Value="Údaje importované. Na použitie nastavení program reštartujte."/>
+  </QtPort>
 </Application>

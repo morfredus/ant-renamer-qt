@@ -5,7 +5,7 @@ Name=Tamil
 LocalName=தமிழ்
 Version=2.13
 VersionFormat=2.13
-Comments=பிற மொழிபெயர்ப்புகளுக்கான குறிப்பு / மாதிரி கோப்பு.|நீங்கள் நிரலை ஆங்கிலத்தில் பயன்படுத்த விரும்பினால், அதை மாற்ற விரும்பவில்லை எனில், "ஆங்கிலம் (இயல்புநிலை)" ஐத் தேர்ந்தெடுக்க பரிந்துரைக்கப்படுகிறது.
+Comments=பிற மொழிபெயர்ப்புகளுக்கான குறிப்பு / மாதிரி கோப்பு.|நீங்கள் நிரலை ஆங்கிலத்தில் பயன்படுத்த விரும்பினால், அதை மாற்ற விரும்பவில்லை எனில், "ஆங்கிலம் (இயல்புநிலை)" ஐத் தேர்ந்தெடுக்க பரிந்துரைக்கப்படுகிறது.|ஒரு பகுதி இணைய மொழிபெயர்ப்பியால் மொழிபெயர்க்கப்பட்டது. பிழைகளைத் தெரிவிக்கவும்: https://github.com/morfredus/ant-renamer-qt/issues
 Authors=தமிழ்நேர குழு|https://TamilNeram.github.io
 -->
 <Application>
@@ -97,6 +97,7 @@ Authors=தமிழ்நேர குழு|https://TamilNeram.github.io
         <Item Index="11" Value="பட்டியலிலிருந்து பெயர்களை எடுத்துக் கொள்ளுங்கள்"/>
         <Item Index="12" Value="வழக்கமான வெளிப்பாடு"/>
         <Item Index="13" Value="கோப்பக தகவலைப் பயன்படுத்து"/>
+        <Item Name="14" Value="EPUB தகவலைப் பயன்படுத்து"/>
       </Items>
     </lstActions>
     <lblChangeExt Caption="நீட்டிப்பை மாற்று:"/>
@@ -283,7 +284,23 @@ m அல்லது mm உடனடியாக h அல்லது hh ஐப�
       <Item Name="strfeIdentical" Value="புதிய பெயர் பழைய பெயரை விட ஒன்றாகும்"/>
       <Item Name="strhintNotAgain" Value="இந்த குறிப்பை மீண்டும் காட்ட வேண்டாம்"/>
       <Item Name="strhintShowPreview" Value="முன்னோட்டம் நெடுவரிசை இப்போது தெரியும். நீங்கள் அதை மறைக்க விரும்பினால், கோப்புகள் பட்டியலின் நெடுவரிசை தலைப்புகளில் வலது சுட்டி பொத்தானைக் சொடுக்குக."/>
+      <Item Name="stradStringReplWild" Value=", பதிலி எழுத்துகளுடன்"/>
+      <Item Name="stradStringReplBegin" Value=", தொடக்கத்தில் மட்டும்"/>
+      <Item Name="stradStringReplEnd" Value=", இறுதியில் மட்டும்"/>
+      <Item Name="stradEpub" Value="&quot;%s&quot; முகமூடியின்படி EPUB மீத்தரவிலிருந்து பெயர்களை உருவாக்கு"/>
+      <Item Name="stradEpubTwoDigit" Value=", தேவைப்பட்டால் தொடர் எண்ணில் '0' சேர்"/>
+      <Item Name="straeNoUsableTag" Value="பயன்படுத்தத் தக்க குறிச்சொல் இல்லை: புதிய பெயர் வெறுமையாகும்"/>
+      <Item Name="straeDateTimeNoDate" Value="கோப்பின் தேதியைப் பெற முடியவில்லை"/>
     </VarMessages>
+    <ActionChangedOnly Caption="மாறுபவை மட்டும்" Hint="மாறுபவை மட்டும்|முன்னோட்டத்தில் பெயர் மாறும் கோப்புகளை மட்டும் காட்டு"/>
+    <cbxStrReplWildcards Caption="பதிலி எழுத்துகளைப் பயன்படுத்து (* = எந்த உரையும், ? = எந்த எழுத்தும்)"/>
+    <rbtStrReplAnywhere Caption="பெயரில் எங்கு வேண்டுமானாலும்"/>
+    <rbtStrReplBegin Caption="தொடக்கத்தில் மட்டும்"/>
+    <rbtStrReplEnd Caption="இறுதியில் மட்டும்"/>
+    <cbxEnumSharePairs Caption="ஒரே பெயரும் வெவ்வேறு நீட்டிப்புகளும் கொண்ட கோப்புகளுக்கு ஒரே எண் (எ.கா. JPG + RAW + XMP)"/>
+    <cbxExifNumSharePairs Caption="ஒரே பெயரும் வெவ்வேறு நீட்டிப்புகளும் கொண்ட கோப்புகளுக்கு ஒரே எண் (எ.கா. JPG + RAW + XMP)"/>
+    <cbxEpubTwoDigit Caption="இரண்டு இலக்கத் தொடர் எண் (தேவைப்பட்டால் எண்ணுக்கு முன் '0' சேர்)"/>
+    <lblEpubNotes Caption="குறிப்புகள்:&lt;BR&gt;- %author% = ஆசிரியர் (பல ஆசிரியர்கள் &quot; &amp; &quot; கொண்டு இணைக்கப்படுவர்)&lt;BR&gt;- %title% = தலைப்பு&lt;BR&gt;- %year% = வெளியீட்டு ஆண்டு&lt;BR&gt;- %publisher% = வெளியீட்டாளர்&lt;BR&gt;- %lang% = மொழி&lt;BR&gt;- %isbn% = ISBN&lt;BR&gt;- %series% = தொடர்&lt;BR&gt;- %seriesnum% = தொடரில் எண்&lt;BR&gt;- %name% = மூலக் கோப்புப் பெயர் (நீட்டிப்பு இல்லாமல்)&lt;BR&gt;- %ext% = மூல நீட்டிப்பு (புள்ளியுடன்)&lt;BR&gt;- %folderN% = அடைவுப் பெயர், N என்பது நிலை (1 = தற்போதையது, 2 = மேல் அடைவு, முதலியன)&lt;BR&gt;- %% = % எழுத்து&lt;BR&gt;- $if(நிபந்தனை,உண்மை-மதிப்பு,பொய்-மதிப்பு)&lt;BR&gt;தொடர் எண் இல்லாதபோது தேவையற்ற கோடு வராத எடுத்துக்காட்டு: %author% - %title%$if(%seriesnum%, - %seriesnum%,)%ext%&lt;BR&gt;மேலும் அறிய &lt;LINK&gt;Help&lt;/LINK&gt; பார்க்கவும்"/>
   </MainForm>
   <AboutForm Caption="இந்த நிரலைப் பற்றி">
     <btn1 Caption="வரலாறு"/>
@@ -426,4 +443,260 @@ m அல்லது mm உடனடியாக h அல்லது hh ஐப�
     </Options>
     <cbxNotAgain Caption="இந்த சாளரத்தை மீண்டும் காண்பிக்க வேண்டாம் (தேர்ந்தெடுக்கப்பட்ட விருப்பங்களை அடுத்த முறை வைக்கவும்)"/>
   </DragdropOptionsForm>
+  <QtPort>
+    <Item Name="portableModeKeepThe" Value="கையடக்க முறை: அமைப்புகளை நிரல் அடைவில் வைத்திரு"/>
+    <Item Name="settingsStorage" Value="அமைப்புகளின் சேமிப்பிடம்"/>
+    <Item Name="couldNotWriteThe" Value="நிரல் அடைவில் அமைப்புகளை எழுத முடியவில்லை."/>
+    <Item Name="theNewLanguageIs" Value="அடுத்த முறை நிரல் தொடங்கும்போது புதிய மொழி பயன்படும்."/>
+    <Item Name="naturalSortInFiles" Value="கோப்புப் பட்டியலில் அகரவரிசைக்குப் பதில் இயல்பு வரிசை (10 க்கு முன் 2)"/>
+    <Item Name="modernInterfaceLayoutUsed" Value="நவீன இடைமுக அமைப்பு"/>
+    <Item Name="theNewInterfaceIs" Value="அடுத்த முறை நிரல் தொடங்கும்போது புதிய இடைமுகம் பயன்படும்."/>
+    <Item Name="modify" Value="மாற்று"/>
+    <Item Name="pagesLayoutModernInterface" Value="பக்கங்களின் அமைப்பு (நவீன இடைமுகம்):"/>
+    <Item Name="tabs" Value="கீற்றுகள்"/>
+    <Item Name="theme" Value="தோற்றம்:"/>
+    <Item Name="followTheSystem" Value="கணினியைப் பின்பற்று"/>
+    <Item Name="light" Value="வெளிர்"/>
+    <Item Name="dark" Value="இருள்"/>
+    <Item Name="lightDark" Value="வெளிர் / இருள்"/>
+    <Item Name="switchBetweenTheLight" Value="வெளிர் மற்றும் இருள் தோற்றங்களுக்கு இடையே மாறு"/>
+    <Item Name="singleScreenInBands" Value="ஒரே திரை, கிடைப்பட்டைகளாக"/>
+    <Item Name="singleScreenInColumns" Value="ஒரே திரை, நெடுவரிசைகளாக"/>
+    <Item Name="validateTheModification" Value="மாற்றத்தை உறுதிசெய்"/>
+    <Item Name="cancelTheModification" Value="மாற்றத்தை ரத்துசெய்"/>
+    <Item Name="modificationOfAction" Value="செயல் %1 மாற்றம்"/>
+    <Item Name="replaceTheSelectedAction" Value="தேர்ந்த செயலைத் தற்போதைய அமைப்புகளால் மாற்றீடு செய் (செயலை இருமுறை சொடுக்கினால் அதன் அமைப்புகள் ஏற்றப்படும்)"/>
+    <Item Name="settingsLoadedChangeThem" Value="அமைப்புகள் ஏற்றப்பட்டன: மாற்றிவிட்டு உறுதிசெய்யவும்"/>
+    <Item Name="windowsExplorer" Value="Windows கோப்பு உலாவி"/>
+    <Item Name="addToAntRenamer" Value="Ant Renamer Qt இல் சேர்"/>
+    <Item Name="addAddToAnt" Value="கோப்புகள், அடைவுகளின் சூழல் பட்டியில் &quot;Ant Renamer Qt இல் சேர்&quot; என்பதைச் சேர்"/>
+    <Item Name="onWindowsTheEntry" Value="Windows 11 இல் இது &quot;மேலும் விருப்பங்களைக் காட்டு&quot; என்பதில் உள்ளது (அல்லது Shift+F10)."/>
+    <Item Name="couldNotChangeThe" Value="கோப்பு உலாவியின் சூழல் பட்டியை மாற்ற முடியவில்லை."/>
+    <Item Name="alsoRenameTheSidecar" Value="பெயர் மாற்றப்பட்ட படத்தின் துணைக் கோப்புகளையும் (.xmp, .dop) பெயர் மாற்று"/>
+    <Item Name="numberFilesGivenThe" Value="தேதி நேரம் அல்லது EXIF ஆல் ஒரே பெயர் பெறும் கோப்புகளுக்கு எண் இடு (_01, _02...)"/>
+    <Item Name="sidecarFileRenamedTo" Value="துணைக் கோப்பு %1 %2 எனப் பெயர் மாற்றப்பட்டது"/>
+    <Item Name="sidecarFileNotRenamed" Value="துணைக் கோப்பு %1 பெயர் மாற்றப்படவில்லை: %2"/>
+    <Item Name="noFileFoundIn" Value="%1 இல் கோப்பு எதுவும் இல்லை"/>
+    <Item Name="alreadyRunning" Value="Ant Renamer Qt ஏற்கனவே இயங்குகிறது: ஒரு நேரத்தில் ஒன்றை மட்டுமே திறக்கலாம்."/>
+    <Item Name="iptckeywordsXmptitleIptcAnd" Value="%IptcKeywords%, %XmpTitle%... = IPTC, XMP தரவு (குறிச்சொற்கள், தலைப்பு, ஆசிரியர், இடம்...)"/>
+    <Item Name="position" Value="நிலை:"/>
+    <Item Name="string" Value="சரம்:"/>
+    <Item Name="license" Value="உரிமம்:"/>
+    <Item Name="webSiteAddress" Value="இணையத்தளம்:"/>
+    <Item Name="eMailAddress" Value="மின்னஞ்சல் முகவரி:"/>
+    <Item Name="antRenamerQtIs" Value="Ant Renamer Qt என்பது Antoine Potten இன் Ant Renamer நிரலின் C++/Qt பதிப்பு; மூல நிரலுக்கு இணையாக உருவாக்கப்படுகிறது. மாற்றியமைப்பு (Windows, Linux): Frédéric Biron."/>
+    <Item Name="antRenamerQtSupport" Value="Ant Renamer Qt ஆதரவு:"/>
+    <Item Name="issuesAndDiscussions" Value="சிக்கல்களும் கலந்துரையாடல்களும்"/>
+    <Item Name="supportByEmail" Value="மின்னஞ்சல் ஆதரவு (GitHub கணக்கு தேவையில்லை):"/>
+    <Item Name="port" Value="மாற்றியமைப்பு:"/>
+    <Item Name="cQtPortAnd" Value="C++/Qt 6 மற்றும் Linux மாற்றியமைப்பு:"/>
+    <Item Name="components" Value="கூறுகள்:"/>
+    <Item Name="icons" Value="சின்னங்கள்:"/>
+    <Item Name="thanksAuthorOriginal" Value="மூல நிரலின் ஆசிரியர்"/>
+    <Item Name="thanksChineseOriginal" Value="மூல சீன (எளிய) மொழிபெயர்ப்பு"/>
+    <Item Name="thanksChineseUpdate" Value="சீன (எளிய) மொழிபெயர்ப்பின் புதுப்பிப்பு"/>
+    <Item Name="translations" Value="மொழிபெயர்ப்புகள்:"/>
+    <Item Name="thanksTo" Value="நன்றி:"/>
+    <Item Name="andAllThePeople" Value="...மற்றும் பரிந்துரைகளும் கருத்துகளும் அனுப்பிய அனைவருக்கும்"/>
+    <Item Name="thisProgramIsFree" Value="இந்த நிரல் கட்டற்ற மென்பொருள்; Free Software Foundation வெளியிட்ட GNU General Public License இன் பதிப்பு 2 அல்லது (உங்கள் விருப்பப்படி) பிந்தைய பதிப்பின் விதிகளின்படி இதை மறுவிநியோகம் செய்யலாம், மாற்றலாம். இது பயனுள்ளதாக இருக்கும் என்ற நம்பிக்கையில் வழங்கப்படுகிறது, ஆனால் எந்த உத்தரவாதமும் இல்லை; வணிகத் தகுதி அல்லது குறிப்பிட்ட நோக்கத்திற்கான பொருத்தம் பற்றிய மறைமுக உத்தரவாதமும் இல்லை. விவரங்களுக்கு &lt;a href='https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'&gt;GNU General Public License&lt;/a&gt; பார்க்கவும்."/>
+    <Item Name="updatesHeader" Value="புதுப்பிப்புகள்"/>
+    <Item Name="updatesCheckAtStart" Value="தொடங்கும்போது புதிய பதிப்பைத் தேடு (நாளுக்கு ஒருமுறை GitHub இடம் கேட்கும்; வேறெதுவும் அனுப்பப்படாது)"/>
+    <Item Name="updatesIncludePre" Value="பீட்டா, வெளியீட்டு முன்பதிப்புகளையும் தெரிவி (இல்லையெனில் இறுதிப் பதிப்புகள் மட்டும்)"/>
+    <Item Name="updatesCheckButton" Value="புதுப்பிப்புகளைத் தேடு"/>
+    <Item Name="updatesTitle" Value="புதுப்பிப்புச் சோதனை"/>
+    <Item Name="updatesError" Value="புதுப்பிப்புகளைத் தேட முடியவில்லை: %1"/>
+    <Item Name="updatesUpToDate" Value="இது அண்மைய பதிப்பு."/>
+    <Item Name="updatesAvailable" Value="புதிய பதிப்பு உள்ளது: %1 (உங்களிடம் %2). பதிவிறக்கப் பக்கத்தைத் திறக்கவா?"/>
+    <Item Name="updatesDownloadForSystem" Value="என் கணினிக்குப் பதிவிறக்கு"/>
+    <Item Name="addHiddenFiles" Value="அடைவைச் சேர்க்கும்போது மறைக்கப்பட்ட, கணினிக் கோப்புகளையும் சேர்"/>
+    <Item Name="renameHiddenWarning" Value="பட்டியலில் %1 மறைக்கப்பட்ட அல்லது கணினிக் கோப்புகள் உள்ளன; அவை பெயர் மாற்றப்படும். இது நிரல்களையோ கணினியையோ பாதிக்கலாம். தொடரவா?"/>
+    <Item Name="showHiddenCaption" Value="மறைக்கப்பட்ட கோப்புகள்"/>
+    <Item Name="showHiddenHint" Value="பட்டியலின் மறைக்கப்பட்ட, கணினிக் கோப்புகளைக் காட்டு; காட்டாதபோது அவை பெயர் மாற்றப்படா"/>
+    <Item Name="undoHistoryHint" Value="பெயர்மாற்றச் சுற்றுகள்: ஒரு குறிப்பிட்ட சுற்றுக்குத் திரும்பு"/>
+    <Item Name="undoHistoryTitle" Value="பெயர்மாற்ற வரலாறு"/>
+    <Item Name="undoHistoryInfo" Value="சுற்றுகள் அமர்வு வாரியாக, புதியவை முதலில் (நிரலை மூடிய பின்னும் இருக்கும்). ஒரு அமர்வில் கடைசியிலிருந்து ஒவ்வொன்றாகச் செயல்தவிர்க்கப்படும்: ஒரு சுற்றைத் தேர்ந்தால் அதுவும் அதே அமர்வில் அதற்குப் பின் செய்தவையும் செயல்தவிர்க்கப்படும். மற்ற அமர்வுகள் மாறா."/>
+    <Item Name="undoHistorySession" Value="%1 அமர்வு"/>
+    <Item Name="undoHistoryRow" Value="#%1  %2  -  %3 நகர்த்தல்(கள்)  -  %4"/>
+    <Item Name="undoHistoryButton" Value="இந்தச் சுற்று வரை செயல்தவிர்"/>
+    <Item Name="undoHistoryConfirm" Value="%1 சுற்றுகளைச் செயல்தவிர்க்கவா?"/>
+    <Item Name="undoNothing" Value="செயல்தவிர்க்க ஒன்றுமில்லை: வரலாற்றில் பெயர்மாற்றச் சுற்று இல்லை."/>
+    <Item Name="undoHistoryClear" Value="வரலாற்றை அழி"/>
+    <Item Name="undoHistoryClearConfirm" Value="எல்லாச் சுற்றுகளையும் மறக்கவா? பிறகு செயல்தவிர்க்க முடியாது."/>
+    <Item Name="undoChanged" Value="பெயர் மாற்றிய பின் கோப்பு மாற்றப்பட்டுள்ளது"/>
+    <Item Name="undoCopyNotDeleted" Value="%1 நகலை நீக்க முடியவில்லை"/>
+    <Item Name="undoCopyDeleted" Value="%1 நகல் நீக்கப்பட்டது"/>
+    <Item Name="dateChangeFailed" Value="%1 இன் தேதியை மாற்ற முடியவில்லை: %2"/>
+    <Item Name="dateChanged" Value="%1: திருத்திய தேதி %2 இலிருந்து %3 ஆக மாற்றப்பட்டது"/>
+    <Item Name="dateUndone" Value="%1: திருத்திய தேதி %2 ஆக மீட்கப்பட்டது"/>
+    <Item Name="datePassSummary" Value="EXIF படமெடுத்த தேதியிலிருந்து திருத்திய தேதியை அமை"/>
+    <Item Name="dateNotChanged" Value="%1 மாற்றப்படவில்லை: %2"/>
+    <Item Name="dateAlready" Value="திருத்திய தேதி ஏற்கனவே EXIF படமெடுத்த தேதிதான்"/>
+    <Item Name="dateNoExif" Value="EXIF படமெடுத்த தேதி இல்லை"/>
+    <Item Name="dateFolder" Value="அடைவுக்கு EXIF தேதி இல்லை"/>
+    <Item Name="dateHidden" Value="மறைக்கப்பட்ட கோப்பு"/>
+    <Item Name="dateAlreadyIs" Value="%1: திருத்திய தேதி ஏற்கனவே %2"/>
+    <Item Name="dateSidecarsFollowed" Value="(%1 துணைக் கோப்புகளுக்கும் அதே தேதி)"/>
+    <Item Name="dateFollows" Value="அதன் படத்தைப் பின்தொடரும்"/>
+    <Item Name="dateWillChangeSidecars" Value="%1 துணைக் கோப்புகளுடன் மாற்றப்படும்"/>
+    <Item Name="dateMenu" Value="EXIF இலிருந்து தேதிகள்..."/>
+    <Item Name="dateMenuHint" Value="EXIF படமெடுத்த தேதியைக் கோப்புகளின் திருத்திய தேதியாக்கு"/>
+    <Item Name="dateDlgTitle" Value="EXIF இலிருந்து தேதிகளை அமை"/>
+    <Item Name="dateNoFiles" Value="கோப்பு இல்லை: முதலில் கோப்புகளைச் சேர்க்கவும்."/>
+    <Item Name="dateIntro" Value="கீழுள்ள ஒவ்வொரு கோப்பின் திருத்திய தேதியும் அதன் EXIF தரவில் எழுதப்பட்ட படமெடுத்த தேதியாகும். கோப்பு முறைமை வைத்திருக்கும் தேதி மட்டுமே மாறும்: உள்ளடக்கம், EXIF தரவு, குறிச்சொற்கள் தொடப்படா. EXIF படமெடுத்த தேதி இல்லாத கோப்பு அப்படியே இருக்கும்.&#10;&#10;திருத்திய தேதி உண்மைத்தன்மைக்குச் சான்றல்ல. சான்றாக இருக்க வேண்டிய மூலங்களுக்கு நகல்களில் வேலை செய்யவும் (&quot;பெயர் மாற்றாமல் நகலெடு&quot; விருப்பம்). இதை வரலாற்றிலிருந்து செயல்தவிர்க்கலாம்."/>
+    <Item Name="dateColFile" Value="கோப்பு"/>
+    <Item Name="dateColCurrent" Value="திருத்திய தேதி"/>
+    <Item Name="dateColShot" Value="EXIF படமெடுத்த தேதி"/>
+    <Item Name="dateColResult" Value="விளைவு"/>
+    <Item Name="dateWillChange" Value="மாற்றப்படும்"/>
+    <Item Name="dateAlreadyRight" Value="ஏற்கனவே சரி"/>
+    <Item Name="dateCount" Value="%1 கோப்புகளுக்குப் புதிய திருத்திய தேதி கிடைக்கும்."/>
+    <Item Name="dateGo" Value="தேதிகளை அமை"/>
+    <Item Name="dateLogStart" Value="EXIF படமெடுத்த தேதிகளிலிருந்து திருத்திய தேதிகள் அமைக்கப்படுகின்றன"/>
+    <Item Name="dateLogEnd" Value="தேதி அமைப்பு முடிந்தது"/>
+    <Item Name="dateLogSummary" Value="மாற்றிய தேதிகள்: %1, பிழைகள்: %2"/>
+    <Item Name="undoLogStart" Value="கடைசிப் பெயர்மாற்றச் சுற்றுகள் செயல்தவிர்க்கப்படுகின்றன"/>
+    <Item Name="undoOptHeader" Value="செயல்தவிர் பொத்தான்"/>
+    <Item Name="undoOptLabel" Value="செயல்தவிர் பொத்தான்:"/>
+    <Item Name="undoOptLast" Value="கடைசிச் சுற்றைச் செயல்தவிர்க்கும்"/>
+    <Item Name="undoOptHistory" Value="சுற்றுகளின் வரலாற்றைத் திறக்கும்"/>
+    <Item Name="saveLogCaption" Value="பதிவைச் சேமி"/>
+    <Item Name="textFilesTxtAll" Value="உரைக் கோப்புகள் (*.txt);;எல்லாக் கோப்புகளும் (*.*)"/>
+    <Item Name="textFilesLog" Value="உரைக் கோப்புகள் (*.log *.txt)"/>
+    <Item Name="versionNumber" Value="பதிப்பு %1"/>
+    <Item Name="helpBack" Value="பின்"/>
+    <Item Name="helpForward" Value="முன்"/>
+    <Item Name="exportPreviewMenu" Value="முன்னோட்டத்தை ஏற்றுமதிசெய்..."/>
+    <Item Name="filterMenu" Value="கோப்புகளை வடிகட்டு..."/>
+    <Item Name="filterTitle" Value="கோப்புகளை வடிகட்டு"/>
+    <Item Name="filterDateKind" Value="பார்க்க வேண்டிய தேதி:"/>
+    <Item Name="filterModified" Value="திருத்திய தேதி"/>
+    <Item Name="filterCreated" Value="உருவாக்கிய தேதி"/>
+    <Item Name="filterShot" Value="படமெடுத்த தேதி (EXIF; இல்லையெனில் திருத்திய தேதி)"/>
+    <Item Name="filterFrom" Value="முதல்"/>
+    <Item Name="filterTo" Value="வரை"/>
+    <Item Name="filterTimeFrom" Value="நாளின் நேரம், முதல்"/>
+    <Item Name="filterTimeTo" Value="வரை"/>
+    <Item Name="filterMin" Value="குறைந்தபட்ச அளவு"/>
+    <Item Name="filterMax" Value="அதிகபட்ச அளவு"/>
+    <Item Name="filterKeep" Value="பொருந்தும் கோப்புகளை வைத்திரு"/>
+    <Item Name="filterRemove" Value="பொருந்தும் கோப்புகளை நீக்கு"/>
+    <Item Name="filterNothing" Value="வடிகட்ட ஒன்றுமில்லை: குறைந்தது ஒரு நிபந்தனையைத் தேர்க."/>
+    <Item Name="filterCount" Value="%1 கோப்புகள், %2 வடிகட்டியால் மறைக்கப்பட்டவை"/>
+    <Item Name="filterActiveHint" Value="வடிகட்டி பட்டியலின் %1 கோப்புகளை மறைக்கிறது. திருத்த அல்லது நீக்க அழுத்தவும்."/>
+    <Item Name="filterClear" Value="வடிகட்டியை நீக்கு"/>
+    <Item Name="filterHint" Value="பெயர், தேதி, நேரம், அளவு கொண்டு பட்டியல் கோப்புகளை வைத்திரு அல்லது நீக்கு"/>
+    <Item Name="filterPutBack" Value="முந்தைய வடிகட்டி நீக்கிய %1 கோப்புகளை முதலில் திருப்பிச் சேர்க்கவும்"/>
+    <Item Name="filterNoFile" Value="வடிகட்டக் கோப்பு இல்லை: முதலில் கோப்புகளைச் சேர்க்கவும்."/>
+    <Item Name="exportPreview" Value="முன்னோட்ட ஏற்றுமதி"/>
+    <Item Name="exportPreviewCsv" Value="CSV கோப்பு, தற்போதைய, புதிய பெயர்கள் (*.csv)"/>
+    <Item Name="saveLogCsv" Value="CSV கோப்பு (*.csv)"/>
+    <Item Name="exportPreviewTxt" Value="உரைக் கோப்பு, புதிய பெயர்கள் மட்டும் (*.txt)"/>
+    <Item Name="typeFolderPath" Value="அல்லது ஒரு அடைவின் பாதையைத் தட்டச்சிடவும்"/>
+    <Item Name="webSiteQt" Value="Ant Renamer Qt இணையத்தளம்:"/>
+    <Item Name="onlineHelp" Value="இணைய உதவி:"/>
+    <Item Name="webSiteOriginal" Value="மூல நிரலின் இணையத்தளம் (Antoine Potten):"/>
+    <Item Name="batchFilterXml" Value="Ant Renamer தொகுதிக் கோப்புகள் (*.arb *.xml)"/>
+    <Item Name="batchFilter" Value="Ant Renamer தொகுதிக் கோப்புகள் (*.arb)"/>
+    <Item Name="couldNotRead" Value="%1 ஐப் படிக்க முடியவில்லை"/>
+    <Item Name="couldNotWriteFile" Value="%1 ஐ எழுத முடியவில்லை"/>
+    <Item Name="invalidRegexp" Value="தவறான சுருங்குறித்தொடர்: %1"/>
+    <Item Name="logReverted" Value="மீட்கப்பட்டது"/>
+    <Item Name="helpNotFound" Value="உதவிக் கோப்புகள் இங்கு இல்லை:&#10;%1&#10;&#10;அதற்குப் பதில் இணைய உதவியைத் திறக்கவா?"/>
+    <Item Name="newNameInvalidChar" Value="புதிய பெயரில் செல்லாத எழுத்து உள்ளது"/>
+    <Item Name="nameTooLongBytes" Value="பெயர் மிக நீளம் (%1 பைட்டுகள், வரம்பு %2)"/>
+    <Item Name="nameTooLongChars" Value="பெயர் மிக நீளம் (%1 எழுத்துகள், வரம்பு %2)"/>
+    <Item Name="shortenNames" Value="சேருமிடத்திற்கு மிக நீளமான பெயர்களைச் சுருக்கு (பெயரின் இறுதி வெட்டப்படும், நீட்டிப்பு இருக்கும்)"/>
+    <Item Name="trayHeader" Value="அறிவிப்புப் பகுதி"/>
+    <Item Name="startMinimized" Value="சிறிதாக்கித் தொடங்கு"/>
+    <Item Name="minToTray" Value="அறிவிப்புப் பகுதிக்குச் சிறிதாக்கு"/>
+    <Item Name="closeToTray" Value="மூடு பொத்தான் (X): வெளியேறாமல் அறிவிப்புப் பகுதியில் மறை"/>
+    <Item Name="noTrayHere" Value="இந்த மேசைத்தளத்தில் அறிவிப்புப் பகுதி இல்லை: இவ்விருப்பம் இங்கு வேலை செய்யாது"/>
+    <Item Name="trayShow" Value="Ant Renamer Qt ஐக் காட்டு"/>
+    <Item Name="renameSummary" Value="பெயர் மாற்றிய கோப்புகள்: %1, பிழைகள்: %2"/>
+    <Item Name="pasteFolder" Value="இடைநிலைப்பலகையிலிருந்து ஒட்டு"/>
+    <Item Name="addFolderButton" Value="அடைவைச் சேர்..."/>
+    <Item Name="whatChanges" Value="என்ன மாறுகிறது:"/>
+    <Item Name="flatpakSingleFilesWarning" Value="Flatpak மணல்தொட்டிக்கு ஒவ்வொன்றாகத் தரப்பட்ட கோப்புகளை (இழுத்து விடுதல், கோப்புத் தேர்வி) பெயர் மாற்ற முடியாது: நிரல் மறுக்கும், எதுவும் மாறாது. அவை உள்ள அடைவைச் சேர்க்கவும் (அடைவுகளைச் சேர், அல்லது அடைவை இழுக்கவும்)."/>
+    <Item Name="flatpakAskFileFolder" Value="Flatpak மணல்தொட்டிக்கு ஒவ்வொன்றாகத் தரப்பட்ட கோப்புகளைப் பெயர் மாற்ற முடியாது. அவை உள்ள அடைவுக்கு நிரலுக்கு அணுகல் தரவா (கணினி இவ்வனுமதியை வைத்திருக்கும்)?"/>
+    <Item Name="flatpakDropInvisible" Value="இந்தக் கோப்பு மேலாளர் விட்டவற்றை Flatpak மணல்தொட்டியால் பார்க்க முடியாது. அடைவுகளைச் சேர் அல்லது கோப்புகளைச் சேர் என்பதைப் பயன்படுத்தவும்."/>
+    <Item Name="flatpakAskDroppedFolder" Value="&quot;%1&quot; அடைவு இழுத்து விடுதல் மூலம் Flatpak மணல்தொட்டிக்குத் தரப்பட்டது: படிக்கலாம், ஆனால் பெயர்மாற்றம் தோல்வியடையலாம். நிரந்தர அணுகல் தர மீண்டும் தேர்ந்தெடுக்கவா (கணினி இவ்வனுமதியை வைத்திருக்கும்)?"/>
+    <Item Name="flatpakNotSameFolder" Value="இது அதே அடைவு அல்ல: இழுத்து விட்ட அடைவே வைக்கப்படும்."/>
+    <Item Name="flatpakSingleFileRefused" Value="Flatpak மணல்தொட்டிக்குத் தனியாகத் தரப்பட்ட கோப்பு (இழுத்து விடுதல், கோப்புத் தேர்வி): பெயர் மாற்ற முடியாது, எதுவும் மாற்றப்படவில்லை. அது உள்ள அடைவைச் சேர்க்கவும் (அடைவுகளைச் சேர், அல்லது அடைவை இழுக்கவும்)"/>
+    <Item Name="findAction" Value="பட்டியலில் தேடு..."/>
+    <Item Name="findHint" Value="பெயர், அடைவு, தேதி அல்லது நேரம் கொண்டு பட்டியலில் கோப்பைத் தேடித் தேர்ந்தெடு"/>
+    <Item Name="findTitle" Value="பட்டியலில் தேடு"/>
+    <Item Name="findPlaceholder" Value="பெயர், அடைவு, தேதி (2024-05-01) அல்லது நேரம் (14:30)"/>
+    <Item Name="findPrevious" Value="முந்தையது"/>
+    <Item Name="findNext" Value="அடுத்தது"/>
+    <Item Name="findNone" Value="கோப்பு எதுவும் இல்லை"/>
+    <Item Name="findCount" Value="%1 கோப்புகள் கிடைத்தன"/>
+    <Item Name="findAt" Value="%2 இல் %1"/>
+    <Item Name="findSelected" Value="%1 கோப்புகள் தேர்வாகியுள்ளன"/>
+    <Item Name="maskPlaceholder" Value="எ.கா. *.jpg;*.png (வெறுமை: எல்லாக் கோப்புகளும்)"/>
+    <Item Name="maskTip" Value="பெயர் பொருந்தும் கோப்புகள் மட்டுமே சேர்க்கப்படும் (அடைவுகளுக்குப் பொருந்தாது). முகமூடிகள்: * மற்றும் ?, பலவற்றை ; கொண்டு பிரிக்கவும். பெட்டி தேர்வானால்: பெயரில் எங்கும் தேடப்படும் சுருங்குறித்தொடர். அடுத்த சேர்ப்புக்கு நினைவில் இருக்காது."/>
+    <Item Name="maskLabel" Value="இப்பெயர் கொண்ட கோப்புகள் மட்டும்:"/>
+    <Item Name="badRegex" Value="இந்தச் சுருங்குறித்தொடர் தவறானது: %1"/>
+    <Item Name="filterNameMatches" Value="பெயர் பொருந்துவது"/>
+    <Item Name="filterNamePlaceholder" Value="எ.கா. *.jpg;*.png"/>
+    <Item Name="filterNameMasks" Value="முகமூடிகள் (* மற்றும் ?, பலவற்றை ; கொண்டு பிரிக்கவும்)"/>
+    <Item Name="filterNameRegex" Value="சுருங்குறித்தொடர் (பெயரில் எங்கும் தேடப்படும்)"/>
+    <Item Name="cliNeedsValue" Value="%1 க்கு ஒரு மதிப்பு தேவை"/>
+    <Item Name="cliUnknown" Value="அறியாத விருப்பம் %1"/>
+    <Item Name="cliBadValue" Value="%1: &quot;%2&quot; மதிப்பு புரியவில்லை"/>
+    <Item Name="cliFilterGone" Value="வடிகட்டி: %1 கோப்புகள் பட்டியலிலிருந்து நீக்கப்பட்டன"/>
+    <Item Name="presetsLabel" Value="முன்னமைவுகள்:"/>
+    <Item Name="numberAsLabel" Value="எண்ணிடும் முறை:"/>
+    <Item Name="styleDigits" Value="இலக்கங்கள்"/>
+    <Item Name="styleCapitals" Value="ஆங்கிலப் பேரெழுத்துகள் (A, B... Z, AA, AB...)"/>
+    <Item Name="styleLower" Value="ஆங்கிலச் சிற்றெழுத்துகள் (a, b... z, aa, ab...)"/>
+    <Item Name="repairEncoding" Value="UTF-8 இல் எழுதி ISO-8859-1 ஆகப் படிக்கப்பட்ட பெயர்களைச் சரிசெய் (CafÃ© என்பது Café ஆகும்)"/>
+    <Item Name="repairEncodingDesc" Value=", ISO-8859-1 ஆகப் படிக்கப்பட்ட UTF-8 பெயர்களைச் சரிசெய்"/>
+    <Item Name="randomSetMethod" Value="ஒரு தொகுப்பிலிருந்து எழுத்துகள் (கீழே)"/>
+    <Item Name="randomSetDesc" Value=", தேர்ந்த தொகுப்பிலிருந்து %1 எழுத்துகள்"/>
+    <Item Name="randomDigits" Value="இலக்கங்கள்"/>
+    <Item Name="randomLower" Value="சிற்றெழுத்துகள்"/>
+    <Item Name="randomUpper" Value="பேரெழுத்துகள்"/>
+    <Item Name="randomOther" Value="பிற எழுத்துகள்:"/>
+    <Item Name="randomNoLookalike" Value="ஒத்துத் தோன்றும் எழுத்துகளைத் தவிர் (0 O o 1 l I)"/>
+    <Item Name="randomLength" Value="எழுத்துகளின் எண்ணிக்கை:"/>
+    <Item Name="randomBefore" Value="முன் உரை:"/>
+    <Item Name="randomAfter" Value="பின் உரை:"/>
+    <Item Name="presetSpacesToUnderscores" Value="இடைவெளிகளை அடிக்கோடாக்கு"/>
+    <Item Name="presetUnderscoresToSpaces" Value="அடிக்கோடுகளை இடைவெளியாக்கு"/>
+    <Item Name="presetSuffixWeb" Value="நீட்டிப்புக்கு முன் _web பின்னொட்டு"/>
+    <Item Name="presetPrefixParent" Value="மேல் அடைவின் பெயரை முன்னொட்டாக்கு"/>
+    <Item Name="presetRemoveFirst5" Value="முதல் 5 எழுத்துகளை நீக்கு"/>
+    <Item Name="presetAppendBak" Value="பெயருடன் .bak சேர்"/>
+    <Item Name="presetEnumKeepName" Value="பெயரை வைத்து _001 சேர்"/>
+    <Item Name="presetEnumRestart" Value="ஒவ்வொரு அடைவிலும் 1 இலிருந்து"/>
+    <Item Name="presetEnumCountdown" Value="100 இலிருந்து இறங்கு எண்ணிக்கை"/>
+    <Item Name="presetEnumLetters" Value="எழுத்துகள்: பெயர்_A, பெயர்_B..."/>
+    <Item Name="presetDateFront" Value="கோப்புத் தேதி முன்னால்: 2026-10-15_பெயர்"/>
+    <Item Name="presetDateTimeFront" Value="தேதியும் நேரமும் முன்னால்: 20261015_223515_பெயர்"/>
+    <Item Name="presetYearMonth" Value="ஆண்டு/மாத அடைவுகள்: 2026/10/பெயர்"/>
+    <Item Name="presetExifDate" Value="படமெடுத்த தேதி"/>
+    <Item Name="presetExifCamera" Value="கேமராவும் படமெடுத்த தேதியும்"/>
+    <Item Name="presetExifCounter" Value="படமெடுத்த தேதியும் எண்ணியும்"/>
+    <Item Name="presetMp3ArtistTitle" Value="கலைஞர் - தலைப்பு"/>
+    <Item Name="presetMp3TrackTitle" Value="பாடல் எண் - தலைப்பு"/>
+    <Item Name="presetRandomGuid" Value="GUID கொண்டு அடையாளம் நீக்கு"/>
+    <Item Name="presetRandomReadable" Value="படிக்கத்தக்க 8 எழுத்துகளால் அடையாளம் நீக்கு"/>
+    <Item Name="presetCaseWords" Value="ஒவ்வொரு சொல்லிலும் முதல் பேரெழுத்து"/>
+    <Item Name="presetCaseLower" Value="நீட்டிப்பு உட்பட எல்லாம் சிற்றெழுத்து"/>
+    <Item Name="presetCaseExt" Value="நீட்டிப்பு சிற்றெழுத்தில்"/>
+    <Item Name="presetReNumPrefix" Value="எண் முன்னொட்டை நீக்கு (001 - )"/>
+    <Item Name="presetReSpaces" Value="தொடர் இடைவெளிகளை ஒன்றாக்கு"/>
+    <Item Name="presetReDots" Value="புள்ளிகளை இடைவெளியாக்கு, நீட்டிப்பின் புள்ளி தவிர"/>
+    <Item Name="presetReSwap" Value="கலைஞர் - தலைப்பு இடமாற்று"/>
+    <Item Name="presetReYear" Value="ஆண்டு முதலில்: திரைப்படம் (1999)"/>
+    <Item Name="presetReImg" Value="IMG_0042_x இன் எண்ணை மட்டும் வைத்திரு"/>
+    <Item Name="presetShippedTip" Value="நிரலுடன் வரும் ஆயத்த முன்னமைவு"/>
+    <Item Name="presetReBrackets" Value="அடைப்புக்குள் உள்ள உரையை நீக்கு"/>
+    <Item Name="importAsk" Value="இந்தக் கணினியில் Ant Renamer Qt நிறுவப்பட்டுள்ளது. அதன் தரவை இந்தக் கையடக்க நகலுக்குக் கொண்டுவரவா?"/>
+    <Item Name="importSettings" Value="அமைப்புகளும் வரலாறும்"/>
+    <Item Name="importPresets" Value="என் முன்னமைவுகள்"/>
+    <Item Name="importBtn" Value="நிறுவிய பதிப்பிலிருந்து இறக்குமதிசெய்..."/>
+    <Item Name="importTip" Value="இக்கணினியில் நிறுவிய பதிப்பின் அமைப்புகள், வரலாறு மற்றும்/அல்லது முன்னமைவுகளைக் கொண்டுவரும்"/>
+    <Item Name="importDone" Value="தரவு இறக்குமதியானது. அமைப்புகள் செயல்பட நிரலை மீண்டும் தொடங்கவும்."/>
+  </QtPort>
 </Application>

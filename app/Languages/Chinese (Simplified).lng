@@ -5,7 +5,7 @@ Name=Chinese (Simplified)
 LocalName=简体中文
 Version=3.0
 VersionFormat=3.0
-Comments=Ant Renamer 3.0 简体中文
+Comments=Ant Renamer 3.0 简体中文|部分内容使用在线翻译工具翻译。如发现错误或表达不当，请反馈： https://github.com/morfredus/ant-renamer-qt/issues
 Authors=林繁|cnlinfan@gmail.com|大眼仔~旭|无名用户|
 -->
 <!--
@@ -102,6 +102,7 @@ Replace the English text by the correct translation, and once done you can send 
         <Item Index="11" Value="从列表取名称"/>
         <Item Index="12" Value="正则表达式"/>
         <Item Index="13" Value="使用 EXIF 信息"/>
+        <Item Name="14" Value="使用 EPUB 信息"/>
       </Items>
     </lstActions>
     <lblChangeExt Caption="将扩展名替换为："/>
@@ -298,7 +299,12 @@ a/p	对前面的 h 或 hh 使用 12 小时制
       <Item Name="strfeIdentical" Value="新名称与旧名称相同"/>
       <Item Name="strhintNotAgain" Value="不再显示此提示"/>
       <Item Name="strhintShowPreview" Value="预览列现在可见。若要隐藏它，请在文件列表的列标题上单击鼠标右键。"/>
+      <Item Name="stradEpub" Value="按掩码 &quot;%s&quot; 用 EPUB 元数据生成名称"/>
+      <Item Name="stradEpubTwoDigit" Value="，需要时在系列序号中插入 '0'"/>
+      <Item Name="straeNoUsableTag" Value="没有可用的标签：新名称将为空"/>
     </VarMessages>
+    <cbxEpubTwoDigit Caption="两位数的系列序号（需要时在数字前插入 '0'）"/>
+    <lblEpubNotes Caption="说明：&lt;BR&gt;- %author% = 作者（多位作者用 &quot; &amp; &quot; 连接）&lt;BR&gt;- %title% = 标题&lt;BR&gt;- %year% = 出版年份&lt;BR&gt;- %publisher% = 出版社&lt;BR&gt;- %lang% = 语言&lt;BR&gt;- %isbn% = ISBN&lt;BR&gt;- %series% = 系列&lt;BR&gt;- %seriesnum% = 系列中的序号&lt;BR&gt;- %name% = 原文件名（不含扩展名）&lt;BR&gt;- %ext% = 原扩展名（含点）&lt;BR&gt;- %folderN% = 文件夹名，N 为层级（1 = 当前，2 = 上一级，依此类推）&lt;BR&gt;- %% = % 字符&lt;BR&gt;- $if(条件,为真时的值,为假时的值)&lt;BR&gt;示例（没有系列序号时不留多余连字符）：%author% - %title%$if(%seriesnum%, - %seriesnum%,)%ext%&lt;BR&gt;更多信息见&lt;LINK&gt;Help&lt;/LINK&gt;"/>
   </MainForm>
   <AboutForm Caption="关于本程序">
     <btn1 Caption="历史"/>
@@ -547,5 +553,159 @@ a/p	对前面的 h 或 hh 使用 12 小时制
     <Item Name="newNameInvalidChar" Value="新名称包含非法字符"/>
     <Item Name="renameSummary" Value="已重命名文件：%1，错误：%2"/>
     <Item Name="pasteFolder" Value="从剪贴板粘贴"/>
+    <Item Name="numberFilesGivenThe" Value="为按日期时间或 EXIF 得到相同名称的文件编号（_01、_02...）"/>
+    <Item Name="noFileFoundIn" Value="在 %1 中未找到文件"/>
+    <Item Name="alreadyRunning" Value="Ant Renamer Qt 已在运行：同一时间只能打开一个实例。"/>
+    <Item Name="icons" Value="图标："/>
+    <Item Name="thanksAuthorOriginal" Value="原程序作者"/>
+    <Item Name="thanksChineseOriginal" Value="最初的简体中文翻译"/>
+    <Item Name="thanksChineseUpdate" Value="简体中文翻译更新"/>
+    <Item Name="updatesDownloadForSystem" Value="下载适合本系统的版本"/>
+    <Item Name="undoCopyNotDeleted" Value="无法删除副本 %1"/>
+    <Item Name="undoCopyDeleted" Value="已删除副本 %1"/>
+    <Item Name="dateChangeFailed" Value="无法更改 %1 的日期：%2"/>
+    <Item Name="dateChanged" Value="%1：修改日期已从 %2 改为 %3"/>
+    <Item Name="dateUndone" Value="%1：修改日期已恢复为 %2"/>
+    <Item Name="datePassSummary" Value="根据 EXIF 拍摄日期设置修改日期"/>
+    <Item Name="dateNotChanged" Value="%1 未更改：%2"/>
+    <Item Name="dateAlready" Value="修改日期已是 EXIF 拍摄日期"/>
+    <Item Name="dateNoExif" Value="没有 EXIF 拍摄日期"/>
+    <Item Name="dateFolder" Value="文件夹没有 EXIF 日期"/>
+    <Item Name="dateHidden" Value="隐藏文件"/>
+    <Item Name="dateAlreadyIs" Value="%1：修改日期已是 %2"/>
+    <Item Name="dateSidecarsFollowed" Value="（%1 个附属文件设为相同日期）"/>
+    <Item Name="dateFollows" Value="随其图片"/>
+    <Item Name="dateWillChangeSidecars" Value="将被更改，连同 %1 个附属文件"/>
+    <Item Name="dateMenu" Value="按 EXIF 设置日期..."/>
+    <Item Name="dateMenuHint" Value="将 EXIF 拍摄日期设为文件的修改日期"/>
+    <Item Name="dateDlgTitle" Value="按 EXIF 设置日期"/>
+    <Item Name="dateNoFiles" Value="没有文件：请先添加文件。"/>
+    <Item Name="dateIntro" Value="下列每个文件的修改日期将变为其 EXIF 数据中记录的拍摄日期。仅更改文件系统保存的日期：文件内容、EXIF 数据和标签均不改动。没有 EXIF 拍摄日期的文件保持原样。&#10;&#10;修改日期并不能证明真实性。需要作为证据的原件，请在副本上操作（选项“复制而非重命名”）。此操作可在历史中撤销。"/>
+    <Item Name="dateColFile" Value="文件"/>
+    <Item Name="dateColCurrent" Value="修改日期"/>
+    <Item Name="dateColShot" Value="EXIF 拍摄日期"/>
+    <Item Name="dateColResult" Value="结果"/>
+    <Item Name="dateWillChange" Value="将更改"/>
+    <Item Name="dateAlreadyRight" Value="已正确"/>
+    <Item Name="dateCount" Value="%1 个文件将获得新的修改日期。"/>
+    <Item Name="dateGo" Value="设置日期"/>
+    <Item Name="dateLogStart" Value="正在根据 EXIF 拍摄日期设置修改日期"/>
+    <Item Name="dateLogEnd" Value="日期设置完成"/>
+    <Item Name="dateLogSummary" Value="已更改日期：%1，错误：%2"/>
+    <Item Name="filterMenu" Value="筛选文件..."/>
+    <Item Name="filterTitle" Value="筛选文件"/>
+    <Item Name="filterDateKind" Value="查看的日期："/>
+    <Item Name="filterModified" Value="修改日期"/>
+    <Item Name="filterCreated" Value="创建日期"/>
+    <Item Name="filterShot" Value="拍摄日期（EXIF；否则用修改日期）"/>
+    <Item Name="filterFrom" Value="从"/>
+    <Item Name="filterTo" Value="到"/>
+    <Item Name="filterTimeFrom" Value="一天中的时间，从"/>
+    <Item Name="filterTimeTo" Value="到"/>
+    <Item Name="filterMin" Value="大小至少"/>
+    <Item Name="filterMax" Value="大小至多"/>
+    <Item Name="filterKeep" Value="保留匹配的文件"/>
+    <Item Name="filterRemove" Value="移除匹配的文件"/>
+    <Item Name="filterNothing" Value="没有可筛选的条件：请至少勾选一项。"/>
+    <Item Name="filterCount" Value="%1 个文件，筛选隐藏了 %2 个"/>
+    <Item Name="filterActiveHint" Value="筛选条件隐藏了列表中的 %1 个文件。点击可修改或清除。"/>
+    <Item Name="filterClear" Value="清除筛选"/>
+    <Item Name="filterHint" Value="按名称、日期、时间和大小保留或移除列表中的文件"/>
+    <Item Name="filterPutBack" Value="请先恢复上一次筛选移除的 %1 个文件"/>
+    <Item Name="filterNoFile" Value="没有可筛选的文件：请先添加文件。"/>
+    <Item Name="onlineHelp" Value="在线帮助："/>
+    <Item Name="nameTooLongBytes" Value="名称过长（%1 字节，上限 %2）"/>
+    <Item Name="nameTooLongChars" Value="名称过长（%1 个字符，上限 %2）"/>
+    <Item Name="shortenNames" Value="缩短对目标位置而言过长的名称（截去名称末尾，保留扩展名）"/>
+    <Item Name="trayHeader" Value="通知区域"/>
+    <Item Name="startMinimized" Value="启动时最小化"/>
+    <Item Name="minToTray" Value="最小化到通知区域"/>
+    <Item Name="closeToTray" Value="关闭按钮 (X)：隐藏到通知区域而不退出"/>
+    <Item Name="noTrayHere" Value="此桌面上没有通知区域：该选项在此无效"/>
+    <Item Name="trayShow" Value="显示 Ant Renamer Qt"/>
+    <Item Name="addFolderButton" Value="添加文件夹..."/>
+    <Item Name="whatChanges" Value="变化内容："/>
+    <Item Name="flatpakSingleFilesWarning" Value="逐个交给 Flatpak 沙盒的文件（拖放、文件选择器）无法重命名：程序会拒绝，不做任何更改。请改为添加包含它们的文件夹（添加文件夹，或拖入文件夹）。"/>
+    <Item Name="flatpakAskFileFolder" Value="逐个交给 Flatpak 沙盒的文件无法重命名。是否授予程序访问包含它们的文件夹的权限（系统会保留该权限）？"/>
+    <Item Name="flatpakDropInvisible" Value="Flatpak 沙盒看不到该文件管理器拖入的内容。请使用“添加文件夹”或“添加文件”。"/>
+    <Item Name="flatpakAskDroppedFolder" Value="文件夹 &quot;%1&quot; 是通过拖放交给 Flatpak 沙盒的：可以读取，但重命名可能失败。是否重新选择它以授予程序长期访问权限（系统会保留该权限）？"/>
+    <Item Name="flatpakNotSameFolder" Value="这不是同一个文件夹：保留拖入的文件夹。"/>
+    <Item Name="flatpakSingleFileRefused" Value="单独交给 Flatpak 沙盒的文件（拖放、文件选择器）：无法重命名，未做任何更改。请改为添加包含它的文件夹（添加文件夹，或拖入文件夹）"/>
+    <Item Name="findAction" Value="在列表中查找..."/>
+    <Item Name="findHint" Value="按名称、文件夹、日期或时间查找列表中的文件并选中"/>
+    <Item Name="findTitle" Value="在列表中查找"/>
+    <Item Name="findPlaceholder" Value="名称、文件夹、日期 (2024-05-01) 或时间 (14:30)"/>
+    <Item Name="findPrevious" Value="上一个"/>
+    <Item Name="findNext" Value="下一个"/>
+    <Item Name="findNone" Value="未找到文件"/>
+    <Item Name="findCount" Value="找到 %1 个文件"/>
+    <Item Name="findAt" Value="第 %1 个，共 %2 个"/>
+    <Item Name="findSelected" Value="已选择 %1 个文件"/>
+    <Item Name="maskPlaceholder" Value="例如 *.jpg;*.png（留空：所有文件）"/>
+    <Item Name="maskTip" Value="只添加名称匹配的文件（不影响文件夹）。掩码：* 和 ?，多个用 ; 分隔。勾选方框时：正则表达式，在名称任意位置匹配。下次添加时不记忆。"/>
+    <Item Name="maskLabel" Value="仅限名称为："/>
+    <Item Name="badRegex" Value="该正则表达式无效：%1"/>
+    <Item Name="filterNameMatches" Value="名称匹配"/>
+    <Item Name="filterNamePlaceholder" Value="例如 *.jpg;*.png"/>
+    <Item Name="filterNameMasks" Value="掩码（* 和 ?，多个用 ; 分隔）"/>
+    <Item Name="filterNameRegex" Value="正则表达式（在名称任意位置匹配）"/>
+    <Item Name="cliNeedsValue" Value="%1 需要一个值"/>
+    <Item Name="cliUnknown" Value="未知选项 %1"/>
+    <Item Name="cliBadValue" Value="%1：无法理解值 &quot;%2&quot;"/>
+    <Item Name="cliFilterGone" Value="筛选：已从列表中去除 %1 个文件"/>
+    <Item Name="presetsLabel" Value="预设："/>
+    <Item Name="numberAsLabel" Value="编号方式："/>
+    <Item Name="styleDigits" Value="数字"/>
+    <Item Name="styleCapitals" Value="大写字母 (A, B... Z, AA, AB...)"/>
+    <Item Name="styleLower" Value="小写字母 (a, b... z, aa, ab...)"/>
+    <Item Name="repairEncoding" Value="修复以 UTF-8 写入却按 ISO-8859-1 读取的名称（Caf&#195;&#169; 变为 Café）"/>
+    <Item Name="repairEncodingDesc" Value="，修复按 ISO-8859-1 读取的 UTF-8 名称"/>
+    <Item Name="randomSetMethod" Value="从字符集中抽取的字符（见下）"/>
+    <Item Name="randomSetDesc" Value="，从所选字符集中抽取 %1 个字符"/>
+    <Item Name="randomDigits" Value="数字"/>
+    <Item Name="randomLower" Value="小写字母"/>
+    <Item Name="randomUpper" Value="大写字母"/>
+    <Item Name="randomOther" Value="其他字符："/>
+    <Item Name="randomNoLookalike" Value="排除易混淆字符 (0 O o 1 l I)"/>
+    <Item Name="randomLength" Value="字符数："/>
+    <Item Name="randomBefore" Value="前置文本："/>
+    <Item Name="randomAfter" Value="后置文本："/>
+    <Item Name="presetSpacesToUnderscores" Value="空格换为下划线"/>
+    <Item Name="presetUnderscoresToSpaces" Value="下划线换为空格"/>
+    <Item Name="presetSuffixWeb" Value="在扩展名前加后缀 _web"/>
+    <Item Name="presetPrefixParent" Value="以上级文件夹名作前缀"/>
+    <Item Name="presetRemoveFirst5" Value="删除前 5 个字符"/>
+    <Item Name="presetAppendBak" Value="名称后追加 .bak"/>
+    <Item Name="presetEnumKeepName" Value="保留名称，追加 _001"/>
+    <Item Name="presetEnumRestart" Value="每个文件夹从 1 重新开始"/>
+    <Item Name="presetEnumCountdown" Value="从 100 倒数"/>
+    <Item Name="presetEnumLetters" Value="字母：名称_A、名称_B..."/>
+    <Item Name="presetDateFront" Value="文件日期在前：2026-10-15_名称"/>
+    <Item Name="presetDateTimeFront" Value="日期和时间在前：20261015_223515_名称"/>
+    <Item Name="presetYearMonth" Value="按年/月建文件夹：2026/10/名称"/>
+    <Item Name="presetExifDate" Value="拍摄日期"/>
+    <Item Name="presetExifCamera" Value="相机与拍摄日期"/>
+    <Item Name="presetExifCounter" Value="拍摄日期和计数器"/>
+    <Item Name="presetMp3ArtistTitle" Value="艺术家 - 标题"/>
+    <Item Name="presetMp3TrackTitle" Value="音轨 - 标题"/>
+    <Item Name="presetRandomGuid" Value="用 GUID 匿名化"/>
+    <Item Name="presetRandomReadable" Value="用 8 个易读字符匿名化"/>
+    <Item Name="presetCaseWords" Value="每个单词首字母大写"/>
+    <Item Name="presetCaseLower" Value="全部小写，包括扩展名"/>
+    <Item Name="presetCaseExt" Value="扩展名小写"/>
+    <Item Name="presetReNumPrefix" Value="删除数字前缀 (001 - )"/>
+    <Item Name="presetReSpaces" Value="合并多个空格"/>
+    <Item Name="presetReDots" Value="点换为空格（扩展名的点除外）"/>
+    <Item Name="presetReSwap" Value="交换 艺术家 - 标题"/>
+    <Item Name="presetReYear" Value="年份在前：电影 (1999)"/>
+    <Item Name="presetReImg" Value="仅保留 IMG_0042_x 中的编号"/>
+    <Item Name="presetShippedTip" Value="程序自带的现成预设"/>
+    <Item Name="presetReBrackets" Value="删除括号内的文本"/>
+    <Item Name="importAsk" Value="本机已安装 Ant Renamer Qt。是否将其数据带入此便携版？"/>
+    <Item Name="importSettings" Value="设置和历史"/>
+    <Item Name="importPresets" Value="我的预设"/>
+    <Item Name="importBtn" Value="从已安装版本导入..."/>
+    <Item Name="importTip" Value="带入本机已安装版本的设置与历史和/或预设"/>
+    <Item Name="importDone" Value="数据已导入。请重新启动程序以应用设置。"/>
   </QtPort>
 </Application>

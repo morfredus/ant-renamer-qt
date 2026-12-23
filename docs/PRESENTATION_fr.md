@@ -208,7 +208,7 @@ Les utilisateurs d'Ant Renamer 2.x ont formulé plusieurs demandes sur le forum 
 - Le menu court de Windows 11 demande un composant COM empaqueté et signé, non réalisé.
 - L'exécutable n'est pas signé, donc SmartScreen peut avertir au premier téléchargement, et un antivirus peut signaler à tort un nouveau fichier. Le paquet du Microsoft Store (signé par Microsoft) et `winget install morfredus.AntRenamerQt` évitent cela.
 - L'interface est traduite par les fichiers `.lng` d'origine ; les textes ajoutés par le portage (À propos, mode portable, menu
-  de l'Explorateur, thème) sont dans la section `<QtPort>` des fichiers de langue, traduits en anglais et en français pour l'instant (les autres langues les affichent en anglais tant qu'un traducteur n'a pas ajouté les lignes).
+  de l'Explorateur, thème) sont dans la section `<QtPort>` des fichiers de langue, traduits dans toutes les langues sauf l'hébreu, en partie à l'aide d'un traducteur en ligne.
 
 ## Licence et crédits
 
