@@ -64,4 +64,4 @@ La liste « Set d'icônes » propose quatre sets : « Scrows », « Windows XP �
 ![Page Langue des options](img/options_language_fr.png)
 
 - Dans cette page vous pouvez sélectionner la langue à utiliser pour l'interface utilisateur. La liste montre les fichiers de langue (le dossier "Languages" du programme) ; le nom du traducteur et la version du fichier sont affichés sous la liste. La nouvelle langue est utilisée dès que vous cliquez sur "OK", sans redémarrer.
-- L'aide existe en anglais, français, croate et tamoul. Pour les autres langues de l'interface, l'aide est affichée en anglais.
+- L'aide existe en anglais et en français. Pour les autres langues de l'interface, l'aide est affichée en anglais.

@@ -2,6 +2,8 @@
 
 Ant Renamer Qt, versions 3.x (portage C++/Qt 6 par Frédéric Biron, développé en parallèle de l'original) :
 
+- 3.6.0 (26/12/2026)
+  - Version finale de la 3.6.0 : balises GPS, noms trop longs pour la destination (signalés, ou raccourcis si vous le demandez), icône dans la zone de notification, zip portable qui garde les réglages, sauvegarde des réglages au premier lancement d'une nouvelle version, bouton « Télécharger pour mon système », traductions complétées, interface de droite à gauche.
 - 3.6.0-rc.2 (26/12/2026)
   - Correction : quand un JPEG emporte son fichier RAW, le fichier associé de ce RAW (`IMG.DNG.xmp`, écrit par digiKam ou darktable) suit aussi, et revient à l'annulation ; il gardait son ancien nom.
 - 3.6.0-rc.1 (26/12/2026)

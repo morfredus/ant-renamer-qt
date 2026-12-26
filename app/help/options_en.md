@@ -64,4 +64,4 @@ The "Icon set" list offers four sets: "Scrows", "Windows XP", "Windows XP Large"
 ![Language page of the options](img/options_language_en.png)
 
 - In this page you can select the language to use in the user interface. The list shows the language files (the folder "Languages" of the program); the name of the translator and the version of the file are displayed under the list. The new language is used as soon as you click "OK", without restarting.
-- The help exists in English, French, Croatian and Tamil. For the other languages of the interface, the help is shown in English.
+- The help exists in English and French. For the other languages of the interface, the help is shown in English.

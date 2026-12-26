@@ -4,7 +4,13 @@
 For the technical detail: [CHANGELOG](../CHANGELOG.md). For the road travelled since the original program (what is kept,
 the deliberate differences, what was added): [PRESENTATION.md](PRESENTATION.md).
 
-Current version: **3.6.0-rc.2**.
+Current version: **3.6.0**.
+
+## 3.6.0
+
+| What is new | Since |
+|---|---|
+| **Final version**: everything of 3.6.0-beta.1 to rc.2 (below): GPS tags, names too long for the destination, notification area icon, portable zip that keeps the settings, settings backup, "Download for my system", completed translations, right-to-left interface. | 3.6.0 |
 
 ## 3.6.0-rc.2
 

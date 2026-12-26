@@ -4,7 +4,13 @@
 Pour le détail technique : [CHANGELOG](../CHANGELOG.md). Pour le chemin parcouru depuis le programme d'origine (ce qui est
 conservé, les différences voulues, ce qui a été ajouté) : [PRESENTATION_fr.md](PRESENTATION_fr.md).
 
-Version courante : **3.6.0-rc.2**.
+Version courante : **3.6.0**.
+
+## 3.6.0
+
+| Nouveauté | Depuis |
+|---|---|
+| **Version finale** : tout ce qu'ont apporté les 3.6.0-beta.1 à rc.2 (ci-dessous) : balises GPS, noms trop longs pour la destination, icône dans la zone de notification, zip portable qui garde les réglages, sauvegarde des réglages, « Télécharger pour mon système », traductions complétées, interface de droite à gauche. | 3.6.0 |
 
 ## 3.6.0-rc.2
 

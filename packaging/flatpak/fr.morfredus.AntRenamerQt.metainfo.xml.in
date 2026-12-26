@@ -56,22 +56,22 @@
 
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/morfredus/ant-renamer-qt/v3.5.0/docs/screenshots/English/modern-ui-dark-single-screen-bands.png</image>
-      <image xml:lang="fr">https://raw.githubusercontent.com/morfredus/ant-renamer-qt/v3.5.0/docs/screenshots/French/modern-ui-dark-single-screen-bands.png</image>
+      <image>https://raw.githubusercontent.com/morfredus/ant-renamer-qt/v3.6.0/docs/screenshots/English/modern-ui-dark-single-screen-bands.png</image>
+      <image xml:lang="fr">https://raw.githubusercontent.com/morfredus/ant-renamer-qt/v3.6.0/docs/screenshots/French/modern-ui-dark-single-screen-bands.png</image>
       <caption>The modern layout: files, actions and log on one screen - dark mode</caption>
       <caption xml:lang="fr">Interface moderne : fichiers, actions et journal sur un seul écran - thème sombre</caption>
     </screenshot>
 
     <screenshot>
-      <image>https://raw.githubusercontent.com/morfredus/ant-renamer-qt/v3.5.0/docs/screenshots/English/modern-ui-light-single-screen-bands.png</image>
-      <image xml:lang="fr">https://raw.githubusercontent.com/morfredus/ant-renamer-qt/v3.5.0/docs/screenshots/French/modern-ui-light-single-screen-bands.png</image>
+      <image>https://raw.githubusercontent.com/morfredus/ant-renamer-qt/v3.6.0/docs/screenshots/English/modern-ui-light-single-screen-bands.png</image>
+      <image xml:lang="fr">https://raw.githubusercontent.com/morfredus/ant-renamer-qt/v3.6.0/docs/screenshots/French/modern-ui-light-single-screen-bands.png</image>
       <caption>The modern layout: files, actions and log on one screen - light mode</caption>
       <caption xml:lang="fr">Interface moderne : fichiers, actions et journal sur un seul écran - thème clair</caption>
     </screenshot>
 
     <screenshot>
-      <image>https://raw.githubusercontent.com/morfredus/ant-renamer-qt/v3.5.0/docs/screenshots/English/options-light.png</image>
-      <image xml:lang="fr">https://raw.githubusercontent.com/morfredus/ant-renamer-qt/v3.5.0/docs/screenshots/French/options-light.png</image>
+      <image>https://raw.githubusercontent.com/morfredus/ant-renamer-qt/v3.6.0/docs/screenshots/English/options-light.png</image>
+      <image xml:lang="fr">https://raw.githubusercontent.com/morfredus/ant-renamer-qt/v3.6.0/docs/screenshots/French/options-light.png</image>
       <caption>Options panel - light mode</caption>
       <caption xml:lang="fr">Panneau des options - thème clair</caption>
     </screenshot>
@@ -89,6 +89,28 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="3.6.0" date="2026-12-26">
+      <description>
+        <p>Photos and everyday comfort:</p>
+        <ul>
+          <li>Position (GPS) of photos in the names.</li>
+          <li>Names too long for the destination are shown in red, or shortened if you ask for it.</li>
+          <li>Icon in the notification area.</li>
+          <li>The settings are backed up at the first start of a new version.</li>
+          <li>Completed translations and right-to-left interface.</li>
+        </ul>
+
+        <p xml:lang="fr">Photos et confort d'usage :</p>
+        <ul>
+          <li xml:lang="fr">Position GPS des photos dans les noms.</li>
+          <li xml:lang="fr">Les noms trop longs pour la destination sont signalés en rouge, ou raccourcis si vous le demandez.</li>
+          <li xml:lang="fr">Icône dans la zone de notification.</li>
+          <li xml:lang="fr">Les réglages sont sauvegardés au premier lancement d'une nouvelle version.</li>
+          <li xml:lang="fr">Traductions complétées et interface de droite à gauche.</li>
+        </ul>
+      </description>
+      <url type="details">https://github.com/morfredus/ant-renamer-qt/releases/tag/v3.6.0</url>
+    </release>
     <release version="3.5.0" date="2026-12-14">
       <description>
         <p>Reusing and fixing names:</p>

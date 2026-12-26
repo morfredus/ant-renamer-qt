@@ -11,8 +11,9 @@ Ce sont des idées, pas des promesses : certaines ne seront peut-être jamais fa
 
 ## Où nous en sommes (26/12/2026)
 
+- **3.6.0** publiée le 26/12/2026 : version finale, même code de programme que la 3.6.0-rc.2.
 - **3.6.0-rc.2** publiée le 26/12/2026, le même jour que la 3.6.0-rc.1, avec une correction (fichier associé du RAW emporté par un JPEG).
-- **3.6.0-rc.1** publiée le 26/12/2026 depuis `dev/3.6.0` (bêtas des 17, 19 et 23/12/2026) : balises GPS, noms trop longs pour la destination, icône dans la zone de notification, zip portable qui garde les réglages, traductions complétées, interface de droite à gauche. Le code est figé : seulement des corrections jusqu'à la version finale, après les derniers essais sous Windows et Linux.
+- **3.6.0-rc.1** publiée le 26/12/2026 depuis `dev/3.6.0` (bêtas des 17, 19 et 23/12/2026) : balises GPS, noms trop longs pour la destination, icône dans la zone de notification, zip portable qui garde les réglages, traductions complétées, interface de droite à gauche.
 - **3.5.0** publiée le 14/12/2026 (préréglages, nouvelles balises de masque, réparation d'encodage, énumération par lettres, noms aléatoires). Avant elle : la **3.4.0** (02/12/2026), la **3.3.0** et la **3.3.1** (24 et 25/11/2026), la **3.2.0** (20/11/2026).
 - **Diffusion** : Flathub, le Microsoft Store, winget (tous les trois en 3.5.0), AppImageHub et Portable Linux Apps.
 - **CI et signature** : les jobs Linux x86-64, Linux ARM64, AppImage (Ubuntu 22.04) et Windows tournent à chaque pull request, à chaque push sur `main`, `dev/**` et `fix/**`, et à chaque tag. Le dépôt sandbox est privé et n'a pas d'Actions : la CI tourne dans le dépôt de production. Les fichiers Linux portent une signature GPG détachée faite sur l'ordinateur du développeur ; une signature faite par la CI a été étudiée le 03/12/2026 et n'a pas été faite (voir « Idées à évaluer »). Les fichiers Windows ne sont pas signés.

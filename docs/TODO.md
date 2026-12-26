@@ -11,8 +11,9 @@ These are ideas, not promises: some may never be done, and nothing here is froze
 
 ## Where we are (2026-12-26)
 
+- **3.6.0** published on 2026-12-26: final version, same program code as 3.6.0-rc.2.
 - **3.6.0-rc.2** published on 2026-12-26, the same day as 3.6.0-rc.1, with one fix (sidecar of the RAW taken along by a JPEG).
-- **3.6.0-rc.1** published on 2026-12-26 from `dev/3.6.0` (betas of 2026-12-17, 2026-12-19 and 2026-12-23): GPS tags, names too long for the destination, notification area icon, portable zip that keeps the settings, completed translations, right-to-left interface. The code is frozen: only fixes until the final version, after the last tests on Windows and Linux.
+- **3.6.0-rc.1** published on 2026-12-26 from `dev/3.6.0` (betas of 2026-12-17, 2026-12-19 and 2026-12-23): GPS tags, names too long for the destination, notification area icon, portable zip that keeps the settings, completed translations, right-to-left interface.
 - **3.5.0** published on 2026-12-14 (presets, new mask tags, encoding repair, enumeration by letters, random names). Before it: **3.4.0** (2026-12-02), **3.3.0** and **3.3.1** (2026-11-24 and 2026-11-25), **3.2.0** (2026-11-20).
 - **Distribution**: Flathub, the Microsoft Store, winget (all three at 3.5.0), AppImageHub and Portable Linux Apps.
 - **CI and signing**: Linux x86-64, Linux ARM64, AppImage (Ubuntu 22.04) and Windows jobs run on every pull request, every push to `main`, `dev/**` and `fix/**`, and every tag. The sandbox repository is private and has no Actions: the CI runs in the production repository. The Linux files carry a detached GPG signature made on the developer's computer; a signature made by the CI was studied on 2026-12-03 and not done (see "Ideas to evaluate"). The Windows files are not signed.

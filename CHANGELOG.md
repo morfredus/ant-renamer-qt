@@ -8,6 +8,17 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+## [3.6.0] - 2026-12-26
+
+Final version of 3.6.0: the code of 3.6.0-rc.2, no change in the program. It brings together 3.6.0-beta.1 to rc.2 (below).
+
+### Documentation
+
+- Help: the Options page and the news page no longer announce a help in Croatian and Tamil (removed in 3.4.0 development); the help exists in English and French.
+- Screenshots remade on Linux with 3.6.0 (help and `docs/screenshots`, EN and FR).
+
+- CONTRIBUTING: the license section now says that every contribution (code, translations, documentation, help, images) is under GPL-2.0-or-later, and that contributors keep their copyright.
+
 ## [3.6.0-rc.2] - 2026-12-26
 
 Second release candidate: one fix found while testing 3.6.0-rc.1, and the help completed. The code stays frozen, only fixes can still enter.
