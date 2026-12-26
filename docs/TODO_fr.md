@@ -11,6 +11,7 @@ Ce sont des idées, pas des promesses : certaines ne seront peut-être jamais fa
 
 ## Où nous en sommes (26/12/2026)
 
+- **3.6.0-rc.2** publiée le 26/12/2026, le même jour que la 3.6.0-rc.1, avec une correction (fichier associé du RAW emporté par un JPEG).
 - **3.6.0-rc.1** publiée le 26/12/2026 depuis `dev/3.6.0` (bêtas des 17, 19 et 23/12/2026) : balises GPS, noms trop longs pour la destination, icône dans la zone de notification, zip portable qui garde les réglages, traductions complétées, interface de droite à gauche. Le code est figé : seulement des corrections jusqu'à la version finale, après les derniers essais sous Windows et Linux.
 - **3.5.0** publiée le 14/12/2026 (préréglages, nouvelles balises de masque, réparation d'encodage, énumération par lettres, noms aléatoires). Avant elle : la **3.4.0** (02/12/2026), la **3.3.0** et la **3.3.1** (24 et 25/11/2026), la **3.2.0** (20/11/2026).
 - **Diffusion** : Flathub, le Microsoft Store, winget (tous les trois en 3.5.0), AppImageHub et Portable Linux Apps.
@@ -65,7 +66,7 @@ Publié dans la 3.5.0 le 14/12/2026. Laissé pour plus tard : le changement de c
 - **Le zip portable ne doit pas écraser les réglages de l'utilisateur (#91)** : FAIT en 3.6.0-dev.5, à essayer à la main : le zip contient un marqueur vide `antrenamer-qt.portable` au lieu d'un `.ini` (`appsettings.cpp`, `package-win.ps1`). Au premier lancement sans réglages, le programme propose d'importer les réglages/historique et/ou les préréglages d'une version installée (dev.8 : demandé une seule fois, ensuite un bouton dans les Options). Sauvegarde `.ini.bak` au premier lancement d'une nouvelle version : faite le 23/12/2026. Signalé par @RobyOne77 le 2026-12-07.
 - **Icône dans la zone de notification (testeur PortableApps.com, 08/12/2026), faite sur `dev/3.6.0` en 3.6.0-dev.2, pas encore essayée à la main** : une icône avec trois options, toutes désactivées par défaut : démarrer réduit, réduire dans la zone de notification, et le bouton de fermeture (X) qui cache la fenêtre dans la zone de notification. Demande `QSystemTrayIcon`, un menu (afficher, quitter), une garde pour ne pas interrompre un renommage en cours, les options dans le dialogue et dans `AppOptions`, les fichiers `.lng` (EN, FR) et l'aide. Le paquet portable ne peut pas l'ajouter : c'est du code du programme.
 - **IPTC** : lire plus de champs, et l'IPTC des fichiers TIFF (le bloc IPTC est lu dans les JPEG aujourd'hui).
-- **EXIF** : balises GPS faites sur `dev/3.6.0` (3.6.0-dev.9 : latitude, longitude, altitude) ; reste : plus de 36 balises, la MakerNote (objectif, numéro de série).
+- **EXIF** : balises GPS faites sur `dev/3.6.0` (3.6.0-dev.9 : latitude, longitude, altitude) ; reste : plus de 39 balises, la MakerNote (objectif, numéro de série).
 - **Formats récents** : HEIC/HEIF, AVIF, JPEG XL ; RAW des boîtiers récents (à vérifier pour chaque nouveau boîtier : date, sous-secondes, orientation).
 - **XMP** : les attributs `exif:` d'un sidecar (date, GPS) et les réglages `crs:` (Camera Raw), pas encore associés.
 - **Sidecars des nouveaux logiciels photo** : voir le suivi de maintenance.

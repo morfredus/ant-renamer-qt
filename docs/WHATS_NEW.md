@@ -4,7 +4,13 @@
 For the technical detail: [CHANGELOG](../CHANGELOG.md). For the road travelled since the original program (what is kept,
 the deliberate differences, what was added): [PRESENTATION.md](PRESENTATION.md).
 
-Current version: **3.6.0-rc.1**.
+Current version: **3.6.0-rc.2**.
+
+## 3.6.0-rc.2
+
+| What is new | Since |
+|---|---|
+| **JPEG + RAW**: when a JPEG takes its RAW file along, the sidecar of that RAW (`IMG.DNG.xmp`, digiKam and darktable) follows too; it kept its old name. | 3.6.0-rc.2 |
 
 ## 3.6.0-rc.1
 

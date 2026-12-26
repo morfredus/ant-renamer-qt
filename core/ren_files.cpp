@@ -457,7 +457,8 @@ void File::moveSidecars(const QString& from, const QString& to, bool revert) {
             pairs.emplace_back(a[i], b[i]);
         }
     }
-    for (auto [src, dst] : pairs) {
+    for (size_t n = 0; n < pairs.size(); ++n) {  // by index: the list grows when a RAW is moved
+        auto [src, dst] = pairs[n];
         if (src == dst || !QFileInfo::exists(src)) {
             continue;  // checked now: on Windows .xmp and .XMP are one file
         }
@@ -477,6 +478,14 @@ void File::moveSidecars(const QString& from, const QString& to, bool revert) {
         } else if (moveFile(src, dst, err)) {
             if (!revert) {
                 sidecarsMoved_.emplace_back(src, dst);
+                if (rawExtensions().contains(QFileInfo(src).suffix(), Qt::CaseInsensitive)) {  // the RAW takes its own IMG.DNG.xmp along
+                    const QStringList a = sidecarCandidates(src, sidecarExtensions()), b = sidecarCandidates(dst, sidecarExtensions());
+                    for (int i = 0; i < a.size() && i < b.size(); ++i) {
+                        if (a[i].startsWith(src + u'.')) {  // IMG.xmp was already seen with the picture
+                            pairs.emplace_back(a[i], b[i]);
+                        }
+                    }
+                }
             }
             if (onSidecarMoved) {
                 onSidecarMoved(src, dst);

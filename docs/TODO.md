@@ -11,6 +11,7 @@ These are ideas, not promises: some may never be done, and nothing here is froze
 
 ## Where we are (2026-12-26)
 
+- **3.6.0-rc.2** published on 2026-12-26, the same day as 3.6.0-rc.1, with one fix (sidecar of the RAW taken along by a JPEG).
 - **3.6.0-rc.1** published on 2026-12-26 from `dev/3.6.0` (betas of 2026-12-17, 2026-12-19 and 2026-12-23): GPS tags, names too long for the destination, notification area icon, portable zip that keeps the settings, completed translations, right-to-left interface. The code is frozen: only fixes until the final version, after the last tests on Windows and Linux.
 - **3.5.0** published on 2026-12-14 (presets, new mask tags, encoding repair, enumeration by letters, random names). Before it: **3.4.0** (2026-12-02), **3.3.0** and **3.3.1** (2026-11-24 and 2026-11-25), **3.2.0** (2026-11-20).
 - **Distribution**: Flathub, the Microsoft Store, winget (all three at 3.5.0), AppImageHub and Portable Linux Apps.
@@ -66,7 +67,7 @@ Published in 3.5.0 on 2026-12-14. Left for later: the case change.
 - **Portable zip must not overwrite the user's settings (#91)**: DONE in 3.6.0-dev.5, to try by hand: the zip carries an empty `antrenamer-qt.portable` marker instead of an `.ini` (`appsettings.cpp`, `package-win.ps1`). First start without settings: the program offers to import the settings/history and/or the presets of an installed version (dev.8: asked once, then a button in Options). `.ini.bak` backup at the first start of a new version: done on 2026-12-23. Reported by @RobyOne77 on 2026-12-07.
 - **Tray icon (PortableApps.com tester, 2026-12-08), done on `dev/3.6.0` as 3.6.0-dev.2, not tried by hand yet**: a notification area icon with three options, all off by default: start minimized, minimize to the tray, and the close button (X) hiding the window into the tray. Needs `QSystemTrayIcon`, a menu (show, quit), a guard so a running rename is not interrupted, the options in the dialog and in `AppOptions`, the `.lng` files (EN, FR) and the help. The portable package cannot add this: it is program code.
 - **IPTC**: read more fields, and IPTC from TIFF files (the IPTC block is read from JPEG today).
-- **EXIF**: GPS tags done on `dev/3.6.0` (3.6.0-dev.9: latitude, longitude, altitude); still to do: more than 36 tags, the MakerNote (lens, serial number).
+- **EXIF**: GPS tags done on `dev/3.6.0` (3.6.0-dev.9: latitude, longitude, altitude); still to do: more than 39 tags, the MakerNote (lens, serial number).
 - **Newer formats**: HEIC/HEIF, AVIF, JPEG XL; RAW of recent cameras (check each new body: date, sub-seconds, orientation).
 - **XMP**: the `exif:` attributes of a sidecar (date, GPS) and the `crs:` (Camera Raw) settings, not mapped yet.
 - **Sidecars of new photo software**: see the maintenance track.

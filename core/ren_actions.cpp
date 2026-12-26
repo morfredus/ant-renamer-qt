@@ -334,26 +334,38 @@ void Action::setInfo(const QString& what) {
 }
 
 // The picture that renames the sidecar `f` (.xmp, .dop, RAW...) when that picture is in the list too, and the index of `f`
-// among its candidates; null if there is none. The picture renames it, so it must not be renamed on its own (whatever
+// among its candidates (-1: the sidecar of the RAW of the picture, IMG.DNG.xmp); null if there is none. The picture renames it, so it must not be renamed on its own (whatever
 // their order in the list, and whether it already followed or not).
 static const File* listedPicture(FileList& list, const File& f, int& k) {
     if (f.isFolder() || !options().renameSidecar || options().copy) {
         return nullptr;
     }
-    const QString me = QDir::fromNativeSeparators(f.filePath());
-    for (size_t i = 0; i < list.size(); ++i) {
-        const File& g = list.at(i);
-        if (&g == &f || g.isFolder()) {
-            continue;
-        }
-        const QStringList c = sidecarCandidates(g.filePath(), sidecarExtensions());
-        for (k = 0; k < c.size(); ++k) {
-            if (QDir::fromNativeSeparators(c[k]).compare(me, Qt::CaseInsensitive) == 0) {
-                return &g;
+    const auto pictureOf = [&](const QString& me) -> const File* {
+        for (size_t i = 0; i < list.size(); ++i) {
+            const File& g = list.at(i);
+            if (&g == &f || g.isFolder()) {
+                continue;
+            }
+            const QStringList c = sidecarCandidates(g.filePath(), sidecarExtensions());
+            for (k = 0; k < c.size(); ++k) {
+                if (QDir::fromNativeSeparators(c[k]).compare(me, Qt::CaseInsensitive) == 0) {
+                    return &g;
+                }
             }
         }
+        return nullptr;
+    };
+    const QString me = QDir::fromNativeSeparators(f.filePath());
+    const QFileInfo raw(me.left(me.lastIndexOf(u'.')));  // IMG.DNG.xmp follows IMG.DNG, which follows its JPEG
+    const QString ext = QFileInfo(me).suffix();
+    if (rawExtensions().contains(raw.suffix(), Qt::CaseInsensitive) && sidecarExtensions().contains(ext, Qt::CaseInsensitive) &&
+        !rawExtensions().contains(ext, Qt::CaseInsensitive) && raw.isFile()) {
+        if (const File* g = pictureOf(raw.filePath())) {
+            k = -1;
+            return g;
+        }
     }
-    return nullptr;
+    return pictureOf(me);
 }
 
 static bool isListedSidecar(FileList& list, const File& f) {
@@ -582,7 +594,10 @@ void Action::perform(FileList& list, Op op, const Progress& progress) {
                 const QString pn = g->preview.isEmpty() ? g->fileName() : g->preview;
                 // IMG.CR2.xmp keeps the whole name of its picture, IMG.xmp only its base name; the extension keeps its case
                 // ponytail: a folder change of the picture is not shown
-                const QString base = k % 4 >= 2 ? pn : QFileInfo(pn).completeBaseName();
+                QString base = k >= 0 && k % 4 >= 2 ? pn : QFileInfo(pn).completeBaseName();
+                if (k < 0) {
+                    base += u'.' + QFileInfo(QFileInfo(f.fileName()).completeBaseName()).suffix();
+                }
                 f.setError(QString(), State::NotRenamed);
                 f.preview = base + u'.' + QFileInfo(f.fileName()).suffix();
                 if (progress) {  // the files list was told about this file before its preview was known

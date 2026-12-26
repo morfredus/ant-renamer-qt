@@ -2,6 +2,8 @@
 
 Ant Renamer Qt, 3.x versions (C++/Qt 6 port by Frédéric Biron, developed in parallel with the original):
 
+- 3.6.0-rc.2 (26/12/2026)
+  - Fix: when a JPEG takes its RAW file along, the sidecar of that RAW (`IMG.DNG.xmp`, written by digiKam or darktable) follows too, and comes back on undo; it kept its old name.
 - 3.6.0-rc.1 (26/12/2026)
   - Release candidate of 3.6.0: no new function any more, only corrections until the final version. It gathers everything the betas brought: GPS tags, names too long for the destination, notification area icon, portable zip that keeps the settings, "Download for my system" button, completed translations, right-to-left interface.
   - New: at the first start of a new version, the settings file is copied to `antrenamer-qt.ini.bak`, next to it, before the program changes it.

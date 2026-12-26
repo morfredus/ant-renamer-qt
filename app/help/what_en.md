@@ -36,7 +36,7 @@ Note that the contents of this list is not fixed. Except modifying the contents 
 ## Known limitations
 
 - Undo goes back pass after pass, always from the last one (an action of the batch is a pass); the history keeps the last 50 passes, session by session, and is kept when the program is closed. A pass in the middle cannot be undone alone. A file copied with "Copy instead of rename" is deleted by the undo if it has not been changed since (otherwise it is kept and the log says so); the original is never touched.
-- EXIF: 36 tags are read, and the MakerNote (private data of the camera makers) is not decoded. IPTC is read from JPEG files only. See [EXIF, IPTC and XMP tags](metadata_tags_en.md).
+- EXIF: 39 tags are read, and the MakerNote (private data of the camera makers) is not decoded. IPTC is read from JPEG files only. See [EXIF, IPTC and XMP tags](metadata_tags_en.md).
 - EPUB: only the metadata of the OPF file is read (Dublin Core, Calibre or EPUB 3 series); it is sometimes incomplete or approximate, especially for downloaded books.
 - The audio tags are the ID3 tags of MP3 files; other formats (FLAC, OGG, M4A...) are not read.
 - The creation date of a file is not stored by every file system (it is often missing on Linux): the modification date is then used.

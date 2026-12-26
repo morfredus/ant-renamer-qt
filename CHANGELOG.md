@@ -8,6 +8,18 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+## [3.6.0-rc.2] - 2026-12-26
+
+Second release candidate: one fix found while testing 3.6.0-rc.1, and the help completed. The code stays frozen, only fixes can still enter.
+
+### Fixed
+
+- When a JPEG takes its RAW file along, the sidecar of that RAW (`IMG.DNG.xmp`, written by digiKam and darktable, or `IMG.DNG.dop`...) now follows too, and comes back on undo. It kept its old name, so the edits and keywords of the RAW were no longer found (`File::moveSidecars`; found during the tests of 3.6.0-rc.1, there since 3.1.0). When that sidecar is in the list, it is shown with the new name of the JPEG and no longer renamed on its own (`listedPicture`).
+
+### Documentation
+
+- Help, Actions page: the EXIF section now names the GPS tags (they were only in the list of the "EXIF, IPTC and XMP tags" page); number of EXIF tags corrected from 36 to 39 in the help, the guide and the presentation.
+
 ## [3.6.0-rc.1] - 2026-12-26
 
 Release candidate of 3.6.0: the code is frozen, only fixes for problems found during the last tests can still enter before the final version.

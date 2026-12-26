@@ -271,7 +271,7 @@ For more information about the syntax of the regular expression, with examples, 
 
 Using the same mask system as several actions described above, you can generate with this action a new file name based on the EXIF data contained in pictures (JPEG, and TIFF-based files such as most RAW files). This can be, for example, very useful as replacement of the [Use date & time](#datetime) action if the dates of your photos are not kept when you transfer them from your digital camera.
 
-See ["Formatting"](format_en.md) page for more information, including the `$if` function. Besides the EXIF tags, the IPTC and XMP data (keywords, title, author, place, rating...) can also be used. All the available tags are listed [on this dedicated page](metadata_tags_en.md). The tag `%datetime%` (or `%datetimeoriginal%`) is the date and time when the picture was taken.
+See ["Formatting"](format_en.md) page for more information, including the `$if` function. Besides the EXIF tags, the IPTC and XMP data (keywords, title, author, place, rating...) can also be used. All the available tags are listed [on this dedicated page](metadata_tags_en.md). The tag `%datetime%` (or `%datetimeoriginal%`) is the date and time when the picture was taken. The tags `%GPSLatitude%`, `%GPSLongitude%` and `%GPSAltitude%` give the position of the photo, if the camera recorded it; otherwise they are empty.
 
 "Offset" shifts all the date tags, in seconds (3600 = one hour), like in the [date & time](#datetime) action.
 

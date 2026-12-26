@@ -108,7 +108,7 @@ Ce sont les endroits où le portage ne fait pas exactement ce que fait la 2.13. 
 9. **Dates dans `FormatDateTime`** : réécriture du sous-ensemble documenté par l'aide (d, m, y, h, n, s, z, `ampm`,
    guillemets, « m veut dire minutes après h ou avant s »). Les noms de jours et de mois suivent la langue du système.
 10. **Valeurs EXIF** : formatage simple (texte tel quel, rationnels en décimal, `ExposureTime` en `1/250`) ; dEXIF
-    décode plus de balises et en formate certaines autrement. Seules 36 balises courantes sont connues.
+    décode plus de balises et en formate certaines autrement. Seules 39 balises courantes sont connues.
 11. **Réglages** : un fichier INI à la place de `Renamer.xml`. Les anciennes préférences ne sont pas importées.
 12. **Barres d'outils** : les options « Color type » et « Office XP style » des thèmes TBX n'ont pas d'équivalent
     et ont été laissées de côté ; les états survol, enfoncé et coché sont dessinés par une feuille de style.
@@ -207,7 +207,7 @@ Les utilisateurs d'Ant Renamer 2.x ont formulé plusieurs demandes sur le forum 
 
 ## Limites connues
 
-- 36 balises EXIF (IFD0 et IFD Exif seulement, MakerNote non décodé) ; l'IPTC n'est lu que dans les
+- 39 balises EXIF (IFD0, IFD Exif et GPS seulement, MakerNote non décodé) ; l'IPTC n'est lu que dans les
   JPEG ; les fichiers XMP associés sont lus et renommés avec leur image (IMG.xmp, IMG.CR2.xmp, `.dop` de DxO, `.pp3` de RawTherapee, `.cos` de Capture One... et les fichiers RAW d'un JPEG renommé).
 - Seulement les tags ID3 ; pas d'autres formats de tags audio.
 - Mettre les dates d'après l'EXIF ne change que la date de modification (la date de création ne peut pas être changée de la même façon sous Linux) et lit `DateTimeOriginal` (ou le fichier XMP associé) ; aucune date ne vient d'un nom de fichier.

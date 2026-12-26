@@ -106,7 +106,7 @@ These are the places where the port does not do exactly what version 2.13 does. 
 9. **Dates in `FormatDateTime`**: a re-implementation of the subset the help documents (d, m, y, h, n, s,
    z, `ampm`, quotes, "m means minutes after h or before s"). Locale names use the system locale.
 10. **EXIF values** are formatted simply (text as is, rationals as decimals, `ExposureTime` as `1/250`);
-    dEXIF decodes more tags and formats some of them differently. Only 36 common tags are known.
+    dEXIF decodes more tags and formats some of them differently. Only 39 common tags are known.
 11. **Settings**: an INI file instead of `Renamer.xml`. Old preferences are not imported.
 12. **Toolbars**: the "Color type" and "Office XP style" options of the TBX themes have no equivalent and
     were left out; hover, pressed and checked states are drawn with a style sheet instead.
@@ -200,7 +200,7 @@ Users of Ant Renamer 2.x asked for a number of things on the forum of the origin
 
 ## Known limits
 
-- 36 EXIF tags (IFD0 and Exif IFD only, no MakerNote decoding); IPTC is read from JPEG only; XMP
+- 39 EXIF tags (IFD0, Exif and GPS IFD only, no MakerNote decoding); IPTC is read from JPEG only; XMP
   sidecar files are read and renamed with their picture (IMG.xmp, IMG.CR2.xmp, DxO `.dop`, RawTherapee `.pp3`, Capture One `.cos`... and the RAW files of a renamed JPEG).
 - Only ID3 tags; no other audio tag formats.
 - Set dates from EXIF changes the modification date only (the creation date cannot be changed the same way on Linux) and reads `DateTimeOriginal` (or the XMP sidecar); no date comes from a file name.
