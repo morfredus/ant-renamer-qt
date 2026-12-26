@@ -135,7 +135,7 @@ Ce sont les endroits où le portage ne fait pas exactement ce que fait la 2.13. 
 - **Disposition moderne**, en option (Options > Affichage) : une barre principale avec onglets indiquant le nombre de
   fichiers et d'opérations, un bouton Go bien visible, une barre par page, la colonne du nouveau nom visible par défaut,
   thème clair ou sombre du système. Les pages peuvent être en onglets ou en **écran unique** (en bandes ou en colonnes,
-  séparateurs déplaçables et mémorisés) ; une opération du job se modifie par double-clic. La disposition classique
+  séparateurs déplaçables et mémorisés) ; une opération du job se modifie par double-clic. La disposition moderne
   est, depuis la 3.1, celle d'une nouvelle installation, en écran unique en bandes ; qui a déjà des réglages garde sa disposition, et la classique reste disponible dans les options.
 - **Historique des renommages**, conservé d'un lancement à l'autre : une passe par action, annulation linéaire, fenêtre Historique, et le
   bouton Annuler peut au choix défaire la dernière passe ou ouvrir l'historique (Options > Fichiers & Dossiers).
@@ -158,6 +158,12 @@ Ce sont les endroits où le portage ne fait pas exactement ce que fait la 2.13. 
 - **Filtrer les fichiers** (bouton de la barre d'outils, F4) : garde, ou retire, les fichiers de la liste qui correspondent à un nom (masques ou expression régulière), une période, une heure de la journée (« tout ce qui a été pris entre 14 h et 15 h ») et une taille, sur la date de modification, la date de création ou la date de prise de vue EXIF ; rien n'est touché sur le disque.
 - **Mettre les dates d'après l'EXIF** : donne aux fichiers leur date de prise de vue EXIF comme date de modification (photos copiées dont la date a été écrasée). Jamais automatique : un tableau des anciennes et nouvelles dates et une confirmation d'abord ; aucune date saisie à la main ni inventée, le contenu et l'EXIF ne sont jamais touchés, les fichiers associés suivent leur photo, l'historique peut annuler, et `--set-dates-from-exif` est l'option explicite en ligne de commande. La documentation rappelle que la date de modification n'est pas une preuve d'authenticité.
 - **Annulation des copies** : l'annulation d'une passe faite avec « Copier au lieu de renommer » supprime les copies si elles n'ont pas été modifiées depuis ; un lancement `-q` et une fenêtre ouverte partagent l'historique d'annulation au lieu d'effacer les passes l'un de l'autre.
+- **Préréglages pour toutes les opérations** : nommer les réglages d'une opération et les reprendre plus tard ; une trentaine tout faits.
+- **Plus de balises dans les masques** : taille et sommes de contrôle du fichier (`%size%`, `%crc32%`, `%md5%`, `%sha1%`), et position GPS des photos (`%GPSLatitude%`, `%GPSLongitude%`, `%GPSAltitude%`).
+- **Noms, en plus** : énumération par lettres, noms aléatoires à partir de caractères choisis, réparation des noms mal encodés.
+- **Noms trop longs pour la destination** signalés dans l'aperçu et refusés avec un message clair, ou raccourcis sur demande.
+- **Icône dans la zone de notification** (démarrer réduit, réduire ou fermer vers elle), désactivée par défaut.
+- **Langues écrites de droite à gauche** : toute l'interface est inversée ; la traduction en hébreu est commencée.
 - **Paquet Flatpak** (Flathub), avec un fichier AppStream, en plus du `.deb` et de l'AppImage.
 - **Système de build** : presets CMake pour Windows (MinGW), Linux x86_64, Linux ARM64 et compilation croisée
   ARM64 ; les DLL Qt et MinGW sont déployées automatiquement à côté de l'exécutable sous Windows.

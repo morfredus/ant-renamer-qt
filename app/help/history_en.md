@@ -2,6 +2,9 @@
 
 Ant Renamer Qt, 3.x versions (C++/Qt 6 port by Frédéric Biron, developed in parallel with the original):
 
+- 3.6.0-rc.1 (26/12/2026)
+  - Release candidate of 3.6.0: no new function any more, only corrections until the final version. It gathers everything the betas brought: GPS tags, names too long for the destination, notification area icon, portable zip that keeps the settings, "Download for my system" button, completed translations, right-to-left interface.
+  - New: at the first start of a new version, the settings file is copied to `antrenamer-qt.ini.bak`, next to it, before the program changes it.
 - 3.6.0-beta.3 (23/12/2026)
   - New: most texts that showed in English are now translated, with the help of an online translator (every language except Hebrew); reports from native speakers are welcome.
   - Fix: the list of date formats (action Date & time) stayed in English in every language.

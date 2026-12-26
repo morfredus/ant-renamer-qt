@@ -4,7 +4,15 @@
 Pour le détail technique : [CHANGELOG](../CHANGELOG.md). Pour le chemin parcouru depuis le programme d'origine (ce qui est
 conservé, les différences voulues, ce qui a été ajouté) : [PRESENTATION_fr.md](PRESENTATION_fr.md).
 
-Version courante : **3.6.0-beta.3**.
+Version courante : **3.6.0-rc.1**.
+
+## 3.6.0-rc.1
+
+| Nouveauté | Depuis |
+|---|---|
+| **Version candidate** : le code de la 3.6.0 est figé ; elle réunit tout ce qu'ont apporté les 3.6.0-beta.1 à beta.3 (ci-dessous). | 3.6.0-rc.1 |
+| **Sauvegarde des réglages** : au premier lancement d'une nouvelle version, le fichier de réglages est copié en `antrenamer-qt.ini.bak`, à côté, avant que le programme le modifie. | 3.6.0-rc.1 |
+| **Aide et guide** mis à jour avec la 3.5 et la 3.6, captures refaites sous Linux. | 3.6.0-rc.1 |
 
 ## 3.6.0-beta.3
 

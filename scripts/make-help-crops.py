@@ -6,6 +6,7 @@ Usage: make-help-crops.py SHOTS_FOLDER OUTPUT_FOLDER   (needs Pillow and numpy)
 - The four toolbar strips are cut out of the wide classic window shots (strip_*) at the place of the toolbars (x = 3, 25 or 29
   pixels high): tabs_* from strip_files_* (first row), filestoolbar_* from strip_files_*, batchtoolbar_* from strip_actions_*,
   logtoolbar_* from strip_log_* (second row). Each strip ends right after its last button.
+- A shot that is missing (make-help-screenshots.sh --modern) is left alone.
 - Pictures that were 256-colour PNG files (small ones, the plain pages) stay so; the others stay in full colour.
 """
 import sys
@@ -40,7 +41,10 @@ for lang in ('en', 'fr'):
     for name in ('files_page', 'actions_page', 'log_page', 'modern_tabs', 'modern_bands', 'modern_columns', 'options_display',
                  'options_files', 'options_processing', 'options_events', 'options_language', 'filter_dialog', 'setdates_dialog',
                  'find_dialog', 'adddialog'):
-        save(Image.open(shots / f'{name}_{lang}.png'), f'{name}_{lang}')
+        if (shots / f'{name}_{lang}.png').exists():
+            save(Image.open(shots / f'{name}_{lang}.png'), f'{name}_{lang}')
+    if not (shots / f'strip_files_{lang}.png').exists():
+        continue
     files = Image.open(shots / f'strip_files_{lang}.png')
     strip(files, 1, 29, f'tabs_{lang}')
     strip(files, 34, 25, f'filestoolbar_{lang}')

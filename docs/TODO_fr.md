@@ -9,11 +9,11 @@ Ce sont des idées, pas des promesses : certaines ne seront peut-être jamais fa
 - Les sources des demandes : le forum « Comments » du programme d'origine, forum.antp.be (120 sujets lus le 22/10/2026), puis les issues et discussions de ce projet.
 - Rien n'est écrit pour une idée dont personne n'a besoin : une idée attend une vraie demande ou un vrai problème.
 
-## Où nous en sommes (03/12/2026)
+## Où nous en sommes (26/12/2026)
 
-- **3.4.0** publiée le 02/12/2026 (bêtas du 28/11 et du 30/11/2026) : choisir les fichiers (Filtrer les fichiers par nom, « Seulement les fichiers nommés » à l'ajout, Rechercher dans la liste, les options `--filter-*`, `--log-keep`), `--dry-run` pour vérifier une ligne de commande, l'aide en anglais et en français seulement, une politique de confidentialité. Avant elle : la **3.3.0** (24/11/2026 : Filtrer les fichiers, Mettre les dates d'après l'EXIF, annulation des copies, historique partagé) et la **3.3.1** (25/11/2026 : le Flatpak sans `--filesystem=home`, le dossier demandé avec le portail FileChooser) ; la **3.2.0** le 20/11/2026.
-- **3.5.0-beta.1** publiée le 03/12/2026 depuis `dev/3.5.0` : rien ne change dans le programme, elle a validé la chaîne de publication. Le `.deb` Linux ARM64 est maintenant construit, testé et vérifié par la CI sur un runner ARM64 (job `linux-arm64`, artefact `linux-arm64-deb`), et le script de release le prend dans le run CI du commit étiqueté comme les autres paquets (`--local-arm64` garde la compilation croisée). Essayée sur un Raspberry Pi 4 (mise à jour depuis la 3.4.0) et sous Windows 11 (mise à jour signalée par le programme lui-même). Aucune fonction de la 3.5 n'est commencée.
-- **Diffusion** : Flathub (la mise à jour 3.4.0 a été fusionnée le 02/12/2026), AppImageHub et Portable Linux Apps. La demande au Microsoft Store a été envoyée le 29/11/2026, la réponse est attendue. Une pull request winget attendait un modérateur le 25/11/2026 (non revérifiée depuis).
+- **3.6.0-rc.1** publiée le 26/12/2026 depuis `dev/3.6.0` (bêtas des 17, 19 et 23/12/2026) : balises GPS, noms trop longs pour la destination, icône dans la zone de notification, zip portable qui garde les réglages, traductions complétées, interface de droite à gauche. Le code est figé : seulement des corrections jusqu'à la version finale, après les derniers essais sous Windows et Linux.
+- **3.5.0** publiée le 14/12/2026 (préréglages, nouvelles balises de masque, réparation d'encodage, énumération par lettres, noms aléatoires). Avant elle : la **3.4.0** (02/12/2026), la **3.3.0** et la **3.3.1** (24 et 25/11/2026), la **3.2.0** (20/11/2026).
+- **Diffusion** : Flathub, le Microsoft Store, winget (tous les trois en 3.5.0), AppImageHub et Portable Linux Apps.
 - **CI et signature** : les jobs Linux x86-64, Linux ARM64, AppImage (Ubuntu 22.04) et Windows tournent à chaque pull request, à chaque push sur `main`, `dev/**` et `fix/**`, et à chaque tag. Le dépôt sandbox est privé et n'a pas d'Actions : la CI tourne dans le dépôt de production. Les fichiers Linux portent une signature GPG détachée faite sur l'ordinateur du développeur ; une signature faite par la CI a été étudiée le 03/12/2026 et n'a pas été faite (voir « Idées à évaluer »). Les fichiers Windows ne sont pas signés.
 
 ## Versions à venir, dans l'ordre
@@ -47,7 +47,7 @@ Laissé pour plus tard : la ligne « Seulement les fichiers nommés » ne concer
 
 ### 3.5 : réutiliser et réparer les noms
 
-En cours sur `dev/3.5.0` : la 3.5.0-beta.1 (03/12/2026) ne change rien dans le programme, elle a validé la chaîne de publication. Faits depuis, sur `dev/3.5.0` (pas encore publiés) : préréglages, balises, réparation d'encodage, lettres, noms aléatoires. Pas commencé : le changement de casse.
+Publié dans la 3.5.0 le 14/12/2026. Laissé pour plus tard : le changement de casse.
 
 - **Préréglages pour toutes les actions** (fait) : nommer et enregistrer les réglages de n'importe quelle action (« Photos : date + compteur »), comme la grille de l'action 3 peut déjà l'être.
 - **Nouvelles balises** (fait) : `%size%` et d'autres attributs de fichier ; sommes de contrôle (`%crc32%`, `%md5%`, `%sha1%`).
@@ -57,7 +57,7 @@ En cours sur `dev/3.5.0` : la 3.5.0-beta.1 (03/12/2026) ne change rien dans le p
 
 ### 3.6 : métadonnées des photos, davantage
 
-**Périmètre figé le 2026-12-08** (`dev/3.6.0`, 3.6.0-dev.10) : plus de nouvelle fonction. Ce qui suit et n'est pas marqué fait va à une version suivante, sauf décision contraire. Suite : l'essai Linux, puis une 3.6.0-beta.1.
+**Périmètre figé le 2026-12-08** (`dev/3.6.0`, 3.6.0-dev.10) : plus de nouvelle fonction. Ce qui suit et n'est pas marqué fait va à une version suivante, sauf décision contraire. Bêtas en décembre 2026, code figé avec la 3.6.0-rc.1 (26/12/2026).
 
 - **Noms trop longs pour la destination (#88), en deux lots.** Reçu d'un lecteur le 06/12/2026 (titres CJK, 3 octets par caractère, un nom de plus de 255 octets échoue à destination sous Linux) ; l'aide n'a qu'une note pour l'instant (#87). Estimation : 2 jours avec tests et documentation.
   - *Lot 1, avertissement et message clair* (fait sur `dev/3.6.0`, le 08/12/2026) (environ une demi-journée, 3.6.0-beta.1) : une seule vérification après le calcul du nouveau nom, dans `core`, que l'aperçu et le renommage partagent. La limite vient du dossier de destination (`pathconf(_PC_NAME_MAX)` sous Linux, mis en cache par dossier ; 255 unités UTF-16 sous Windows). L'aperçu signale la ligne (couleur, infobulle avec la longueur en octets et la limite) ; `File::rename` dit « nom trop long (N octets, limite M) » au lieu du texte système (vérifier le texte que Qt donne pour `ENAMETOOLONG`). Tests : noms de 254 et 257 octets, limite par dossier. Non couvert : la limite du chemin entier sous Windows (`MAX_PATH`).
@@ -109,7 +109,7 @@ Pas de version pour l'instant ; chacune attend un vrai besoin.
 - **Aperçu des images** dans la liste des fichiers (aujourd'hui seulement l'option d'ouvrir le fichier au double-clic). Lourd pour les gros RAW ; des miniatures lues dans le JPEG intégré suffiraient.
 - **La deuxième instance transmet sa ligne de commande à la fenêtre ouverte** (chemins, tâche, `-g -x`), la met au premier plan et quitte, au lieu de la boîte d'information. Demande qu'une fenêtre occupée par un traitement refuse ou mette la commande en file, et un verrou lié au dossier des réglages. La voie simple (boîte et sortie) est en place et suffit jusqu'ici.
 - **Un fichier de commandes** (`.cmd`/`.sh`) écrit pour un renommage ultérieur (annuler après la fermeture du programme est fait : l'historique est conservé).
-- **Signature de code des fichiers Windows** (voulue par certains sites de téléchargement comme Softonic, et elle évite l'avertissement SmartScreen). La fondation de signature a refusé la candidature le 13/11/2026 : pas encore assez de visibilité publique (étoiles, forks, contributeurs, articles et discussions externes). À redemander quand le projet sera mieux connu. Les voies payantes (un abonnement, environ 500 USD par an ; un certificat comme celui de Certum pour l'open source, à partir d'environ 50 EUR par an) ne valent pas le coût pour un logiciel libre pour l'instant. Le programme et l'installeur portent déjà des informations de version, dont toute signature a besoin.
+- **Signature de code des fichiers Windows** (voulue par certains sites de téléchargement comme Softonic, et elle évite l'avertissement SmartScreen). La fondation de signature a refusé les candidatures le 13/11/2026 et le 16/12/2026 : pas encore assez de visibilité publique (étoiles, forks, contributeurs, articles et discussions externes). À redemander quand le projet sera mieux connu. Les voies payantes (un abonnement, environ 500 USD par an ; un certificat comme celui de Certum pour l'open source, à partir d'environ 50 EUR par an) ne valent pas le coût pour un logiciel libre pour l'instant. Le programme et l'installeur portent déjà des informations de version, dont toute signature a besoin.
 - **Date de création des fichiers** : seulement si un utilisateur la demande, et seulement là où le système le permet (Windows).
 - **Menu contextuel moderne de Windows 11**, sur demande.
 - **Qualité du code, facultatif** (peu utile) : `std::span` pour `exportPreview`, `qScopeGuard` pour `LocalFree` dans `lastSysError()`, règle de nommage (`readability-identifier-naming`) maintenant que clang-tidy est en place.

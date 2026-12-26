@@ -8,6 +8,10 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+## [3.6.0-rc.1] - 2026-12-26
+
+Release candidate of 3.6.0: the code is frozen, only fixes for problems found during the last tests can still enter before the final version.
+
 ### Added
 
 - At the first start of a new version, the settings file is copied to `antrenamer-qt.ini.bak`, next to it, before the program changes it (#91, promised to @RobyOne77).
@@ -15,6 +19,13 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 ### Changed
 
 - [HELP-WANTED-RTL](docs/HELP-WANTED-RTL.md) (EN, FR): translators now answer in [discussion 101](https://github.com/morfredus/ant-renamer-qt/discussions/101) or send their file by e-mail, instead of opening an issue.
+- `make-screenshots.sh` and `make-help-screenshots.sh` moved from `scripts/windows` to `scripts/` and also run on Linux (offscreen, English and French at the same time), with `--only modern` / `--modern` to leave the classic layout alone.
+
+### Documentation
+
+- Help, "News and support" page (EN, FR): what 3.5 and 3.6 brought was missing (presets, file size and checksum tags, encoding repair, enumeration by letters, random names, GPS tags, names too long, notification area icon, translations, right-to-left languages, portable zip). Files page: names too long shown in red. Options page: the download button of the update window.
+- Screenshots of the program (modern and classic layouts, options, dialogs) remade on Linux with 3.6.0-rc.1 (help and `docs/screenshots`, EN and FR): the options now show the notification area icon and the shortening of names.
+- `USER_GUIDE`, `PRESENTATION`, `TODO` (EN, FR) brought up to date with 3.6. French `PRESENTATION`: a new installation starts with the modern layout, not the classic one.
 
 ## [3.6.0-beta.3] - 2026-12-23
 

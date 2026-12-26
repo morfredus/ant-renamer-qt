@@ -4,7 +4,15 @@
 For the technical detail: [CHANGELOG](../CHANGELOG.md). For the road travelled since the original program (what is kept,
 the deliberate differences, what was added): [PRESENTATION.md](PRESENTATION.md).
 
-Current version: **3.6.0-beta.3**.
+Current version: **3.6.0-rc.1**.
+
+## 3.6.0-rc.1
+
+| What is new | Since |
+|---|---|
+| **Release candidate**: the code of 3.6.0 is frozen; it gathers everything 3.6.0-beta.1 to beta.3 brought (below). | 3.6.0-rc.1 |
+| **Settings backup**: at the first start of a new version, the settings file is copied to `antrenamer-qt.ini.bak`, next to it, before the program changes it. | 3.6.0-rc.1 |
+| **Help and guide** brought up to date with 3.5 and 3.6, screenshots remade on Linux. | 3.6.0-rc.1 |
 
 ## 3.6.0-beta.3
 

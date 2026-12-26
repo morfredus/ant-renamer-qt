@@ -8,7 +8,7 @@
 - **Tags ID3v2** : l'opération ["Infos des tags mp3"](actions_fr.md) lit les tags ID3v2.2, 2.3 et 2.4 en plus de l'ID3v1. Les valeurs ID3v2 sont utilisées en priorité.
 - **Compteur dans l'opération EXIF** : l'opération ["Infos EXIF"](actions_fr.md) a un tag `%num%` avec les mêmes réglages que l'énumération (départ, chiffres, incrément, retour au départ dans chaque dossier), voir [formatage de chaînes](format_fr.md).
 - **Menu contextuel de l'Explorateur Windows** : *Options* \> *Fichiers & Dossiers* ajoute "Ajouter à Ant Renamer Qt" au menu du clic droit sur les fichiers et dossiers. Tout ce que vous sélectionnez est envoyé dans la fenêtre déjà ouverte. Sous Windows 11, l'entrée est dans "Afficher plus d'options" (ou Maj+F10).
-- **Mode portable** : les réglages sont enregistrés dans le fichier `antrenamer-qt.ini`. Quand ce fichier est à côté du programme, tout reste dans ce dossier (clé USB, aucune trace sur l'ordinateur). Sinon il est dans votre profil utilisateur. La case des *Options* \> *Affichage* déplace les réglages de l'un à l'autre. Les anciens réglages `Renamer.xml` ne sont pas importés.
+- **Mode portable** : les réglages sont enregistrés dans le fichier `antrenamer-qt.ini`. Quand ce fichier est à côté du programme, tout reste dans ce dossier (clé USB, aucune trace sur l'ordinateur). Sinon il est dans votre profil utilisateur. La case des *Options* \> *Affichage* déplace les réglages de l'un à l'autre. Les anciens réglages `Renamer.xml` ne sont pas importés. Décompresser une nouvelle version portable sur l'ancienne garde vos réglages et votre historique, et au premier lancement d'une nouvelle version le fichier de réglages est copié en `antrenamer-qt.ini.bak`.
 - **Plus d'options** : jeu d'icônes (Scrows, Windows XP, Windows XP Large, et le nouveau jeu vectoriel « Modern »), police forcée, largeur automatique des colonnes, appliqués immédiatement ; les barres d'outils sont déplaçables ; la liste des langues indique version, auteurs et commentaires.
 - **Aide intégrée** : cette fenêtre, avec la table des matières de l'aide d'origine.
 - **Ligne de commande** : voir [paramètres en ligne de commande](params_fr.md) (`-q` pour un lancement silencieux sans aucune fenêtre, `--dry-run` pour vérifier une ligne sans rien renommer, `--shell`, `--install-shell`, `--remove-shell`, et les [filtres](params_fr.md#filters) `--filter-*` et `--log-keep`).
@@ -28,7 +28,14 @@
 - **Journal en CSV** : le [journal](log_fr.md) est enregistré par défaut en fichier CSV qu'Excel et LibreOffice ouvrent avec les accents corrects.
 - **Remplacement de chaîne, où** : *Seulement au début* (par défaut), *Seulement à la fin* ou *N'importe où dans le nom* dans l'opération [Remplacement de chaîne](actions_fr.md#stringrepl).
 - **Thème clair et sombre** : un bouton de la barre d'outils bascule aussitôt ; *Options* \> *Affichage* peut aussi suivre le système.
-- **Recherche de nouvelle version** : facultative (désactivée par défaut), une fois par jour, voir les [Options](options_fr.md#display).
+- **Recherche de nouvelle version** : facultative (désactivée par défaut), une fois par jour, voir les [Options](options_fr.md#display). Quand une version plus récente existe, le bouton « Télécharger pour mon système » lance le téléchargement du bon fichier.
+- **Préréglages pour toutes les opérations** : donnez un nom aux réglages d'une [opération](actions_fr.md) et reprenez-les plus tard ; une trentaine de préréglages tout faits sont fournis.
+- **Taille et sommes de contrôle dans les masques** : `%size%`, `%crc32%`, `%md5%` et `%sha1%`, voir [formatage de chaînes](format_fr.md).
+- **Plus de façons de numéroter et de réparer les noms** : [énumération](actions_fr.md#enum) par lettres (A, B... Z, AA), [noms aléatoires](actions_fr.md#random) tirés des caractères que vous choisissez, et réparation des noms mal encodés dans le [remplacement de chaînes multiples](actions_fr.md#multstrrepl).
+- **Position GPS des photos** : `%GPSLatitude%`, `%GPSLongitude%` et `%GPSAltitude%` dans l'opération EXIF, voir [Tags EXIF, IPTC et XMP](metadata_tags_fr.md).
+- **Noms trop longs pour la destination** : affichés en rouge dans l'[aperçu](files_fr.md) et refusés avec un message clair, ou raccourcis si vous le demandez (*Options* \> *[Traitement](options_fr.md#processing)*).
+- **Icône dans la zone de notification** : démarrer réduit, réduire ou fermer vers la zone de notification (*Options* \> *[Affichage](options_fr.md#display)*, désactivé par défaut).
+- **Langues** : les textes ajoutés par le portage sont traduits dans presque toutes les langues, à l'aide d'un traducteur en ligne (les signalements d'erreurs sont bienvenus), et l'interface est inversée pour les langues écrites de droite à gauche. La traduction en hébreu est commencée.
 
 ## Assistance
 

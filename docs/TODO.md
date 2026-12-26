@@ -9,11 +9,11 @@ These are ideas, not promises: some may never be done, and nothing here is froze
 - The sources of the requests: the "Comments" forum of the original program, forum.antp.be (120 topics read on 2026-10-22), then the issues and discussions of this project.
 - Nothing is written for an idea that nobody needs: an idea waits for a real request or a real problem.
 
-## Where we are (2026-12-03)
+## Where we are (2026-12-26)
 
-- **3.4.0** published on 2026-12-02 (betas of 2026-11-28 and 2026-11-30): choosing the files (Filter files by name, "Only files named" when adding files, Find in the list, the `--filter-*` options, `--log-keep`), `--dry-run` to check a command line, help in English and French only, a privacy policy. Before it: **3.3.0** (2026-11-24: Filter files, Set dates from EXIF, undo of copies, shared history) and **3.3.1** (2026-11-25: the Flatpak without `--filesystem=home`, the folder asked with the FileChooser portal); **3.2.0** on 2026-11-20.
-- **3.5.0-beta.1** published on 2026-12-03 from `dev/3.5.0`: nothing changes in the program, it validated the publication chain. The Linux ARM64 `.deb` is now built, tested and checked by the CI on an ARM64 runner (job `linux-arm64`, artifact `linux-arm64-deb`), and the release script takes it from the CI run of the tagged commit like the other packages (`--local-arm64` keeps the cross build). Tried on a Raspberry Pi 4 (update over 3.4.0) and on Windows 11 (update reported by the program itself). No feature of 3.5 is started yet.
-- **Distribution**: Flathub (the 3.4.0 update was merged on 2026-12-02), AppImageHub and Portable Linux Apps. The Microsoft Store submission was sent on 2026-11-29 and the answer is awaited. A winget pull request was waiting for a moderator on 2026-11-25 (not checked again since).
+- **3.6.0-rc.1** published on 2026-12-26 from `dev/3.6.0` (betas of 2026-12-17, 2026-12-19 and 2026-12-23): GPS tags, names too long for the destination, notification area icon, portable zip that keeps the settings, completed translations, right-to-left interface. The code is frozen: only fixes until the final version, after the last tests on Windows and Linux.
+- **3.5.0** published on 2026-12-14 (presets, new mask tags, encoding repair, enumeration by letters, random names). Before it: **3.4.0** (2026-12-02), **3.3.0** and **3.3.1** (2026-11-24 and 2026-11-25), **3.2.0** (2026-11-20).
+- **Distribution**: Flathub, the Microsoft Store, winget (all three at 3.5.0), AppImageHub and Portable Linux Apps.
 - **CI and signing**: Linux x86-64, Linux ARM64, AppImage (Ubuntu 22.04) and Windows jobs run on every pull request, every push to `main`, `dev/**` and `fix/**`, and every tag. The sandbox repository is private and has no Actions: the CI runs in the production repository. The Linux files carry a detached GPG signature made on the developer's computer; a signature made by the CI was studied on 2026-12-03 and not done (see "Ideas to evaluate"). The Windows files are not signed.
 
 ## Next versions, in order
@@ -47,7 +47,7 @@ Left for later: the "Only files named" line is for files only (folders are not m
 
 ### 3.5: reusing and fixing names
 
-In progress on `dev/3.5.0`: 3.5.0-beta.1 (2026-12-03) changes nothing in the program, it validated the publication chain. Done since, on `dev/3.5.0` (not released yet): presets, tags, encoding repair, letters, random names. Not started: the case change.
+Published in 3.5.0 on 2026-12-14. Left for later: the case change.
 
 - **Presets for every action** (done): name and save the settings of any action ("Photos: date + counter"), as the grid of action 3 can already be.
 - **New tags** (done): `%size%` and other file attributes; checksums (`%crc32%`, `%md5%`, `%sha1%`).
@@ -58,7 +58,7 @@ In progress on `dev/3.5.0`: 3.5.0-beta.1 (2026-12-03) changes nothing in the pro
 
 ### 3.6: photo metadata, more of it
 
-**Scope frozen on 2026-12-08** (`dev/3.6.0`, 3.6.0-dev.10): no more features. What is below and not marked done goes to a later version, except what the user decides otherwise. Next step: the Linux test, then a 3.6.0-beta.1.
+**Scope frozen on 2026-12-08** (`dev/3.6.0`, 3.6.0-dev.10): no more features. What is below and not marked done goes to a later version, except what the user decides otherwise. Betas in December 2026, code frozen with 3.6.0-rc.1 (2026-12-26).
 
 - **Names too long for the destination (#88), in two lots.** Received from a reader on 2026-12-06 (CJK titles, 3 bytes per character, a name over 255 bytes fails at the destination on Linux); the help only has a note for now (#87). Estimate 2 days with tests and docs.
   - *Lot 1, warning and clear message* (done on `dev/3.6.0`, 2026-12-08) (about half a day, 3.6.0-beta.1): one check after the new name is computed, in `core`, so the preview and the rename share it. The limit comes from the destination folder (`pathconf(_PC_NAME_MAX)` on Linux, cached per folder; 255 UTF-16 units on Windows). The preview flags the row (colour, tooltip with the length in bytes and the limit); `File::rename` says "name too long (N bytes, limit M)" instead of the system text (check the text Qt gives for `ENAMETOOLONG`). Tests: names of 254 and 257 bytes, limit per folder. Not covered: the whole-path limit of Windows (`MAX_PATH`).
@@ -110,7 +110,7 @@ No version yet; each waits for a real need.
 - **Preview of the pictures** in the files list (today only the option to open the file on double-click). Heavy for big RAW files; thumbnails read from the embedded JPEG would be enough.
 - **A second instance hands its command line to the running window** (paths, job, `-g -x`), brings it to the front and quits, instead of the information box. Needs a window busy with a run to refuse or queue the command line, and a lock tied to the settings folder. The simple way (box and quit) is in place and enough so far.
 - **A batch file** (`.cmd`/`.sh`) written for a later renaming (undoing after the program is closed is done: the history is kept).
-- **Code signing of the Windows files** (wanted by some download sites such as Softonic, and it avoids the SmartScreen warning). The signing foundation declined the application on 2026-11-13: not enough public visibility yet (stars, forks, contributors, external articles and discussions). Reapply when the project is better known. The paid options (a subscription, about 500 USD a year; a certificate such as Certum's open source one, from about 50 EUR a year) are not worth it for a free project for now. The program and the installer already carry version information, which any signing needs.
+- **Code signing of the Windows files** (wanted by some download sites such as Softonic, and it avoids the SmartScreen warning). The signing foundation declined the applications of 2026-11-13 and 2026-12-16: not enough public visibility yet (stars, forks, contributors, external articles and discussions). Reapply when the project is better known. The paid options (a subscription, about 500 USD a year; a certificate such as Certum's open source one, from about 50 EUR a year) are not worth it for a free project for now. The program and the installer already carry version information, which any signing needs.
 - **Creation date of the files**: only if a user asks, and only where the system allows it (Windows).
 - **Windows 11 modern context menu**, on demand.
 - **Optional code quality** (low value): `std::span` for `exportPreview`, `qScopeGuard` for `LocalFree` in `lastSysError()`, naming rule (`readability-identifier-naming`) now that clang-tidy is in place.

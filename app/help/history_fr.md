@@ -2,6 +2,9 @@
 
 Ant Renamer Qt, versions 3.x (portage C++/Qt 6 par Frédéric Biron, développé en parallèle de l'original) :
 
+- 3.6.0-rc.1 (26/12/2026)
+  - Version candidate de la 3.6.0 : plus de nouvelle fonction, seulement des corrections jusqu'à la version finale. Elle réunit tout ce qu'ont apporté les bêtas : balises GPS, noms trop longs pour la destination, icône dans la zone de notification, zip portable qui garde les réglages, bouton « Télécharger pour mon système », traductions complétées, interface de droite à gauche.
+  - Nouveau : au premier lancement d'une nouvelle version, le fichier de réglages est copié en `antrenamer-qt.ini.bak`, à côté, avant que le programme le modifie.
 - 3.6.0-beta.3 (23/12/2026)
   - Nouveau : la plupart des textes affichés en anglais sont traduits, à l'aide d'un traducteur en ligne (toutes les langues sauf l'hébreu) ; les signalements des locuteurs natifs sont bienvenus.
   - Correction : la liste des formats de date (action Date et heure) restait en anglais dans toutes les langues.

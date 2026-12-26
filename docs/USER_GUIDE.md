@@ -1,6 +1,6 @@
 # Ant Renamer Qt: function guide
 
-*Every function of Ant Renamer Qt 3.6.0-beta.3 with instructions.*
+*Every function of Ant Renamer Qt 3.6.0-rc.1 with instructions.*
 French version: [USER_GUIDE_fr.md](USER_GUIDE_fr.md). Recipes (step-by-step use cases): [USER_RECIPES.md](USER_RECIPES.md). Full details, page by page, with screenshots: the built-in help (F1). Differences between Windows and Linux: §13.
 
 ## 1. General principle
@@ -49,7 +49,7 @@ The program only changes **names** (or copies the files under a new name); it ne
 | Remove dead (F8) | removes files that no longer exist on disk |
 | Filter files (F4) | keeps or removes the files that match a name, a date, a time of the day and a size |
 | Find in the list (Ctrl+F) | selects the files whose name, folder or date contains the text typed |
-| Refresh preview (F5) | fills the Preview column (not automatic, for performance). It uses the batch, or the action displayed if the batch is empty |
+| Refresh preview (F5) | fills the Preview column (not automatic, for performance). It uses the batch, or the action displayed if the batch is empty. A name too long for the destination is shown in red (length and limit in the tooltip) and refused, or shortened (§10, Processing) |
 | Changed only | hides the files whose name does not change in the preview (a display filter only: they are still renamed, and a hidden file is never hit by "Remove selected" or the move buttons); refresh the preview first |
 | Hidden files | shows the hidden and system files of the list; off by default: they are hidden and left alone by every operation (not renamed). A warning appears before a renaming when it is on and the list holds some |
 | Up / Down / Top / Bottom | changes the processing order (drag and drop in the list works too) |
@@ -191,11 +191,11 @@ Changes apply when you click OK; the language and the modern layout too, without
 
 | Page | Settings |
 |---|---|
-| **Display** | live update, automatic column resizing, icons by extension, modern layout and its page arrangement (Tabs, Single screen in bands, Single screen in columns), forced font and size, history size of the drop-down lists (1 to 200), **theme** (system, light, dark), **look for a new version at start** (off by default: once a day it asks GitHub for the list of releases, nothing else is sent; also the "Check for updates" button of the About window), **also tell me about beta and release candidates** (off by default: only final versions are announced), auto-completion, **icon set** (§12), **portable mode** (settings kept in the program folder) |
+| **Display** | live update, automatic column resizing, icons by extension, modern layout and its page arrangement (Tabs, Single screen in bands, Single screen in columns), forced font and size, history size of the drop-down lists (1 to 200), **theme** (system, light, dark), **look for a new version at start** (off by default: once a day it asks GitHub for the list of releases, nothing else is sent; also the "Check for updates" button of the About window; "Download for my system" then takes the right file), **also tell me about beta and release candidates** (off by default: only final versions are announced), auto-completion, **notification area icon** (start minimized, minimize or close to the notification area; off by default), **icon set** (§12), **portable mode** (settings kept in the program folder) |
 | **Files & Folders** | do not ask on drag and drop and the options to use, natural sort, open the file on double-click, include hidden and system files of added folders, what the Undo button does (undo the last pass, or open the history), Explorer menu entry (Windows) |
-| **Processing** | copy instead of rename, generate a log, daylight saving by file date, also rename sidecar files (`.xmp`, `.dop`, `.pp3`..., and the RAW files of a renamed JPEG; they get their old name back on undo), force folders (creates them), detect `x:\` and `\\` (Linux: `/`) as absolute paths, last dot of a folder name = extension |
+| **Processing** | copy instead of rename, generate a log, daylight saving by file date, also rename sidecar files (`.xmp`, `.dop`, `.pp3`..., and the RAW files of a renamed JPEG; they get their old name back on undo), number the files given the same name, **shorten the names too long for the destination** (off by default; the extension is kept), force folders (creates them), detect `x:\` and `\\` (Linux: `/`) as absolute paths, last dot of a folder name = extension |
 | **Events** | at the start of a run: switch to a page, clear the log; at the end: switch to a page, clear the files list, clear the batch, save the log to a file (with "append") |
-| **Language** | interface language (27 `.lng` files; translator and version shown) |
+| **Language** | interface language (29 `.lng` files; translator and version shown) |
 
 Settings are stored in your profile (`%APPDATA%\AntRenamerQt` on Windows, `~/.local/share/AntRenamerQt` on Linux). Portable mode: an `antrenamer-qt.ini` file next to the program keeps all settings in that folder (the checkbox in Options > Display creates or removes it; an empty file is enough). At the first start of a new version, the program copies the settings file to `antrenamer-qt.ini.bak`, next to it, before changing it.
 
@@ -207,7 +207,7 @@ Same engine, other presentation, set in Options > Display. It is the default of 
 
 - **Icon set** (Options > Display): four sets, **Modern** (default since 3.0: line icons drawn by the program, sharp on any screen, light and dark theme), Scrows, Windows XP and Windows XP Large. The help shows the four sets side by side (Options page). The choice applies at once.
 - **Help** (F1): 18 pages with screenshots, in English and French (every other language sees English).
-- **Interface languages**: 28 language files (English and 27 translations). To add or fix one, see [TRANSLATING.md](TRANSLATING.md).
+- **Interface languages**: 29 language files (English and 28 translations; Hebrew is partial, and mirrors the window). To add or fix one, see [TRANSLATING.md](TRANSLATING.md).
 
 ## 13. Windows and Linux
 
