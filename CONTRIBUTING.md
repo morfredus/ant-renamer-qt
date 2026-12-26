@@ -61,4 +61,4 @@ To understand where things are and how a renaming runs, read [docs/ARCHITECTURE.
 
 ## License
 
-Ant Renamer Qt is released under the GPL v2 or later, like the original program. By contributing you agree that your contribution is distributed under the same license.
+Ant Renamer Qt is released under the GPL v2 or later (`GPL-2.0-or-later`), like the original program. Every contribution to the project (code, translations, documentation, help, images) is placed under this same license. By submitting it, you accept this license and confirm that you have the right to do so. You keep your copyright.

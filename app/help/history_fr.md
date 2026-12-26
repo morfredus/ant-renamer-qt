@@ -2,6 +2,22 @@
 
 Ant Renamer Qt, versions 3.x (portage C++/Qt 6 par Frédéric Biron, développé en parallèle de l'original) :
 
+- 3.6.0 (26/12/2026)
+  - Version finale de la 3.6.0 : balises GPS, noms trop longs pour la destination (signalés, ou raccourcis si vous le demandez), icône dans la zone de notification, zip portable qui garde les réglages, sauvegarde des réglages au premier lancement d'une nouvelle version, bouton « Télécharger pour mon système », traductions complétées, interface de droite à gauche.
+- 3.6.0-rc.2 (26/12/2026)
+  - Correction : quand un JPEG emporte son fichier RAW, le fichier associé de ce RAW (`IMG.DNG.xmp`, écrit par digiKam ou darktable) suit aussi, et revient à l'annulation ; il gardait son ancien nom.
+- 3.6.0-rc.1 (26/12/2026)
+  - Version candidate de la 3.6.0 : plus de nouvelle fonction, seulement des corrections jusqu'à la version finale. Elle réunit tout ce qu'ont apporté les bêtas : balises GPS, noms trop longs pour la destination, icône dans la zone de notification, zip portable qui garde les réglages, bouton « Télécharger pour mon système », traductions complétées, interface de droite à gauche.
+  - Nouveau : au premier lancement d'une nouvelle version, le fichier de réglages est copié en `antrenamer-qt.ini.bak`, à côté, avant que le programme le modifie.
+- 3.6.0-beta.3 (23/12/2026)
+  - Nouveau : la plupart des textes affichés en anglais sont traduits, à l'aide d'un traducteur en ligne (toutes les langues sauf l'hébreu) ; les signalements des locuteurs natifs sont bienvenus.
+  - Correction : la liste des formats de date (action Date et heure) restait en anglais dans toutes les langues.
+- 3.6.0-beta.2 (19/12/2026)
+  - Nouveau : première partie de la traduction en hébreu (par John Sunday ; les textes pas encore traduits restent en anglais), première langue écrite de droite à gauche livrée ; bouton « Télécharger pour mon système » dans la fenêtre de mise à jour.
+- 3.6.0-beta.1 (17/12/2026)
+  - Nouveau : balises `%GPSLatitude%`, `%GPSLongitude%`, `%GPSAltitude%` (GPS EXIF) ; un nouveau nom trop long pour la destination est signalé dans l'aperçu et refusé avec un message clair, avec une option pour le raccourcir à la place (Options > Traitement) ; icône dans la zone de notification (trois options dans Options > Affichage, désactivées par défaut) ; interface de droite à gauche pour les langues écrites ainsi (arabe, hébreu, persan, ourdou : pas encore de traduction, des gabarits et un guide sont fournis).
+  - Changement : le zip portable Windows ne contient plus de fichier de réglages : le décompresser sur une ancienne copie garde les réglages et l'historique ; au premier démarrage d'une nouvelle copie portable, on peut les importer depuis la version installée (Options > Affichage > Importer depuis la version installée...).
+  - Corrigé : français, la question posée au premier démarrage d'une copie portable.
 - 3.5.0 (14/12/2026)
   - Version finale de la 3.5.0 : préréglages pour toutes les opérations, balises de masque `%size%`, `%crc32%`, `%md5%`, `%sha1%`, réparation des noms mal encodés, énumération par lettres, noms aléatoires à partir de caractères choisis, et police et taille des options appliquées à toute la fenêtre au démarrage.
 - 3.5.0-beta.4 (07/12/2026)

@@ -41,7 +41,8 @@ Used by Ant Renamer Qt, to build it and to publish it:
 ## Thanks to
 
 - Antoine Potten, author of the original program
-- 大眼仔~旭, for the update of the Chinese (Simplified) translation
+- 大眼仔~旭, for the original Chinese (Simplified) translation
+- wcxu21, for the update of the Chinese (Simplified) translation
 
 ## Translations
 
@@ -57,6 +58,7 @@ Used by Ant Renamer Qt, to build it and to publish it:
 - French: Antoine Potten
 - German: Volker Schmidt
 - Greek: Wasilis Mandratzis
+- Hebrew: John Sunday ([johntranslate10](https://github.com/johntranslate10))
 - Hungarian: Zoltán Danhauser
 - Italian: Salvatore Meschini
 - Japanese: 日本語 (Asabukuro)

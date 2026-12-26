@@ -100,6 +100,8 @@ QHash<QString, QString> parse(const QString& xml, const QString& fileName = {}) 
                 }
                 out.insert(path.join(u'/') + u'/' + a.name().toString(), a.value().toString());
             }
+        } else if (r.isCDATA() && !path.isEmpty()) {  // a block of lines (help of the date format)
+            out.insert(path.join(u'/') + u"/CDATA"_s, r.text().toString().trimmed());
         } else if (r.isEndElement() && !path.isEmpty()) {
             path.removeLast();
         }
@@ -143,12 +145,36 @@ void setLngTranslator(LngTranslator* t) {
     g_translator = t;
 }
 
+// A language is right-to-left when its file header says `Direction=RTL`, or (files that do not say) by the name of the language.
+bool isRightToLeft(const QString& language) {
+    QFile f(QDir(languageDir()).filePath(language + u".lng"_s));
+    if (f.open(QIODevice::ReadOnly)) {
+        QByteArray raw = f.read(2500);
+        raw.truncate(raw.lastIndexOf(10));
+        const auto m = QRegularExpression(u"^Direction=([^\r\n]*)"_s, QRegularExpression::MultilineOption).match(decodeLng(raw));
+        if (m.hasMatch()) {
+            return m.captured(1).trimmed().compare(u"RTL"_s, Qt::CaseInsensitive) == 0;
+        }
+    }
+    for (const char* n : {"Arabic", "Hebrew", "Persian", "Farsi", "Urdu"}) {
+        if (language.startsWith(QLatin1String(n), Qt::CaseInsensitive)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void applyLayoutDirection(const QString& language) {
+    QGuiApplication::setLayoutDirection(isRightToLeft(language) ? Qt::RightToLeft : Qt::LeftToRight);
+}
+
 void switchLanguage(const QString& language) {
     if (!g_translator) {
         g_translator = new LngTranslator;
         QCoreApplication::installTranslator(g_translator);
     }
     g_translator->loadLanguage(languageDir(), language);  // English: nothing loaded, the texts stay as written in the code
+    applyLayoutDirection(language);
 }
 
 // Data folders (Languages, help) sit next to the program (Windows zip, build folder) or, in a Linux package,
@@ -252,6 +278,11 @@ bool LngTranslator::loadLanguage(const QString& dir, const QString& language) {
                 map_.insert(k, toQtPlaceholders(edge(e, true) + f.trimmed() + edge(e, false)));
             }
         };
+        // found by its name, like the other notes: the English text of the file differs a little from the code
+        if (key.endsWith(u"/lblDTNotes2/Lines/CDATA")) {
+            controls_.insert(u"lblDTNotes2"_s, t.value());
+            continue;
+        }
         if (key.endsWith(u"/Hint")) {  // "Short|Long": both halves are used on their own
             const int a = int(it.value().indexOf(u'|')), b = int(t.value().indexOf(u'|'));
             if (a >= 0 && b >= 0) {

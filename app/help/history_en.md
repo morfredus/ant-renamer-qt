@@ -2,6 +2,22 @@
 
 Ant Renamer Qt, 3.x versions (C++/Qt 6 port by Frédéric Biron, developed in parallel with the original):
 
+- 3.6.0 (26/12/2026)
+  - Final version of 3.6.0: GPS tags, names too long for the destination (flagged, or shortened if you ask), notification area icon, portable zip that keeps the settings, backup of the settings at the first start of a new version, "Download for my system" button, completed translations, right-to-left interface.
+- 3.6.0-rc.2 (26/12/2026)
+  - Fix: when a JPEG takes its RAW file along, the sidecar of that RAW (`IMG.DNG.xmp`, written by digiKam or darktable) follows too, and comes back on undo; it kept its old name.
+- 3.6.0-rc.1 (26/12/2026)
+  - Release candidate of 3.6.0: no new function any more, only corrections until the final version. It gathers everything the betas brought: GPS tags, names too long for the destination, notification area icon, portable zip that keeps the settings, "Download for my system" button, completed translations, right-to-left interface.
+  - New: at the first start of a new version, the settings file is copied to `antrenamer-qt.ini.bak`, next to it, before the program changes it.
+- 3.6.0-beta.3 (23/12/2026)
+  - New: most texts that showed in English are now translated, with the help of an online translator (every language except Hebrew); reports from native speakers are welcome.
+  - Fix: the list of date formats (action Date & time) stayed in English in every language.
+- 3.6.0-beta.2 (19/12/2026)
+  - New: first part of the Hebrew translation (by John Sunday; the texts not translated yet show in English), first language written right to left that ships; "Download for my system" button in the update window.
+- 3.6.0-beta.1 (17/12/2026)
+  - New: tags `%GPSLatitude%`, `%GPSLongitude%`, `%GPSAltitude%` (EXIF GPS); a new name too long for the destination is flagged in the preview and refused with a clear message, with an option to shorten it instead (Options > Processing); notification area icon (three options in Options > Display, off by default); right-to-left interface for languages written that way (Arabic, Hebrew, Persian, Urdu: no translation yet, templates and a guide are provided).
+  - Change: the portable Windows zip no longer contains a settings file, so unzipping it over an old copy keeps the settings and the history; the first start of a new portable copy can import them from the installed version (Options > Display > Import from the installed version...).
+  - Fixed: French, the question asked at the first start of a portable copy.
 - 3.5.0 (14/12/2026)
   - Final version of 3.5.0: presets for every action, mask tags `%size%`, `%crc32%`, `%md5%`, `%sha1%`, repair of badly encoded names, enumeration by letters, random names from chosen characters, and the font and size of the options applied to the whole window at start-up.
 - 3.5.0-beta.4 (07/12/2026)

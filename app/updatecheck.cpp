@@ -2,13 +2,17 @@
 
 #include "ren_update.h"
 
+#include "appsettings.h"
 #include "lngtranslator.h"
 
 #include <QCoreApplication>
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QLabel>
+#include <QProcessEnvironment>
+#include <QPushButton>
 #include <QRegularExpression>
+#include <QSysInfo>
 #include <QTextBrowser>
 #include <QVBoxLayout>
 #include <QDesktopServices>
@@ -30,8 +34,23 @@ static QString releaseNotesText(QString body) {
     return m.hasMatch() ? t.left(m.capturedStart()).trimmed() : t;
 }
 
+// Which file of a release suits the installation that runs now ("" = unknown: only the release page is offered).
+static QString installKind() {
+#ifdef Q_OS_WIN
+    return isPortable() ? u"win-portable"_s : u"win-setup"_s;
+#elif defined(Q_OS_LINUX)
+    if (!QProcessEnvironment::systemEnvironment().value(u"APPIMAGE"_s).isEmpty()) {
+        return u"linux-appimage"_s;
+    }
+    const QString cpu = QSysInfo::currentCpuArchitecture();
+    return cpu == u"x86_64"_s ? u"linux-deb-amd64"_s : cpu == u"arm64"_s ? u"linux-deb-arm64"_s : QString();
+#else
+    return {};
+#endif
+}
+
 void reportUpdate(QWidget* parent, bool ok, const QString& version, const QString& url, const QString& notes, const QString& error,
-                  bool manual) {
+                  bool manual, const QString& download) {
     auto tr = [](const char* s) { return QCoreApplication::translate("UpdateCheck", s); };
     const QString title = tr("Update check");
     if (!ok) {
@@ -60,6 +79,13 @@ void reportUpdate(QWidget* parent, bool ok, const QString& version, const QStrin
         auto* bb = new QDialogButtonBox(QDialogButtonBox::Yes | QDialogButtonBox::No);
         QObject::connect(bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
         QObject::connect(bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+        if (!download.isEmpty()) {
+            auto* dl = bb->addButton(tr("Download for my system"), QDialogButtonBox::ActionRole);
+            QObject::connect(dl, &QPushButton::clicked, &dlg, [&dlg, download] {
+                QDesktopServices::openUrl(QUrl(download));
+                dlg.reject();
+            });
+        }
         v->addWidget(bb);
         if (dlg.exec() == QDialog::Accepted) {
             QDesktopServices::openUrl(QUrl(url));
@@ -79,10 +105,11 @@ void UpdateChecker::check(bool includePrereleases) {
     connect(reply, &QNetworkReply::finished, this, [this, reply, includePrereleases] {
         reply->deleteLater();
         if (reply->error() != QNetworkReply::NoError) {
-            emit finished(false, {}, {}, {}, reply->errorString());
+            emit finished(false, {}, {}, {}, reply->errorString(), {});
             return;
         }
         const auto r = ren::newerRelease(reply->readAll(), QCoreApplication::applicationVersion(), includePrereleases);
-        emit finished(true, r ? r->version : QString(), r ? r->url : QString(), r ? r->notes : QString(), {});
+        emit finished(true, r ? r->version : QString(), r ? r->url : QString(), r ? r->notes : QString(), {},
+                      r ? ren::pickAsset(r->assets, installKind()) : QString());
     });
 }

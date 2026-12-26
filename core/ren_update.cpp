@@ -1,5 +1,6 @@
 #include "ren_update.h"
 
+#include <QHash>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -70,6 +71,19 @@ int compareVersions(const QString& a, const QString& b) {
     return 0;
 }
 
+QString pickAsset(const QStringList& assets, const QString& kind) {
+    static const QHash<QString, QString> suffix = {
+        {u"win-setup"_s, u"-win64-setup.exe"_s},   {u"win-portable"_s, u"-win64-portable.zip"_s},
+        {u"linux-appimage"_s, u".AppImage"_s},     {u"linux-deb-amd64"_s, u"-linux-amd64.deb"_s},
+        {u"linux-deb-arm64"_s, u"-linux-arm64.deb"_s}};
+    for (const QString& a : assets) {
+        if (a.endsWith(suffix.value(kind, u"\n"_s))) {
+            return a;
+        }
+    }
+    return {};
+}
+
 std::optional<Release> newerRelease(const QByteArray& json, const QString& current, bool includePrereleases) {
     const QJsonDocument doc = QJsonDocument::fromJson(json);
     if (!doc.isArray()) {
@@ -95,7 +109,14 @@ std::optional<Release> newerRelease(const QByteArray& json, const QString& curre
             continue;
         }
         if (!best || compareVersions(tag, best->version) > 0) {
-            best = Release{tag, url, o.value(u"body"_s).toString()};
+            QStringList assets;
+            for (const auto& a : o.value(u"assets"_s).toArray()) {
+                const QString dl = a.toObject().value(u"browser_download_url"_s).toString();
+                if (dl.startsWith(u"https://github.com/")) {
+                    assets << dl;
+                }
+            }
+            best = Release{tag, url, o.value(u"body"_s).toString(), assets};
         }
     }
     return best;

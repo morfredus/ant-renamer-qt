@@ -8,7 +8,7 @@
 - **ID3v2 tags**: the ["Use mp3 tag info"](actions_en.md) action reads ID3v2.2, 2.3 and 2.4 tags, in addition to ID3v1. ID3v2 values are used first.
 - **Counter in the EXIF action**: the ["Use EXIF info"](actions_en.md) action has a `%num%` tag with the same settings as the enumeration (start, digits, increment, restart in each folder), see [formatting strings](format_en.md).
 - **Windows Explorer context menu**: *Options* \> *Files & Folders* adds "Add to Ant Renamer Qt" to the right-click menu of files and folders. Everything you select is sent to the window that is already open. On Windows 11 the entry is under "Show more options" (or Shift+F10).
-- **Portable mode**: the settings are stored in the file `antrenamer-qt.ini`. When this file sits next to the program, everything stays in that folder (USB key, no trace on the computer). Otherwise it is in your user profile. The checkbox in *Options* \> *Display* moves the settings from one place to the other. Old `Renamer.xml` settings are not imported.
+- **Portable mode**: the settings are stored in the file `antrenamer-qt.ini`. When this file sits next to the program, everything stays in that folder (USB key, no trace on the computer). Otherwise it is in your user profile. The checkbox in *Options* \> *Display* moves the settings from one place to the other. Old `Renamer.xml` settings are not imported. Unzipping a new portable version over the old one keeps your settings and history, and at the first start of a new version the settings file is copied to `antrenamer-qt.ini.bak`.
 - **More options**: icon set (Scrows, Windows XP, Windows XP Large, and the new vector set "Modern"), forced font, automatic column width, applied immediately; toolbars can be moved; the list of languages shows version, authors and comments.
 - **Built-in help**: this window, with the table of contents of the original help.
 - **Command line**: see [command-line parameters](params_en.md) (`-q` for a silent run without any window, `--dry-run` to check a line without renaming anything, `--shell`, `--install-shell`, `--remove-shell`, and the [filters](params_en.md#filters) `--filter-*` and `--log-keep`).
@@ -28,7 +28,14 @@
 - **Log as a CSV**: the [log](log_en.md) is saved by default as a CSV file that Excel and LibreOffice open with the accents right.
 - **String replacement, where**: *Only at the beginning* (default), *Only at the end* or *Anywhere in the name* in the [String replacement](actions_en.md#stringrepl) action.
 - **Light and dark theme**: a button of the toolbar switches at once; *Options* \> *Display* can also follow the system.
-- **Check for a new version**: optional (off by default), once a day, see [Options](options_en.md#display).
+- **Check for a new version**: optional (off by default), once a day, see [Options](options_en.md#display). When a newer version exists, the "Download for my system" button starts the download of the right file.
+- **Presets for every action**: give a name to the settings of an [action](actions_en.md) and pick them again later; about thirty ready-made ones come with the program.
+- **File size and checksums in the masks**: `%size%`, `%crc32%`, `%md5%` and `%sha1%`, see [formatting strings](format_en.md).
+- **More ways to number and repair names**: [enumeration](actions_en.md#enum) by letters (A, B... Z, AA), [random names](actions_en.md#random) drawn from the characters you choose, and repair of badly encoded names in the [multiple strings replacement](actions_en.md#multstrrepl).
+- **GPS position of the photos**: `%GPSLatitude%`, `%GPSLongitude%` and `%GPSAltitude%` in the EXIF action, see [EXIF, IPTC and XMP tags](metadata_tags_en.md).
+- **Names too long for the destination**: shown in red in the [preview](files_en.md) and refused with a clear message, or shortened if you ask for it (*Options* \> *[Processing](options_en.md#processing)*).
+- **Notification area icon**: start minimized, minimize or close to the notification area (*Options* \> *[Display](options_en.md#display)*, off by default).
+- **Languages**: the texts added by the port are translated in nearly every language, with the help of an online translator (reports of mistakes are welcome), and the interface is mirrored for languages written from right to left. The Hebrew translation is started.
 
 ## Support
 

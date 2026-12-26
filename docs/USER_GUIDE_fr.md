@@ -1,6 +1,6 @@
 # Ant Renamer Qt : guide des fonctions
 
-*Toutes les fonctions d'Ant Renamer Qt 3.5.0, avec le mode d'emploi.*
+*Toutes les fonctions d'Ant Renamer Qt 3.6.0, avec le mode d'emploi.*
 English version : [USER_GUIDE.md](USER_GUIDE.md). Recettes (cas d'usage pas à pas) : [USER_RECIPES_fr.md](USER_RECIPES_fr.md). Détails complets, page par page, avec captures d'écran : l'aide intégrée (F1). Différences entre Windows et Linux : §13.
 
 ## 1. Principe général
@@ -49,7 +49,7 @@ Le programme ne modifie que les **noms** (ou copie les fichiers sous un nouveau 
 | Retirer manquants (F8) | retire les fichiers qui n'existent plus sur le disque |
 | Filtrer les fichiers (F4) | garde ou retire les fichiers qui correspondent à un nom, une date, une heure de la journée et une taille |
 | Rechercher dans la liste (Ctrl+F) | sélectionne les fichiers dont le nom, le dossier ou la date contient le texte tapé |
-| Aperçu (F5) | remplit la colonne Aperçu (pas automatique, pour la performance). Il utilise le job, ou l'opération affichée si le job est vide |
+| Aperçu (F5) | remplit la colonne Aperçu (pas automatique, pour la performance). Il utilise le job, ou l'opération affichée si le job est vide. Un nom trop long pour la destination est affiché en rouge (longueur et limite dans l'infobulle) et refusé, ou raccourci (§10, Traitement) |
 | Seulement modifiés | masque les fichiers dont le nom ne change pas dans l'aperçu (simple filtre d'affichage : ils sont quand même renommés, et un fichier masqué n'est jamais touché par « Retirer sélec. » ni par les boutons de déplacement) ; actualisez l'aperçu d'abord |
 | Fichiers cachés | affiche les fichiers cachés et système de la liste ; désactivé par défaut : ils sont masqués et ignorés par toutes les opérations (pas renommés). Un avertissement s'affiche avant un renommage quand il est activé et que la liste en contient |
 | Haut / Bas / Début / Fin | change l'ordre de traitement (le glisser-déposer dans la liste fonctionne aussi) |
@@ -191,13 +191,13 @@ Les changements s'appliquent en cliquant sur OK ; la langue et la disposition mo
 
 | Page | Réglages |
 |---|---|
-| **Affichage** | mise à jour en temps réel, redimensionnement automatique des colonnes, icônes selon l'extension, disposition moderne et son arrangement des pages (Onglets, Écran unique en bandes, Écran unique en colonnes), police et taille forcées, taille de l'historique des listes déroulantes (1 à 200), **thème** (système, clair, sombre), **rechercher une nouvelle version au démarrage** (désactivé par défaut : une fois par jour il interroge GitHub pour la liste des versions, rien d'autre n'est envoyé ; aussi le bouton « Rechercher une mise à jour » de la fenêtre À propos), **me signaler aussi les versions bêta et release candidates** (désactivé par défaut : seules les versions finales sont signalées), complétion automatique, **set d'icônes** (§12), **mode portable** (réglages gardés dans le dossier du programme) |
+| **Affichage** | mise à jour en temps réel, redimensionnement automatique des colonnes, icônes selon l'extension, disposition moderne et son arrangement des pages (Onglets, Écran unique en bandes, Écran unique en colonnes), police et taille forcées, taille de l'historique des listes déroulantes (1 à 200), **thème** (système, clair, sombre), **rechercher une nouvelle version au démarrage** (désactivé par défaut : une fois par jour il interroge GitHub pour la liste des versions, rien d'autre n'est envoyé ; aussi le bouton « Rechercher une mise à jour » de la fenêtre À propos ; « Télécharger pour mon système » prend alors le bon fichier), **me signaler aussi les versions bêta et release candidates** (désactivé par défaut : seules les versions finales sont signalées), complétion automatique, **icône dans la zone de notification** (démarrer réduit, réduire ou fermer vers la zone de notification ; désactivé par défaut), **set d'icônes** (§12), **mode portable** (réglages gardés dans le dossier du programme) |
 | **Fichiers & Dossiers** | ne pas demander lors d'un glisser-déposer et options à utiliser, tri naturel, ouvrir le fichier au double-clic, inclure les fichiers cachés et système des dossiers ajoutés, ce que fait le bouton Annuler (annuler la dernière passe, ou ouvrir l'historique), entrée du menu de l'Explorateur (Windows) |
-| **Traitement** | copier plutôt que renommer, générer un journal, heure d'été selon la date du fichier, renommer aussi les fichiers associés (`.xmp`, `.dop`, `.pp3`... et les fichiers RAW d'un JPEG renommé ; ils retrouvent leur ancien nom à l'annulation), forcer les dossiers (les crée), détecter `x:\` et `\\` (Linux : `/`) comme chemins absolus, dernier point d'un nom de dossier = extension |
+| **Traitement** | copier plutôt que renommer, générer un journal, heure d'été selon la date du fichier, renommer aussi les fichiers associés (`.xmp`, `.dop`, `.pp3`... et les fichiers RAW d'un JPEG renommé ; ils retrouvent leur ancien nom à l'annulation), numéroter les fichiers qui reçoivent le même nom, **raccourcir les noms trop longs pour la destination** (désactivé par défaut ; l'extension est conservée), forcer les dossiers (les crée), détecter `x:\` et `\\` (Linux : `/`) comme chemins absolus, dernier point d'un nom de dossier = extension |
 | **Événements** | au début d'une exécution : basculer vers une page, vider le journal ; à la fin : basculer vers une page, vider la liste de fichiers, vider le job, stocker le journal dans un fichier (avec « ajouter ») |
-| **Langue** | langue de l'interface (27 fichiers `.lng` ; traducteur et version affichés) |
+| **Langue** | langue de l'interface (29 fichiers `.lng` ; traducteur et version affichés) |
 
-Les réglages sont stockés dans votre profil (`%APPDATA%\AntRenamerQt` sous Windows, `~/.local/share/AntRenamerQt` sous Linux). Mode portable : un fichier `antrenamer-qt.ini` à côté du programme garde tous les réglages dans ce dossier (la case d'Options > Affichage le crée ou le supprime ; un fichier vide suffit).
+Les réglages sont stockés dans votre profil (`%APPDATA%\AntRenamerQt` sous Windows, `~/.local/share/AntRenamerQt` sous Linux). Mode portable : un fichier `antrenamer-qt.ini` à côté du programme garde tous les réglages dans ce dossier (la case d'Options > Affichage le crée ou le supprime ; un fichier vide suffit). Au premier lancement d'une nouvelle version, le programme copie le fichier de réglages en `antrenamer-qt.ini.bak`, à côté, avant de le modifier.
 
 ## 11. Disposition moderne
 
@@ -207,7 +207,7 @@ Même moteur, autre présentation, choisie dans Options > Affichage. C'est celle
 
 - **Set d'icônes** (Options > Affichage) : quatre sets, **Modern** (par défaut depuis la 3.0 : icônes au trait dessinées par le programme, nettes sur tout écran, thèmes clair et sombre), Scrows, Windows XP et Windows XP Large. L'aide montre les quatre sets côte à côte (page des Options). Le choix s'applique tout de suite.
 - **Aide** (F1) : 18 pages avec captures d'écran, en anglais et en français (toutes les autres langues voient l'anglais).
-- **Langues de l'interface** : 28 fichiers de langue (l'anglais et 27 traductions). Pour en ajouter ou en corriger une, voir [TRANSLATING_fr.md](TRANSLATING_fr.md).
+- **Langues de l'interface** : 29 fichiers de langue (l'anglais et 28 traductions ; l'hébreu est partiel, et inverse la fenêtre). Pour en ajouter ou en corriger une, voir [TRANSLATING_fr.md](TRANSLATING_fr.md).
 
 ## 13. Windows et Linux
 
@@ -224,7 +224,7 @@ Même moteur, autre présentation, choisie dans Options > Affichage. C'est celle
 
 ## 14. Limites connues
 
-- EXIF : 36 tags seulement, MakerNote non décodée ; IPTC lu seulement dans les JPEG.
+- EXIF : 39 tags seulement, MakerNote non décodée ; IPTC lu seulement dans les JPEG.
 - Tags audio : ID3 seulement (MP3) ; FLAC, OGG, M4A ne sont pas lus.
 - Annuler : passe après passe (les 50 dernières, gardées à la fermeture du programme), dans une session uniquement à partir de sa dernière passe ; les copies faites avec « Copier au lieu de renommer » sont supprimées par l'annulation si elles n'ont pas été modifiées depuis (les originaux ne sont jamais touchés).
 - Le menu contextuel court de Windows 11 n'est pas pris en charge (utiliser « Afficher plus d'options »).

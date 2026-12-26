@@ -34,7 +34,7 @@ gpg --import antrenamer-qt-public.asc
 gpg --verify AntRenamerQt-X.Y.Z-linux-amd64.deb.asc AntRenamerQt-X.Y.Z-linux-amd64.deb
 ```
 
-Les fichiers Windows ne sont pas signés numériquement : Windows peut afficher un avertissement (SmartScreen) au premier lancement de l'installeur. Les sommes de contrôle sont dans `SHA256SUMS.txt`.
+Les fichiers Windows des releases GitHub ne sont pas signés numériquement : Windows peut afficher un avertissement (SmartScreen) au premier lancement de l'installeur, et un antivirus peut de temps en temps signaler à tort un nouveau fichier (un faux positif, le code source est public). Pour l'éviter, installez depuis le Microsoft Store (le paquet est signé par Microsoft) ou avec winget (l'installeur est vérifié d'après l'empreinte publiée dans le manifeste winget, et un fichier installé ainsi ne déclenche pas l'avertissement SmartScreen). Vous pouvez aussi comparer le fichier avec les sommes de contrôle de `SHA256SUMS.txt`.
 
 Pour compiler : Qt 6 et un compilateur C++20, rien d'autre.
 
@@ -116,14 +116,6 @@ EXIF des photos comme date de modification au lieu de renommer (avec `-g` ou `-q
 Le programme n'utilise pas le réseau, sauf pour la recherche de nouvelle version, **désactivée par défaut** (Options > Affichage) : si vous l'activez, il interroge `api.github.com` une fois par jour pour obtenir la liste des versions de ce projet, et rien d'autre n'est envoyé. Si GitHub est inaccessible, il ne se passe rien et le programme fonctionne comme d'habitude.
 
 Texte complet : [docs/PRIVACY_fr.md](docs/PRIVACY_fr.md).
-
-## Politique de signature du code
-
-Signature de code gratuite fournie par [SignPath.io](https://signpath.io), certificat de la [SignPath Foundation](https://signpath.org) (demande envoyée, pas encore accordée). Tant qu'elle n'est pas accordée, les fichiers Windows ne sont pas signés.
-
-- **Rôles de l'équipe.** Le projet n'a qu'un seul mainteneur, Frédéric Biron ([morfredus](https://github.com/morfredus)), qui est l'auteur et le contributeur, le relecteur et l'approbateur de chaque version. L'authentification à deux facteurs est activée sur GitHub.
-- **Ce qui sera signé.** L'installeur Windows et les fichiers du programme construits par ce projet, produits à partir du code source étiqueté par le workflow GitHub Actions. Chaque version est approuvée à la main. Les bibliothèques tierces fournies avec le programme (Qt) ne sont pas re-signées.
-- **Confidentialité.** Ce programme ne transmet aucune information à d'autres systèmes en réseau sans demande expresse de l'utilisateur ou de la personne qui l'installe ou l'exploite. Voir [Confidentialité](#confidentialité).
 
 ## Assistance
 

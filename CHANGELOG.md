@@ -8,8 +8,84 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+## [3.6.0] - 2026-12-26
+
+Final version of 3.6.0: the code of 3.6.0-rc.2, no change in the program. It brings together 3.6.0-beta.1 to rc.2 (below).
+
+### Documentation
+
+- Help: the Options page and the news page no longer announce a help in Croatian and Tamil (removed in 3.4.0 development); the help exists in English and French.
+- Screenshots remade on Linux with 3.6.0 (help and `docs/screenshots`, EN and FR).
+
+- CONTRIBUTING: the license section now says that every contribution (code, translations, documentation, help, images) is under GPL-2.0-or-later, and that contributors keep their copyright.
+
+## [3.6.0-rc.2] - 2026-12-26
+
+Second release candidate: one fix found while testing 3.6.0-rc.1, and the help completed. The code stays frozen, only fixes can still enter.
+
+### Fixed
+
+- When a JPEG takes its RAW file along, the sidecar of that RAW (`IMG.DNG.xmp`, written by digiKam and darktable, or `IMG.DNG.dop`...) now follows too, and comes back on undo. It kept its old name, so the edits and keywords of the RAW were no longer found (`File::moveSidecars`; found during the tests of 3.6.0-rc.1, there since 3.1.0). When that sidecar is in the list, it is shown with the new name of the JPEG and no longer renamed on its own (`listedPicture`).
+
+### Documentation
+
+- Help, Actions page: the EXIF section now names the GPS tags (they were only in the list of the "EXIF, IPTC and XMP tags" page); number of EXIF tags corrected from 36 to 39 in the help, the guide and the presentation.
+
+## [3.6.0-rc.1] - 2026-12-26
+
+Release candidate of 3.6.0: the code is frozen, only fixes for problems found during the last tests can still enter before the final version.
+
 ### Added
 
+- At the first start of a new version, the settings file is copied to `antrenamer-qt.ini.bak`, next to it, before the program changes it (#91, promised to @RobyOne77).
+
+### Changed
+
+- [HELP-WANTED-RTL](docs/HELP-WANTED-RTL.md) (EN, FR): translators now answer in [discussion 101](https://github.com/morfredus/ant-renamer-qt/discussions/101) or send their file by e-mail, instead of opening an issue.
+- `make-screenshots.sh` and `make-help-screenshots.sh` moved from `scripts/windows` to `scripts/` and also run on Linux (offscreen, English and French at the same time), with `--only modern` / `--modern` to leave the classic layout alone.
+
+### Documentation
+
+- Help, "News and support" page (EN, FR): what 3.5 and 3.6 brought was missing (presets, file size and checksum tags, encoding repair, enumeration by letters, random names, GPS tags, names too long, notification area icon, translations, right-to-left languages, portable zip). Files page: names too long shown in red. Options page: the download button of the update window.
+- Screenshots of the program (modern and classic layouts, options, dialogs) remade on Linux with 3.6.0-rc.1 (help and `docs/screenshots`, EN and FR): the options now show the notification area icon and the shortening of names.
+- `USER_GUIDE`, `PRESENTATION`, `TODO` (EN, FR) brought up to date with 3.6. French `PRESENTATION`: a new installation starts with the modern layout, not the classic one.
+
+## [3.6.0-beta.3] - 2026-12-23
+
+Third beta of 3.6.0: the language files are completed with the help of an online translator, and the help of the date formats is translated.
+
+### Added
+
+- Translations: the texts still shown in English were added to the 26 language files other than English, French and Hebrew, translated with an online translator. Each file says so in its `Comments` field and asks native speakers to report mistakes. Existing translations are unchanged.
+- [UPDATE-LANGUAGES](docs/UPDATE-LANGUAGES.md) (EN, FR): how to copy the new language files into an installed 3.5.x.
+
+### Fixed
+
+- The help of the date formats (action Date & time) was shown in English in every language: the program now reads the translated block of the language file. The missing or English lines of that block were completed in 20 files.
+
+## [3.6.0-beta.2] - 2026-12-19
+
+Second beta of 3.6.0: a first language written right to left (the first part of the Hebrew translation, by John Sunday), a "Download for my system" button in the update window, and clearer notes about the unsigned Windows files. Nothing else changes from the first beta.
+
+### Added
+
+- Hebrew language file (`app/Languages/Hebrew.lng`), first part by John Sunday: 87 of the 304 entries of `English.lng` (main window: toolbar, actions, file columns, list of actions); the rest shows in English for now. The file is shipped as received. It declares `Direction=RTL`, so the window is mirrored from this version; in 3.5.0 and earlier the Hebrew texts show but the window stays left to right.
+- Update window: a "Download for my system" button next to the release page button. It starts the download of the file made for the running installation (Windows installer or portable zip, AppImage, or the .deb of the right architecture); hidden when no matching file is found.
+
+### Changed
+
+- README (EN, FR) and PRESENTATION (EN, FR): the note on unsigned Windows files now says that an antivirus may flag a new file by mistake (Microsoft Defender did so for the 3.5.0 portable zip) and recommends the Microsoft Store package (signed by Microsoft) or winget to avoid the warnings, with the checksums as a third way.
+- Credits: John Sunday (GitHub: johntranslate10, with a link to the profile, as he asked), author of the first part of the Hebrew translation, is named in the About window (Credits tab), in the help credits page (EN, FR) and in the release notes.
+- Search visibility: README opens with a plain sentence (free and open source batch file renamer for Windows and Linux, Linux alternative to Ant Renamer, C++20 and Qt 6); MetaInfo keywords added (bulk rename, batch renamer, regex, photos, music).
+
+## [3.6.0-beta.1] - 2026-12-17
+
+First beta of 3.6.0: photo metadata (GPS tags), names too long for the destination (flagged, and optionally shortened), a notification area icon, a portable zip that keeps the settings of the previous copy, and the first step of right-to-left languages (the interface is mirrored; no translation ships yet). Tried by hand on Windows and Fedora; the complete tests come as the beta goes on.
+
+### Added
+
+- Help for right-to-left translators: ready-to-fill language file templates for Arabic, Hebrew, Persian and Urdu (`docs/translation-templates/`, kept out of `app/Languages` so they do not show in the language list) and a short guide to send a translation as an issue attachment, no pull request needed (`docs/HELP-WANTED-RTL.md`, EN and FR).
+- Right-to-left languages, first step: a language file whose header has `Direction=RTL` (or Arabic, Hebrew, Persian, Urdu by name) mirrors the whole interface, applied at once when the language is chosen and at start. Nothing ships in these languages yet; layout checks are still to be done dialog by dialog. In a right-to-left language the arrows of the Exit and Undo icons are mirrored too (all icon sets).
 - EXIF GPS tags: `%GPSLatitude%`, `%GPSLongitude%` (signed decimal degrees, 5 decimals, south and west negative) and `%GPSAltitude%` (metres), usable like the other metadata tags (EXIF actions, filter). Read from the GPS block of JPEG and TIFF/RAW files; files without GPS give an empty tag.
 - Shortening names too long for the destination (#88, second lot): option *Shorten names too long for the destination (the end of the name is cut, the extension is kept)* in *Options > Processing*, off by default. On, the preview shows the cut name and the file is renamed instead of refused. One function in `core` (`shortenedName`, same limit as `nameTooLongReason`): the end of the base name goes, a character is never cut in two (UTF-8 bytes on Linux, UTF-16 pairs on Windows), the extension stays (a folder has none unless the option says so), a trailing space or dot is dropped. Names that become identical once cut are numbered after the cut (`numberDuplicates`), so the number is never the part that goes. Preview and rename use the same function. Texts in `English.lng` and `French.lng`, help (options, EPUB and MP3 tags) in EN and FR, tests in `tests/name_length_check.h`. The command line reads the option from the settings file (no switch of its own).
 - Notification area icon (the first request of a PortableApps.com tester): three options in *Options > Display*, all off by default: *Start minimized*, *Minimize to the notification area* and *Close button (X): hide in the notification area instead of quitting*. The icon (menu *Show* / *Exit*, click to hide or show) exists only while one of the last two is on and the desktop has a notification area; otherwise they are greyed out, so the window is never hidden with nothing to bring it back. Only a click on X, Alt+F4 or the taskbar hide the window; *Exit*, the icon menu and `-x` quit, a session shutdown is not stopped, and a renaming in progress goes on. A second launch of the program (also without arguments) brings the open window to the front instead of showing "already running". Texts in `English.lng` and `French.lng`, help of the Options window (EN, FR). Not tried by hand yet on Linux (GNOME needs an extension for the icon).
@@ -17,15 +93,20 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ### Changed
 
+- Credits (About window and About help page, EN and FR): the Chinese (Simplified) translation is credited to its two contributors, 大眼仔~旭 (original translation) and wcxu21 (update for the Qt version). New key `thanksChineseOriginal` in `English.lng` and `French.lng` (the other languages show it in English).
 - The command-line tests no longer write in the real user profile on Windows (Qt ignores `APPDATA` there): a developer variable `ANTREN_PROFILE_DIR` redirects the settings and the history, and the tests set it. Before, a local test run replaced the undo history and the mask history of an installed version with the test's own.
 - The portable Windows zip no longer contains an `antrenamer-qt.ini`, so unzipping a new version over an existing copy keeps the user's settings and history (#91). It carries an empty `antrenamer-qt.portable` marker instead, which turns portable mode on; the program creates the `.ini` itself at the first save. An `.ini` next to the program still turns portable mode on (older zips, PortableApps.com package). Turning the option off removes the marker too. At the first start of such a copy (marker, no settings file) when a version is installed on the system, the program offers to bring its settings and history and/or its own presets (two boxes). The question is asked once: whatever the answer, the settings file is created with a flag, and *Options > Display > Import from the installed version...* redoes it on demand (restart to apply the settings; presets are available at once). Nothing is searched anywhere else: a previous portable copy keeps its file in its own folder.
 - `README` (EN, FR): the Download section lists the official channels (GitHub Releases, Flathub, and now the Microsoft Store, MSIX package signed by Microsoft) and the ALT Linux package, made by the distribution, which follows the final versions; the link to the personal openSUSE Build Service project (Fedora) is removed.
 - Flatpak MetaInfo: release 3.5.0 dated 2026-12-14, with its description, and the screenshot links pinned to the tag `v3.5.0`.
 - `README` (EN, FR): winget added to the Download section (`winget install morfredus.AntRenamerQt`, package merged on 2026-12-13, 3.4.0 tried by hand).
 
+### Fixed
+
+- French: the question asked at the first start of a portable copy read "Une version de Ant Renamer Qt" instead of "Une version d'Ant Renamer Qt".
+
 ### Documentation
 
-- README (EN, FR): "Code signing policy" section (SignPath Foundation application: team roles, what will be signed, privacy). It says plainly that the Windows files stay unsigned until the certificate is granted.
+- README (EN, FR): the "Code signing policy" section is removed again: the SignPath Foundation declined the second application on 2026-12-16 (not enough public visibility yet). The Windows files stay unsigned.
 - `TESTED_PLATFORMS` (EN, FR): 3.5.0 from the Microsoft Store (MSIX package) tried by hand on Windows 11 Home: the Store shows 3.5.0 and the program starts and works.
 - `TESTED_PLATFORMS` (EN, FR): 3.5.0-beta.4 tried by hand on Windows 11 Home (setup downloaded from the release: font at start-up and on the fly, renaming, undo, history) and on Linux Mint (`.deb` and AppImage).
 

@@ -1,0 +1,717 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Name=Hebrew
+LocalName=עברית
+Direction=RTL
+Version=3.6
+VersionFormat=2.13
+Comments=
+Authors=Your name here
+-->
+<!--
+Template for a new translation of Ant Renamer Qt. Replace the English texts by your translation,
+keep everything else (element names, Name= and Index= attributes, %tags%, <LINK> and <BR> codes).
+Save as UTF-8. Guide: docs/HELP-WANTED-RTL.md. Send the file as an attachment to a GitHub issue.
+-->
+<Application>
+  <MainForm>
+    <tbTabs Caption="Pages"/>
+    <tbProgram Caption="Program"/>
+    <tbFiles Caption="Files"/>
+    <tbMove Caption="Move Items"/>
+    <tbActions Caption="Actions"/>
+    <tbLog Caption="Log"/>
+    <ActionBatchAddAction Caption="Add to batch" Hint="Add to batch|Add the selected action and its settings to the batch"/>
+    <ActionBatchOpen Caption="Open..." Hint="Open|Open a batch file"/>
+    <ActionBatchSaveAs Caption="Save..." Hint="Save|Save this batch to a file"/>
+    <ActionBatchRemoveSel Caption="Remove sel." Hint="Remove selected|Remove selected actions from the batch"/>
+    <ActionBatchClear Caption="Clear" Hint="Clear batch|Remove all actions from the batch"/>
+    <ActionBatchNoRecent Caption="(no recent file)"/>
+    <ActionAddFiles Caption="Add files..." Hint="Add files|Add files to the list"/>
+    <ActionAddFolders Caption="Add folders..." Hint="Add folders|Add folders or folder contents to the list"/>
+    <ActionRemoveSelected Caption="Remove sel." Hint="Remove selected|Remove selected files from the list"/>
+    <ActionRemoveAll Caption="Remove all" Hint="Remove all|Remove all files from the list"/>
+    <ActionRemoveDead Caption="Remove dead" Hint="Remove dead|Remove dead files from the list"/>
+    <ActionPreview Caption="Preview" Hint="Refresh preview|Refresh preview column with currently planned actions"/>
+    <ActionChangedOnly Caption="Changed only" Hint="Changed only|Show only the files whose name changes in the preview"/>
+    <ActionFromListClear Caption="Clear" Hint="Clear list|Clear list"/>
+    <ActionFromListOpen Caption="Open..." Hint="Open|Load a list from a file"/>
+    <ActionFromListSave Caption="Save..." Hint="Save|Save the list to a file"/>
+    <ActionMultistrReplClear Caption="Clear Table" Hint="|Clear the string table"/>
+<n/>    <ActionMultistrReplCopy Caption="Copy/Export" Hint="|Copy the whole string table to the clipboard as tab-delimited text for importing in Excel or text editors"/>
+<n/>    <ActionMultistrReplPaste Caption="Paste/Import" Hint="|Paste the whole string table from the clipboard as tab-delimited text, for importing from Excel or text editors"/>
+    <ActionMultistrReplSave Caption="Save" Hint="|Save current set under the name written above"/>
+    <ActionMultistrReplDelete Caption="Delete" Hint="|Delete currently selected set name"/>
+    <ActionMoveUp Caption="Up" Hint="Move up|Move up selected items"/>
+    <ActionMoveDown Caption="Down" Hint="Move down|Move down selected items"/>
+    <ActionMoveTop Caption="Top" Hint="Move top|Move selected items to top of the list"/>
+    <ActionMoveBottom Caption="Bottom" Hint="Move bottom|Move selected items to bottom of the list"/>
+    <ActionItemsUnsort Caption="Unsorted items" Hint="|Removes current sort order"/>
+    <ActionItemsSelectAll Caption="Select all" Hint="Select all|Select all items"/>
+    <ActionItemsSelectNone Caption="Select none" Hint="Select none|Deselect all items"/>
+    <ActionItemsSelectInvert Caption="Invert selection" Hint="Invert selection|Invert items selection"/>
+    <ActionLogClear Caption="Clear" Hint="Clear|Clear log"/>
+    <ActionLogSave Caption="Save..." Hint="Save|Save log to a file"/>
+    <ActionLogCopy Caption="Copy" Hint="Copy|Copy log to clipboard"/>
+    <ActionLogFilter Caption="Filter" Hint="Filter|Filter log entries"/>
+    <ActionLogFilterOk Caption="Successes" Hint="Show renamed files|Show entries corresponding to successfully renamed files"/>
+    <ActionLogFilterError Caption="Errors" Hint="Show errors|Show entries corresponding to errors"/>
+    <ActionLogFilterNot Caption="Not renamed" Hint="Show skipped files|Show entries corresponding to files that were not renamed"/>
+    <ActionActionGo Caption="Go" Hint="Go|Start the renaming process"/>
+    <ActionActionStop Caption="Stop" Hint="Stop|Stop the renaming process"/>
+    <ActionOptions Caption="Options..." Hint="Options|Change program options"/>
+    <ActionActionUndo Caption="Undo" Hint="Undo|Undo last renaming"/>
+    <ActionHelpContents Caption="Help" Hint="Help contents|Open help contents"/>
+    <ActionHelpAbout Caption="About..." Hint="About|About this program"/>
+    <ActionExit Caption="Exit" Hint="Exit|Quit the program"/>
+    <ActionAlwaysOnTop Caption="On top" Hint="Always on top|Keep window always on top"/>
+    <ActionTabFiles Caption="Files" Hint="Files|Display files"/>
+    <ActionTabActions Caption="Actions" Hint="Actions|Display actions"/>
+    <ActionTabLog Caption="Log" Hint="Log|Display log"/>
+    <lstFiles Hint="|Files list - Click with right mouse button on headers to customize columns">
+      <Header>
+        <Columns>
+          <Item Index="0" Text="Folder"/>
+          <Item Index="1" Text="Filename"/>
+          <Item Index="2" Text="Full path"/>
+          <Item Index="3" Text="Ext."/>
+          <Item Index="4" Text="Preview"/>
+          <Item Index="5" Text="Size"/>
+          <Item Index="6" Text="Date created"/>
+          <Item Index="7" Text="Date modified"/>
+        </Columns>
+      </Header>
+    </lstFiles>
+    <grpPreview Caption="       Preview of selected file "/>
+    <grpBatch Caption="       Batch contents (planned actions) "/>
+    <lstBatch Hint="|Batch contents (planned actions)"/>
+    <lblPreviewOld Caption="Current name:"/>
+    <lblPreviewNew Caption="Sample new name:"/>
+    <lstActions Hint="|Actions list">
+      <Items>
+        <Item Index="0" Value="Change extension"/>
+        <Item Index="1" Value="String replacement"/>
+        <Item Index="2" Value="Multiple string replacement"/>
+        <Item Index="3" Value="String insertion"/>
+        <Item Index="4" Value="Move string"/>
+        <Item Index="5" Value="Characters deletion"/>
+        <Item Index="6" Value="Enumeration"/>
+        <Item Index="7" Value="Use mp3 tag info"/>
+        <Item Index="8" Value="Use date &#38; time"/>
+        <Item Index="9" Value="Random names"/>
+        <Item Index="10" Value="Change case"/>
+        <Item Index="11" Value="Take names from list"/>
+        <Item Index="12" Value="Regular expression"/>
+        <Item Index="13" Value="Use EXIF info"/>
+        <Item Index="14" Value="Use EPUB info"/>
+      </Items>
+    </lstActions>
+    <lblChangeExt Caption="Replace extension by:"/>
+    <cbxChangeExtNoRepl Caption="Do not replace extension, append it to current full name"/>
+    <lblChangeExtNotes Caption="Notes:&lt;br&gt;- Do not include the dot, just enter the new extension&lt;br&gt;- If you want to make an incremented extension, use the &lt;LINK&gt;Enumeration&lt;/LINK&gt; action"/>
+    <lblStrReplSearch Caption="Search for:"/>
+    <lblStrReplBy Caption="Replace by:"/>
+    <cbxStrReplAll Caption="Replace all occurences"/>
+    <cbxStrReplCase Caption="Case sensitive"/>
+    <cbxStrReplExt Caption="Include extension in search"/>
+    <cbxStrReplOnlyExt Caption="Apply to extension instead of name"/>
+    <cbxStrReplWildcards Caption="Use wildcards (* = any text, ? = any character)"/>
+    <rbtStrReplAnywhere Caption="Anywhere in the name"/>
+    <rbtStrReplBegin Caption="Only at the beginning"/>
+    <rbtStrReplEnd Caption="Only at the end"/>
+    <lblMultstrSearch Caption="Search for:"/>
+    <lblMultstrReplBy Caption="Replace by:"/>
+    <lblMultstrReplSet Caption="Predefined sets:"/>
+    <cbxMultstrReplExt Caption="Include extension in search"/>
+    <cbxMultstrCase Caption="Case sensitive"/>
+    <lblMultstrReplNotes Caption="Notes:&lt;BR&gt;- Use Ctrl+Plus (+) and Ctrl+Minus (-) to insert or delete a line at current position"/>
+    <lblStrInsStr Caption="String to insert:"/>
+    <lblStrInsPos Caption="At position:"/>
+    <rbtStrInsBegin Caption="From begin"/>
+    <rbtStrInsEnd Caption="From end"/>
+    <cbxStrInsExt Caption="Apply to extension instead of name"/>
+<n/>    <lblStrInsNotes Caption="Notes:&lt;br&gt;- If you want to insert a string after or before another one, use the &lt;LINK&gt;String replacement&lt;/LINK&gt; action&lt;br&gt;- %name% = Original file name (without extension)&lt;BR&gt;- %ext% = Original extension (including the dot)&lt;BR&gt;- - %folderN% = Folder name, where N is the level (1 = current, 2 = parent, etc.)&lt;BR&gt;- %% = % character&lt;BR&gt;see &lt;LINK&gt;Help&lt;/LINK&gt; for more information"/>
+    <lblMoveStrFrom Caption="From position:"/>
+    <rbtMoveStrFromBegin Caption="From begin"/>
+    <rbtMoveStrFromEnd Caption="From end"/>
+    <lblMoveStrCount Caption="Number of characters to move:"/>
+    <lblMoveStrTo Caption="To position:"/>
+    <rbtMoveStrToBegin Caption="From begin"/>
+    <rbtMoveStrToEnd Caption="From end"/>
+    <lblMoveStrNotes Caption="Notes:&lt;br&gt;- If you want to move a specified string but that is not always at the same position, use the &lt;link&gt;String replacement&lt;/link&gt; to delete it, and then the &lt;link&gt;String insertion&lt;/link&gt; to insert it at the new place&lt;BR&gt;- The &#34;To position&#34; value does not include the moved characters (i.e. it is like of they have already been deleted)"/>
+    <lblCharDel Caption="Number of characters to delete:"/>
+    <rbtCharDelPos Caption="From position:"/>
+    <rbtCharDelBegin Caption="From begin"/>
+    <rbtCharDelEnd Caption="From end"/>
+    <rbtCharDelStr Caption="After the string:"/>
+    <rbtCharDelStr2 Caption="Before the string:"/>
+    <cbxCharDelExt Caption="Apply to extension instead of name"/>
+    <lblCharDelNotes Caption="Notes:&lt;BR&gt;- To delete a specified string, use the &lt;LINK&gt;String replacement&lt;/LINK&gt; action and replace the string by an empty one"/>
+    <lblEnumMask Caption="Mask:"/>
+    <lblEnumStart Caption="Start at:"/>
+    <lblEnumDigits Caption="Number of digits:"/>
+    <lblEnumIncr Caption="Increment by:"/>
+    <cbxEnumRestart Caption="Go back to start value when changing folder"/>
+    <cbxEnumSharePairs Caption="Same number for files with the same name and different extensions (e.g. JPG + RAW + XMP)"/>
+    <cbxExifNumSharePairs Caption="Same number for files with the same name and different extensions (e.g. JPG + RAW + XMP)"/>
+<n/>    <lblEnumNotes Caption="Notes:&lt;BR&gt;- %name% = Original file name (without extension)&lt;BR&gt;- %ext% = Original extension (including the dot)&lt;BR&gt;- %num% = Number&lt;BR&gt;- %folderN% = Folder name, where N is the level (1 = current, 2 = parent, etc.)&lt;BR&gt;- %% = % character&lt;BR&gt;see &lt;LINK&gt;Help&lt;/LINK&gt; for more information"/>
+    <lblMP3Mask Caption="Mask:"/>
+    <cbxMP3TwoDigit Caption="Two-digit track number (insert a '0' in front of the number if required)"/>
+    <cbxMP3Convert Caption="Convert unauthorized characters like ? / \ : &lt; &gt; | ¦ *"/>
+<n/>    <lblMP3Notes Caption="Notes:&lt;BR&gt;- %author% = Author&lt;BR&gt;- %title% = Title&lt;BR&gt;- %album% = Album&lt;BR&gt;- %year% = Year&lt;BR&gt;- %genre% = Genre&lt;BR&gt;- %comm% = Comment&lt;BR&gt;- %track% = Track number (ID3V1.1)&lt;BR&gt;- %name% = Original filename (without extension)&lt;BR&gt;- %ext% = Original extension (including dot)&lt;BR&gt;- %folderN% = Folder name, where N is the level (1 = current, 2 = parent, etc.)&lt;BR&gt;- %% = % character&lt;BR&gt;- $if(condition,true-value,false-value)&lt;BR&gt;see &lt;LINK&gt;Help&lt;/LINK&gt; for more information"/>
+    <lblDTMask Caption="Mask:"/>
+    <cbxDTSuffix Caption="Add suffix if more than one file with the same date/time"/>
+    <lblDTWhich Caption="Date to use:"/>
+    <rbtDTWhichCreation Caption="Creation"/>
+    <rbtDTWhichModif Caption="Last modification"/>
+<n/>    <lblDTOffset Caption="Offset:"/>
+<n/>    <lblDTOffsetSec Caption="seconds"/>
+    <lblDTNotes Caption="Notes:"/>
+    <lblDTNotes2>
+      <Lines>
+        <![CDATA[f	Original filename (without extension)
+e	Original extension (including dot)
+c	Date and time using the standard format in Windows
+d	Day without a leading zero (1-31)
+dd	Day with a leading zero (01-31)
+ddd	Day, short name (Sun-Sat)
+dddd	Day, full name (Sunday-Saturday)
+ddddd	Date using Windows' short date format
+dddddd	Date using Windows' long date format
+m	Month without a leading zero (1-12)
+mm	Month with a leading zero (01-12)
+mmm	Month, short name (Jan-Dec)
+mmmm	Month, full name (January-December)
+yy	Year, 2-digit number (00-99)
+yyyy	Year, 4-digit number (0000-9999)
+h	Hour without a leading zero (0-23)
+hh	Hour with a leading zero (00-23)
+n	Minute without a leading zero (0-59)
+nn	Minute with a leading zero (00-59)
+s	Second without a leading zero (0-59)
+ss	Second with a leading zero (00-59)
+z	Millisecond without a leading zero (0-999)
+zzz	Millisecond with a leading zero (000-999)
+am/pm	Uses the 12-hour clock for the preceding h or hh
+a/p	Uses the 12-hour clock for the preceding h or hh
+'xx'/"xx"	Characters enclosed in single or double quotes remain unchanged
+
+If m or mm immediately follows h or hh, minute rather than month is used]]>
+      </Lines>
+    </lblDTNotes2>
+    <lblRandomMask Caption="Mask:"/>
+    <lblRandomMethod Caption="Method:"/>
+    <rbtRandomNumber Caption="Random number (8 digits)"/>
+    <rbtRandomTick Caption="Windows tick count"/>
+    <rbtRandomGUID Caption="GUID"/>
+    <lblRandomNotes Caption="Notes:&lt;BR&gt;- %name% = Original file name (without extension)&lt;BR&gt;- %ext% = Original extension (including the dot)&lt;BR&gt;- %random% = Random generated string (never the same twice in a run)&lt;BR&gt;- %% = % character&lt;BR&gt;see &lt;LINK&gt;Help&lt;/LINK&gt; for more information"/>
+    <rbtCaseWords Caption="Upper first letter following any of these characters:"/>
+    <rbtCaseFirst Caption="Upper the first letter of the filename"/>
+    <rbtCaseUpper Caption="Upper"/>
+    <rbtCaseLower Caption="Lower"/>
+    <cbxCaseLocale Caption="Use Windows' locale settings to change accentuated characters"/>
+    <cbxCaseIncludeExt Caption="Also apply to extension"/>
+    <cbxCaseOnlyExt Caption="Apply to extension instead of name"/>
+    <cbxFromListExt Caption="Append original extension of the file"/>
+    <cbxFromListOnlyExt Caption="Use items as extensions instead of names"/>
+    <lblFromListNotes Caption="Notes:&lt;BR&gt;- Each line from this list will be used as a name for a file. Items are used sequentially&lt;BR&gt;- If lines are empty or if there are not enough lines, the corresponding files will not be renamed"/>
+    <lblRegexp Caption="Expression:"/>
+    <lblRegexpRepl Caption="New name:"/>
+    <lblRegexpNotes Caption="Notes:&lt;BR&gt;- \ character can be used to escape special characters (like $ and others), use a \\ for a simple \ in new name (if you want to target the new name to another folder)&lt;BR&gt;- Use ^ to indicate the beginning of the name and $ for the end of name&lt;BR&gt;- The new name must contain $1, $2, etc. to specify where found characters will come&lt;BR&gt;see &lt;LINK&gt;Help&lt;/LINK&gt; for more information on regular expressions"/>
+    <lblExifMask Caption="Mask:"/>
+<n/>    <lblExifOffset Caption="Offset:"/>
+<n/>    <lblExifOffsetSec Caption="seconds"/>
+    <lblExifNotes Caption="Notes:&lt;BR&gt;- %name% = Original file name (without extension)&lt;BR&gt;- %ext% = Original extension (including the dot)&lt;BR&gt;- %datetimeoriginal% or %datetime% = Original date and time of the picture&lt;BR&gt;- %orientation% = Picture orientation&lt;BR&gt;- %flash% = Flash was on or off&lt;BR&gt;- %% = % character&lt;BR&gt;see &lt;LINK&gt;Help&lt;/LINK&gt; for more information and for the complete list of EXIF, IPTC and XMP tags"/>
+    <lblEpubMask Caption="Mask:"/>
+    <cbxEpubTwoDigit Caption="Two-digit series number (insert a '0' in front of the number if required)"/>
+    <lblEpubNotes Caption="Notes:&lt;BR&gt;- %author% = Author (several authors are joined with &quot; &amp; &quot;)&lt;BR&gt;- %title% = Title&lt;BR&gt;- %year% = Publication year&lt;BR&gt;- %publisher% = Publisher&lt;BR&gt;- %lang% = Language&lt;BR&gt;- %isbn% = ISBN&lt;BR&gt;- %series% = Series&lt;BR&gt;- %seriesnum% = Number in the series&lt;BR&gt;- %name% = Original filename (without extension)&lt;BR&gt;- %ext% = Original extension (including dot)&lt;BR&gt;- %folderN% = Folder name, where N is the level (1 = current, 2 = parent, etc.)&lt;BR&gt;- %% = % character&lt;BR&gt;- $if(condition,true-value,false-value)&lt;BR&gt;Example, without a dangling hyphen when there is no series number: %author% - %title%$if(%seriesnum%, - %seriesnum%,)%ext%&lt;BR&gt;see &lt;LINK&gt;Help&lt;/LINK&gt; for more information"/>
+    <lstLog Hint="|Log"/>
+    <VarMessages>
+      <Item Name="strfltAllFiles" Value="All files"/>
+      <Item Name="strfltTextFiles" Value="Text files"/>
+      <Item Name="strfltBatchFiles" Value="Ant Renamer batch files"/>
+      <Item Name="strmsgSelectFiles" Value="Select files"/>
+      <Item Name="strmsgSelectFolder" Value="Select folder"/>
+      <Item Name="strmsgStatusAddingFiles" Value="Adding files"/>
+      <Item Name="strmsgStatusRenaming" Value="Renaming files"/>
+      <Item Name="strmsgFilesCount" Value="%d files"/>
+      <Item Name="strmsgBusy" Value="Application is busy: Renaming operation in progress."/>
+      <Item Name="strmsgNothingToDo" Value="Nothing to do: please select at least one file and an action to perform."/>
+      <Item Name="strlogStartRename" Value="Renaming process started"/>
+      <Item Name="strlogStartPreview" Value="Refreshing preview"/>
+      <Item Name="strlogStartRevert" Value="Revert to previous names"/>
+      <Item Name="strlogEndRename" Value="Renaming process finished"/>
+      <Item Name="strlogEndPreview" Value="Preview process finished"/>
+      <Item Name="strlogEndRevert" Value="Revert process finished"/>
+      <Item Name="strlogStoppedByUser" Value="Operation stopped by user"/>
+      <Item Name="stradUnknown" Value="Do nothing"/>
+      <Item Name="stradInclExt" Value=", also apply to extension"/>
+      <Item Name="stradOnlyExt" Value=", apply to extension instead of name"/>
+      <Item Name="stradChangeExt" Value="Change extension to &#34;%s&#34;"/>
+      <Item Name="stradChangeExtRmv" Value="Remove extension"/>
+      <Item Name="stradChangeExtNoRepl" Value="Append extension &#34;%s&#34;"/>
+      <Item Name="stradStringRepl" Value="Replace &#34;%s&#34; by &#34;%s&#34;"/>
+      <Item Name="stradStringReplAll" Value=", replace all occurences"/>
+      <Item Name="stradStringReplCase" Value=", case-sensitive"/>
+      <Item Name="stradStringReplWild" Value=", with wildcards"/>
+      <Item Name="stradStringReplBegin" Value=", only at the beginning"/>
+      <Item Name="stradStringReplEnd" Value=", only at the end"/>
+      <Item Name="stradMultstrRepl" Value="Replace multiple strings using set &#34;%s&#34;"/>
+      <Item Name="stradStringIns" Value="Insert &#34;%s&#34; at position %d"/>
+      <Item Name="stradMoveStr" Value="Move %d characters from position %d%s, to position %d%s"/>
+      <Item Name="stradCharDel" Value="Delete %d characters"/>
+      <Item Name="stradCharDelPos" Value=" at position %d"/>
+      <Item Name="stradCharDelStr" Value=" after the string &#34;%s&#34;"/>
+<n/>      <Item Name="stradCharDelStr2" Value=" before the string &#34;%s&#34;"/>
+      <Item Name="stradEnum" Value="Generate an enumeration with &#34;%s&#34; from %d to %d by %d"/>
+      <Item Name="stradMP3" Value="Generate names with MP3 tags, based on the mask &#34;%s&#34;"/>
+      <Item Name="stradMP3TwoDigit" Value=", insert '0' in track number if required"/>
+      <Item Name="stradMP3Convert" Value=", convert unauthorized characters"/>
+      <Item Name="stradFromBegin" Value=", from begin"/>
+      <Item Name="stradFromEnd" Value=", from end"/>
+      <Item Name="stradDateTime" Value="Generate names from files' date and time, based on the mask &#34;%s&#34;"/>
+      <Item Name="stradDateTimeCreat" Value=" using creation date"/>
+      <Item Name="stradDateTimeModif" Value=" using last modification date"/>
+      <Item Name="stradDateTimeSuffix" Value=", add a suffix if required"/>
+<n/>      <Item Name="stradDateTimeOffset" Value=" with %d s offset"/>
+      <Item Name="stradRandom" Value="Generate random names using mask &#34;%s&#34;"/>
+      <Item Name="stradRandomNumbers" Value=", with numbers"/>
+      <Item Name="stradRandomTick" Value=", using Windows' tick counter"/>
+      <Item Name="stradRandomGUID" Value=", using GUIDs"/>
+      <Item Name="stradCase" Value="Change case:"/>
+      <Item Name="stradCaseWords" Value=" upper first letter following any of the characters &#34;%s&#34;"/>
+      <Item Name="stradCaseFirst" Value=" upper first letter of the name"/>
+      <Item Name="stradCaseUpper" Value=" all in uppercase"/>
+      <Item Name="stradCaseLower" Value=" all in lowercase"/>
+      <Item Name="stradCaseLocale" Value=", using Windows' locale settings"/>
+      <Item Name="stradFromList" Value="Rename files using specified list"/>
+      <Item Name="stradFromListExt" Value=", append original extension"/>
+      <Item Name="stradFromListOnlyExt" Value=", use items as extensions instead of names"/>
+      <Item Name="stradRegexp" Value="Rename files using a regular expression"/>
+      <Item Name="stradExif" Value="Generate names with EXIF info, based on the mask &#34;%s&#34;"/>
+      <Item Name="stradEpub" Value="Generate names with EPUB metadata, based on the mask &#34;%s&#34;"/>
+      <Item Name="stradEpubTwoDigit" Value=", insert '0' in series number if required"/>
+      <Item Name="straeFromListEmpty" Value="Empty line"/>
+      <Item Name="straeFromListEnd" Value="End of list"/>
+<n/>      <Item Name="straeExifNoInfo" Value="No EXIF info found"/>
+      <Item Name="straeNoUsableTag" Value="No usable tag: the new name would be empty"/>
+      <Item Name="straeDateTimeNoDate" Value="Could not get file date"/>
+      <Item Name="strfsNotRenamed" Value="%s was not renamed : %s"/>
+      <Item Name="strfsRenamed" Value="%s renamed to %s"/>
+      <Item Name="strfsReverted" Value="%s reverted to previous name %s"/>
+      <Item Name="strfsRenError" Value="Could not rename %s to %s: %s"/>
+      <Item Name="strfsNoOldName" Value="No previous name stored for %s to revert old name"/>
+      <Item Name="strfs404" Value="Source file not found"/>
+      <Item Name="strfsAlreadyExist" Value="A file or a folder with this name already exists"/>
+      <Item Name="strfeIdentical" Value="new name is the same than old name"/>
+      <Item Name="strhintNotAgain" Value="Do not show this hint again"/>
+      <Item Name="strhintShowPreview" Value="Preview column is now visible. If you want to hide it, click with the right mouse button on the column headers of the files list."/>
+    </VarMessages>
+  </MainForm>
+  <AboutForm Caption="About this program">
+    <btn1 Caption="History"/>
+    <btn2 Caption="Close"/>
+    <tshGeneral Caption="General"/>
+    <tshCredits Caption="Credits"/>
+  </AboutForm>
+  <MessageWin>
+    <Captions>
+      <Strings>
+        <Item Index="0" Value="Warning"/>
+        <Item Index="1" Value="Error"/>
+        <Item Index="2" Value="Information"/>
+        <Item Index="3" Value="Confirmation"/>
+        <Item Index="4" Value="&#38;Yes"/>
+        <Item Index="5" Value="&#38;No"/>
+        <Item Index="6" Value="&#38;OK"/>
+        <Item Index="7" Value="&#38;Cancel"/>
+        <Item Index="8" Value="&#38;Abort"/>
+        <Item Index="9" Value="&#38;Retry"/>
+        <Item Index="10" Value="&#38;Ignore"/>
+        <Item Index="11" Value="&#38;All"/>
+        <Item Index="12" Value="No to all"/>
+        <Item Index="13" Value="Yes to all"/>
+        <Item Index="14" Value="&#38;Help"/>
+      </Strings>
+    </Captions>
+  </MessageWin>
+  <OptionsForm Caption="Options">
+    <btn1 Caption="Help"/>
+    <btn2 Caption="Cancel"/>
+    <btn3 Caption="OK"/>
+    <tshDisplay Caption="Display"/>
+    <tshAdding Caption="Files &#38;&#38; Folders"/>
+    <tshProcessing Caption="Processing"/>
+    <tshEvents Caption="Events"/>
+    <tshLanguage Caption="Language"/>
+    <lbhLists Caption="Lists"/>
+    <cbxRealtimeUpdate Caption="Real-time update when renaming files"/>
+    <cbxResizeColsFiles Caption="Auto-resize columns of Files list"/>
+    <cbxFilesIcons Caption="Show icons in files list, based on file extension"/>
+    <lbhFonts Caption="Fonts"/>
+    <cbxForceFont Caption="Force the following font for controls that have to display special characters:"/>
+    <cmbForceFont>
+      <Items>
+        <Item Index="0" Value="Default Windows font"/>
+      </Items>
+    </cmbForceFont>
+<n/>    <lblForceFont Caption="Note: Noto Sans, DejaVu Sans or Arial Unicode MS is recommended if available"/>
+    <lbhDropdown Caption="Drop-down fields"/>
+    <lblDropdownMax Caption="Number of values to keep in history:"/>
+    <cbxDropdownComplete Caption="Autocomplete with history values while typing"/>
+    <lbhToolbars Caption="Toolbars"/>
+    <lblIconSet Caption="Icon set:"/>
+    <lblColorType Caption="Color type:"/>
+    <cmbColorType>
+      <Items>
+        <Item Index="0" Value="Automatic"/>
+        <Item Index="1" Value="Greyed when inactive"/>
+        <Item Index="2" Value="Blended light when inactive (XP style)"/>
+        <Item Index="3" Value="Blended dark when inactive"/>
+        <Item Index="4" Value="Always colored"/>
+      </Items>
+    </cmbColorType>
+    <cbxOfficeXP Caption="Office XP style"/>
+    <lbhDragdrop Caption="Drag &#38; Drop"/>
+    <cbxDragdropNoAsk Caption="Do not ask what to do, always use the following options:"/>
+    <DragdropOptions>
+      <cbxFiles Caption="Add files of selected folders"/>
+      <cbxFolders Caption="Add selected folders"/>
+      <cbxRecursive Caption="Apply these two options also to subfolders"/>
+    </DragdropOptions>
+    <lbhBehaviour Caption="List behaviour"/>
+    <cbxLaunchFile Caption="Launch file on double click"/>
+    <lbhRenaming Caption="File renaming"/>
+    <cbxCopy Caption="Copy instead of Rename"/>
+    <cbxGenerLog Caption="Generate log"/>
+<n/>    <cbxDSTRelativeToFile Caption="DST offset related to file date"/> <!-- note for translators: DST = daylight saving time -->
+    <lbhFoldersRules Caption="Folder rules"/>
+    <cbxForceDir Caption="Force directories (allows to create folders if &#34;\&#34; are found in names)"/>
+    <cbxDetectAbsdir Caption="Detect a &#34;:\&#34; or &#34;\\&#34; as an absolute path (allows to move files to anywhere)"/>
+    <cbxFolderExt Caption="Consider the last &#34;.&#34; in a folder name as extension delimiter, like for files"/>
+    <lbhWhenStarted Caption="When renaming starts"/>
+    <cbxStartSwitch Caption="Switch to:"/>
+    <cmbStartSwitch>
+      <Items>
+        <Item Index="0" Value="Files list"/>
+        <Item Index="1" Value="Actions"/>
+        <Item Index="2" Value="Log"/>
+      </Items>
+    </cmbStartSwitch>
+    <cbxStartClearLog Caption="Clear log"/>
+    <lbhWhenFinished Caption="When renaming ends"/>
+    <cbxFinishSwitch Caption="Switch to:"/>
+    <cmbFinishSwitch>
+      <Items>
+        <Item Index="0" Value="Files list"/>
+        <Item Index="1" Value="Actions"/>
+        <Item Index="2" Value="Log"/>
+      </Items>
+    </cmbFinishSwitch>
+    <cbxClearFilesList Caption="Clear files list"/>
+    <cbxClearBatchList Caption="Clear batch list"/>
+    <cbxSaveLog Caption="Save log to file:"/>
+    <btnSaveLog Hint="Browse..."/>
+    <cbxSaveLogAppend Caption="Append to current file"/>
+    <lbhLanguage Caption="Language"/>
+    <LanguageFrame>
+      <lstLanguages>
+        <Columns>
+          <Column Index="0" Caption="Name"/>
+          <Column Index="1" Caption="Local name"/>
+        </Columns>
+      </lstLanguages>
+      <lblVersion Caption="Version:"/>
+      <lblMadeby Caption="Made by:"/>
+      <lblComments Caption="Comments:"/>
+    </LanguageFrame>
+  </OptionsForm>
+  <SelectDirectoryForm Caption="Select folders to add">
+    <btn1 Caption="Help"/>
+    <btn2 Caption="Cancel"/>
+    <btn3 Caption="OK"/>
+    <btn4 Caption="Network..."/>
+    <Options>
+      <cbxFiles Caption="Add files of selected folders"/>
+      <cbxFolders Caption="Add selected folders"/>
+      <cbxRecursive Caption="Apply these two options also to subfolders"/>
+    </Options>
+  </SelectDirectoryForm>
+  <DragdropOptionsForm Caption="Drag &#38; Drop Options">
+    <btn1 Caption="Help"/>
+    <btn2 Caption="Cancel"/>
+    <btn3 Caption="OK"/>
+    <lblOptions Caption="Options to use to add files that have been dropped:"/>
+    <Options>
+      <cbxFiles Caption="Add files of selected folders"/>
+      <cbxFolders Caption="Add selected folders"/>
+      <cbxRecursive Caption="Apply these two options also to subfolders"/>
+    </Options>
+    <cbxNotAgain Caption="Do not show this window again (keep selected options for next times)"/>
+  </DragdropOptionsForm>
+  <!-- Texts added by Ant Renamer Qt (not in the original program). Same names in every language file. -->
+  <QtPort>
+    <Item Name="portableModeKeepThe" Value="Portable mode: keep the settings in the program folder"/>
+    <Item Name="settingsStorage" Value="Settings storage"/>
+    <Item Name="couldNotWriteThe" Value="Could not write the settings in the program folder."/>
+    <Item Name="theNewLanguageIs" Value="The new language is used the next time the program starts."/>
+    <Item Name="history" Value="History"/>
+    <Item Name="naturalSortInFiles" Value="Natural sort in files list (2 before 10) instead of alphabetical"/>
+    <Item Name="modernInterfaceLayoutUsed" Value="Modern interface layout"/>
+    <Item Name="theNewInterfaceIs" Value="The new interface is used the next time the program starts."/>
+    <Item Name="modify" Value="Modify"/>
+    <Item Name="pagesLayoutModernInterface" Value="Pages layout (modern interface):"/>
+    <Item Name="tabs" Value="Tabs"/>
+    <Item Name="theme" Value="Theme:"/>
+    <Item Name="followTheSystem" Value="Follow the system"/>
+    <Item Name="light" Value="Light"/>
+    <Item Name="dark" Value="Dark"/>
+    <Item Name="lightDark" Value="Light / dark"/>
+    <Item Name="switchBetweenTheLight" Value="Switch between the light and the dark theme"/>
+    <Item Name="singleScreenInBands" Value="Single screen, in bands"/>
+    <Item Name="singleScreenInColumns" Value="Single screen, in columns"/>
+    <Item Name="validateTheModification" Value="Validate the modification"/>
+    <Item Name="cancelTheModification" Value="Cancel the modification"/>
+    <Item Name="modificationOfAction" Value="Modification of action %1"/>
+    <Item Name="replaceTheSelectedAction" Value="Replace the selected action with the current settings (double-click an action to load its settings)"/>
+    <Item Name="settingsLoadedChangeThem" Value="Settings loaded: change them, then validate the modification"/>
+    <Item Name="windowsExplorer" Value="Windows Explorer"/>
+    <Item Name="addToAntRenamer" Value="Add to Ant Renamer Qt"/>
+    <Item Name="addAddToAnt" Value="Add &quot;Add to Ant Renamer Qt&quot; to the context menu of files and folders"/>
+    <Item Name="onWindowsTheEntry" Value="On Windows 11 the entry is in &quot;Show more options&quot; (or Shift+F10)."/>
+    <Item Name="couldNotChangeThe" Value="Could not change the Explorer context menu."/>
+    <Item Name="seconds" Value="seconds"/>
+    <Item Name="alsoRenameTheSidecar" Value="Also rename the sidecar files (.xmp, .dop) of a renamed picture"/>
+    <Item Name="numberFilesGivenThe" Value="Number files given the same name by Date and time or EXIF (_01, _02...)"/>
+    <Item Name="sidecarFileRenamedTo" Value="sidecar file %1 renamed to %2"/>
+    <Item Name="sidecarFileNotRenamed" Value="sidecar file %1 not renamed: %2"/>
+    <Item Name="noFileFoundIn" Value="No file found in %1"/>
+    <Item Name="alreadyRunning" Value="Ant Renamer Qt is already running: only one instance can be open at a time."/>
+    <Item Name="iptckeywordsXmptitleIptcAnd" Value="%IptcKeywords%, %XmpTitle%... = IPTC and XMP data (keywords, title, author, place...)"/>
+    <Item Name="position" Value="Position:"/>
+    <Item Name="string" Value="String:"/>
+    <Item Name="license" Value="License:"/>
+    <Item Name="webSiteAddress" Value="Web site address: "/>
+    <Item Name="eMailAddress" Value="E-mail address: "/>
+    <Item Name="antRenamerQtIs" Value="Ant Renamer Qt is a C++/Qt port of Ant Renamer by Antoine Potten, developed in parallel with the original program. Port (Windows and Linux): Frédéric Biron."/>
+    <Item Name="antRenamerQtSupport" Value="Ant Renamer Qt support: "/>
+    <Item Name="issuesAndDiscussions" Value="issues and discussions"/>
+    <Item Name="supportByEmail" Value="Support by e-mail (no GitHub account needed): "/>
+    <Item Name="port" Value="Port:"/>
+    <Item Name="cQtPortAnd" Value="C++/Qt 6 port and Linux port: "/>
+    <Item Name="components" Value="Components:"/>
+    <Item Name="icons" Value="Icons:"/>
+    <Item Name="thanksAuthorOriginal" Value="author of the original program"/>
+    <Item Name="thanksChineseOriginal" Value="original Chinese (Simplified) translation"/>
+    <Item Name="thanksChineseUpdate" Value="update of the Chinese (Simplified) translation"/>
+    <Item Name="translations" Value="Translations:"/>
+    <Item Name="thanksTo" Value="Thanks to:"/>
+    <Item Name="andAllThePeople" Value="...and all the people that sent me suggestions and comments"/>
+    <Item Name="thisProgramIsFree" Value="This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the &lt;a href='https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'&gt;GNU General Public License&lt;/a&gt; for more details."/>
+    <Item Name="updatesHeader" Value="Updates"/>
+    <Item Name="updatesCheckAtStart" Value="Look for a new version at start (once a day, asks GitHub; nothing else is sent)"/>
+    <Item Name="updatesIncludePre" Value="Also tell me about beta and release candidates (otherwise final versions only)"/>
+    <Item Name="updatesCheckButton" Value="Check for updates"/>
+    <Item Name="updatesTitle" Value="Update check"/>
+    <Item Name="updatesError" Value="Could not check for updates: %1"/>
+    <Item Name="updatesUpToDate" Value="This version is up to date."/>
+    <Item Name="updatesAvailable" Value="A new version is available: %1 (you have %2). Open the download page?"/>
+    <Item Name="addHiddenFiles" Value="Include hidden and system files when adding a folder"/>
+    <Item Name="renameHiddenWarning" Value="%1 hidden or system file(s) are in the list and will be renamed. Renaming them can break programs or the system. Continue?"/>
+    <Item Name="showHiddenCaption" Value="Hidden files"/>
+    <Item Name="showHiddenHint" Value="Show the hidden and system files of the list; hidden, they are not renamed"/>
+    <Item Name="undoHistoryCaption" Value="History"/>
+    <Item Name="undoHistoryHint" Value="Renaming passes: go back to a given pass"/>
+    <Item Name="undoHistoryTitle" Value="Renaming history"/>
+    <Item Name="undoHistoryInfo" Value="Passes, newest first, by session (kept when the program is closed). Inside a session, passes are undone one after the other from the last one: choosing a pass undoes it and the passes made after it in the same session. The other sessions are not touched."/>
+    <Item Name="undoHistorySession" Value="Session of %1"/>
+    <Item Name="undoHistoryRow" Value="#%1  %2  -  %3 move(s)  -  %4"/>
+    <Item Name="undoHistoryButton" Value="Undo up to this pass"/>
+    <Item Name="undoHistoryConfirm" Value="Undo %1 passes?"/>
+    <Item Name="undoNothing" Value="Nothing to undo: no renaming pass in the history."/>
+    <Item Name="undoHistoryClear" Value="Clear the history"/>
+    <Item Name="undoHistoryClearConfirm" Value="Forget all the passes? They can no longer be undone."/>
+    <Item Name="undoChanged" Value="The file was changed after the renaming"/>
+    <Item Name="undoCopyNotDeleted" Value="Could not delete the copy %1"/>
+    <Item Name="undoCopyDeleted" Value="Copy %1 deleted"/>
+    <Item Name="dateChangeFailed" Value="Could not change the date of %1: %2"/>
+    <Item Name="dateChanged" Value="%1: modification date changed from %2 to %3"/>
+    <Item Name="dateUndone" Value="%1: modification date put back to %2"/>
+    <Item Name="datePassSummary" Value="Set the modification date from the EXIF shooting date"/>
+    <Item Name="dateNotChanged" Value="%1 was not changed : %2"/>
+    <Item Name="dateAlready" Value="its modification date already is the EXIF shooting date"/>
+    <Item Name="dateNoExif" Value="no EXIF shooting date"/>
+    <Item Name="dateFolder" Value="a folder has no EXIF date"/>
+    <Item Name="dateHidden" Value="hidden file"/>
+    <Item Name="dateAlreadyIs" Value="%1: the modification date already is %2"/>
+    <Item Name="dateSidecarsFollowed" Value="(%1 sidecar file(s) given the same date)"/>
+    <Item Name="dateFollows" Value="follows its picture"/>
+    <Item Name="dateWillChangeSidecars" Value="will be changed, with %1 sidecar file(s)"/>
+    <Item Name="dateMenu" Value="Set dates from EXIF..."/>
+    <Item Name="dateMenuHint" Value="Give the files the EXIF shooting date as their modification date"/>
+    <Item Name="dateDlgTitle" Value="Set the dates from EXIF"/>
+    <Item Name="dateNoFiles" Value="No file: add files first."/>
+    <Item Name="dateIntro" Value="The modification date of each file below will become the shooting date written in its EXIF data. Only the date kept by the file system changes: the content of the file, its EXIF data and its tags are not touched. A file with no EXIF shooting date is left alone.&#10;&#10;The modification date is not a proof of authenticity. For originals that must stay evidence, work on copies (option &quot;Copy instead of rename&quot;). This can be undone from the history."/>
+    <Item Name="dateColFile" Value="File"/>
+    <Item Name="dateColCurrent" Value="Modification date"/>
+    <Item Name="dateColShot" Value="EXIF shooting date"/>
+    <Item Name="dateColResult" Value="Result"/>
+    <Item Name="dateWillChange" Value="will be changed"/>
+    <Item Name="dateAlreadyRight" Value="already right"/>
+    <Item Name="dateCount" Value="%1 file(s) will get a new modification date."/>
+    <Item Name="dateGo" Value="Set the dates"/>
+    <Item Name="dateLogStart" Value="Setting the modification dates from the EXIF shooting dates"/>
+    <Item Name="dateLogEnd" Value="Date setting process finished"/>
+    <Item Name="dateLogSummary" Value="Dates changed: %1, errors: %2"/>
+    <Item Name="undoLogStart" Value="Undoing the last renaming passes"/>
+    <Item Name="undoOptHeader" Value="Undo button"/>
+    <Item Name="undoOptLabel" Value="The Undo button:"/>
+    <Item Name="undoOptLast" Value="undoes the last pass"/>
+    <Item Name="undoOptHistory" Value="opens the history of the passes"/>
+    <Item Name="openCaption" Value="Open"/>
+    <Item Name="saveLogCaption" Value="Save log"/>
+    <Item Name="textFilesTxtAll" Value="Text files (*.txt);;All files (*.*)"/>
+    <Item Name="textFilesLog" Value="Text files (*.log *.txt)"/>
+    <Item Name="versionNumber" Value="Version %1"/>
+    <Item Name="helpBack" Value="Back"/>
+    <Item Name="helpForward" Value="Forward"/>
+    <Item Name="exportPreviewMenu" Value="Export preview..."/>
+    <Item Name="filterMenu" Value="Filter files..."/>
+    <Item Name="filterTitle" Value="Filter files"/>
+    <Item Name="filterDateKind" Value="Date to look at:"/>
+    <Item Name="filterModified" Value="Modification date"/>
+    <Item Name="filterCreated" Value="Creation date"/>
+    <Item Name="filterShot" Value="Shooting date (EXIF; else modification date)"/>
+    <Item Name="filterFrom" Value="From"/>
+    <Item Name="filterTo" Value="To"/>
+    <Item Name="filterTimeFrom" Value="Time of the day, from"/>
+    <Item Name="filterTimeTo" Value="to"/>
+    <Item Name="filterMin" Value="Size at least"/>
+    <Item Name="filterMax" Value="Size at most"/>
+    <Item Name="filterKeep" Value="Keep the files that match"/>
+    <Item Name="filterRemove" Value="Remove the files that match"/>
+    <Item Name="filterNothing" Value="Nothing to filter: tick at least one criterion."/>
+    <Item Name="filterCount" Value="%1 files, %2 hidden by the filter"/>
+    <Item Name="filterActiveHint" Value="A filter hides %1 file(s) of the list. Press to correct it or to clear it."/>
+    <Item Name="filterClear" Value="Clear the filter"/>
+    <Item Name="filterHint" Value="Keep or remove the files of the list by name, date, time of the day and size"/>
+    <Item Name="filterPutBack" Value="Put back the %1 file(s) removed by the previous filter first"/>
+    <Item Name="filterNoFile" Value="No file to filter: add files first."/>
+    <Item Name="exportPreview" Value="Export preview"/>
+    <Item Name="exportPreviewCsv" Value="CSV file, current and new names (*.csv)"/>
+    <Item Name="saveLogCsv" Value="CSV file (*.csv)"/>
+    <Item Name="exportPreviewTxt" Value="Text file, new names only (*.txt)"/>
+    <Item Name="typeFolderPath" Value="Or type the path of a folder"/>
+    <Item Name="webSiteQt" Value="Ant Renamer Qt web site: "/>
+    <Item Name="onlineHelp" Value="Online help: "/>
+    <Item Name="webSiteOriginal" Value="Web site of the original program (Antoine Potten): "/>
+    <Item Name="batchFilterXml" Value="Ant Renamer batch files (*.arb *.xml)"/>
+    <Item Name="batchFilter" Value="Ant Renamer batch files (*.arb)"/>
+    <Item Name="couldNotRead" Value="Could not read %1"/>
+    <Item Name="couldNotWriteFile" Value="Could not write %1"/>
+    <Item Name="invalidRegexp" Value="Invalid regular expression: %1"/>
+    <Item Name="logReverted" Value="Reverted"/>
+    <Item Name="helpNotFound" Value="The help files were not found in:&#10;%1&#10;&#10;Open the online help instead?"/>
+    <Item Name="newNameInvalidChar" Value="the new name contains an invalid character"/>
+    <Item Name="nameTooLongBytes" Value="name too long (%1 bytes, limit %2)"/>
+    <Item Name="nameTooLongChars" Value="name too long (%1 characters, limit %2)"/>
+    <Item Name="shortenNames" Value="Shorten names too long for the destination (the end of the name is cut, the extension is kept)"/>
+    <Item Name="trayHeader" Value="Notification area"/>
+    <Item Name="startMinimized" Value="Start minimized"/>
+    <Item Name="minToTray" Value="Minimize to the notification area"/>
+    <Item Name="closeToTray" Value="Close button (X): hide in the notification area instead of quitting"/>
+    <Item Name="noTrayHere" Value="No notification area was found on this desktop: this option does nothing here"/>
+    <Item Name="trayShow" Value="Show Ant Renamer Qt"/>
+    <Item Name="renameSummary" Value="Files renamed: %1, errors: %2"/>
+    <Item Name="pasteFolder" Value="Paste from clipboard"/>
+    <Item Name="addFolderButton" Value="Add folder..."/>
+    <Item Name="removeSelectedButton" Value="Remove selected"/>
+    <Item Name="whatChanges" Value="What changes:"/>
+    <Item Name="flatpakSingleFilesWarning" Value="Files given one by one to the Flatpak sandbox (drag and drop, file picker) cannot be renamed: the program will refuse, nothing will be changed. Add the folder that contains them instead (Add folders, or drag the folder)."/>
+    <Item Name="flatpakAskFileFolder" Value="Files given one by one to the Flatpak sandbox cannot be renamed. Give the program access to the folder that contains them (the system keeps this permission)?"/>
+    <Item Name="flatpakDropInvisible" Value="The Flatpak sandbox cannot see what this file manager dropped. Use Add folders or Add files instead."/>
+    <Item Name="flatpakAskDroppedFolder" Value="The folder &quot;%1&quot; was given to the Flatpak sandbox by drag and drop: it can be read, but renaming may fail. Select it again to give the program lasting access (the system keeps this permission)?"/>
+    <Item Name="flatpakNotSameFolder" Value="This is not the same folder: the dropped folder is kept."/>
+    <Item Name="flatpakSingleFileRefused" Value="file given alone to the Flatpak sandbox (drag and drop, file picker): it cannot be renamed, nothing was changed. Add the folder that contains it instead (Add folders, or drag the folder)"/>
+    <Item Name="findAction" Value="Find in the list..."/>
+    <Item Name="findHint" Value="Find a file of the list by name, folder, date or time, and select it"/>
+    <Item Name="findTitle" Value="Find in the list"/>
+    <Item Name="findPlaceholder" Value="Name, folder, date (2024-05-01) or time (14:30)"/>
+    <Item Name="findPrevious" Value="Previous"/>
+    <Item Name="findNext" Value="Next"/>
+    <Item Name="findSelectAll" Value="Select all"/>
+    <Item Name="findNone" Value="No file found"/>
+    <Item Name="findCount" Value="%1 file(s) found"/>
+    <Item Name="findAt" Value="%1 of %2"/>
+    <Item Name="findSelected" Value="%1 file(s) selected"/>
+    <Item Name="maskRegex" Value="Regular expression"/>
+    <Item Name="maskPlaceholder" Value="e.g. *.jpg;*.png (empty: every file)"/>
+    <Item Name="maskTip" Value="Only the files whose name fits are added (folders are not concerned). Masks: * and ?, several separated by ; . With the box ticked: a regular expression, found anywhere in the name. Not remembered for the next addition."/>
+    <Item Name="maskLabel" Value="Only files named:"/>
+    <Item Name="addFilesTitle" Value="Add files"/>
+    <Item Name="badRegex" Value="This regular expression is not valid: %1"/>
+    <Item Name="filterNameMatches" Value="Name matches"/>
+    <Item Name="filterNamePlaceholder" Value="e.g. *.jpg;*.png"/>
+    <Item Name="filterNameMasks" Value="Masks (* and ?, several separated by ;)"/>
+    <Item Name="filterNameRegex" Value="Regular expression (found anywhere in the name)"/>
+    <Item Name="filterCase" Value="Case sensitive"/>
+    <Item Name="cliNeedsValue" Value="%1 needs a value"/>
+    <Item Name="cliUnknown" Value="Unknown option %1"/>
+    <Item Name="cliBadValue" Value="%1: the value &quot;%2&quot; is not understood"/>
+    <Item Name="cliFilterGone" Value="Filter: %1 file(s) taken out of the list"/>
+    <Item Name="presetsLabel" Value="Presets:"/>
+    <Item Name="numberAsLabel" Value="Number as:"/>
+    <Item Name="styleDigits" Value="Digits"/>
+    <Item Name="styleCapitals" Value="Capital letters (A, B... Z, AA, AB...)"/>
+    <Item Name="styleLower" Value="Lower case letters (a, b... z, aa, ab...)"/>
+    <Item Name="repairEncoding" Value="Repair names written in UTF-8 but read as ISO-8859-1 (Caf&#195;&#169; becomes Caf&#233;)"/>
+    <Item Name="repairEncodingDesc" Value=", repair UTF-8 names read as ISO-8859-1"/>
+    <Item Name="randomSetMethod" Value="Characters drawn from a set (below)"/>
+    <Item Name="randomSetDesc" Value=", %1 characters drawn from a chosen set"/>
+    <Item Name="randomDigits" Value="Digits"/>
+    <Item Name="randomLower" Value="Lower case letters"/>
+    <Item Name="randomUpper" Value="Capital letters"/>
+    <Item Name="randomOther" Value="Other characters:"/>
+    <Item Name="randomNoLookalike" Value="Leave out look-alike characters (0 O o 1 l I)"/>
+    <Item Name="randomLength" Value="Number of characters:"/>
+    <Item Name="randomBefore" Value="Text before:"/>
+    <Item Name="randomAfter" Value="Text after:"/>
+    <Item Name="presetSpacesToUnderscores" Value="Spaces to underscores"/>
+    <Item Name="presetUnderscoresToSpaces" Value="Underscores to spaces"/>
+    <Item Name="presetSuffixWeb" Value="Suffix _web before the extension"/>
+    <Item Name="presetPrefixParent" Value="Prefix with the parent folder name"/>
+    <Item Name="presetRemoveFirst5" Value="Remove the first 5 characters"/>
+    <Item Name="presetAppendBak" Value="Append .bak to the name"/>
+    <Item Name="presetEnumKeepName" Value="Keep the name, add _001"/>
+    <Item Name="presetEnumRestart" Value="Restart at 1 in each folder"/>
+    <Item Name="presetEnumCountdown" Value="Count down from 100"/>
+    <Item Name="presetEnumLetters" Value="Letters: name_A, name_B..."/>
+    <Item Name="presetDateFront" Value="File date in front: 2026-10-15_name"/>
+    <Item Name="presetDateTimeFront" Value="Date and time in front: 20261015_223515_name"/>
+    <Item Name="presetYearMonth" Value="Year/month folders: 2026/10/name"/>
+    <Item Name="presetExifDate" Value="Shooting date"/>
+    <Item Name="presetExifCamera" Value="Camera and shooting date"/>
+    <Item Name="presetExifCounter" Value="Shooting date and counter"/>
+    <Item Name="presetMp3ArtistTitle" Value="Artist - Title"/>
+    <Item Name="presetMp3TrackTitle" Value="Track - Title"/>
+    <Item Name="presetRandomGuid" Value="Anonymise with GUIDs"/>
+    <Item Name="presetRandomReadable" Value="Anonymise with 8 readable characters"/>
+    <Item Name="presetCaseWords" Value="Capital letter on every word"/>
+    <Item Name="presetCaseLower" Value="All lower case, extension included"/>
+    <Item Name="presetCaseExt" Value="Lower case extension"/>
+    <Item Name="presetReNumPrefix" Value="Remove a numeric prefix (001 - )"/>
+    <Item Name="presetReSpaces" Value="Collapse multiple spaces"/>
+    <Item Name="presetReDots" Value="Dots to spaces, except the extension's"/>
+    <Item Name="presetReSwap" Value="Swap Artist - Title"/>
+    <Item Name="presetReYear" Value="Year first: Film (1999)"/>
+    <Item Name="presetReImg" Value="Keep only the number of IMG_0042_x"/>
+    <Item Name="presetShippedTip" Value="Ready-made preset, supplied with the program"/>
+    <Item Name="presetReBrackets" Value="Remove text in brackets"/>
+    <Item Name="importAsk" Value="A version of Ant Renamer Qt is installed on this computer. Do you want to bring its data into this portable copy?"/>
+    <Item Name="importSettings" Value="Settings and history"/>
+    <Item Name="importPresets" Value="My presets"/>
+    <Item Name="importBtn" Value="Import from the installed version..."/>
+    <Item Name="importTip" Value="Brings the settings and history and/or the presets of the version installed on this computer"/>
+    <Item Name="importDone" Value="Data imported. Restart the program to apply the settings."/>
+  </QtPort>
+</Application>

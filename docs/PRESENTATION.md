@@ -106,7 +106,7 @@ These are the places where the port does not do exactly what version 2.13 does. 
 9. **Dates in `FormatDateTime`**: a re-implementation of the subset the help documents (d, m, y, h, n, s,
    z, `ampm`, quotes, "m means minutes after h or before s"). Locale names use the system locale.
 10. **EXIF values** are formatted simply (text as is, rationals as decimals, `ExposureTime` as `1/250`);
-    dEXIF decodes more tags and formats some of them differently. Only 36 common tags are known.
+    dEXIF decodes more tags and formats some of them differently. Only 39 common tags are known.
 11. **Settings**: an INI file instead of `Renamer.xml`. Old preferences are not imported.
 12. **Toolbars**: the "Color type" and "Office XP style" options of the TBX themes have no equivalent and
     were left out; hover, pressed and checked states are drawn with a style sheet instead.
@@ -152,6 +152,12 @@ These are the places where the port does not do exactly what version 2.13 does. 
 - **Filter files** (toolbar button, F4): keeps, or removes, the files of the list that match a name (masks or a regular expression), a period, a time of the day ("everything shot between 14:00 and 15:00") and a size, on the modification date, the creation date or the EXIF shooting date; nothing is touched on the disk.
 - **Set dates from EXIF**: gives the files their EXIF shooting date as modification date (photos copied with their date overwritten). Never automatic: a table of the old and new dates and a confirmation first; no date typed by hand or invented, the content and the EXIF are never touched, the sidecar files follow their picture, the history can undo it, and `--set-dates-from-exif` is the explicit command-line option. The documentation reminds that the modification date is no proof of authenticity.
 - **Undo of copies**: the undo of a pass made with "Copy instead of rename" deletes the copies if they have not been changed since; a `-q` run and an open window share the undo history instead of erasing each other's passes.
+- **Presets for every action**: name the settings of an action and pick them again later; about thirty ready-made ones.
+- **More tags in the masks**: file size and checksums (`%size%`, `%crc32%`, `%md5%`, `%sha1%`), and the GPS position of photos (`%GPSLatitude%`, `%GPSLongitude%`, `%GPSAltitude%`).
+- **Names, more**: enumeration by letters, random names from chosen characters, repair of badly encoded names.
+- **Names too long for the destination** flagged in the preview and refused with a clear message, or shortened on request.
+- **Notification area icon** (start minimized, minimize or close to it), off by default.
+- **Right-to-left languages**: the whole interface is mirrored; the Hebrew translation is started.
 - **Flatpak package** (Flathub), with an AppStream file, besides the `.deb` and the AppImage.
 - **Build system**: CMake presets for Windows (MinGW), Linux x86_64, Linux ARM64 and ARM64 cross
   compilation; Qt and MinGW DLLs are deployed automatically next to the executable on Windows.
@@ -194,14 +200,14 @@ Users of Ant Renamer 2.x asked for a number of things on the forum of the origin
 
 ## Known limits
 
-- 36 EXIF tags (IFD0 and Exif IFD only, no MakerNote decoding); IPTC is read from JPEG only; XMP
+- 39 EXIF tags (IFD0, Exif and GPS IFD only, no MakerNote decoding); IPTC is read from JPEG only; XMP
   sidecar files are read and renamed with their picture (IMG.xmp, IMG.CR2.xmp, DxO `.dop`, RawTherapee `.pp3`, Capture One `.cos`... and the RAW files of a renamed JPEG).
 - Only ID3 tags; no other audio tag formats.
 - Set dates from EXIF changes the modification date only (the creation date cannot be changed the same way on Linux) and reads `DateTimeOriginal` (or the XMP sidecar); no date comes from a file name.
 - The Windows 11 short context menu needs a packaged COM component and a signed package, not done.
-- The executable is not code-signed, so SmartScreen may warn on the first download.
+- The executable is not code-signed, so SmartScreen may warn on the first download, and an antivirus may flag a new file by mistake. The Microsoft Store package (signed by Microsoft) and `winget install morfredus.AntRenamerQt` avoid this.
 - The interface is translated through the original `.lng` files; the strings added by the port (About text,
-  portable mode, Explorer menu, theme) are in the `<QtPort>` section of the language files, translated in English and French so far (the other languages show them in English until a translator adds the lines).
+  portable mode, Explorer menu, theme) are in the `<QtPort>` section of the language files, in every language except Hebrew, partly with the help of an online translator.
 
 ## Licence and credits
 

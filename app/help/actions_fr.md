@@ -271,7 +271,7 @@ Pour plus d'informations sur la syntaxe de l'expression rationnelle, avec des ex
 
 En utilisant le même système de masque que plusieurs opérations décrites plus haut, vous pouvez générer avec cette opération un nouveau nom de fichier basé sur les données EXIF contenues dans les images (JPEG, et fichiers basés sur TIFF comme la plupart des fichiers RAW). Cela peut être très utile, par exemple, en remplacement de l'opération [Date et heure](#datetime) si les dates de vos photos ne sont pas conservées quand vous les transférez depuis votre appareil photo numérique.
 
-Consultez la page ["Formatage de chaînes"](format_fr.md) pour plus d'informations, y compris la fonction `$if`. En plus des tags EXIF, les données IPTC et XMP (mots-clés, titre, auteur, lieu, note...) peuvent aussi être utilisées. Tous les tags disponibles sont listés [sur cette page dédiée](metadata_tags_fr.md). Le tag `%datetime%` (ou `%datetimeoriginal%`) est la date et l'heure de prise de vue.
+Consultez la page ["Formatage de chaînes"](format_fr.md) pour plus d'informations, y compris la fonction `$if`. En plus des tags EXIF, les données IPTC et XMP (mots-clés, titre, auteur, lieu, note...) peuvent aussi être utilisées. Tous les tags disponibles sont listés [sur cette page dédiée](metadata_tags_fr.md). Le tag `%datetime%` (ou `%datetimeoriginal%`) est la date et l'heure de prise de vue. Les tags `%GPSLatitude%`, `%GPSLongitude%` et `%GPSAltitude%` donnent la position de la photo, si l'appareil l'a enregistrée ; sinon ils sont vides.
 
 « Décalage » décale tous les tags de date, en secondes (3600 = une heure), comme dans l'opération [Date et heure](#datetime).
 

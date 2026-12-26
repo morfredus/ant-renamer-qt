@@ -394,6 +394,43 @@ int main(int argc, char** argv) {
             CHECK_EQ(QFile::exists(r + u"d.xmp"_s) ? u"y"_s : u"n"_s, u"y"_s);
         }
 
+        // the RAW taken along by a JPEG takes its own sidecar (IMG.DNG.xmp, digiKam and darktable), which comes back on revert;
+        // same result when these files are in the list too, whatever their order, with or without the RAW itself
+        for (const QStringList& listed : {QStringList{u"c.jpg"_s}, QStringList{u"c.DNG.xmp"_s, u"c.DNG"_s, u"c.jpg"_s, u"c.jpg.xmp"_s},
+                                          QStringList{u"c.jpg"_s, u"c.DNG.xmp"_s}, QStringList{u"c.DNG.xmp"_s, u"c.jpg"_s}}) {
+            QTemporaryDir rd;
+            const QString r = rd.path() + u'/';
+            for (const char* f : {"c.jpg", "c.jpg.xmp", "c.DNG", "c.DNG.xmp"}) {
+                QFile w(r + QString::fromLatin1(f));
+                if (w.open(QIODevice::WriteOnly)) {
+                    w.write("x");
+                }
+            }
+            const auto onDisk = [&r] {
+                QStringList l = QDir(r).entryList(QDir::Files);
+                l.sort();
+                return l.join(u' ');
+            };
+            const QString before = onDisk();
+            FileList rl;
+            for (const QString& f : listed) {
+                rl.add(r + f);
+            }
+            ActionList rb;
+            static_cast<ActionEnum&>(rb.add(ActionType::Enum)).mask = u"n%num%%ext%"_s;
+            rb.perform(rl, Op::Preview);
+            for (size_t i = 0; i < rl.size(); ++i) {
+                CHECK_EQ(rl.at(i).preview, u"n001"_s + listed[int(i)].mid(1));
+            }
+            rb.perform(rl, Op::Rename);
+            CHECK_EQ(onDisk(), u"n001.DNG n001.DNG.xmp n001.jpg n001.jpg.xmp"_s);
+            for (size_t i = 0; i < rl.size(); ++i) {
+                CHECK_EQ(rl.at(i).fileName(), u"n001"_s + listed[int(i)].mid(1));
+            }
+            rl.at(size_t(listed.indexOf(u"c.jpg"_s))).revert();
+            CHECK_EQ(onDisk(), before);
+        }
+
         options().renameSidecar = false;
         fl.at(0).rename(u"z.jpg"_s);
         CHECK_EQ(has("a.jpg.xmp") + has("z.jpg.xmp"), u"yn"_s);

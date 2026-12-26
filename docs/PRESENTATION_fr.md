@@ -108,7 +108,7 @@ Ce sont les endroits où le portage ne fait pas exactement ce que fait la 2.13. 
 9. **Dates dans `FormatDateTime`** : réécriture du sous-ensemble documenté par l'aide (d, m, y, h, n, s, z, `ampm`,
    guillemets, « m veut dire minutes après h ou avant s »). Les noms de jours et de mois suivent la langue du système.
 10. **Valeurs EXIF** : formatage simple (texte tel quel, rationnels en décimal, `ExposureTime` en `1/250`) ; dEXIF
-    décode plus de balises et en formate certaines autrement. Seules 36 balises courantes sont connues.
+    décode plus de balises et en formate certaines autrement. Seules 39 balises courantes sont connues.
 11. **Réglages** : un fichier INI à la place de `Renamer.xml`. Les anciennes préférences ne sont pas importées.
 12. **Barres d'outils** : les options « Color type » et « Office XP style » des thèmes TBX n'ont pas d'équivalent
     et ont été laissées de côté ; les états survol, enfoncé et coché sont dessinés par une feuille de style.
@@ -135,7 +135,7 @@ Ce sont les endroits où le portage ne fait pas exactement ce que fait la 2.13. 
 - **Disposition moderne**, en option (Options > Affichage) : une barre principale avec onglets indiquant le nombre de
   fichiers et d'opérations, un bouton Go bien visible, une barre par page, la colonne du nouveau nom visible par défaut,
   thème clair ou sombre du système. Les pages peuvent être en onglets ou en **écran unique** (en bandes ou en colonnes,
-  séparateurs déplaçables et mémorisés) ; une opération du job se modifie par double-clic. La disposition classique
+  séparateurs déplaçables et mémorisés) ; une opération du job se modifie par double-clic. La disposition moderne
   est, depuis la 3.1, celle d'une nouvelle installation, en écran unique en bandes ; qui a déjà des réglages garde sa disposition, et la classique reste disponible dans les options.
 - **Historique des renommages**, conservé d'un lancement à l'autre : une passe par action, annulation linéaire, fenêtre Historique, et le
   bouton Annuler peut au choix défaire la dernière passe ou ouvrir l'historique (Options > Fichiers & Dossiers).
@@ -158,6 +158,12 @@ Ce sont les endroits où le portage ne fait pas exactement ce que fait la 2.13. 
 - **Filtrer les fichiers** (bouton de la barre d'outils, F4) : garde, ou retire, les fichiers de la liste qui correspondent à un nom (masques ou expression régulière), une période, une heure de la journée (« tout ce qui a été pris entre 14 h et 15 h ») et une taille, sur la date de modification, la date de création ou la date de prise de vue EXIF ; rien n'est touché sur le disque.
 - **Mettre les dates d'après l'EXIF** : donne aux fichiers leur date de prise de vue EXIF comme date de modification (photos copiées dont la date a été écrasée). Jamais automatique : un tableau des anciennes et nouvelles dates et une confirmation d'abord ; aucune date saisie à la main ni inventée, le contenu et l'EXIF ne sont jamais touchés, les fichiers associés suivent leur photo, l'historique peut annuler, et `--set-dates-from-exif` est l'option explicite en ligne de commande. La documentation rappelle que la date de modification n'est pas une preuve d'authenticité.
 - **Annulation des copies** : l'annulation d'une passe faite avec « Copier au lieu de renommer » supprime les copies si elles n'ont pas été modifiées depuis ; un lancement `-q` et une fenêtre ouverte partagent l'historique d'annulation au lieu d'effacer les passes l'un de l'autre.
+- **Préréglages pour toutes les opérations** : nommer les réglages d'une opération et les reprendre plus tard ; une trentaine tout faits.
+- **Plus de balises dans les masques** : taille et sommes de contrôle du fichier (`%size%`, `%crc32%`, `%md5%`, `%sha1%`), et position GPS des photos (`%GPSLatitude%`, `%GPSLongitude%`, `%GPSAltitude%`).
+- **Noms, en plus** : énumération par lettres, noms aléatoires à partir de caractères choisis, réparation des noms mal encodés.
+- **Noms trop longs pour la destination** signalés dans l'aperçu et refusés avec un message clair, ou raccourcis sur demande.
+- **Icône dans la zone de notification** (démarrer réduit, réduire ou fermer vers elle), désactivée par défaut.
+- **Langues écrites de droite à gauche** : toute l'interface est inversée ; la traduction en hébreu est commencée.
 - **Paquet Flatpak** (Flathub), avec un fichier AppStream, en plus du `.deb` et de l'AppImage.
 - **Système de build** : presets CMake pour Windows (MinGW), Linux x86_64, Linux ARM64 et compilation croisée
   ARM64 ; les DLL Qt et MinGW sont déployées automatiquement à côté de l'exécutable sous Windows.
@@ -201,14 +207,14 @@ Les utilisateurs d'Ant Renamer 2.x ont formulé plusieurs demandes sur le forum 
 
 ## Limites connues
 
-- 36 balises EXIF (IFD0 et IFD Exif seulement, MakerNote non décodé) ; l'IPTC n'est lu que dans les
+- 39 balises EXIF (IFD0, IFD Exif et GPS seulement, MakerNote non décodé) ; l'IPTC n'est lu que dans les
   JPEG ; les fichiers XMP associés sont lus et renommés avec leur image (IMG.xmp, IMG.CR2.xmp, `.dop` de DxO, `.pp3` de RawTherapee, `.cos` de Capture One... et les fichiers RAW d'un JPEG renommé).
 - Seulement les tags ID3 ; pas d'autres formats de tags audio.
 - Mettre les dates d'après l'EXIF ne change que la date de modification (la date de création ne peut pas être changée de la même façon sous Linux) et lit `DateTimeOriginal` (ou le fichier XMP associé) ; aucune date ne vient d'un nom de fichier.
 - Le menu court de Windows 11 demande un composant COM empaqueté et signé, non réalisé.
-- L'exécutable n'est pas signé, donc SmartScreen peut avertir au premier téléchargement.
+- L'exécutable n'est pas signé, donc SmartScreen peut avertir au premier téléchargement, et un antivirus peut signaler à tort un nouveau fichier. Le paquet du Microsoft Store (signé par Microsoft) et `winget install morfredus.AntRenamerQt` évitent cela.
 - L'interface est traduite par les fichiers `.lng` d'origine ; les textes ajoutés par le portage (À propos, mode portable, menu
-  de l'Explorateur, thème) sont dans la section `<QtPort>` des fichiers de langue, traduits en anglais et en français pour l'instant (les autres langues les affichent en anglais tant qu'un traducteur n'a pas ajouté les lignes).
+  de l'Explorateur, thème) sont dans la section `<QtPort>` des fichiers de langue, traduits dans toutes les langues sauf l'hébreu, en partie à l'aide d'un traducteur en ligne.
 
 ## Licence et crédits
 

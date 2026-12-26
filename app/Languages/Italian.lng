@@ -5,7 +5,7 @@ Name=Italian
 LocalName=Italiano
 Version=2.09
 VersionFormat=2.13
-Comments=<link>http://smeschini.altervista.org</link>
+Comments=<link>http://smeschini.altervista.org</link>|Una parte è stata tradotta con un traduttore online. Segnalate errori o frasi mal tradotte: https://github.com/morfredus/ant-renamer-qt/issues
 Authors=Salvatore Meschini|salvatoremeschini@tiscali.it
 -->
 <!--
@@ -14,12 +14,12 @@ Replace the English text by the correct translation, and once done you can send 
 -->
 <Application>
   <MainForm>
-<n/>    <tbTabs Caption="Pages"/>
-<n/>    <tbProgram Caption="Program"/>
-<n/>    <tbFiles Caption="Files"/>
-<n/>    <tbMove Caption="Move Items"/>
-<n/>    <tbActions Caption="Actions"/>
-<n/>    <tbLog Caption="Log"/>
+    <tbTabs Caption="Pagine"/>
+    <tbProgram Caption="Programma"/>
+    <tbFiles Caption="File"/>
+    <tbMove Caption="Sposta elementi"/>
+    <tbActions Caption="Azioni"/>
+    <tbLog Caption="Registro"/>
     <ActionBatchAddAction Caption="Aggiungi alla sequenza" Hint="Aggiunge alla sequenza|Aggiunge l'azione selezionata alla sequenza"/>
     <ActionBatchOpen Caption="Apri..." Hint="Apri|Apre una sequenza di azioni"/>
     <ActionBatchSaveAs Caption="Salva..." Hint="Salva|Salva la sequeza corrente in un file"/>
@@ -36,8 +36,8 @@ Replace the English text by the correct translation, and once done you can send 
     <ActionFromListOpen Caption="Apri..." Hint="Apri|Carica la lista da un file"/>
     <ActionFromListSave Caption="Salva..." Hint="Salva|Salva la lista in un file"/>
     <ActionMultistrReplClear Caption="Cancella" Hint="Cancella la griglia delle stringhe"/>
-<n/>    <ActionMultistrReplCopy Caption="Copy/Export" Hint="|Copy the whole string table to the clipboard as tab-delimited text for importing in Excel or text editors"/>
-<n/>    <ActionMultistrReplPaste Caption="Paste/Import" Hint="|Paste the whole string table from the clipboard as tab-delimited text, for importing from Excel or text editors"/>
+    <ActionMultistrReplCopy Caption="Copia/Esporta" Hint="|Copia l'intera tabella delle stringhe negli appunti come testo delimitato da tabulazioni, per importarlo in Excel o in un editor di testo"/>
+    <ActionMultistrReplPaste Caption="Incolla/Importa" Hint="|Incolla l'intera tabella delle stringhe dagli appunti come testo delimitato da tabulazioni, per importare da Excel o da un editor di testo"/>
     <ActionMultistrReplSave Caption="Salva" Hint="|Salva l'insieme corrente con il nome scritto sopra"/>
     <ActionMultistrReplDelete Caption="Elimina" Hint="|Elimina l'insieme selezionato"/>
     <ActionMoveUp Caption="Up" Hint="Sposta su|Sposta in alto gli elementi selezionati"/>
@@ -101,6 +101,7 @@ Replace the English text by the correct translation, and once done you can send 
         <Item Index="11" Value="Prendi i nomi dalla lista"/>
         <Item Index="12" Value="Espressione regolare"/>
         <Item Index="13" Value="Usa informazioni EXIF"/>
+        <Item Name="14" Value="Usa informazioni EPUB"/>
       </Items>
     </lstActions>
     <lblChangeExt Caption="Sostituisci l'estensione con:"/>
@@ -155,8 +156,8 @@ Replace the English text by the correct translation, and once done you can send 
     <lblDTWhich Caption="Data da usare:"/>
     <rbtDTWhichCreation Caption="Creazione"/>
     <rbtDTWhichModif Caption="Ultima modifica"/>
-<n/>    <lblDTOffset Caption="Offset:"/>
-<n/>    <lblDTOffsetSec Caption="seconds"/>
+    <lblDTOffset Caption="Scostamento:"/>
+    <lblDTOffsetSec Caption="secondi"/>
     <lblDTNotes Caption="Note:"/>
     <lblDTNotes2>
       <Lines>
@@ -181,8 +182,8 @@ n	Minuto senza lo zero (0-59)
 nn	Minuto con lo zero (00-59)
 s	Secondo senza lo zero (0-59)
 ss	Secondo con lo zero (00-59)
-z	Millisecond without a leading zero (0-999)
-zzz	Millisecond with a leading zero (000-999)
+z	Millisecondo senza zero (0-999)
+zzz	Millisecondo con lo zero (000-999)
 am/pm	Usa il formato a 12-ore per il precedente h o hh
 a/p	Usa il formato a 12-ore per il precedente h o hh
 'xx'/"xx"	I caratteri tra le virgolette non vengono modificati
@@ -210,8 +211,8 @@ Se m o mm seguono h o hh, viene usato il minuto al posto del mese]]>
     <lblRegexpRepl Caption="Nuovo nome:"/>
     <lblRegexpNotes Caption="Note:&lt;BR&gt;- il carattere \ può essere usato per gestire caratteri speciali (come $ ed altri), usa \\ per inserire \ nel nuovo nome (se vuoi indirizzare il nuovo nome in un'altra cartella)&lt;BR&gt;- Usa ^ per indicare il principio del file e $ per indicare la fine&lt;BR&gt;- Il nuovo nome deve contenere $1, $2, etc. per specificare dove andranno i caratteri trovati&lt;BR&gt;Clicca &lt;LINK&gt;Aiuto&lt;/LINK&gt; per avere maggiori informazioni sulle espressioni regolari"/>
     <lblExifMask Caption="Maschera:"/>
-<n/>    <lblExifOffset Caption="Offset:"/>
-<n/>    <lblExifOffsetSec Caption="seconds"/>
+    <lblExifOffset Caption="Scostamento:"/>
+    <lblExifOffsetSec Caption="secondi"/>
     <lblExifNotes Caption="Note:&lt;BR&gt;- %name% = Nome originale (senza estensione)&lt;BR&gt;- %ext% = Estensione originale (include il punto)&lt;BR&gt;- %datetimeoriginal% / %datetime% = Data ed ora originali della foto&lt;BR&gt;- %orientation% = Orientamento della foto&lt;BR&gt;- %flash% = Flash abilitato/disabilitato&lt;BR&gt;- %% = Carattere % &lt;BR&gt;Clicca &lt;LINK&gt;Aiuto&lt;/LINK&gt; per ottenere maggiori informazioni e per una lista completa dei tag EXIF"/>
     <lstLog Hint="|Eventi"/>
     <VarMessages>
@@ -247,7 +248,7 @@ Se m o mm seguono h o hh, viene usato il minuto al posto del mese]]>
       <Item Name="stradCharDel" Value="Elimino %d caratteri"/>
       <Item Name="stradCharDelPos" Value=" nella posizione %d"/>
       <Item Name="stradCharDelStr" Value=" dopo la stringa %s"/>
-<n/>      <Item Name="stradCharDelStr2" Value=" before the string &#34;%s&#34;"/>
+      <Item Name="stradCharDelStr2" Value=" prima della stringa &quot;%s&quot;"/>
       <Item Name="stradEnum" Value="Genero un contatore con %s da %d a %d con passo %d"/>
       <Item Name="stradMP3" Value="Genero un nome basandomi sulla maschera MP3: %s"/>
       <Item Name="stradMP3TwoDigit" Value=", inserisco '0' se necessario"/>
@@ -258,7 +259,7 @@ Se m o mm seguono h o hh, viene usato il minuto al posto del mese]]>
       <Item Name="stradDateTimeCreat" Value=" usando la data di creazione"/>
       <Item Name="stradDateTimeModif" Value=" usando la data di ultima modifica"/>
       <Item Name="stradDateTimeSuffix" Value=", aggiungo un suffisso se necessario"/>
-<n/>      <Item Name="stradDateTimeOffset" Value=" with %d s offset"/>
+      <Item Name="stradDateTimeOffset" Value=" con scostamento di %d s"/>
       <Item Name="stradRandom" Value="Genero nomi casuali con la maschera %s"/>
       <Item Name="stradRandomNumbers" Value=", mediante numeri"/>
       <Item Name="stradRandomTick" Value=", mediante l'orologio di Windows"/>
@@ -276,7 +277,7 @@ Se m o mm seguono h o hh, viene usato il minuto al posto del mese]]>
       <Item Name="stradExif" Value="Genera i nomi da informazioni EXIF, basandosi sulla maschera &#34;%s&#34;"/>
       <Item Name="straeFromListEmpty" Value="Linea vuota"/>
       <Item Name="straeFromListEnd" Value="Fine della lista"/>
-<n/>      <Item Name="straeExifNoInfo" Value="No EXIF info found"/>
+      <Item Name="straeExifNoInfo" Value="Nessuna informazione EXIF trovata"/>
       <Item Name="strfsNotRenamed" Value="%s non è stato rinominato : %s"/>
       <Item Name="strfsRenamed" Value="%s rinominato in %s"/>
       <Item Name="strfsReverted" Value="%s è tornato ad essere %s"/>
@@ -287,7 +288,23 @@ Se m o mm seguono h o hh, viene usato il minuto al posto del mese]]>
       <Item Name="strfeIdentical" Value="il nuovo nome è identico al vecchio"/>
       <Item Name="strhintNotAgain" Value="Non mostrare più questo suggerimento"/>
       <Item Name="strhintShowPreview" Value="Anteprima visibile. Se vuoi nasconderla, clicca con il pulsante destro sulla colonna."/>
+      <Item Name="stradStringReplWild" Value=", con caratteri jolly"/>
+      <Item Name="stradStringReplBegin" Value=", solo all'inizio"/>
+      <Item Name="stradStringReplEnd" Value=", solo alla fine"/>
+      <Item Name="stradEpub" Value="Genera nomi con i metadati EPUB, secondo la maschera &quot;%s&quot;"/>
+      <Item Name="stradEpubTwoDigit" Value=", inserisci '0' nel numero di serie se necessario"/>
+      <Item Name="straeNoUsableTag" Value="Nessun tag utilizzabile: il nuovo nome sarebbe vuoto"/>
+      <Item Name="straeDateTimeNoDate" Value="Impossibile ottenere la data del file"/>
     </VarMessages>
+    <ActionChangedOnly Caption="Solo modificati" Hint="Solo modificati|Mostra solo i file il cui nome cambia nell'anteprima"/>
+    <cbxStrReplWildcards Caption="Usa caratteri jolly (* = qualsiasi testo, ? = qualsiasi carattere)"/>
+    <rbtStrReplAnywhere Caption="In qualsiasi punto del nome"/>
+    <rbtStrReplBegin Caption="Solo all'inizio"/>
+    <rbtStrReplEnd Caption="Solo alla fine"/>
+    <cbxEnumSharePairs Caption="Stesso numero per file con lo stesso nome ed estensioni diverse (es. JPG + RAW + XMP)"/>
+    <cbxExifNumSharePairs Caption="Stesso numero per file con lo stesso nome ed estensioni diverse (es. JPG + RAW + XMP)"/>
+    <cbxEpubTwoDigit Caption="Numero di serie a due cifre (inserire uno '0' davanti al numero se necessario)"/>
+    <lblEpubNotes Caption="Note:&lt;BR&gt;- %author% = Autore (più autori sono uniti con &quot; &amp; &quot;)&lt;BR&gt;- %title% = Titolo&lt;BR&gt;- %year% = Anno di pubblicazione&lt;BR&gt;- %publisher% = Editore&lt;BR&gt;- %lang% = Lingua&lt;BR&gt;- %isbn% = ISBN&lt;BR&gt;- %series% = Serie&lt;BR&gt;- %seriesnum% = Numero nella serie&lt;BR&gt;- %name% = Nome originale del file (senza estensione)&lt;BR&gt;- %ext% = Estensione originale (con il punto)&lt;BR&gt;- %folderN% = Nome della cartella, dove N è il livello (1 = corrente, 2 = superiore, ecc.)&lt;BR&gt;- %% = carattere %&lt;BR&gt;- $if(condizione,valore-se-vero,valore-se-falso)&lt;BR&gt;Esempio, senza trattino in eccesso quando non c'è numero di serie: %author% - %title%$if(%seriesnum%, - %seriesnum%,)%ext%&lt;BR&gt;vedere la &lt;LINK&gt;Help&lt;/LINK&gt; per maggiori informazioni"/>
   </MainForm>
   <AboutForm Caption="Informazioni sul programma">
     <btn1 Caption="Novità"/>
@@ -323,7 +340,7 @@ Se m o mm seguono h o hh, viene usato il minuto al posto del mese]]>
     <tshDisplay Caption="Generale"/>
     <tshAdding Caption="Files e Cartelle"/>
     <tshProcessing Caption="Elaborazione"/>
-<n/>    <tshEvents Caption="Events"/>
+    <tshEvents Caption="Eventi"/>
     <tshLanguage Caption="Lingua"/>
     <lbhLists Caption="Liste"/>
     <cbxRealtimeUpdate Caption="Aggiornamento in tempo reale "/>
@@ -365,12 +382,12 @@ Se m o mm seguono h o hh, viene usato il minuto al posto del mese]]>
     <lbhRenaming Caption="Rinomina"/>
     <cbxCopy Caption="Copia invece di rinominare "/>
     <cbxGenerLog Caption="Registra gli Eventi"/>
-<n/>    <cbxDSTRelativeToFile Caption="DST offset related to file date"/> <!-- note for translators: DST = daylight saving time -->
-<n/>    <lbhFoldersRules Caption="Folder rules"/>
+    <cbxDSTRelativeToFile Caption="Scostamento dell'ora legale rispetto alla data del file"/> <!-- note for translators: DST = daylight saving time -->
+    <lbhFoldersRules Caption="Regole per le cartelle"/>
     <cbxForceDir Caption="Crea una cartella se &#34;\&#34; è presente nel nome del file "/>
     <cbxDetectAbsdir Caption="Rileva &#34;:\&#34; o &#34;\\&#34; come percorso assoluto (muove files ovunque)"/>
-<n/>    <cbxFolderExt Caption="Consider the last &#34;.&#34; in a folder name as extension delimiter, like for files"/>
-<n/>    <lbhWhenStarted Caption="When renaming starts"/>
+    <cbxFolderExt Caption="Considera l'ultimo &quot;.&quot; nel nome di una cartella come separatore dell'estensione, come per i file"/>
+    <lbhWhenStarted Caption="All'inizio della rinomina"/>
     <cbxStartSwitch Caption="Passa a:"/>
     <cmbStartSwitch>
       <Items>
@@ -380,7 +397,7 @@ Se m o mm seguono h o hh, viene usato il minuto al posto del mese]]>
       </Items>
     </cmbStartSwitch>
     <cbxStartClearLog Caption="Cancella eventi"/>
-<n/>    <lbhWhenFinished Caption="When renaming ends"/>
+    <lbhWhenFinished Caption="Alla fine della rinomina"/>
     <cbxFinishSwitch Caption="Passa a:"/>
     <cmbFinishSwitch>
       <Items>
@@ -430,4 +447,260 @@ Se m o mm seguono h o hh, viene usato il minuto al posto del mese]]>
     </Options>
     <cbxNotAgain Caption="Non mostrare più questa finestra (ricorda le opzioni scelte)"/>
   </DragdropOptionsForm>
+  <QtPort>
+    <Item Name="portableModeKeepThe" Value="Modalità portatile: conserva le impostazioni nella cartella del programma"/>
+    <Item Name="settingsStorage" Value="Salvataggio delle impostazioni"/>
+    <Item Name="couldNotWriteThe" Value="Impossibile scrivere le impostazioni nella cartella del programma."/>
+    <Item Name="theNewLanguageIs" Value="La nuova lingua sarà usata al prossimo avvio del programma."/>
+    <Item Name="naturalSortInFiles" Value="Ordinamento naturale nell'elenco dei file (2 prima di 10) invece che alfabetico"/>
+    <Item Name="modernInterfaceLayoutUsed" Value="Interfaccia moderna"/>
+    <Item Name="theNewInterfaceIs" Value="La nuova interfaccia sarà usata al prossimo avvio del programma."/>
+    <Item Name="modify" Value="Modifica"/>
+    <Item Name="pagesLayoutModernInterface" Value="Disposizione delle pagine (interfaccia moderna):"/>
+    <Item Name="tabs" Value="Schede"/>
+    <Item Name="theme" Value="Tema:"/>
+    <Item Name="followTheSystem" Value="Come il sistema"/>
+    <Item Name="light" Value="Chiaro"/>
+    <Item Name="dark" Value="Scuro"/>
+    <Item Name="lightDark" Value="Chiaro / scuro"/>
+    <Item Name="switchBetweenTheLight" Value="Passa dal tema chiaro a quello scuro"/>
+    <Item Name="singleScreenInBands" Value="Schermata unica, a fasce"/>
+    <Item Name="singleScreenInColumns" Value="Schermata unica, a colonne"/>
+    <Item Name="validateTheModification" Value="Conferma la modifica"/>
+    <Item Name="cancelTheModification" Value="Annulla la modifica"/>
+    <Item Name="modificationOfAction" Value="Modifica dell'azione %1"/>
+    <Item Name="replaceTheSelectedAction" Value="Sostituisce l'azione selezionata con le impostazioni attuali (doppio clic su un'azione per caricarne le impostazioni)"/>
+    <Item Name="settingsLoadedChangeThem" Value="Impostazioni caricate: cambiatele, poi confermate la modifica"/>
+    <Item Name="windowsExplorer" Value="Esplora file di Windows"/>
+    <Item Name="addToAntRenamer" Value="Aggiungi ad Ant Renamer Qt"/>
+    <Item Name="addAddToAnt" Value="Aggiungi &quot;Aggiungi ad Ant Renamer Qt&quot; al menu contestuale di file e cartelle"/>
+    <Item Name="onWindowsTheEntry" Value="Su Windows 11 la voce si trova in &quot;Mostra altre opzioni&quot; (o Maiusc+F10)."/>
+    <Item Name="couldNotChangeThe" Value="Impossibile modificare il menu contestuale di Esplora file."/>
+    <Item Name="alsoRenameTheSidecar" Value="Rinomina anche i file collegati (.xmp, .dop) di un'immagine rinominata"/>
+    <Item Name="numberFilesGivenThe" Value="Numera i file a cui data e ora o EXIF danno lo stesso nome (_01, _02...)"/>
+    <Item Name="sidecarFileRenamedTo" Value="file collegato %1 rinominato in %2"/>
+    <Item Name="sidecarFileNotRenamed" Value="file collegato %1 non rinominato: %2"/>
+    <Item Name="noFileFoundIn" Value="Nessun file trovato in %1"/>
+    <Item Name="alreadyRunning" Value="Ant Renamer Qt è già in esecuzione: può essere aperta una sola istanza alla volta."/>
+    <Item Name="iptckeywordsXmptitleIptcAnd" Value="%IptcKeywords%, %XmpTitle%... = dati IPTC e XMP (parole chiave, titolo, autore, luogo...)"/>
+    <Item Name="position" Value="Posizione:"/>
+    <Item Name="string" Value="Stringa:"/>
+    <Item Name="license" Value="Licenza:"/>
+    <Item Name="webSiteAddress" Value="Sito web:"/>
+    <Item Name="eMailAddress" Value="Indirizzo e-mail:"/>
+    <Item Name="antRenamerQtIs" Value="Ant Renamer Qt è un porting in C++/Qt di Ant Renamer di Antoine Potten, sviluppato in parallelo al programma originale. Porting (Windows e Linux): Frédéric Biron."/>
+    <Item Name="antRenamerQtSupport" Value="Assistenza di Ant Renamer Qt:"/>
+    <Item Name="issuesAndDiscussions" Value="segnalazioni e discussioni"/>
+    <Item Name="supportByEmail" Value="Assistenza via e-mail (senza account GitHub):"/>
+    <Item Name="port" Value="Porting:"/>
+    <Item Name="cQtPortAnd" Value="Porting in C++/Qt 6 e porting Linux:"/>
+    <Item Name="components" Value="Componenti:"/>
+    <Item Name="icons" Value="Icone:"/>
+    <Item Name="thanksAuthorOriginal" Value="autore del programma originale"/>
+    <Item Name="thanksChineseOriginal" Value="traduzione originale in cinese (semplificato)"/>
+    <Item Name="thanksChineseUpdate" Value="aggiornamento della traduzione in cinese (semplificato)"/>
+    <Item Name="translations" Value="Traduzioni:"/>
+    <Item Name="thanksTo" Value="Grazie a:"/>
+    <Item Name="andAllThePeople" Value="...e a tutte le persone che mi hanno inviato suggerimenti e commenti"/>
+    <Item Name="thisProgramIsFree" Value="Questo programma è software libero; potete ridistribuirlo e/o modificarlo secondo i termini della GNU General Public License pubblicata dalla Free Software Foundation, nella versione 2 della Licenza o (a vostra scelta) in una versione successiva. Questo programma è distribuito nella speranza che sia utile, ma SENZA ALCUNA GARANZIA; neppure la garanzia implicita di COMMERCIABILITÀ o di IDONEITÀ A UNO SCOPO PARTICOLARE. Vedere la &lt;a href='https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'&gt;GNU General Public License&lt;/a&gt; per maggiori dettagli."/>
+    <Item Name="updatesHeader" Value="Aggiornamenti"/>
+    <Item Name="updatesCheckAtStart" Value="Cerca una nuova versione all'avvio (una volta al giorno, interroga GitHub; non viene inviato altro)"/>
+    <Item Name="updatesIncludePre" Value="Avvisami anche delle versioni beta e candidate (altrimenti solo versioni finali)"/>
+    <Item Name="updatesCheckButton" Value="Controlla aggiornamenti"/>
+    <Item Name="updatesTitle" Value="Controllo aggiornamenti"/>
+    <Item Name="updatesError" Value="Impossibile controllare gli aggiornamenti: %1"/>
+    <Item Name="updatesUpToDate" Value="Questa versione è aggiornata."/>
+    <Item Name="updatesAvailable" Value="È disponibile una nuova versione: %1 (avete la %2). Aprire la pagina di download?"/>
+    <Item Name="updatesDownloadForSystem" Value="Scarica per il mio sistema"/>
+    <Item Name="addHiddenFiles" Value="Includi file nascosti e di sistema quando si aggiunge una cartella"/>
+    <Item Name="renameHiddenWarning" Value="Nell'elenco ci sono %1 file nascosti o di sistema che saranno rinominati. Rinominarli può danneggiare programmi o il sistema. Continuare?"/>
+    <Item Name="showHiddenCaption" Value="File nascosti"/>
+    <Item Name="showHiddenHint" Value="Mostra i file nascosti e di sistema dell'elenco; se nascosti, non vengono rinominati"/>
+    <Item Name="undoHistoryHint" Value="Passaggi di rinomina: torna a un passaggio scelto"/>
+    <Item Name="undoHistoryTitle" Value="Cronologia delle rinomine"/>
+    <Item Name="undoHistoryInfo" Value="Passaggi, dal più recente, per sessione (conservati alla chiusura del programma). In una sessione i passaggi si annullano uno dopo l'altro a partire dall'ultimo: scegliendo un passaggio si annullano esso e quelli successivi della stessa sessione. Le altre sessioni non vengono toccate."/>
+    <Item Name="undoHistorySession" Value="Sessione del %1"/>
+    <Item Name="undoHistoryRow" Value="#%1  %2  -  %3 spostamento/i  -  %4"/>
+    <Item Name="undoHistoryButton" Value="Annulla fino a questo passaggio"/>
+    <Item Name="undoHistoryConfirm" Value="Annullare %1 passaggi?"/>
+    <Item Name="undoNothing" Value="Niente da annullare: nessun passaggio di rinomina nella cronologia."/>
+    <Item Name="undoHistoryClear" Value="Cancella la cronologia"/>
+    <Item Name="undoHistoryClearConfirm" Value="Dimenticare tutti i passaggi? Non potranno più essere annullati."/>
+    <Item Name="undoChanged" Value="Il file è stato modificato dopo la rinomina"/>
+    <Item Name="undoCopyNotDeleted" Value="Impossibile eliminare la copia %1"/>
+    <Item Name="undoCopyDeleted" Value="Copia %1 eliminata"/>
+    <Item Name="dateChangeFailed" Value="Impossibile cambiare la data di %1: %2"/>
+    <Item Name="dateChanged" Value="%1: data di modifica cambiata da %2 a %3"/>
+    <Item Name="dateUndone" Value="%1: data di modifica riportata a %2"/>
+    <Item Name="datePassSummary" Value="Imposta la data di modifica dalla data di scatto EXIF"/>
+    <Item Name="dateNotChanged" Value="%1 non è stato modificato: %2"/>
+    <Item Name="dateAlready" Value="la sua data di modifica è già la data di scatto EXIF"/>
+    <Item Name="dateNoExif" Value="nessuna data di scatto EXIF"/>
+    <Item Name="dateFolder" Value="una cartella non ha data EXIF"/>
+    <Item Name="dateHidden" Value="file nascosto"/>
+    <Item Name="dateAlreadyIs" Value="%1: la data di modifica è già %2"/>
+    <Item Name="dateSidecarsFollowed" Value="(stessa data assegnata a %1 file collegati)"/>
+    <Item Name="dateFollows" Value="segue la sua immagine"/>
+    <Item Name="dateWillChangeSidecars" Value="sarà modificato, con %1 file collegati"/>
+    <Item Name="dateMenu" Value="Date dai dati EXIF..."/>
+    <Item Name="dateMenuHint" Value="Assegna ai file la data di scatto EXIF come data di modifica"/>
+    <Item Name="dateDlgTitle" Value="Imposta le date dai dati EXIF"/>
+    <Item Name="dateNoFiles" Value="Nessun file: aggiungete prima dei file."/>
+    <Item Name="dateIntro" Value="La data di modifica di ogni file qui sotto diventerà la data di scatto scritta nei suoi dati EXIF. Cambia solo la data conservata dal file system: il contenuto del file, i dati EXIF e i tag non vengono toccati. Un file senza data di scatto EXIF non viene modificato.&#10;&#10;La data di modifica non è una prova di autenticità. Per gli originali che devono valere come prova, lavorate su copie (opzione &quot;Copia invece di rinominare&quot;). L'operazione si può annullare dalla cronologia."/>
+    <Item Name="dateColFile" Value="File"/>
+    <Item Name="dateColCurrent" Value="Data di modifica"/>
+    <Item Name="dateColShot" Value="Data di scatto EXIF"/>
+    <Item Name="dateColResult" Value="Risultato"/>
+    <Item Name="dateWillChange" Value="sarà modificata"/>
+    <Item Name="dateAlreadyRight" Value="già corretta"/>
+    <Item Name="dateCount" Value="%1 file riceveranno una nuova data di modifica."/>
+    <Item Name="dateGo" Value="Imposta le date"/>
+    <Item Name="dateLogStart" Value="Impostazione delle date di modifica dalle date di scatto EXIF"/>
+    <Item Name="dateLogEnd" Value="Impostazione delle date terminata"/>
+    <Item Name="dateLogSummary" Value="Date cambiate: %1, errori: %2"/>
+    <Item Name="undoLogStart" Value="Annullamento degli ultimi passaggi di rinomina"/>
+    <Item Name="undoOptHeader" Value="Pulsante Annulla"/>
+    <Item Name="undoOptLabel" Value="Il pulsante Annulla:"/>
+    <Item Name="undoOptLast" Value="annulla l'ultimo passaggio"/>
+    <Item Name="undoOptHistory" Value="apre la cronologia dei passaggi"/>
+    <Item Name="saveLogCaption" Value="Salva registro"/>
+    <Item Name="textFilesTxtAll" Value="File di testo (*.txt);;Tutti i file (*.*)"/>
+    <Item Name="textFilesLog" Value="File di testo (*.log *.txt)"/>
+    <Item Name="versionNumber" Value="Versione %1"/>
+    <Item Name="helpBack" Value="Indietro"/>
+    <Item Name="helpForward" Value="Avanti"/>
+    <Item Name="exportPreviewMenu" Value="Esporta anteprima..."/>
+    <Item Name="filterMenu" Value="Filtra file..."/>
+    <Item Name="filterTitle" Value="Filtra file"/>
+    <Item Name="filterDateKind" Value="Data da considerare:"/>
+    <Item Name="filterModified" Value="Data di modifica"/>
+    <Item Name="filterCreated" Value="Data di creazione"/>
+    <Item Name="filterShot" Value="Data di scatto (EXIF; altrimenti data di modifica)"/>
+    <Item Name="filterFrom" Value="Da"/>
+    <Item Name="filterTo" Value="A"/>
+    <Item Name="filterTimeFrom" Value="Ora del giorno, da"/>
+    <Item Name="filterTimeTo" Value="a"/>
+    <Item Name="filterMin" Value="Dimensione minima"/>
+    <Item Name="filterMax" Value="Dimensione massima"/>
+    <Item Name="filterKeep" Value="Tieni i file corrispondenti"/>
+    <Item Name="filterRemove" Value="Rimuovi i file corrispondenti"/>
+    <Item Name="filterNothing" Value="Niente da filtrare: selezionate almeno un criterio."/>
+    <Item Name="filterCount" Value="%1 file, %2 nascosti dal filtro"/>
+    <Item Name="filterActiveHint" Value="Un filtro nasconde %1 file dell'elenco. Premete per correggerlo o cancellarlo."/>
+    <Item Name="filterClear" Value="Cancella il filtro"/>
+    <Item Name="filterHint" Value="Tieni o rimuovi i file dell'elenco per nome, data, ora e dimensione"/>
+    <Item Name="filterPutBack" Value="Ripristinate prima i %1 file rimossi dal filtro precedente"/>
+    <Item Name="filterNoFile" Value="Nessun file da filtrare: aggiungete prima dei file."/>
+    <Item Name="exportPreview" Value="Esporta anteprima"/>
+    <Item Name="exportPreviewCsv" Value="File CSV, nomi attuali e nuovi (*.csv)"/>
+    <Item Name="saveLogCsv" Value="File CSV (*.csv)"/>
+    <Item Name="exportPreviewTxt" Value="File di testo, solo nomi nuovi (*.txt)"/>
+    <Item Name="typeFolderPath" Value="Oppure digitate il percorso di una cartella"/>
+    <Item Name="webSiteQt" Value="Sito web di Ant Renamer Qt:"/>
+    <Item Name="onlineHelp" Value="Guida in linea:"/>
+    <Item Name="webSiteOriginal" Value="Sito web del programma originale (Antoine Potten):"/>
+    <Item Name="batchFilterXml" Value="File batch di Ant Renamer (*.arb *.xml)"/>
+    <Item Name="batchFilter" Value="File batch di Ant Renamer (*.arb)"/>
+    <Item Name="couldNotRead" Value="Impossibile leggere %1"/>
+    <Item Name="couldNotWriteFile" Value="Impossibile scrivere %1"/>
+    <Item Name="invalidRegexp" Value="Espressione regolare non valida: %1"/>
+    <Item Name="logReverted" Value="Ripristinato"/>
+    <Item Name="helpNotFound" Value="I file della guida non sono stati trovati in:&#10;%1&#10;&#10;Aprire invece la guida in linea?"/>
+    <Item Name="newNameInvalidChar" Value="il nuovo nome contiene un carattere non valido"/>
+    <Item Name="nameTooLongBytes" Value="nome troppo lungo (%1 byte, limite %2)"/>
+    <Item Name="nameTooLongChars" Value="nome troppo lungo (%1 caratteri, limite %2)"/>
+    <Item Name="shortenNames" Value="Accorcia i nomi troppo lunghi per la destinazione (la fine del nome viene tagliata, l'estensione è conservata)"/>
+    <Item Name="trayHeader" Value="Area di notifica"/>
+    <Item Name="startMinimized" Value="Avvia ridotto a icona"/>
+    <Item Name="minToTray" Value="Riduci a icona nell'area di notifica"/>
+    <Item Name="closeToTray" Value="Pulsante Chiudi (X): nascondi nell'area di notifica invece di uscire"/>
+    <Item Name="noTrayHere" Value="Nessuna area di notifica trovata su questo desktop: qui l'opzione non ha effetto"/>
+    <Item Name="trayShow" Value="Mostra Ant Renamer Qt"/>
+    <Item Name="renameSummary" Value="File rinominati: %1, errori: %2"/>
+    <Item Name="pasteFolder" Value="Incolla dagli appunti"/>
+    <Item Name="addFolderButton" Value="Aggiungi cartella..."/>
+    <Item Name="whatChanges" Value="Cosa cambia:"/>
+    <Item Name="flatpakSingleFilesWarning" Value="I file passati uno a uno alla sandbox Flatpak (trascinamento, selettore di file) non possono essere rinominati: il programma rifiuterà e non cambierà nulla. Aggiungete invece la cartella che li contiene (Aggiungi cartelle o trascinate la cartella)."/>
+    <Item Name="flatpakAskFileFolder" Value="I file passati uno a uno alla sandbox Flatpak non possono essere rinominati. Dare al programma l'accesso alla cartella che li contiene (il sistema conserva questa autorizzazione)?"/>
+    <Item Name="flatpakDropInvisible" Value="La sandbox Flatpak non può vedere ciò che questo gestore di file ha rilasciato. Usate Aggiungi cartelle o Aggiungi file."/>
+    <Item Name="flatpakAskDroppedFolder" Value="La cartella &quot;%1&quot; è stata passata alla sandbox Flatpak per trascinamento: si può leggere, ma la rinomina può fallire. Selezionarla di nuovo per dare al programma un accesso permanente (il sistema conserva questa autorizzazione)?"/>
+    <Item Name="flatpakNotSameFolder" Value="Non è la stessa cartella: viene mantenuta quella trascinata."/>
+    <Item Name="flatpakSingleFileRefused" Value="file passato da solo alla sandbox Flatpak (trascinamento, selettore di file): non può essere rinominato, nulla è stato cambiato. Aggiungete invece la cartella che lo contiene (Aggiungi cartelle o trascinate la cartella)"/>
+    <Item Name="findAction" Value="Trova nell'elenco..."/>
+    <Item Name="findHint" Value="Trova un file dell'elenco per nome, cartella, data o ora e selezionalo"/>
+    <Item Name="findTitle" Value="Trova nell'elenco"/>
+    <Item Name="findPlaceholder" Value="Nome, cartella, data (2024-05-01) o ora (14:30)"/>
+    <Item Name="findPrevious" Value="Precedente"/>
+    <Item Name="findNext" Value="Successivo"/>
+    <Item Name="findNone" Value="Nessun file trovato"/>
+    <Item Name="findCount" Value="%1 file trovati"/>
+    <Item Name="findAt" Value="%1 di %2"/>
+    <Item Name="findSelected" Value="%1 file selezionati"/>
+    <Item Name="maskPlaceholder" Value="es. *.jpg;*.png (vuoto: tutti i file)"/>
+    <Item Name="maskTip" Value="Vengono aggiunti solo i file il cui nome corrisponde (le cartelle non sono interessate). Maschere: * e ?, più maschere separate da ; . Con la casella selezionata: un'espressione regolare, cercata in qualsiasi punto del nome. Non viene ricordata per la volta successiva."/>
+    <Item Name="maskLabel" Value="Solo i file chiamati:"/>
+    <Item Name="badRegex" Value="Questa espressione regolare non è valida: %1"/>
+    <Item Name="filterNameMatches" Value="Il nome corrisponde a"/>
+    <Item Name="filterNamePlaceholder" Value="es. *.jpg;*.png"/>
+    <Item Name="filterNameMasks" Value="Maschere (* e ?, più maschere separate da ;)"/>
+    <Item Name="filterNameRegex" Value="Espressione regolare (cercata in qualsiasi punto del nome)"/>
+    <Item Name="cliNeedsValue" Value="%1 richiede un valore"/>
+    <Item Name="cliUnknown" Value="Opzione sconosciuta %1"/>
+    <Item Name="cliBadValue" Value="%1: il valore &quot;%2&quot; non è riconosciuto"/>
+    <Item Name="cliFilterGone" Value="Filtro: %1 file tolti dall'elenco"/>
+    <Item Name="presetsLabel" Value="Preimpostazioni:"/>
+    <Item Name="numberAsLabel" Value="Numera con:"/>
+    <Item Name="styleDigits" Value="Cifre"/>
+    <Item Name="styleCapitals" Value="Lettere maiuscole (A, B... Z, AA, AB...)"/>
+    <Item Name="styleLower" Value="Lettere minuscole (a, b... z, aa, ab...)"/>
+    <Item Name="repairEncoding" Value="Ripara i nomi scritti in UTF-8 ma letti come ISO-8859-1 (CafÃ© diventa Café)"/>
+    <Item Name="repairEncodingDesc" Value=", ripara i nomi UTF-8 letti come ISO-8859-1"/>
+    <Item Name="randomSetMethod" Value="Caratteri presi da un insieme (sotto)"/>
+    <Item Name="randomSetDesc" Value=", %1 caratteri presi da un insieme scelto"/>
+    <Item Name="randomDigits" Value="Cifre"/>
+    <Item Name="randomLower" Value="Lettere minuscole"/>
+    <Item Name="randomUpper" Value="Lettere maiuscole"/>
+    <Item Name="randomOther" Value="Altri caratteri:"/>
+    <Item Name="randomNoLookalike" Value="Escludi i caratteri simili (0 O o 1 l I)"/>
+    <Item Name="randomLength" Value="Numero di caratteri:"/>
+    <Item Name="randomBefore" Value="Testo prima:"/>
+    <Item Name="randomAfter" Value="Testo dopo:"/>
+    <Item Name="presetSpacesToUnderscores" Value="Spazi in trattini bassi"/>
+    <Item Name="presetUnderscoresToSpaces" Value="Trattini bassi in spazi"/>
+    <Item Name="presetSuffixWeb" Value="Suffisso _web prima dell'estensione"/>
+    <Item Name="presetPrefixParent" Value="Anteponi il nome della cartella superiore"/>
+    <Item Name="presetRemoveFirst5" Value="Rimuovi i primi 5 caratteri"/>
+    <Item Name="presetAppendBak" Value="Aggiungi .bak al nome"/>
+    <Item Name="presetEnumKeepName" Value="Mantieni il nome, aggiungi _001"/>
+    <Item Name="presetEnumRestart" Value="Ricomincia da 1 in ogni cartella"/>
+    <Item Name="presetEnumCountdown" Value="Conta alla rovescia da 100"/>
+    <Item Name="presetEnumLetters" Value="Lettere: nome_A, nome_B..."/>
+    <Item Name="presetDateFront" Value="Data del file davanti: 2026-10-15_nome"/>
+    <Item Name="presetDateTimeFront" Value="Data e ora davanti: 20261015_223515_nome"/>
+    <Item Name="presetYearMonth" Value="Cartelle anno/mese: 2026/10/nome"/>
+    <Item Name="presetExifDate" Value="Data di scatto"/>
+    <Item Name="presetExifCamera" Value="Fotocamera e data di scatto"/>
+    <Item Name="presetExifCounter" Value="Data di scatto e contatore"/>
+    <Item Name="presetMp3ArtistTitle" Value="Artista - Titolo"/>
+    <Item Name="presetMp3TrackTitle" Value="Traccia - Titolo"/>
+    <Item Name="presetRandomGuid" Value="Anonimizza con GUID"/>
+    <Item Name="presetRandomReadable" Value="Anonimizza con 8 caratteri leggibili"/>
+    <Item Name="presetCaseWords" Value="Iniziale maiuscola a ogni parola"/>
+    <Item Name="presetCaseLower" Value="Tutto minuscolo, estensione compresa"/>
+    <Item Name="presetCaseExt" Value="Estensione minuscola"/>
+    <Item Name="presetReNumPrefix" Value="Rimuovi un prefisso numerico (001 - )"/>
+    <Item Name="presetReSpaces" Value="Riduci gli spazi multipli"/>
+    <Item Name="presetReDots" Value="Punti in spazi, tranne quello dell'estensione"/>
+    <Item Name="presetReSwap" Value="Scambia Artista - Titolo"/>
+    <Item Name="presetReYear" Value="Anno per primo: Film (1999)"/>
+    <Item Name="presetReImg" Value="Tieni solo il numero di IMG_0042_x"/>
+    <Item Name="presetShippedTip" Value="Preimpostazione pronta, fornita con il programma"/>
+    <Item Name="presetReBrackets" Value="Rimuovi il testo tra parentesi"/>
+    <Item Name="importAsk" Value="Su questo computer è installata una versione di Ant Renamer Qt. Volete portare i suoi dati in questa copia portatile?"/>
+    <Item Name="importSettings" Value="Impostazioni e cronologia"/>
+    <Item Name="importPresets" Value="Le mie preimpostazioni"/>
+    <Item Name="importBtn" Value="Importa dalla versione installata..."/>
+    <Item Name="importTip" Value="Porta le impostazioni e la cronologia e/o le preimpostazioni della versione installata su questo computer"/>
+    <Item Name="importDone" Value="Dati importati. Riavviate il programma per applicare le impostazioni."/>
+  </QtPort>
 </Application>

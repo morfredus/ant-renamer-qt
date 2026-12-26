@@ -4,6 +4,7 @@
 // Every attribute the action saves is changed to a different value before the round trip, so a field added to
 // an action (or a new action type) that has no bind() in ActionPanel::buildPages makes this test fail.
 #include "actionpanel.h"
+#include "appsettings.h"
 #include "lngtranslator.h"
 #include "ren_actions.h"
 
@@ -116,7 +117,35 @@ static int lngChecks() {
     expect(tr(fr, "Could not read %1"), u"Impossible de lire %1"_s, "real French.lng: message of the batch files");
     expect(tr(fr, "Invalid regular expression: %1"), u"Expression régulière non valide : %1"_s, "real French.lng: regular expression error");
     expect(tr(fr, "Reverted"), u"Rétabli"_s, "real French.lng: log column");
+    expect(fr.control(u"lblDTNotes2"_s, QString()).section(u'\n', 0, 0), u"f\tNom de fichier d'origine (sans extension)"_s, "real French.lng: help of the date format (CDATA block)");
     return bad;
+}
+
+// A new version keeps a copy of the settings it found, once.
+static int backupChecks() {
+    QTemporaryDir dir;
+    qputenv("ANTREN_PROFILE_DIR", dir.path().toLocal8Bit());
+    const QString ini = dir.filePath(u"antrenamer-qt.ini"_s);
+    auto read = [](const QString& path) {
+        QFile f(path);
+        return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
+    };
+    {
+        QFile f(ini);
+        if (f.open(QIODevice::WriteOnly)) {
+            f.write("language=French\n");
+        }
+    }
+    const QByteArray before = read(ini);
+    QCoreApplication::setApplicationVersion(u"9.0.0"_s);
+    backupSettingsForNewVersion();
+    backupSettingsForNewVersion();  // same version: the copy is left as it is
+    const bool ok = read(ini + u".bak"_s) == before && read(ini).contains("9.0.0");
+    qunsetenv("ANTREN_PROFILE_DIR");
+    if (!ok) {
+        std::fprintf(stderr, "FAIL settings backup\n");
+    }
+    return ok ? 0 : 1;
 }
 
 int main(int argc, char** argv) {
@@ -344,6 +373,7 @@ int main(int argc, char** argv) {
         }
     }
     failures += lngChecks();
+    failures += backupChecks();
     std::fprintf(stderr, failures ? "panel round trip: %d failure(s)\n" : "panel round trip: all %d action types OK\n",
                  failures ? failures : last + 1);
     return failures ? 1 : 0;

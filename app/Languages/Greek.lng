@@ -5,7 +5,7 @@ Name=Greek
 LocalName=Ελληνικα
 Version=2.08
 VersionFormat=2.13
-Comments=
+Comments=Μέρος μεταφράστηκε με διαδικτυακό μεταφραστή. Αναφέρετε λάθη ή αδέξιες διατυπώσεις: https://github.com/morfredus/ant-renamer-qt/issues
 Authors=Wasilis Mandratzis - Walz |wasilis@operamail.com
 -->
 <!--
@@ -14,12 +14,12 @@ Replace the English text by the correct translation, and once done you can send 
 -->
 <Application>
   <MainForm>
-<n/>    <tbTabs Caption="Pages"/>
-<n/>    <tbProgram Caption="Program"/>
-<n/>    <tbFiles Caption="Files"/>
-<n/>    <tbMove Caption="Move Items"/>
-<n/>    <tbActions Caption="Actions"/>
-<n/>    <tbLog Caption="Log"/>
+    <tbTabs Caption="Σελίδες"/>
+    <tbProgram Caption="Πρόγραμμα"/>
+    <tbFiles Caption="Αρχεία"/>
+    <tbMove Caption="Μετακίνηση στοιχείων"/>
+    <tbActions Caption="Ενέργειες"/>
+    <tbLog Caption="Καταγραφή"/>
     <ActionBatchAddAction Caption="Ενσωματωση" Hint="Ενσωματωση θεματος|Ενσωματωνη το μαρκαρισμενο θεμα"/>
     <ActionBatchOpen Caption="Ανοιξε" Hint="Ανοιξε|Ανοιγει ενα αρχειο"/>
     <ActionBatchSaveAs Caption="Αποθηκευση σαν" Hint="Αποθηκευση σαν|Αποθηκευση αρχειου"/>
@@ -36,8 +36,8 @@ Replace the English text by the correct translation, and once done you can send 
     <ActionFromListOpen Caption="Ανοιξε" Hint="Ανοιξε|Ανοιγη ενα αρχειο"/>
     <ActionFromListSave Caption="Αποθηκευση" Hint="Αποθηκευση|Αποθηκευση αρχειου"/>
     <ActionMultistrReplClear Caption="Διωξε τα συμπλεγματα" Hint="Διωξε τα συμπλεγματα"/>
-<n/>    <ActionMultistrReplCopy Caption="Copy/Export" Hint="|Copy the whole string table to the clipboard as tab-delimited text for importing in Excel or text editors"/>
-<n/>    <ActionMultistrReplPaste Caption="Paste/Import" Hint="|Paste the whole string table from the clipboard as tab-delimited text, for importing from Excel or text editors"/>
+    <ActionMultistrReplCopy Caption="Αντιγραφή/Εξαγωγή" Hint="|Αντιγραφή ολόκληρου του πίνακα συμβολοσειρών στο πρόχειρο ως κείμενο με στηλοθέτες, για εισαγωγή σε Excel ή επεξεργαστές κειμένου"/>
+    <ActionMultistrReplPaste Caption="Επικόλληση/Εισαγωγή" Hint="|Επικόλληση ολόκληρου του πίνακα συμβολοσειρών από το πρόχειρο ως κείμενο με στηλοθέτες, για εισαγωγή από Excel ή επεξεργαστές κειμένου"/>
     <ActionMultistrReplSave Caption="Αποθηκευση" Hint="|Αποθηκευση με ονομα"/>
     <ActionMultistrReplDelete Caption="Διωξε" Hint="|Διωχνει τα μαρκαρισμενα ονοματα"/>
     <ActionMoveUp Caption="Προς τα πανω" Hint="Προς τα πανω|Μετακινηση αρχειων προς τα πανω"/>
@@ -99,8 +99,9 @@ Replace the English text by the correct translation, and once done you can send 
         <Item Index="9" Value="Τυχαια ονοματα"/>
         <Item Index="10" Value="Αλλαγη τυπου"/>
         <Item Index="11" Value="Ονοματα απο λιστα"/>
-<n/>        <Item Index="12" Value="Regular expression"/>
-<n/>        <Item Index="13" Value="Use EXIF info"/>
+        <Item Index="12" Value="Κανονική έκφραση"/>
+        <Item Index="13" Value="Χρήση στοιχείων EXIF"/>
+        <Item Name="14" Value="Χρήση στοιχείων EPUB"/>
       </Items>
     </lstActions>
     <lblChangeExt Caption="Αλλαγη σηματων σε:"/>
@@ -137,7 +138,7 @@ Replace the English text by the correct translation, and once done you can send 
     <rbtCharDelBegin Caption="Απο την αρχη"/>
     <rbtCharDelEnd Caption="Απο το τελος"/>
     <rbtCharDelStr Caption="Μετα τα σηματα:"/>
-    <rbtCharDelStr2 Caption="Before the string:"/>
+    <rbtCharDelStr2 Caption="Πριν από τη συμβολοσειρά:"/>
     <cbxCharDelExt Caption="Αλλαγη μονο του στοιχειου"/>
     <lblCharDelNotes Caption="Προσοχη:&lt;br&gt;- Για να διωξετε ενα μονο γραμμα χρησιμοποιηστε &lt;LINK&gt;Αλλαγη στοιχειων&lt;/LINK&gt; "/>
     <lblEnumMask Caption="Μασκα:"/>
@@ -145,7 +146,7 @@ Replace the English text by the correct translation, and once done you can send 
     <lblEnumDigits Caption="Θεσεις:"/>
     <lblEnumIncr Caption="Μεγεθος:"/>
     <cbxEnumRestart Caption="Γυρνα στην αρχικη αξια οταν αλλαζεις χωρο αποθηκευσης"/>
-<n/>    <lblEnumNotes Caption="Notes:&lt;BR&gt;- %name% = Original file name (without extension)&lt;BR&gt;- %ext% = Original extension (including the dot)&lt;BR&gt;- %num% = Number&lt;BR&gt;- %folderN% = Folder name, where N is the level (1 = current, 2 = parent, etc.)&lt;BR&gt;- %% = % character&lt;BR&gt;see &lt;LINK&gt;Help&lt;/LINK&gt; for more information"/>
+    <lblEnumNotes Caption="Σημειώσεις:&lt;BR&gt;- %name% = Αρχικό όνομα αρχείου (χωρίς επέκταση)&lt;BR&gt;- %ext% = Αρχική επέκταση (με την τελεία)&lt;BR&gt;- %num% = Αριθμός&lt;BR&gt;- %folderN% = Όνομα φακέλου, όπου N το επίπεδο (1 = τρέχων, 2 = γονικός κ.λπ.)&lt;BR&gt;- %% = χαρακτήρας %&lt;BR&gt;δείτε τη &lt;LINK&gt;Help&lt;/LINK&gt; για περισσότερα"/>
     <lblMP3Mask Caption="Μασκα:"/>
     <cbxMP3TwoDigit Caption="Διπλο νουμερο (ενσωματωση ενος '0' μπροστα)"/>
     <cbxMP3Convert Caption="Αλλα μη επιτρεπομενα σηματα  / \ : &lt; &gt; | ¦ *"/>
@@ -155,8 +156,8 @@ Replace the English text by the correct translation, and once done you can send 
     <lblDTWhich Caption="Διαλεγμενα:"/>
     <rbtDTWhichCreation Caption="Μασκα"/>
     <rbtDTWhichModif Caption="Τελευταια παραμετρος"/>
-<n/>    <lblDTOffset Caption="Offset:"/>
-<n/>    <lblDTOffsetSec Caption="seconds"/>
+    <lblDTOffset Caption="Μετατόπιση:"/>
+    <lblDTOffsetSec Caption="δευτερόλεπτα"/>
     <lblDTNotes Caption=" Πληροφοριες:"/>
     <lblDTNotes2>
       <Lines>
@@ -182,8 +183,8 @@ nn	Λεπτο με μηδενικο (00-59)
 s	Δευτερολεπτο χωρις μηδενικο (0-59)
 ss	Δευτερολεπτο με μηδενικο (00-59)
 am/pm	Δειχνε 12-ωρες για h or hh
-z	Millisecond without a leading zero (0-999)
-zzz	Millisecond with a leading zero (000-999)
+z	Χιλιοστά δευτερολέπτου χωρίς μηδενικό (0-999)
+zzz	Χιλιοστά δευτερολέπτου με μηδενικό (000-999)
 a/p Δειχνε 12-ωρες για h or hh	
 'xx'/"xx" Μη αλλαγμενα γραμματα
 
@@ -206,12 +207,12 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
     <cbxFromListExt Caption="Ενσωματωση αυθεντικου σηματος"/>
     <cbxFromListOnlyExt Caption="Αλλαγη μονο του σηματος"/>
     <lblFromListNotes Caption=" Πληροφορια:&lt;br&gt;- Καθε γραμμη αυτης της λιστας χρησιμοποιητε σαν ονομα αρχειου. &lt;BR&gt;- Ειναι αδειες η γραμμες η δεν υπαρχουν πολλες, δεν αλλαζει το ονομα των αρχειων."/>
-<n/>    <lblRegexp Caption="Expression:"/>
-<n/>    <lblRegexpRepl Caption="New name:"/>
-<n/>    <lblRegexpNotes Caption="Notes:&lt;BR&gt;- \ character can be used to escape special characters (like $ and others), use a \\ for a simple \ in new name (if you want to target the new name to another folder)&lt;BR&gt;- Use ^ to indicate the beginning of the name and $ for the end of name&lt;BR&gt;- The new name must contain $1, $2, etc. to specify where found characters will come&lt;BR&gt;see &lt;LINK&gt;Help&lt;/LINK&gt; for more information on regular expressions"/>
-<n/>    <lblExifMask Caption="Mask:"/>
-<n/>    <lblExifOffset Caption="Offset:"/>
-<n/>    <lblExifOffsetSec Caption="seconds"/>
+    <lblRegexp Caption="Έκφραση:"/>
+    <lblRegexpRepl Caption="Νέο όνομα:"/>
+    <lblRegexpNotes Caption="Σημειώσεις:&lt;BR&gt;- Ο χαρακτήρας \ χρησιμοποιείται για διαφυγή ειδικών χαρακτήρων (όπως το $)· γράψτε \\ για ένα απλό \ στο νέο όνομα (αν πρέπει να δείχνει σε άλλο φάκελο)&lt;BR&gt;- Το ^ δηλώνει την αρχή του ονόματος και το $ το τέλος&lt;BR&gt;- Το νέο όνομα πρέπει να περιέχει $1, $2 κ.λπ. για να οριστεί πού θα μπουν οι χαρακτήρες που βρέθηκαν&lt;BR&gt;δείτε τη &lt;LINK&gt;Help&lt;/LINK&gt; για περισσότερα σχετικά με τις κανονικές εκφράσεις"/>
+    <lblExifMask Caption="Μάσκα:"/>
+    <lblExifOffset Caption="Μετατόπιση:"/>
+    <lblExifOffsetSec Caption="δευτερόλεπτα"/>
 <n/>    <lblExifNotes Caption="Notes:&lt;BR&gt;- %name% = Original file name (without extension)&lt;BR&gt;- %ext% = Original extension (including the dot)&lt;BR&gt;- %datetimeoriginal% or %datetime% = Original date and time of the picture&lt;BR&gt;- %orientation% = Picture orientation&lt;BR&gt;- %flash% = Flash was on or off&lt;BR&gt;- %% = % character&lt;BR&gt;see &lt;LINK&gt;Help&lt;/LINK&gt; for more information and for complete list of EXIF tags"/>
     <lstLog Hint="|Παρακολουθηση"/>
     <VarMessages>
@@ -243,11 +244,11 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
       <Item Name="stradStringReplCase" Value=", Ευαισθησια"/>
       <Item Name="stradMultstrRepl" Value="Διωξε τις αλλαγες με &#34;%s&#34;"/>
       <Item Name="stradStringIns" Value="Ενσωματωση %s απο την θεση %d"/>
-<n/>      <Item Name="stradMoveStr" Value="Move %d characters from position %d%s, to position %d%s"/>
+      <Item Name="stradMoveStr" Value="Μετακίνηση %d χαρακτήρων από τη θέση %d%s στη θέση %d%s"/>
       <Item Name="stradCharDel" Value="Διωξε το %d συμβολο"/>
       <Item Name="stradCharDelPos" Value=" απο την θεση %d"/>
       <Item Name="stradCharDelStr" Value=" μετα το συμβολο %s"/>
-<n/>      <Item Name="stradCharDelStr2" Value=" before the string &#34;%s&#34;"/>
+      <Item Name="stradCharDelStr2" Value=" πριν από τη συμβολοσειρά &quot;%s&quot;"/>
       <Item Name="stradEnum" Value="Δημιουργια μετρησης %s απο %d μεχρι %d με βημα %d"/>
       <Item Name="stradMP3" Value="Δημιουργια ονοματος σε MP3 tag, με τη μασκα %s"/>
       <Item Name="stradMP3TwoDigit" Value=", ενσωματωση '0' στο νουμερο τραγουδιου"/>
@@ -255,14 +256,14 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
       <Item Name="stradFromBegin" Value=", απο την αρχη"/>
       <Item Name="stradFromEnd" Value=", απο το τελος"/>
       <Item Name="stradDateTime" Value="Δημιουργια ονοματος απο'' την ημερομηνια και την ωρα, συμφωνα με τη μασκα %s"/>
-<n/>      <Item Name="stradDateTimeCreat" Value=" using creation date"/>
-<n/>      <Item Name="stradDateTimeModif" Value=" using last modification date"/>
+      <Item Name="stradDateTimeCreat" Value=" με την ημερομηνία δημιουργίας"/>
+      <Item Name="stradDateTimeModif" Value=" με την ημερομηνία τελευταίας τροποποίησης"/>
       <Item Name="stradDateTimeSuffix" Value=", διωξε το σημα αν δεν χρειαζετε"/>
-<n/>      <Item Name="stradDateTimeOffset" Value=" with %d s offset"/>
+      <Item Name="stradDateTimeOffset" Value=" με μετατόπιση %d δ."/>
       <Item Name="stradRandom" Value="Δημιουργια τυχαιων ονοματων με συμβολο%s"/>
       <Item Name="stradRandomNumbers" Value=", με αριθμους"/>
       <Item Name="stradRandomTick" Value=", με τον Windows'' δεικτη"/>
-      <Item Name="stradRandomGUID" Vale=", με την βοηθεια"/>
+      <Item Name="stradRandomGUID" Vale=", με την βοηθεια" Value=", με χρήση GUID"/>
       <Item Name="stradCase" Value="Δndere Σχολιο:"/>
       <Item Name="stradCaseWords" Value=" Μετα το πρωτο γραμμα ακολουθουν τα συμβολα &#34;%s&#34;"/>
       <Item Name="stradCaseFirst" Value=" Απο το πρωτο γραμμα της ενωσεως"/>
@@ -272,11 +273,11 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
       <Item Name="stradFromList" Value="Αλλαγη ονοματος συμφωνα με συγκεκριμενη λιστα"/>
       <Item Name="stradFromListExt" Value=", χρησιμοποιηση αυθεντικου εργαλιου"/>
       <Item Name="stradFromListOnlyExt" Value=", αλλαγη μονο του σηματος"/>
-<n/>      <Item Name="stradRegexp" Value="Rename files using a regular expression"/>
+      <Item Name="stradRegexp" Value="Μετονομασία αρχείων με κανονική έκφραση"/>
 <n/>      <Item Name="stradExif" Value="Generate namees with EXIF info, based on the mask &#34;%s&#34;"/>
       <Item Name="straeFromListEmpty" Value="Αδεια γραμη"/>
       <Item Name="straeFromListEnd" Value="Τελος της λιστας"/>
-<n/>      <Item Name="straeExifNoInfo" Value="No EXIF info found"/>
+      <Item Name="straeExifNoInfo" Value="Δεν βρέθηκαν στοιχεία EXIF"/>
       <Item Name="strfsNotRenamed" Value="%s δεν αλλαξαν ονομα : %s"/>
       <Item Name="strfsRenamed" Value="%s αλλαξαν ονομα μεχρι %s"/>
       <Item Name="strfsReverted" Value="%s πισω στο προηγουμενο ονομα %s"/>
@@ -287,7 +288,23 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
       <Item Name="strfeIdentical" Value="Το καινουργιο ονομα ειναι οπως το παλιο"/>
       <Item Name="strhintNotAgain" Value="Μην δειχνεις ξανα αυτο το παραθυρο"/>
       <Item Name="strhintShowPreview" Value="Το αρχειο δεν μπορει να εμφανιστει. Πατηστε το αριστερο πληκτρο του ποντικιου."/>
+      <Item Name="stradStringReplWild" Value=", με χαρακτήρες μπαλαντέρ"/>
+      <Item Name="stradStringReplBegin" Value=", μόνο στην αρχή"/>
+      <Item Name="stradStringReplEnd" Value=", μόνο στο τέλος"/>
+      <Item Name="stradEpub" Value="Δημιουργία ονομάτων από τα μεταδεδομένα EPUB με τη μάσκα &quot;%s&quot;"/>
+      <Item Name="stradEpubTwoDigit" Value=", προσθήκη '0' στον αριθμό σειράς αν χρειάζεται"/>
+      <Item Name="straeNoUsableTag" Value="Καμία χρήσιμη ετικέτα: το νέο όνομα θα ήταν κενό"/>
+      <Item Name="straeDateTimeNoDate" Value="Δεν ήταν δυνατή η ανάγνωση της ημερομηνίας του αρχείου"/>
     </VarMessages>
+    <ActionChangedOnly Caption="Μόνο όσα αλλάζουν" Hint="Μόνο όσα αλλάζουν|Εμφάνιση μόνο των αρχείων των οποίων το όνομα αλλάζει στην προεπισκόπηση"/>
+    <cbxStrReplWildcards Caption="Χρήση χαρακτήρων μπαλαντέρ (* = οποιοδήποτε κείμενο, ? = οποιοσδήποτε χαρακτήρας)"/>
+    <rbtStrReplAnywhere Caption="Οπουδήποτε στο όνομα"/>
+    <rbtStrReplBegin Caption="Μόνο στην αρχή"/>
+    <rbtStrReplEnd Caption="Μόνο στο τέλος"/>
+    <cbxEnumSharePairs Caption="Ίδιος αριθμός για αρχεία με ίδιο όνομα και διαφορετικές επεκτάσεις (π.χ. JPG + RAW + XMP)"/>
+    <cbxExifNumSharePairs Caption="Ίδιος αριθμός για αρχεία με ίδιο όνομα και διαφορετικές επεκτάσεις (π.χ. JPG + RAW + XMP)"/>
+    <cbxEpubTwoDigit Caption="Διψήφιος αριθμός σειράς (προσθήκη '0' πριν από τον αριθμό αν χρειάζεται)"/>
+    <lblEpubNotes Caption="Σημειώσεις:&lt;BR&gt;- %author% = Συγγραφέας (πολλοί συγγραφείς ενώνονται με &quot; &amp; &quot;)&lt;BR&gt;- %title% = Τίτλος&lt;BR&gt;- %year% = Έτος έκδοσης&lt;BR&gt;- %publisher% = Εκδότης&lt;BR&gt;- %lang% = Γλώσσα&lt;BR&gt;- %isbn% = ISBN&lt;BR&gt;- %series% = Σειρά&lt;BR&gt;- %seriesnum% = Αριθμός στη σειρά&lt;BR&gt;- %name% = Αρχικό όνομα αρχείου (χωρίς επέκταση)&lt;BR&gt;- %ext% = Αρχική επέκταση (με την τελεία)&lt;BR&gt;- %folderN% = Όνομα φακέλου, όπου N το επίπεδο (1 = τρέχων, 2 = γονικός κ.λπ.)&lt;BR&gt;- %% = χαρακτήρας %&lt;BR&gt;- $if(συνθήκη,τιμή-αν-αληθής,τιμή-αν-ψευδής)&lt;BR&gt;Παράδειγμα χωρίς περιττή παύλα όταν δεν υπάρχει αριθμός σειράς: %author% - %title%$if(%seriesnum%, - %seriesnum%,)%ext%&lt;BR&gt;δείτε τη &lt;LINK&gt;Help&lt;/LINK&gt; για περισσότερα"/>
   </MainForm>
   <AboutForm Caption="Πληροφοριες για το προγραμμα">
     <btn1 Caption="Ιστορικο"/>
@@ -323,7 +340,7 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
     <tshDisplay Caption="Εμφανιση"/>
     <tshAdding Caption="Αρχεια &#38;&#38; Χωροι αποθηκευσης"/>
     <tshProcessing Caption="Παραμετροι εργασιας"/>
-<n/>    <tshEvents Caption="Events"/>
+    <tshEvents Caption="Συμβάντα"/>
     <tshLanguage Caption="Γλωσσα"/>
     <lbhLists Caption="Λιστες"/>
     <cbxRealtimeUpdate Caption="Αναβαθμιση σε αληθινο χρονο για αλλαγη ονοματος των αρχειων και για δημιουργια αρχειου παρακολουθησης"/>
@@ -365,12 +382,12 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
     <lbhRenaming Caption="Αλλαγη του ονοματος του αρχειου"/>
     <cbxCopy Caption="Αντιγραφη αντι αλλαγη ονοματος"/>
     <cbxGenerLog Caption="Δημιουργια αρχειου παρακολουθησης"/>
-<n/>    <cbxDSTRelativeToFile Caption="DST offset related to file date"/> <!-- note for translators: DST = daylight saving time -->
-<n/>    <lbhFoldersRules Caption="Folder rules"/>
+    <cbxDSTRelativeToFile Caption="Μετατόπιση θερινής ώρας σύμφωνα με την ημερομηνία του αρχείου"/> <!-- note for translators: DST = daylight saving time -->
+    <lbhFoldersRules Caption="Κανόνες φακέλων"/>
     <cbxForceDir Caption="Δημιουργια χωρον αποθηκευσης, αν &#34;\&#34; βρεθηκαν στο ονομα"/>
     <cbxDetectAbsdir Caption="Αδεια&#34;:\&#34; η &#34;\\&#34; για ολοκληρωμενο χωρο αποθηκευσης"/>
-<n/>    <cbxFolderExt Caption="Consider the last &#34;.&#34; in a folder name as extension delimiter, like for files"/>
-<n/>    <lbhWhenStarted Caption="When renaming starts"/>
+    <cbxFolderExt Caption="Η τελευταία &quot;.&quot; στο όνομα φακέλου θεωρείται διαχωριστικό επέκτασης, όπως στα αρχεία"/>
+    <lbhWhenStarted Caption="Στην έναρξη της μετονομασίας"/>
     <cbxStartSwitch Caption="Εμφανιση:"/>
     <cmbStartSwitch>
       <Items>
@@ -380,7 +397,7 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
       </Items>
     </cmbStartSwitch>
     <cbxStartClearLog Caption="Διωξε το αρχειο παρακολουθησης"/>
-<n/>    <lbhWhenFinished Caption="When renaming ends"/>
+    <lbhWhenFinished Caption="Στη λήξη της μετονομασίας"/>
     <cbxFinishSwitch Caption="Αλλαγη σε:"/>
     <cmbFinishSwitch>
       <Items>
@@ -430,4 +447,260 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
     </Options>
     <cbxNotAgain Caption="Μην ξανα δειξεις αυτο το παραθυρο (Κρατηση των παραμετρων)"/>
   </DragdropOptionsForm>
+  <QtPort>
+    <Item Name="portableModeKeepThe" Value="Φορητή λειτουργία: διατήρηση των ρυθμίσεων στον φάκελο του προγράμματος"/>
+    <Item Name="settingsStorage" Value="Αποθήκευση ρυθμίσεων"/>
+    <Item Name="couldNotWriteThe" Value="Δεν ήταν δυνατή η εγγραφή των ρυθμίσεων στον φάκελο του προγράμματος."/>
+    <Item Name="theNewLanguageIs" Value="Η νέα γλώσσα θα χρησιμοποιηθεί στην επόμενη εκκίνηση του προγράμματος."/>
+    <Item Name="naturalSortInFiles" Value="Φυσική ταξινόμηση της λίστας αρχείων (2 πριν από 10) αντί για αλφαβητική"/>
+    <Item Name="modernInterfaceLayoutUsed" Value="Σύγχρονο περιβάλλον"/>
+    <Item Name="theNewInterfaceIs" Value="Το νέο περιβάλλον θα χρησιμοποιηθεί στην επόμενη εκκίνηση του προγράμματος."/>
+    <Item Name="modify" Value="Τροποποίηση"/>
+    <Item Name="pagesLayoutModernInterface" Value="Διάταξη σελίδων (σύγχρονο περιβάλλον):"/>
+    <Item Name="tabs" Value="Καρτέλες"/>
+    <Item Name="theme" Value="Θέμα:"/>
+    <Item Name="followTheSystem" Value="Όπως το σύστημα"/>
+    <Item Name="light" Value="Φωτεινό"/>
+    <Item Name="dark" Value="Σκούρο"/>
+    <Item Name="lightDark" Value="Φωτεινό / σκούρο"/>
+    <Item Name="switchBetweenTheLight" Value="Εναλλαγή μεταξύ φωτεινού και σκούρου θέματος"/>
+    <Item Name="singleScreenInBands" Value="Μία οθόνη, σε ζώνες"/>
+    <Item Name="singleScreenInColumns" Value="Μία οθόνη, σε στήλες"/>
+    <Item Name="validateTheModification" Value="Επικύρωση της τροποποίησης"/>
+    <Item Name="cancelTheModification" Value="Ακύρωση της τροποποίησης"/>
+    <Item Name="modificationOfAction" Value="Τροποποίηση της ενέργειας %1"/>
+    <Item Name="replaceTheSelectedAction" Value="Αντικατάσταση της επιλεγμένης ενέργειας με τις τρέχουσες ρυθμίσεις (διπλό κλικ σε ενέργεια φορτώνει τις ρυθμίσεις της)"/>
+    <Item Name="settingsLoadedChangeThem" Value="Οι ρυθμίσεις φορτώθηκαν: αλλάξτε τις και επικυρώστε την τροποποίηση"/>
+    <Item Name="windowsExplorer" Value="Εξερεύνηση των Windows"/>
+    <Item Name="addToAntRenamer" Value="Προσθήκη στο Ant Renamer Qt"/>
+    <Item Name="addAddToAnt" Value="Προσθήκη του &quot;Προσθήκη στο Ant Renamer Qt&quot; στο μενού περιβάλλοντος αρχείων και φακέλων"/>
+    <Item Name="onWindowsTheEntry" Value="Στα Windows 11 η καταχώριση βρίσκεται στις &quot;Εμφάνιση περισσότερων επιλογών&quot; (ή Shift+F10)."/>
+    <Item Name="couldNotChangeThe" Value="Δεν ήταν δυνατή η αλλαγή του μενού της Εξερεύνησης."/>
+    <Item Name="alsoRenameTheSidecar" Value="Μετονομασία και των συνοδευτικών αρχείων (.xmp, .dop) μιας εικόνας που μετονομάζεται"/>
+    <Item Name="numberFilesGivenThe" Value="Αρίθμηση των αρχείων που παίρνουν ίδιο όνομα από ημερομηνία και ώρα ή EXIF (_01, _02...)"/>
+    <Item Name="sidecarFileRenamedTo" Value="το συνοδευτικό αρχείο %1 μετονομάστηκε σε %2"/>
+    <Item Name="sidecarFileNotRenamed" Value="το συνοδευτικό αρχείο %1 δεν μετονομάστηκε: %2"/>
+    <Item Name="noFileFoundIn" Value="Δεν βρέθηκε αρχείο στο %1"/>
+    <Item Name="alreadyRunning" Value="Το Ant Renamer Qt εκτελείται ήδη: μόνο μία παρουσία μπορεί να είναι ανοιχτή."/>
+    <Item Name="iptckeywordsXmptitleIptcAnd" Value="%IptcKeywords%, %XmpTitle%... = δεδομένα IPTC και XMP (λέξεις-κλειδιά, τίτλος, δημιουργός, τόπος...)"/>
+    <Item Name="position" Value="Θέση:"/>
+    <Item Name="string" Value="Συμβολοσειρά:"/>
+    <Item Name="license" Value="’δεια χρήσης:"/>
+    <Item Name="webSiteAddress" Value="Ιστότοπος:"/>
+    <Item Name="eMailAddress" Value="Διεύθυνση e-mail:"/>
+    <Item Name="antRenamerQtIs" Value="Το Ant Renamer Qt είναι μεταφορά σε C++/Qt του Ant Renamer του Antoine Potten, που αναπτύσσεται παράλληλα με το αρχικό πρόγραμμα. Μεταφορά (Windows και Linux): Fr&#233;d&#233;ric Biron."/>
+    <Item Name="antRenamerQtSupport" Value="Υποστήριξη του Ant Renamer Qt:"/>
+    <Item Name="issuesAndDiscussions" Value="προβλήματα και συζητήσεις"/>
+    <Item Name="supportByEmail" Value="Υποστήριξη με e-mail (χωρίς λογαριασμό GitHub):"/>
+    <Item Name="port" Value="Μεταφορά:"/>
+    <Item Name="cQtPortAnd" Value="Μεταφορά σε C++/Qt 6 και σε Linux:"/>
+    <Item Name="components" Value="Συστατικά:"/>
+    <Item Name="icons" Value="Εικονίδια:"/>
+    <Item Name="thanksAuthorOriginal" Value="δημιουργός του αρχικού προγράμματος"/>
+    <Item Name="thanksChineseOriginal" Value="αρχική μετάφραση στα κινεζικά (απλοποιημένα)"/>
+    <Item Name="thanksChineseUpdate" Value="ενημέρωση της μετάφρασης στα κινεζικά (απλοποιημένα)"/>
+    <Item Name="translations" Value="Μεταφράσεις:"/>
+    <Item Name="thanksTo" Value="Ευχαριστίες σε:"/>
+    <Item Name="andAllThePeople" Value="...και σε όλους όσους μου έστειλαν προτάσεις και σχόλια"/>
+    <Item Name="thisProgramIsFree" Value="Αυτό το πρόγραμμα είναι ελεύθερο λογισμικό· μπορείτε να το αναδιανείμετε ή/και να το τροποποιήσετε υπό τους όρους της GNU General Public License που δημοσιεύει το Free Software Foundation, στην έκδοση 2 της άδειας ή (κατ' επιλογή σας) σε οποιαδήποτε νεότερη. Το πρόγραμμα διανέμεται με την ελπίδα ότι θα είναι χρήσιμο, αλλά ΧΩΡΙΣ ΚΑΜΙΑ ΕΓΓΥΗΣΗ, ούτε καν τη σιωπηρή εγγύηση ΕΜΠΟΡΕΥΣΙΜΟΤΗΤΑΣ ή ΚΑΤΑΛΛΗΛΟΤΗΤΑΣ ΓΙΑ ΣΥΓΚΕΚΡΙΜΕΝΟ ΣΚΟΠΟ. Δείτε την &lt;a href='https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'&gt;GNU General Public License&lt;/a&gt; για λεπτομέρειες."/>
+    <Item Name="updatesHeader" Value="Ενημερώσεις"/>
+    <Item Name="updatesCheckAtStart" Value="Έλεγχος για νέα έκδοση στην εκκίνηση (μία φορά την ημέρα, ρωτά το GitHub· δεν στέλνεται τίποτε άλλο)"/>
+    <Item Name="updatesIncludePre" Value="Ειδοποίηση και για εκδόσεις beta και υποψήφιες (αλλιώς μόνο τελικές εκδόσεις)"/>
+    <Item Name="updatesCheckButton" Value="Έλεγχος για ενημερώσεις"/>
+    <Item Name="updatesTitle" Value="Έλεγχος ενημερώσεων"/>
+    <Item Name="updatesError" Value="Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις: %1"/>
+    <Item Name="updatesUpToDate" Value="Αυτή η έκδοση είναι ενημερωμένη."/>
+    <Item Name="updatesAvailable" Value="Υπάρχει νέα έκδοση: %1 (έχετε την %2). ’νοιγμα της σελίδας λήψης;"/>
+    <Item Name="updatesDownloadForSystem" Value="Λήψη για το σύστημά μου"/>
+    <Item Name="addHiddenFiles" Value="Συμπερίληψη κρυφών και αρχείων συστήματος κατά την προσθήκη φακέλου"/>
+    <Item Name="renameHiddenWarning" Value="Στη λίστα υπάρχουν %1 κρυφά αρχεία ή αρχεία συστήματος και θα μετονομαστούν. Αυτό μπορεί να χαλάσει προγράμματα ή το σύστημα. Συνέχεια;"/>
+    <Item Name="showHiddenCaption" Value="Κρυφά αρχεία"/>
+    <Item Name="showHiddenHint" Value="Εμφάνιση των κρυφών και αρχείων συστήματος της λίστας· όταν δεν εμφανίζονται, δεν μετονομάζονται"/>
+    <Item Name="undoHistoryHint" Value="Περάσματα μετονομασίας: επιστροφή σε συγκεκριμένο πέρασμα"/>
+    <Item Name="undoHistoryTitle" Value="Ιστορικό μετονομασιών"/>
+    <Item Name="undoHistoryInfo" Value="Περάσματα, τα νεότερα πρώτα, ανά συνεδρία (διατηρούνται μετά το κλείσιμο του προγράμματος). Μέσα σε μια συνεδρία τα περάσματα αναιρούνται ένα ένα από το τελευταίο: η επιλογή ενός περάσματος αναιρεί αυτό και όσα έγιναν μετά στην ίδια συνεδρία. Οι άλλες συνεδρίες δεν αλλάζουν."/>
+    <Item Name="undoHistorySession" Value="Συνεδρία της %1"/>
+    <Item Name="undoHistoryRow" Value="#%1  %2  -  %3 μετακινήσεις  -  %4"/>
+    <Item Name="undoHistoryButton" Value="Αναίρεση έως αυτό το πέρασμα"/>
+    <Item Name="undoHistoryConfirm" Value="Αναίρεση %1 περασμάτων;"/>
+    <Item Name="undoNothing" Value="Δεν υπάρχει κάτι προς αναίρεση: κανένα πέρασμα στο ιστορικό."/>
+    <Item Name="undoHistoryClear" Value="Εκκαθάριση ιστορικού"/>
+    <Item Name="undoHistoryClearConfirm" Value="Να ξεχαστούν όλα τα περάσματα; Δεν θα μπορούν πια να αναιρεθούν."/>
+    <Item Name="undoChanged" Value="Το αρχείο άλλαξε μετά τη μετονομασία"/>
+    <Item Name="undoCopyNotDeleted" Value="Δεν ήταν δυνατή η διαγραφή του αντιγράφου %1"/>
+    <Item Name="undoCopyDeleted" Value="Το αντίγραφο %1 διαγράφηκε"/>
+    <Item Name="dateChangeFailed" Value="Δεν ήταν δυνατή η αλλαγή της ημερομηνίας του %1: %2"/>
+    <Item Name="dateChanged" Value="%1: η ημερομηνία τροποποίησης άλλαξε από %2 σε %3"/>
+    <Item Name="dateUndone" Value="%1: η ημερομηνία τροποποίησης επανήλθε σε %2"/>
+    <Item Name="datePassSummary" Value="Ορισμός ημερομηνίας τροποποίησης από την ημερομηνία λήψης EXIF"/>
+    <Item Name="dateNotChanged" Value="Το %1 δεν άλλαξε: %2"/>
+    <Item Name="dateAlready" Value="η ημερομηνία τροποποίησης είναι ήδη η ημερομηνία λήψης EXIF"/>
+    <Item Name="dateNoExif" Value="χωρίς ημερομηνία λήψης EXIF"/>
+    <Item Name="dateFolder" Value="ο φάκελος δεν έχει ημερομηνία EXIF"/>
+    <Item Name="dateHidden" Value="κρυφό αρχείο"/>
+    <Item Name="dateAlreadyIs" Value="%1: η ημερομηνία τροποποίησης είναι ήδη %2"/>
+    <Item Name="dateSidecarsFollowed" Value="(η ίδια ημερομηνία δόθηκε σε %1 συνοδευτικά αρχεία)"/>
+    <Item Name="dateFollows" Value="ακολουθεί την εικόνα του"/>
+    <Item Name="dateWillChangeSidecars" Value="θα αλλάξει, μαζί με %1 συνοδευτικά αρχεία"/>
+    <Item Name="dateMenu" Value="Ημερομηνίες από EXIF..."/>
+    <Item Name="dateMenuHint" Value="Ορισμός της ημερομηνίας λήψης EXIF ως ημερομηνίας τροποποίησης των αρχείων"/>
+    <Item Name="dateDlgTitle" Value="Ορισμός ημερομηνιών από EXIF"/>
+    <Item Name="dateNoFiles" Value="Κανένα αρχείο: προσθέστε πρώτα αρχεία."/>
+    <Item Name="dateIntro" Value="Η ημερομηνία τροποποίησης κάθε αρχείου παρακάτω θα γίνει η ημερομηνία λήψης που είναι γραμμένη στα δεδομένα EXIF του. Αλλάζει μόνο η ημερομηνία που κρατά το σύστημα αρχείων: το περιεχόμενο, τα δεδομένα EXIF και οι ετικέτες δεν αγγίζονται. Αρχείο χωρίς ημερομηνία λήψης EXIF μένει όπως είναι.&#10;&#10;Η ημερομηνία τροποποίησης δεν αποδεικνύει γνησιότητα. Για πρωτότυπα που πρέπει να μείνουν αποδεικτικά, δουλέψτε σε αντίγραφα (επιλογή &quot;Αντιγραφή αντί μετονομασίας&quot;). Η ενέργεια αναιρείται από το ιστορικό."/>
+    <Item Name="dateColFile" Value="Αρχείο"/>
+    <Item Name="dateColCurrent" Value="Ημερομηνία τροποποίησης"/>
+    <Item Name="dateColShot" Value="Ημερομηνία λήψης EXIF"/>
+    <Item Name="dateColResult" Value="Αποτέλεσμα"/>
+    <Item Name="dateWillChange" Value="θα αλλάξει"/>
+    <Item Name="dateAlreadyRight" Value="ήδη σωστή"/>
+    <Item Name="dateCount" Value="%1 αρχεία θα πάρουν νέα ημερομηνία τροποποίησης."/>
+    <Item Name="dateGo" Value="Ορισμός ημερομηνιών"/>
+    <Item Name="dateLogStart" Value="Ορισμός ημερομηνιών τροποποίησης από τις ημερομηνίες λήψης EXIF"/>
+    <Item Name="dateLogEnd" Value="Ο ορισμός ημερομηνιών ολοκληρώθηκε"/>
+    <Item Name="dateLogSummary" Value="Ημερομηνίες που άλλαξαν: %1, σφάλματα: %2"/>
+    <Item Name="undoLogStart" Value="Αναίρεση των τελευταίων περασμάτων μετονομασίας"/>
+    <Item Name="undoOptHeader" Value="Κουμπί Αναίρεση"/>
+    <Item Name="undoOptLabel" Value="Το κουμπί Αναίρεση:"/>
+    <Item Name="undoOptLast" Value="αναιρεί το τελευταίο πέρασμα"/>
+    <Item Name="undoOptHistory" Value="ανοίγει το ιστορικό των περασμάτων"/>
+    <Item Name="saveLogCaption" Value="Αποθήκευση καταγραφής"/>
+    <Item Name="textFilesTxtAll" Value="Αρχεία κειμένου (*.txt);;Όλα τα αρχεία (*.*)"/>
+    <Item Name="textFilesLog" Value="Αρχεία κειμένου (*.log *.txt)"/>
+    <Item Name="versionNumber" Value="Έκδοση %1"/>
+    <Item Name="helpBack" Value="Πίσω"/>
+    <Item Name="helpForward" Value="Εμπρός"/>
+    <Item Name="exportPreviewMenu" Value="Εξαγωγή προεπισκόπησης..."/>
+    <Item Name="filterMenu" Value="Φιλτράρισμα αρχείων..."/>
+    <Item Name="filterTitle" Value="Φιλτράρισμα αρχείων"/>
+    <Item Name="filterDateKind" Value="Ημερομηνία προς έλεγχο:"/>
+    <Item Name="filterModified" Value="Ημερομηνία τροποποίησης"/>
+    <Item Name="filterCreated" Value="Ημερομηνία δημιουργίας"/>
+    <Item Name="filterShot" Value="Ημερομηνία λήψης (EXIF· αλλιώς τροποποίησης)"/>
+    <Item Name="filterFrom" Value="Από"/>
+    <Item Name="filterTo" Value="Έως"/>
+    <Item Name="filterTimeFrom" Value="Ώρα της ημέρας, από"/>
+    <Item Name="filterTimeTo" Value="έως"/>
+    <Item Name="filterMin" Value="Μέγεθος τουλάχιστον"/>
+    <Item Name="filterMax" Value="Μέγεθος το πολύ"/>
+    <Item Name="filterKeep" Value="Διατήρηση των αρχείων που ταιριάζουν"/>
+    <Item Name="filterRemove" Value="Αφαίρεση των αρχείων που ταιριάζουν"/>
+    <Item Name="filterNothing" Value="Τίποτε προς φιλτράρισμα: επιλέξτε τουλάχιστον ένα κριτήριο."/>
+    <Item Name="filterCount" Value="%1 αρχεία, %2 κρυμμένα από το φίλτρο"/>
+    <Item Name="filterActiveHint" Value="Ένα φίλτρο κρύβει %1 αρχεία της λίστας. Πατήστε για διόρθωση ή κατάργηση."/>
+    <Item Name="filterClear" Value="Κατάργηση φίλτρου"/>
+    <Item Name="filterHint" Value="Διατήρηση ή αφαίρεση αρχείων της λίστας κατά όνομα, ημερομηνία, ώρα και μέγεθος"/>
+    <Item Name="filterPutBack" Value="Επαναφέρετε πρώτα τα %1 αρχεία που αφαίρεσε το προηγούμενο φίλτρο"/>
+    <Item Name="filterNoFile" Value="Κανένα αρχείο για φιλτράρισμα: προσθέστε πρώτα αρχεία."/>
+    <Item Name="exportPreview" Value="Εξαγωγή προεπισκόπησης"/>
+    <Item Name="exportPreviewCsv" Value="Αρχείο CSV, τρέχοντα και νέα ονόματα (*.csv)"/>
+    <Item Name="saveLogCsv" Value="Αρχείο CSV (*.csv)"/>
+    <Item Name="exportPreviewTxt" Value="Αρχείο κειμένου, μόνο νέα ονόματα (*.txt)"/>
+    <Item Name="typeFolderPath" Value="Ή πληκτρολογήστε τη διαδρομή φακέλου"/>
+    <Item Name="webSiteQt" Value="Ιστότοπος του Ant Renamer Qt:"/>
+    <Item Name="onlineHelp" Value="Ηλεκτρονική βοήθεια:"/>
+    <Item Name="webSiteOriginal" Value="Ιστότοπος του αρχικού προγράμματος (Antoine Potten):"/>
+    <Item Name="batchFilterXml" Value="Αρχεία δέσμης του Ant Renamer (*.arb *.xml)"/>
+    <Item Name="batchFilter" Value="Αρχεία δέσμης του Ant Renamer (*.arb)"/>
+    <Item Name="couldNotRead" Value="Δεν ήταν δυνατή η ανάγνωση του %1"/>
+    <Item Name="couldNotWriteFile" Value="Δεν ήταν δυνατή η εγγραφή του %1"/>
+    <Item Name="invalidRegexp" Value="Μη έγκυρη κανονική έκφραση: %1"/>
+    <Item Name="logReverted" Value="Επαναφέρθηκε"/>
+    <Item Name="helpNotFound" Value="Τα αρχεία βοήθειας δεν βρέθηκαν στο:&#10;%1&#10;&#10;’νοιγμα της ηλεκτρονικής βοήθειας;"/>
+    <Item Name="newNameInvalidChar" Value="το νέο όνομα περιέχει μη έγκυρο χαρακτήρα"/>
+    <Item Name="nameTooLongBytes" Value="πολύ μεγάλο όνομα (%1 byte, όριο %2)"/>
+    <Item Name="nameTooLongChars" Value="πολύ μεγάλο όνομα (%1 χαρακτήρες, όριο %2)"/>
+    <Item Name="shortenNames" Value="Συντόμευση ονομάτων πολύ μεγάλων για τον προορισμό (κόβεται το τέλος του ονόματος, η επέκταση μένει)"/>
+    <Item Name="trayHeader" Value="Περιοχή ειδοποιήσεων"/>
+    <Item Name="startMinimized" Value="Εκκίνηση σε ελαχιστοποίηση"/>
+    <Item Name="minToTray" Value="Ελαχιστοποίηση στην περιοχή ειδοποιήσεων"/>
+    <Item Name="closeToTray" Value="Κουμπί κλεισίματος (X): απόκρυψη στην περιοχή ειδοποιήσεων αντί για έξοδο"/>
+    <Item Name="noTrayHere" Value="Δεν βρέθηκε περιοχή ειδοποιήσεων σε αυτή την επιφάνεια εργασίας: η επιλογή δεν κάνει τίποτα εδώ"/>
+    <Item Name="trayShow" Value="Εμφάνιση του Ant Renamer Qt"/>
+    <Item Name="renameSummary" Value="Αρχεία που μετονομάστηκαν: %1, σφάλματα: %2"/>
+    <Item Name="pasteFolder" Value="Επικόλληση από το πρόχειρο"/>
+    <Item Name="addFolderButton" Value="Προσθήκη φακέλου..."/>
+    <Item Name="whatChanges" Value="Τι αλλάζει:"/>
+    <Item Name="flatpakSingleFilesWarning" Value="Αρχεία που δίνονται ένα ένα στο sandbox του Flatpak (μεταφορά και απόθεση, επιλογέας αρχείων) δεν μετονομάζονται: το πρόγραμμα θα αρνηθεί και τίποτα δεν θα αλλάξει. Προσθέστε αντί γι' αυτό τον φάκελο που τα περιέχει (Προσθήκη φακέλων ή σύρετε τον φάκελο)."/>
+    <Item Name="flatpakAskFileFolder" Value="Αρχεία που δίνονται ένα ένα στο sandbox του Flatpak δεν μετονομάζονται. Να δοθεί στο πρόγραμμα πρόσβαση στον φάκελο που τα περιέχει (το σύστημα κρατά την άδεια);"/>
+    <Item Name="flatpakDropInvisible" Value="Το sandbox του Flatpak δεν βλέπει όσα άφησε αυτός ο διαχειριστής αρχείων. Χρησιμοποιήστε την Προσθήκη φακέλων ή την Προσθήκη αρχείων."/>
+    <Item Name="flatpakAskDroppedFolder" Value="Ο φάκελος &quot;%1&quot; δόθηκε στο sandbox του Flatpak με μεταφορά: διαβάζεται, αλλά η μετονομασία μπορεί να αποτύχει. Να επιλεγεί ξανά για μόνιμη πρόσβαση του προγράμματος (το σύστημα κρατά την άδεια);"/>
+    <Item Name="flatpakNotSameFolder" Value="Δεν είναι ο ίδιος φάκελος: διατηρείται ο φάκελος που σύρατε."/>
+    <Item Name="flatpakSingleFileRefused" Value="αρχείο που δόθηκε μόνο του στο sandbox του Flatpak (μεταφορά και απόθεση, επιλογέας αρχείων): δεν μετονομάζεται, τίποτα δεν άλλαξε. Προσθέστε τον φάκελο που το περιέχει (Προσθήκη φακέλων ή σύρετε τον φάκελο)"/>
+    <Item Name="findAction" Value="Εύρεση στη λίστα..."/>
+    <Item Name="findHint" Value="Εύρεση αρχείου της λίστας κατά όνομα, φάκελο, ημερομηνία ή ώρα και επιλογή του"/>
+    <Item Name="findTitle" Value="Εύρεση στη λίστα"/>
+    <Item Name="findPlaceholder" Value="Όνομα, φάκελος, ημερομηνία (2024-05-01) ή ώρα (14:30)"/>
+    <Item Name="findPrevious" Value="Προηγούμενο"/>
+    <Item Name="findNext" Value="Επόμενο"/>
+    <Item Name="findNone" Value="Δεν βρέθηκε αρχείο"/>
+    <Item Name="findCount" Value="Βρέθηκαν %1 αρχεία"/>
+    <Item Name="findAt" Value="%1 από %2"/>
+    <Item Name="findSelected" Value="Επιλεγμένα αρχεία: %1"/>
+    <Item Name="maskPlaceholder" Value="π.χ. *.jpg;*.png (κενό: όλα τα αρχεία)"/>
+    <Item Name="maskTip" Value="Προστίθενται μόνο τα αρχεία με κατάλληλο όνομα (οι φάκελοι δεν επηρεάζονται). Μάσκες: * και ?, πολλές χωρισμένες με ; . Με επιλεγμένο το πλαίσιο: κανονική έκφραση που αναζητείται οπουδήποτε στο όνομα. Δεν απομνημονεύεται για την επόμενη προσθήκη."/>
+    <Item Name="maskLabel" Value="Μόνο αρχεία με όνομα:"/>
+    <Item Name="badRegex" Value="Αυτή η κανονική έκφραση δεν είναι έγκυρη: %1"/>
+    <Item Name="filterNameMatches" Value="Το όνομα ταιριάζει με"/>
+    <Item Name="filterNamePlaceholder" Value="π.χ. *.jpg;*.png"/>
+    <Item Name="filterNameMasks" Value="Μάσκες (* και ?, πολλές χωρισμένες με ;)"/>
+    <Item Name="filterNameRegex" Value="Κανονική έκφραση (αναζητείται οπουδήποτε στο όνομα)"/>
+    <Item Name="cliNeedsValue" Value="Το %1 χρειάζεται τιμή"/>
+    <Item Name="cliUnknown" Value="’γνωστη επιλογή %1"/>
+    <Item Name="cliBadValue" Value="%1: η τιμή &quot;%2&quot; δεν είναι κατανοητή"/>
+    <Item Name="cliFilterGone" Value="Φίλτρο: %1 αρχεία αφαιρέθηκαν από τη λίστα"/>
+    <Item Name="presetsLabel" Value="Προεπιλογές:"/>
+    <Item Name="numberAsLabel" Value="Αρίθμηση με:"/>
+    <Item Name="styleDigits" Value="Ψηφία"/>
+    <Item Name="styleCapitals" Value="Κεφαλαία γράμματα (A, B... Z, AA, AB...)"/>
+    <Item Name="styleLower" Value="Πεζά γράμματα (a, b... z, aa, ab...)"/>
+    <Item Name="repairEncoding" Value="Διόρθωση ονομάτων γραμμένων σε UTF-8 που διαβάστηκαν ως ISO-8859-1 (Caf&#195;© γίνεται Caf&#233;)"/>
+    <Item Name="repairEncodingDesc" Value=", διόρθωση ονομάτων UTF-8 που διαβάστηκαν ως ISO-8859-1"/>
+    <Item Name="randomSetMethod" Value="Χαρακτήρες από ένα σύνολο (παρακάτω)"/>
+    <Item Name="randomSetDesc" Value=", %1 χαρακτήρες από επιλεγμένο σύνολο"/>
+    <Item Name="randomDigits" Value="Ψηφία"/>
+    <Item Name="randomLower" Value="Πεζά γράμματα"/>
+    <Item Name="randomUpper" Value="Κεφαλαία γράμματα"/>
+    <Item Name="randomOther" Value="’λλοι χαρακτήρες:"/>
+    <Item Name="randomNoLookalike" Value="Παράλειψη όμοιων χαρακτήρων (0 O o 1 l I)"/>
+    <Item Name="randomLength" Value="Πλήθος χαρακτήρων:"/>
+    <Item Name="randomBefore" Value="Κείμενο πριν:"/>
+    <Item Name="randomAfter" Value="Κείμενο μετά:"/>
+    <Item Name="presetSpacesToUnderscores" Value="Κενά σε κάτω παύλες"/>
+    <Item Name="presetUnderscoresToSpaces" Value="Κάτω παύλες σε κενά"/>
+    <Item Name="presetSuffixWeb" Value="Επίθημα _web πριν από την επέκταση"/>
+    <Item Name="presetPrefixParent" Value="Πρόθεμα με το όνομα του γονικού φακέλου"/>
+    <Item Name="presetRemoveFirst5" Value="Αφαίρεση των 5 πρώτων χαρακτήρων"/>
+    <Item Name="presetAppendBak" Value="Προσθήκη .bak στο όνομα"/>
+    <Item Name="presetEnumKeepName" Value="Διατήρηση ονόματος, προσθήκη _001"/>
+    <Item Name="presetEnumRestart" Value="Από το 1 σε κάθε φάκελο"/>
+    <Item Name="presetEnumCountdown" Value="Αντίστροφη μέτρηση από το 100"/>
+    <Item Name="presetEnumLetters" Value="Γράμματα: όνομα_A, όνομα_B..."/>
+    <Item Name="presetDateFront" Value="Ημερομηνία αρχείου μπροστά: 2026-10-15_όνομα"/>
+    <Item Name="presetDateTimeFront" Value="Ημερομηνία και ώρα μπροστά: 20261015_223515_όνομα"/>
+    <Item Name="presetYearMonth" Value="Φάκελοι έτους/μήνα: 2026/10/όνομα"/>
+    <Item Name="presetExifDate" Value="Ημερομηνία λήψης"/>
+    <Item Name="presetExifCamera" Value="Κάμερα και ημερομηνία λήψης"/>
+    <Item Name="presetExifCounter" Value="Ημερομηνία λήψης και μετρητής"/>
+    <Item Name="presetMp3ArtistTitle" Value="Καλλιτέχνης - Τίτλος"/>
+    <Item Name="presetMp3TrackTitle" Value="Κομμάτι - Τίτλος"/>
+    <Item Name="presetRandomGuid" Value="Ανωνυμοποίηση με GUID"/>
+    <Item Name="presetRandomReadable" Value="Ανωνυμοποίηση με 8 ευανάγνωστους χαρακτήρες"/>
+    <Item Name="presetCaseWords" Value="Κεφαλαίο αρχικό σε κάθε λέξη"/>
+    <Item Name="presetCaseLower" Value="Όλα πεζά, και η επέκταση"/>
+    <Item Name="presetCaseExt" Value="Πεζή επέκταση"/>
+    <Item Name="presetReNumPrefix" Value="Αφαίρεση αριθμητικού προθέματος (001 - )"/>
+    <Item Name="presetReSpaces" Value="Σύμπτυξη πολλαπλών κενών"/>
+    <Item Name="presetReDots" Value="Τελείες σε κενά, εκτός της επέκτασης"/>
+    <Item Name="presetReSwap" Value="Εναλλαγή Καλλιτέχνης - Τίτλος"/>
+    <Item Name="presetReYear" Value="Πρώτα το έτος: Ταινία (1999)"/>
+    <Item Name="presetReImg" Value="Διατήρηση μόνο του αριθμού του IMG_0042_x"/>
+    <Item Name="presetShippedTip" Value="Έτοιμη προεπιλογή που συνοδεύει το πρόγραμμα"/>
+    <Item Name="presetReBrackets" Value="Αφαίρεση κειμένου σε αγκύλες"/>
+    <Item Name="importAsk" Value="Σε αυτόν τον υπολογιστή είναι εγκατεστημένο το Ant Renamer Qt. Να μεταφερθούν τα δεδομένα του σε αυτό το φορητό αντίγραφο;"/>
+    <Item Name="importSettings" Value="Ρυθμίσεις και ιστορικό"/>
+    <Item Name="importPresets" Value="Οι προεπιλογές μου"/>
+    <Item Name="importBtn" Value="Εισαγωγή από την εγκατεστημένη έκδοση..."/>
+    <Item Name="importTip" Value="Μεταφέρει τις ρυθμίσεις και το ιστορικό ή/και τις προεπιλογές της εγκατεστημένης σε αυτόν τον υπολογιστή έκδοσης"/>
+    <Item Name="importDone" Value="Τα δεδομένα εισήχθησαν. Επανεκκινήστε το πρόγραμμα για να εφαρμοστούν οι ρυθμίσεις."/>
+  </QtPort>
 </Application>

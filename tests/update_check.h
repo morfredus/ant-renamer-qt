@@ -30,6 +30,13 @@ static void updateChecks() {
              u"3.0.0-rc.16"_s);  // asked for candidates
     CHECK_EQ(ren::newerRelease(list, u"3.0.0-rc.16"_s, true) ? u"found"_s : u"none"_s,
              u"none"_s);  // still nothing newer than rc.16 (draft ignored)
+    const QStringList files = {u"https://github.com/o/r/releases/download/v1/AntRenamerQt-1-win64-setup.exe"_s,
+                               u"https://github.com/o/r/releases/download/v1/AntRenamerQt-1-x86_64.AppImage.zsync"_s,
+                               u"https://github.com/o/r/releases/download/v1/AntRenamerQt-1-x86_64.AppImage"_s};
+    CHECK_EQ(ren::pickAsset(files, u"win-setup"_s), files[0]);
+    CHECK_EQ(ren::pickAsset(files, u"linux-appimage"_s), files[2]);  // not the .zsync
+    CHECK_EQ(ren::pickAsset(files, u"win-portable"_s), QString());
+    CHECK_EQ(ren::pickAsset(files, QString()), QString());
     CHECK_EQ(ren::newerRelease("not json", u"1.0"_s) ? u"found"_s : u"none"_s, u"none"_s);
     const QByteArray foreign = R"([{"tag_name":"v9.0.0","html_url":"https://evil.example/x","prerelease":false,"draft":false}])";
     CHECK_EQ(ren::newerRelease(foreign, u"1.0"_s) ? u"found"_s : u"none"_s, u"none"_s);  // only github.com addresses

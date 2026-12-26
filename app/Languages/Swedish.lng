@@ -5,7 +5,7 @@ Name=Swedish
 LocalName=Svenska
 Version=2.12
 VersionFormat=2.13
-Comments=Om du vill ändra något i den här språkfilen, öppnar du Swedish.lng i en vanlig textredigerare, som Anteckningar. Spara först en säkerhetskopia av originalfilen.
+Comments=Om du vill ändra något i den här språkfilen, öppnar du Swedish.lng i en vanlig textredigerare, som Anteckningar. Spara först en säkerhetskopia av originalfilen.|En del är översatt med en översättningstjänst på nätet. Anmäl gärna fel eller konstiga formuleringar: https://github.com/morfredus/ant-renamer-qt/issues
 Authors=Karin Andersson|karin@supportdata.net
 -->
 <!--
@@ -36,8 +36,8 @@ Replace the English text by the correct translation, and once done you can send 
     <ActionFromListOpen Caption="Öppna..." Hint="Öppna|Öppna en lista från en fil"/>
     <ActionFromListSave Caption="Spara..." Hint="Spara|Spara listan till en fil"/>
     <ActionMultistrReplClear Caption="Töm listan" Hint="Töm listan med textsträngar"/>
-<n/>    <ActionMultistrReplCopy Caption="Copy/Export" Hint="|Copy the whole string table to the clipboard as tab-delimited text for importing in Excel or text editors"/>
-<n/>    <ActionMultistrReplPaste Caption="Paste/Import" Hint="|Paste the whole string table from the clipboard as tab-delimited text, for importing from Excel or text editors"/>
+    <ActionMultistrReplCopy Caption="Kopiera/Exportera" Hint="|Kopiera hela strängtabellen till urklipp som tabbavgränsad text för import i Excel eller textredigerare"/>
+    <ActionMultistrReplPaste Caption="Klistra in/Importera" Hint="|Klistra in hela strängtabellen från urklipp som tabbavgränsad text, för import från Excel eller textredigerare"/>
     <ActionMultistrReplSave Caption="Spara" Hint="|Spara nuvarande urval under namnet som angetts ovan"/>
     <ActionMultistrReplDelete Caption="Ta bort" Hint="|Ta bort valet ovan"/>
     <ActionMoveUp Caption="Upp" Hint="Flytta upp|Flytta valda uppåt"/>
@@ -101,6 +101,7 @@ Replace the English text by the correct translation, and once done you can send 
         <Item Index="11" Value="Hämta namn från en lista"/>
         <Item Index="12" Value="Reguljära uttryck"/>
         <Item Index="13" Value="Använd EXIF-info"/>
+        <Item Name="14" Value="Använd EPUB-information"/>
       </Items>
     </lstActions>
     <lblChangeExt Caption="Ersätt filtillägg med:"/>
@@ -155,8 +156,8 @@ Replace the English text by the correct translation, and once done you can send 
     <lblDTWhich Caption="Använd datum:"/>
     <rbtDTWhichCreation Caption="Skapad"/>
     <rbtDTWhichModif Caption="Senast ändrad"/>
-<n/>    <lblDTOffset Caption="Offset:"/>
-<n/>    <lblDTOffsetSec Caption="seconds"/>
+    <lblDTOffset Caption="Förskjutning:"/>
+    <lblDTOffsetSec Caption="sekunder"/>
     <lblDTNotes Caption="Användning:"/>
     <lblDTNotes2>
       <Lines>
@@ -181,8 +182,8 @@ n	Minut utan inledande nolla (0-59)
 nn	Minut med inledande nolla (00-59)
 s	Sekund utan inledande nolla (0-59)
 ss	Sekund med inledande nolla (00-59)
-z	Millisecond without a leading zero (0-999)
-zzz	Millisecond with a leading zero (000-999)
+z	Millisekund utan inledande nolla (0-999)
+zzz	Millisekund med inledande nolla (000-999)
 am/pm	Anger 12-timmarsvisning med am/pm efter h, hm, hh och hhmm (0152pm i stället för 1352)
 a/p	Anger 12-timmarsvisning med a/p efter h, hm, hh och hhmm (0152p i stället för 1352)
 'xx'/"xx"	Tecken inom enkla eller dubbla citationstecken ändras inte
@@ -210,8 +211,8 @@ Om m eller mm skrivs direkt efter h eller hh, används minuter i stället för måna
     <lblRegexpRepl Caption="Nytt namn:"/>
     <lblRegexpNotes Caption="Användning:&lt;BR&gt;- Tecknet \ kan användas för att undvika specialtecken (som $ med flera) - använd \\ för att få en enkel \ i det nya namnet (om du vill placera filen med det nya filnamnet i en annan mapp)&lt;BR&gt;- Använd ^ för att markera början på namnet och $ för att markera slutet &lt;BR&gt;- Det nya namnet måste innehålla $1, $2, osv för att ange var de funna tecknen skall placeras&lt;BR&gt;Se &lt;LINK&gt;Hjälp&lt;/LINK&gt; för mer information om reguljära uttryck"/>
     <lblExifMask Caption="Mask:"/>
-<n/>    <lblExifOffset Caption="Offset:"/>
-<n/>    <lblExifOffsetSec Caption="seconds"/>
+    <lblExifOffset Caption="Förskjutning:"/>
+    <lblExifOffsetSec Caption="sekunder"/>
     <lblExifNotes Caption="Användning:&lt;BR&gt;- %name% = Ursprungligt filnamn (utan filtillägg)&lt;BR&gt;- %ext% = Ursprungligt filtillägg (inklusive punkten)&lt;BR&gt;- %datetimeoriginal% / %datetime% = Bildens ursprungliga datum och tid&lt;BR&gt;- %orientation% = Bildens riktning&lt;BR&gt;- %flash% = Blixten på eller av&lt;BR&gt;- %% = %-tecknet&lt;BR&gt;Se &lt;LINK&gt;Hjälp&lt;/LINK&gt; för mer information och en komplett lista över EXIF-taggar"/>
     <lstLog Hint="|Logg"/>
     <VarMessages>
@@ -258,7 +259,7 @@ Om m eller mm skrivs direkt efter h eller hh, används minuter i stället för måna
       <Item Name="stradDateTimeCreat" Value=" använd filens skapandedatum"/>
       <Item Name="stradDateTimeModif" Value=" använd datum för senast ändrad"/>
       <Item Name="stradDateTimeSuffix" Value=", sätt om nödvändigt in ett suffix"/>
-<n/>      <Item Name="stradDateTimeOffset" Value=" with %d s offset"/>
+      <Item Name="stradDateTimeOffset" Value=" med %d s förskjutning"/>
       <Item Name="stradRandom" Value="Skapa slumpnamn utifrån masken &#34;%s&#34;"/>
       <Item Name="stradRandomNumbers" Value=", med nummer"/>
       <Item Name="stradRandomTick" Value=", med Windows' TickCount"/>
@@ -287,7 +288,23 @@ Om m eller mm skrivs direkt efter h eller hh, används minuter i stället för måna
       <Item Name="strfeIdentical" Value="det nya namnet är detsamma som det gamla"/>
       <Item Name="strhintNotAgain" Value="Visa inte detta tips igen"/>
       <Item Name="strhintShowPreview" Value="Förgranskningskolumnen är nu synlig. Om du vill dölja den, högerklickar du i fillistans kolumnrubrik och avmarkerar Förgranska."/>
+      <Item Name="stradStringReplWild" Value=", med jokertecken"/>
+      <Item Name="stradStringReplBegin" Value=", endast i början"/>
+      <Item Name="stradStringReplEnd" Value=", endast i slutet"/>
+      <Item Name="stradEpub" Value="Skapa namn med EPUB-metadata, enligt masken &quot;%s&quot;"/>
+      <Item Name="stradEpubTwoDigit" Value=", infoga '0' i serienumret vid behov"/>
+      <Item Name="straeNoUsableTag" Value="Ingen användbar tagg: det nya namnet skulle bli tomt"/>
+      <Item Name="straeDateTimeNoDate" Value="Kunde inte hämta filens datum"/>
     </VarMessages>
+    <ActionChangedOnly Caption="Endast ändrade" Hint="Endast ändrade|Visa bara filerna vars namn ändras i förhandsvisningen"/>
+    <cbxStrReplWildcards Caption="Använd jokertecken (* = valfri text, ? = valfritt tecken)"/>
+    <rbtStrReplAnywhere Caption="Var som helst i namnet"/>
+    <rbtStrReplBegin Caption="Endast i början"/>
+    <rbtStrReplEnd Caption="Endast i slutet"/>
+    <cbxEnumSharePairs Caption="Samma nummer för filer med samma namn och olika filändelser (t.ex. JPG + RAW + XMP)"/>
+    <cbxExifNumSharePairs Caption="Samma nummer för filer med samma namn och olika filändelser (t.ex. JPG + RAW + XMP)"/>
+    <cbxEpubTwoDigit Caption="Tvåsiffrigt serienummer (sätt en '0' framför numret vid behov)"/>
+    <lblEpubNotes Caption="Anmärkningar:&lt;BR&gt;- %author% = Författare (flera författare sammanfogas med &quot; &amp; &quot;)&lt;BR&gt;- %title% = Titel&lt;BR&gt;- %year% = Utgivningsår&lt;BR&gt;- %publisher% = Förlag&lt;BR&gt;- %lang% = Språk&lt;BR&gt;- %isbn% = ISBN&lt;BR&gt;- %series% = Serie&lt;BR&gt;- %seriesnum% = Nummer i serien&lt;BR&gt;- %name% = Ursprungligt filnamn (utan ändelse)&lt;BR&gt;- %ext% = Ursprunglig filändelse (med punkt)&lt;BR&gt;- %folderN% = Mappnamn, där N är nivån (1 = aktuell, 2 = överordnad osv.)&lt;BR&gt;- %% = tecknet %&lt;BR&gt;- $if(villkor,värde-om-sant,värde-om-falskt)&lt;BR&gt;Exempel, utan överflödigt bindestreck när serienummer saknas: %author% - %title%$if(%seriesnum%, - %seriesnum%,)%ext%&lt;BR&gt;se &lt;LINK&gt;Help&lt;/LINK&gt; för mer information"/>
   </MainForm>
   <AboutForm Caption="Om Ant Renamer">
     <btn1 Caption="Bakgrund"/>
@@ -365,7 +382,7 @@ Om m eller mm skrivs direkt efter h eller hh, används minuter i stället för måna
     <lbhRenaming Caption="Namnbyte på filer"/>
     <cbxCopy Caption="Kopiera i stället för att byta namn"/>
     <cbxGenerLog Caption="Skapa logg"/>
-<n/>    <cbxDSTRelativeToFile Caption="DST offset related to file date"/> <!-- note for translators: DST = daylight saving time -->
+    <cbxDSTRelativeToFile Caption="Sommartidsförskjutning efter filens datum"/> <!-- note for translators: DST = daylight saving time -->
     <lbhFoldersRules Caption="Mappregler"/>
     <cbxForceDir Caption="Skapa mappar (gör att nya mappar skapas när &#34;\&#34; finns i nya namnen)"/>
     <cbxDetectAbsdir Caption="Hantera &#34;:\&#34; eller &#34;\\&#34; som absolut sökväg (filer kan flyttas till valfri plats)"/>
@@ -430,4 +447,260 @@ Om m eller mm skrivs direkt efter h eller hh, används minuter i stället för måna
     </Options>
     <cbxNotAgain Caption="Visa inte detta fönster igen (använd dessa val i fortsättningen)"/>
   </DragdropOptionsForm>
+  <QtPort>
+    <Item Name="portableModeKeepThe" Value="Portabelt läge: spara inställningarna i programmappen"/>
+    <Item Name="settingsStorage" Value="Lagring av inställningar"/>
+    <Item Name="couldNotWriteThe" Value="Kunde inte skriva inställningarna i programmappen."/>
+    <Item Name="theNewLanguageIs" Value="Det nya språket används nästa gång programmet startas."/>
+    <Item Name="naturalSortInFiles" Value="Naturlig sortering i fillistan (2 före 10) i stället för alfabetisk"/>
+    <Item Name="modernInterfaceLayoutUsed" Value="Modernt gränssnitt"/>
+    <Item Name="theNewInterfaceIs" Value="Det nya gränssnittet används nästa gång programmet startas."/>
+    <Item Name="modify" Value="Ändra"/>
+    <Item Name="pagesLayoutModernInterface" Value="Sidlayout (modernt gränssnitt):"/>
+    <Item Name="tabs" Value="Flikar"/>
+    <Item Name="theme" Value="Tema:"/>
+    <Item Name="followTheSystem" Value="Följ systemet"/>
+    <Item Name="light" Value="Ljust"/>
+    <Item Name="dark" Value="Mörkt"/>
+    <Item Name="lightDark" Value="Ljust / mörkt"/>
+    <Item Name="switchBetweenTheLight" Value="Växla mellan ljust och mörkt tema"/>
+    <Item Name="singleScreenInBands" Value="En skärm, i band"/>
+    <Item Name="singleScreenInColumns" Value="En skärm, i kolumner"/>
+    <Item Name="validateTheModification" Value="Bekräfta ändringen"/>
+    <Item Name="cancelTheModification" Value="Avbryt ändringen"/>
+    <Item Name="modificationOfAction" Value="Ändring av åtgärd %1"/>
+    <Item Name="replaceTheSelectedAction" Value="Ersätt den markerade åtgärden med de aktuella inställningarna (dubbelklicka på en åtgärd för att läsa in dess inställningar)"/>
+    <Item Name="settingsLoadedChangeThem" Value="Inställningarna inlästa: ändra dem och bekräfta sedan ändringen"/>
+    <Item Name="windowsExplorer" Value="Utforskaren i Windows"/>
+    <Item Name="addToAntRenamer" Value="Lägg till i Ant Renamer Qt"/>
+    <Item Name="addAddToAnt" Value="Lägg till &quot;Lägg till i Ant Renamer Qt&quot; i snabbmenyn för filer och mappar"/>
+    <Item Name="onWindowsTheEntry" Value="I Windows 11 finns posten under &quot;Visa fler alternativ&quot; (eller Skift+F10)."/>
+    <Item Name="couldNotChangeThe" Value="Kunde inte ändra Utforskarens snabbmeny."/>
+    <Item Name="alsoRenameTheSidecar" Value="Byt även namn på följefilerna (.xmp, .dop) till en omdöpt bild"/>
+    <Item Name="numberFilesGivenThe" Value="Numrera filer som får samma namn av datum och tid eller EXIF (_01, _02...)"/>
+    <Item Name="sidecarFileRenamedTo" Value="följefilen %1 omdöpt till %2"/>
+    <Item Name="sidecarFileNotRenamed" Value="följefilen %1 inte omdöpt: %2"/>
+    <Item Name="noFileFoundIn" Value="Ingen fil hittades i %1"/>
+    <Item Name="alreadyRunning" Value="Ant Renamer Qt körs redan: bara en instans kan vara öppen åt gången."/>
+    <Item Name="iptckeywordsXmptitleIptcAnd" Value="%IptcKeywords%, %XmpTitle%... = IPTC- och XMP-data (nyckelord, titel, upphovsperson, plats...)"/>
+    <Item Name="position" Value="Position:"/>
+    <Item Name="string" Value="Sträng:"/>
+    <Item Name="license" Value="Licens:"/>
+    <Item Name="webSiteAddress" Value="Webbplats:"/>
+    <Item Name="eMailAddress" Value="E-postadress:"/>
+    <Item Name="antRenamerQtIs" Value="Ant Renamer Qt är en C++/Qt-version av Ant Renamer av Antoine Potten, utvecklad parallellt med originalprogrammet. Portering (Windows och Linux): Frédéric Biron."/>
+    <Item Name="antRenamerQtSupport" Value="Support för Ant Renamer Qt:"/>
+    <Item Name="issuesAndDiscussions" Value="ärenden och diskussioner"/>
+    <Item Name="supportByEmail" Value="Support via e-post (inget GitHub-konto behövs):"/>
+    <Item Name="port" Value="Portering:"/>
+    <Item Name="cQtPortAnd" Value="Portering till C++/Qt 6 och Linux:"/>
+    <Item Name="components" Value="Komponenter:"/>
+    <Item Name="icons" Value="Ikoner:"/>
+    <Item Name="thanksAuthorOriginal" Value="upphovsperson till originalprogrammet"/>
+    <Item Name="thanksChineseOriginal" Value="ursprunglig översättning till kinesiska (förenklad)"/>
+    <Item Name="thanksChineseUpdate" Value="uppdatering av översättningen till kinesiska (förenklad)"/>
+    <Item Name="translations" Value="Översättningar:"/>
+    <Item Name="thanksTo" Value="Tack till:"/>
+    <Item Name="andAllThePeople" Value="...och alla som har skickat förslag och kommentarer till mig"/>
+    <Item Name="thisProgramIsFree" Value="Detta program är fri programvara; du får sprida och/eller ändra det enligt villkoren i GNU General Public License publicerad av Free Software Foundation, antingen version 2 av licensen eller (efter eget val) en senare version. Programmet sprids i hopp om att det ska vara användbart, men UTAN NÅGON GARANTI, även utan den underförstådda garantin om SÄLJBARHET eller LÄMPLIGHET FÖR ETT VISST ÄNDAMÅL. Se &lt;a href='https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'&gt;GNU General Public License&lt;/a&gt; för mer information."/>
+    <Item Name="updatesHeader" Value="Uppdateringar"/>
+    <Item Name="updatesCheckAtStart" Value="Sök efter ny version vid start (en gång om dagen, frågar GitHub; inget annat skickas)"/>
+    <Item Name="updatesIncludePre" Value="Meddela mig även om beta- och releasekandidater (annars bara slutversioner)"/>
+    <Item Name="updatesCheckButton" Value="Sök efter uppdateringar"/>
+    <Item Name="updatesTitle" Value="Uppdateringskontroll"/>
+    <Item Name="updatesError" Value="Kunde inte söka efter uppdateringar: %1"/>
+    <Item Name="updatesUpToDate" Value="Den här versionen är aktuell."/>
+    <Item Name="updatesAvailable" Value="En ny version finns: %1 (du har %2). Öppna nedladdningssidan?"/>
+    <Item Name="updatesDownloadForSystem" Value="Ladda ned för mitt system"/>
+    <Item Name="addHiddenFiles" Value="Ta med dolda filer och systemfiler när en mapp läggs till"/>
+    <Item Name="renameHiddenWarning" Value="%1 dolda filer eller systemfiler finns i listan och kommer att döpas om. Det kan skada program eller systemet. Fortsätta?"/>
+    <Item Name="showHiddenCaption" Value="Dolda filer"/>
+    <Item Name="showHiddenHint" Value="Visa listans dolda filer och systemfiler; när de är dolda döps de inte om"/>
+    <Item Name="undoHistoryHint" Value="Omdöpningsomgångar: gå tillbaka till en viss omgång"/>
+    <Item Name="undoHistoryTitle" Value="Omdöpningshistorik"/>
+    <Item Name="undoHistoryInfo" Value="Omgångar, nyast först, per session (sparas när programmet stängs). Inom en session ångras omgångarna en efter en från den senaste: väljer du en omgång ångras den och de som gjorts efter den i samma session. Övriga sessioner påverkas inte."/>
+    <Item Name="undoHistorySession" Value="Session %1"/>
+    <Item Name="undoHistoryRow" Value="#%1  %2  -  %3 flytt(ar)  -  %4"/>
+    <Item Name="undoHistoryButton" Value="Ångra till och med denna omgång"/>
+    <Item Name="undoHistoryConfirm" Value="Ångra %1 omgångar?"/>
+    <Item Name="undoNothing" Value="Inget att ångra: ingen omdöpningsomgång i historiken."/>
+    <Item Name="undoHistoryClear" Value="Rensa historiken"/>
+    <Item Name="undoHistoryClearConfirm" Value="Glömma alla omgångar? De kan då inte längre ångras."/>
+    <Item Name="undoChanged" Value="Filen ändrades efter omdöpningen"/>
+    <Item Name="undoCopyNotDeleted" Value="Kunde inte ta bort kopian %1"/>
+    <Item Name="undoCopyDeleted" Value="Kopian %1 borttagen"/>
+    <Item Name="dateChangeFailed" Value="Kunde inte ändra datumet för %1: %2"/>
+    <Item Name="dateChanged" Value="%1: ändringsdatum ändrat från %2 till %3"/>
+    <Item Name="dateUndone" Value="%1: ändringsdatum återställt till %2"/>
+    <Item Name="datePassSummary" Value="Sätt ändringsdatumet efter EXIF-fotograferingsdatumet"/>
+    <Item Name="dateNotChanged" Value="%1 ändrades inte: %2"/>
+    <Item Name="dateAlready" Value="ändringsdatumet är redan EXIF-fotograferingsdatumet"/>
+    <Item Name="dateNoExif" Value="inget EXIF-fotograferingsdatum"/>
+    <Item Name="dateFolder" Value="en mapp har inget EXIF-datum"/>
+    <Item Name="dateHidden" Value="dold fil"/>
+    <Item Name="dateAlreadyIs" Value="%1: ändringsdatumet är redan %2"/>
+    <Item Name="dateSidecarsFollowed" Value="(%1 följefil(er) fick samma datum)"/>
+    <Item Name="dateFollows" Value="följer sin bild"/>
+    <Item Name="dateWillChangeSidecars" Value="kommer att ändras, med %1 följefil(er)"/>
+    <Item Name="dateMenu" Value="Datum från EXIF..."/>
+    <Item Name="dateMenuHint" Value="Ge filerna EXIF-fotograferingsdatumet som ändringsdatum"/>
+    <Item Name="dateDlgTitle" Value="Sätt datum från EXIF"/>
+    <Item Name="dateNoFiles" Value="Ingen fil: lägg till filer först."/>
+    <Item Name="dateIntro" Value="Ändringsdatumet för varje fil nedan blir det fotograferingsdatum som står i dess EXIF-data. Bara datumet som filsystemet lagrar ändras: filens innehåll, EXIF-data och taggar rörs inte. En fil utan EXIF-fotograferingsdatum lämnas orörd.&#10;&#10;Ändringsdatumet är inget äkthetsbevis. För original som ska gälla som bevis, arbeta med kopior (alternativet &quot;Kopiera i stället för att byta namn&quot;). Detta kan ångras från historiken."/>
+    <Item Name="dateColFile" Value="Fil"/>
+    <Item Name="dateColCurrent" Value="Ändringsdatum"/>
+    <Item Name="dateColShot" Value="EXIF-fotograferingsdatum"/>
+    <Item Name="dateColResult" Value="Resultat"/>
+    <Item Name="dateWillChange" Value="kommer att ändras"/>
+    <Item Name="dateAlreadyRight" Value="redan rätt"/>
+    <Item Name="dateCount" Value="%1 fil(er) får ett nytt ändringsdatum."/>
+    <Item Name="dateGo" Value="Sätt datumen"/>
+    <Item Name="dateLogStart" Value="Sätter ändringsdatum efter EXIF-fotograferingsdatum"/>
+    <Item Name="dateLogEnd" Value="Datumsättningen är klar"/>
+    <Item Name="dateLogSummary" Value="Ändrade datum: %1, fel: %2"/>
+    <Item Name="undoLogStart" Value="Ångrar de senaste omdöpningsomgångarna"/>
+    <Item Name="undoOptHeader" Value="Ångra-knappen"/>
+    <Item Name="undoOptLabel" Value="Ångra-knappen:"/>
+    <Item Name="undoOptLast" Value="ångrar den senaste omgången"/>
+    <Item Name="undoOptHistory" Value="öppnar omgångarnas historik"/>
+    <Item Name="saveLogCaption" Value="Spara loggen"/>
+    <Item Name="textFilesTxtAll" Value="Textfiler (*.txt);;Alla filer (*.*)"/>
+    <Item Name="textFilesLog" Value="Textfiler (*.log *.txt)"/>
+    <Item Name="versionNumber" Value="Version %1"/>
+    <Item Name="helpBack" Value="Bakåt"/>
+    <Item Name="helpForward" Value="Framåt"/>
+    <Item Name="exportPreviewMenu" Value="Exportera förhandsvisning..."/>
+    <Item Name="filterMenu" Value="Filtrera filer..."/>
+    <Item Name="filterTitle" Value="Filtrera filer"/>
+    <Item Name="filterDateKind" Value="Datum att titta på:"/>
+    <Item Name="filterModified" Value="Ändringsdatum"/>
+    <Item Name="filterCreated" Value="Skapandedatum"/>
+    <Item Name="filterShot" Value="Fotograferingsdatum (EXIF; annars ändringsdatum)"/>
+    <Item Name="filterFrom" Value="Från"/>
+    <Item Name="filterTo" Value="Till"/>
+    <Item Name="filterTimeFrom" Value="Tid på dagen, från"/>
+    <Item Name="filterTimeTo" Value="till"/>
+    <Item Name="filterMin" Value="Minsta storlek"/>
+    <Item Name="filterMax" Value="Största storlek"/>
+    <Item Name="filterKeep" Value="Behåll filer som matchar"/>
+    <Item Name="filterRemove" Value="Ta bort filer som matchar"/>
+    <Item Name="filterNothing" Value="Inget att filtrera: markera minst ett villkor."/>
+    <Item Name="filterCount" Value="%1 filer, %2 dolda av filtret"/>
+    <Item Name="filterActiveHint" Value="Ett filter döljer %1 fil(er) i listan. Tryck för att ändra eller rensa det."/>
+    <Item Name="filterClear" Value="Rensa filtret"/>
+    <Item Name="filterHint" Value="Behåll eller ta bort filer i listan efter namn, datum, klockslag och storlek"/>
+    <Item Name="filterPutBack" Value="Återställ först de %1 fil(er) som togs bort av förra filtret"/>
+    <Item Name="filterNoFile" Value="Ingen fil att filtrera: lägg till filer först."/>
+    <Item Name="exportPreview" Value="Exportera förhandsvisning"/>
+    <Item Name="exportPreviewCsv" Value="CSV-fil, nuvarande och nya namn (*.csv)"/>
+    <Item Name="saveLogCsv" Value="CSV-fil (*.csv)"/>
+    <Item Name="exportPreviewTxt" Value="Textfil, endast nya namn (*.txt)"/>
+    <Item Name="typeFolderPath" Value="Eller skriv sökvägen till en mapp"/>
+    <Item Name="webSiteQt" Value="Ant Renamer Qt:s webbplats:"/>
+    <Item Name="onlineHelp" Value="Hjälp på nätet:"/>
+    <Item Name="webSiteOriginal" Value="Originalprogrammets webbplats (Antoine Potten):"/>
+    <Item Name="batchFilterXml" Value="Ant Renamer-batchfiler (*.arb *.xml)"/>
+    <Item Name="batchFilter" Value="Ant Renamer-batchfiler (*.arb)"/>
+    <Item Name="couldNotRead" Value="Kunde inte läsa %1"/>
+    <Item Name="couldNotWriteFile" Value="Kunde inte skriva %1"/>
+    <Item Name="invalidRegexp" Value="Ogiltigt reguljärt uttryck: %1"/>
+    <Item Name="logReverted" Value="Återställd"/>
+    <Item Name="helpNotFound" Value="Hjälpfilerna hittades inte i:&#10;%1&#10;&#10;Öppna hjälpen på nätet i stället?"/>
+    <Item Name="newNameInvalidChar" Value="det nya namnet innehåller ett ogiltigt tecken"/>
+    <Item Name="nameTooLongBytes" Value="namnet är för långt (%1 byte, gräns %2)"/>
+    <Item Name="nameTooLongChars" Value="namnet är för långt (%1 tecken, gräns %2)"/>
+    <Item Name="shortenNames" Value="Korta av namn som är för långa för målet (slutet av namnet kapas, filändelsen behålls)"/>
+    <Item Name="trayHeader" Value="Meddelandefältet"/>
+    <Item Name="startMinimized" Value="Starta minimerad"/>
+    <Item Name="minToTray" Value="Minimera till meddelandefältet"/>
+    <Item Name="closeToTray" Value="Stäng-knappen (X): dölj i meddelandefältet i stället för att avsluta"/>
+    <Item Name="noTrayHere" Value="Inget meddelandefält hittades på detta skrivbord: alternativet gör inget här"/>
+    <Item Name="trayShow" Value="Visa Ant Renamer Qt"/>
+    <Item Name="renameSummary" Value="Omdöpta filer: %1, fel: %2"/>
+    <Item Name="pasteFolder" Value="Klistra in från urklipp"/>
+    <Item Name="addFolderButton" Value="Lägg till mapp..."/>
+    <Item Name="whatChanges" Value="Vad som ändras:"/>
+    <Item Name="flatpakSingleFilesWarning" Value="Filer som ges en och en till Flatpak-sandlådan (dra och släpp, filväljare) kan inte döpas om: programmet vägrar och inget ändras. Lägg i stället till mappen som innehåller dem (Lägg till mappar eller dra mappen)."/>
+    <Item Name="flatpakAskFileFolder" Value="Filer som ges en och en till Flatpak-sandlådan kan inte döpas om. Ge programmet åtkomst till mappen som innehåller dem (systemet sparar behörigheten)?"/>
+    <Item Name="flatpakDropInvisible" Value="Flatpak-sandlådan kan inte se det som filhanteraren släppte. Använd Lägg till mappar eller Lägg till filer."/>
+    <Item Name="flatpakAskDroppedFolder" Value="Mappen &quot;%1&quot; gavs till Flatpak-sandlådan genom dra och släpp: den kan läsas men omdöpning kan misslyckas. Välja den igen för att ge programmet varaktig åtkomst (systemet sparar behörigheten)?"/>
+    <Item Name="flatpakNotSameFolder" Value="Det är inte samma mapp: den släppta mappen behålls."/>
+    <Item Name="flatpakSingleFileRefused" Value="filen gavs ensam till Flatpak-sandlådan (dra och släpp, filväljare): den kan inte döpas om, inget ändrades. Lägg i stället till mappen som innehåller den (Lägg till mappar eller dra mappen)"/>
+    <Item Name="findAction" Value="Sök i listan..."/>
+    <Item Name="findHint" Value="Sök en fil i listan efter namn, mapp, datum eller tid och markera den"/>
+    <Item Name="findTitle" Value="Sök i listan"/>
+    <Item Name="findPlaceholder" Value="Namn, mapp, datum (2024-05-01) eller tid (14:30)"/>
+    <Item Name="findPrevious" Value="Föregående"/>
+    <Item Name="findNext" Value="Nästa"/>
+    <Item Name="findNone" Value="Ingen fil hittades"/>
+    <Item Name="findCount" Value="%1 fil(er) hittades"/>
+    <Item Name="findAt" Value="%1 av %2"/>
+    <Item Name="findSelected" Value="%1 fil(er) markerade"/>
+    <Item Name="maskPlaceholder" Value="t.ex. *.jpg;*.png (tomt: alla filer)"/>
+    <Item Name="maskTip" Value="Bara filer vars namn matchar läggs till (mappar berörs inte). Masker: * och ?, flera åtskilda med ; . Med rutan markerad: ett reguljärt uttryck som söks var som helst i namnet. Sparas inte till nästa gång."/>
+    <Item Name="maskLabel" Value="Endast filer med namnet:"/>
+    <Item Name="badRegex" Value="Det reguljära uttrycket är ogiltigt: %1"/>
+    <Item Name="filterNameMatches" Value="Namnet matchar"/>
+    <Item Name="filterNamePlaceholder" Value="t.ex. *.jpg;*.png"/>
+    <Item Name="filterNameMasks" Value="Masker (* och ?, flera åtskilda med ;)"/>
+    <Item Name="filterNameRegex" Value="Reguljärt uttryck (söks var som helst i namnet)"/>
+    <Item Name="cliNeedsValue" Value="%1 behöver ett värde"/>
+    <Item Name="cliUnknown" Value="Okänt alternativ %1"/>
+    <Item Name="cliBadValue" Value="%1: värdet &quot;%2&quot; förstås inte"/>
+    <Item Name="cliFilterGone" Value="Filter: %1 fil(er) togs ur listan"/>
+    <Item Name="presetsLabel" Value="Förinställningar:"/>
+    <Item Name="numberAsLabel" Value="Numrera med:"/>
+    <Item Name="styleDigits" Value="Siffror"/>
+    <Item Name="styleCapitals" Value="Versaler (A, B... Z, AA, AB...)"/>
+    <Item Name="styleLower" Value="Gemener (a, b... z, aa, ab...)"/>
+    <Item Name="repairEncoding" Value="Laga namn skrivna i UTF-8 men lästa som ISO-8859-1 (CafÃ© blir Café)"/>
+    <Item Name="repairEncodingDesc" Value=", laga UTF-8-namn lästa som ISO-8859-1"/>
+    <Item Name="randomSetMethod" Value="Tecken dragna ur en uppsättning (nedan)"/>
+    <Item Name="randomSetDesc" Value=", %1 tecken dragna ur en vald uppsättning"/>
+    <Item Name="randomDigits" Value="Siffror"/>
+    <Item Name="randomLower" Value="Gemener"/>
+    <Item Name="randomUpper" Value="Versaler"/>
+    <Item Name="randomOther" Value="Andra tecken:"/>
+    <Item Name="randomNoLookalike" Value="Uteslut förväxlingsbara tecken (0 O o 1 l I)"/>
+    <Item Name="randomLength" Value="Antal tecken:"/>
+    <Item Name="randomBefore" Value="Text före:"/>
+    <Item Name="randomAfter" Value="Text efter:"/>
+    <Item Name="presetSpacesToUnderscores" Value="Mellanslag till understreck"/>
+    <Item Name="presetUnderscoresToSpaces" Value="Understreck till mellanslag"/>
+    <Item Name="presetSuffixWeb" Value="Suffixet _web före filändelsen"/>
+    <Item Name="presetPrefixParent" Value="Lägg överordnad mapps namn först"/>
+    <Item Name="presetRemoveFirst5" Value="Ta bort de första 5 tecknen"/>
+    <Item Name="presetAppendBak" Value="Lägg till .bak i namnet"/>
+    <Item Name="presetEnumKeepName" Value="Behåll namnet, lägg till _001"/>
+    <Item Name="presetEnumRestart" Value="Börja om på 1 i varje mapp"/>
+    <Item Name="presetEnumCountdown" Value="Räkna ned från 100"/>
+    <Item Name="presetEnumLetters" Value="Bokstäver: namn_A, namn_B..."/>
+    <Item Name="presetDateFront" Value="Filens datum först: 2026-10-15_namn"/>
+    <Item Name="presetDateTimeFront" Value="Datum och tid först: 20261015_223515_namn"/>
+    <Item Name="presetYearMonth" Value="Mappar för år/månad: 2026/10/namn"/>
+    <Item Name="presetExifDate" Value="Fotograferingsdatum"/>
+    <Item Name="presetExifCamera" Value="Kamera och fotograferingsdatum"/>
+    <Item Name="presetExifCounter" Value="Fotograferingsdatum och räknare"/>
+    <Item Name="presetMp3ArtistTitle" Value="Artist - Titel"/>
+    <Item Name="presetMp3TrackTitle" Value="Spår - Titel"/>
+    <Item Name="presetRandomGuid" Value="Anonymisera med GUID"/>
+    <Item Name="presetRandomReadable" Value="Anonymisera med 8 läsbara tecken"/>
+    <Item Name="presetCaseWords" Value="Versal i början av varje ord"/>
+    <Item Name="presetCaseLower" Value="Allt i gemener, även filändelsen"/>
+    <Item Name="presetCaseExt" Value="Filändelsen i gemener"/>
+    <Item Name="presetReNumPrefix" Value="Ta bort ett sifferprefix (001 - )"/>
+    <Item Name="presetReSpaces" Value="Slå ihop flera mellanslag"/>
+    <Item Name="presetReDots" Value="Punkter till mellanslag, utom filändelsens"/>
+    <Item Name="presetReSwap" Value="Byt plats på Artist - Titel"/>
+    <Item Name="presetReYear" Value="Året först: Film (1999)"/>
+    <Item Name="presetReImg" Value="Behåll bara numret i IMG_0042_x"/>
+    <Item Name="presetShippedTip" Value="Färdig förinställning som följer med programmet"/>
+    <Item Name="presetReBrackets" Value="Ta bort text inom parentes"/>
+    <Item Name="importAsk" Value="En version av Ant Renamer Qt är installerad på den här datorn. Vill du hämta dess data till den här portabla kopian?"/>
+    <Item Name="importSettings" Value="Inställningar och historik"/>
+    <Item Name="importPresets" Value="Mina förinställningar"/>
+    <Item Name="importBtn" Value="Importera från den installerade versionen..."/>
+    <Item Name="importTip" Value="Hämtar inställningar och historik och/eller förinställningar från versionen som är installerad på datorn"/>
+    <Item Name="importDone" Value="Data importerade. Starta om programmet för att tillämpa inställningarna."/>
+  </QtPort>
 </Application>

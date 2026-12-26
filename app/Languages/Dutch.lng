@@ -5,7 +5,7 @@ Name=Dutch
 LocalName=Nederlands
 Version=2.10
 VersionFormat=2.13
-Comments=Redt een Argentijnse houtboer en print dit bericht.
+Comments=Redt een Argentijnse houtboer en print dit bericht.|Een deel is met een online vertaler vertaald. Meld fouten of vreemde formuleringen: https://github.com/morfredus/ant-renamer-qt/issues
 Authors=Ivo Blaauw|dramklukkelREMOVE@CAPSyahoo.com
 -->
 <!--
@@ -36,8 +36,8 @@ Replace the English text by the correct translation, and once done you can send 
     <ActionFromListOpen Caption="Openen..." Hint="Open|Laad een lijst van een bestand"/>
     <ActionFromListSave Caption="Opslaan..." Hint="Opslaan|Sla de lijst op in een bestand"/>
     <ActionMultistrReplClear Caption="Wis rooster" Hint="Wis tekenreeks rooster"/>
-<n/>    <ActionMultistrReplCopy Caption="Copy/Export" Hint="|Copy the whole string table to the clipboard as tab-delimited text for importing in Excel or text editors"/>
-<n/>    <ActionMultistrReplPaste Caption="Paste/Import" Hint="|Paste the whole string table from the clipboard as tab-delimited text, for importing from Excel or text editors"/>
+    <ActionMultistrReplCopy Caption="Kopiëren/Exporteren" Hint="|De hele tekstentabel als door tabs gescheiden tekst naar het klembord kopiëren, voor import in Excel of teksteditors"/>
+    <ActionMultistrReplPaste Caption="Plakken/Importeren" Hint="|De hele tekstentabel als door tabs gescheiden tekst van het klembord plakken, voor import uit Excel of teksteditors"/>
     <ActionMultistrReplSave Caption="Opslaan" Hint="|Opslaan huidige verzameling met naam erboven"/>
     <ActionMultistrReplDelete Caption="Verwijder" Hint="|Verwijder huidige geselcteerde verzameling"/>
     <ActionMoveUp Caption="Omhoog" Hint="Verplaats omhoog|Verplaats geselecteerd items omhoog"/>
@@ -101,6 +101,7 @@ Replace the English text by the correct translation, and once done you can send 
         <Item Index="11" Value="Gebruik namen uit lijst"/>
         <Item Index="12" Value="Reguliere expressie"/>
         <Item Index="13" Value="Gebruik EXIF info"/>
+        <Item Name="14" Value="EPUB-info gebruiken"/>
       </Items>
     </lstActions>
     <lblChangeExt Caption="Vervang extensie met:"/>
@@ -155,8 +156,8 @@ Replace the English text by the correct translation, and once done you can send 
     <lblDTWhich Caption="Gebuik datum:"/>
     <rbtDTWhichCreation Caption="Aanmaak"/>
     <rbtDTWhichModif Caption="Laatste wijziging"/>
-<n/>    <lblDTOffset Caption="Offset:"/>
-<n/>    <lblDTOffsetSec Caption="seconds"/>
+    <lblDTOffset Caption="Verschuiving:"/>
+    <lblDTOffsetSec Caption="seconden"/>
     <lblDTNotes Caption="Let op:"/>
     <lblDTNotes2>
       <Lines>
@@ -181,8 +182,8 @@ n	Minuut zonder voorlopende nul (0-59)
 nn	Minuut met voorlopende nul (00-59)
 s	Seconde zonder voorlopende nul (0-59)
 ss	Seconde met voorlopende nul (00-59)
-z	Millisecond without a leading zero (0-999)
-zzz	Millisecond with a leading zero (000-999)
+z	Milliseconde zonder voorlopende nul (0-999)
+zzz	Milliseconde met voorlopende nul (000-999)
 am/pm	Gebruikt de 12-uursklok voor de voorafgaande h of hh
 a/p	Gebruikt de 12-uursklok voor de voorafgaande h of hh
 'xx'/"xx"	Karakters omvat met enkele of dubbele aanhalingstekens blijven ongewijzigd
@@ -193,7 +194,7 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
     <lblRandomMask Caption="Masker: "/>
     <lblRandomMethod Caption="Methode:"/>
     <rbtRandomNumber Caption="Willekeurig nummer (8 cijfers)"/>
-    <rbtRandomTick Caption="Windows tick count"/>
+    <rbtRandomTick Caption="Windows-tikteller"/>
     <rbtRandomGUID Caption="GUID"/>
     <lblRandomNotes Caption="Let op:&lt;BR&gt;- %name% = Origineel bestandsnaam (zonder extentie)&lt;BR&gt;- %ext% = Orginele extentie (inclusief de punt)&lt;BR&gt;- %random% = Willekeurig gegenereerde tekenreeks&lt;BR&gt;- %% = % karakter&lt;BR&gt;zie &lt;LINK&gt;Help&lt;/LINK&gt; voor meer informatie"/>
     <rbtCaseWords Caption="Hoofd de eerste letter na elke van deze karakters:"/>
@@ -210,8 +211,8 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
     <lblRegexpRepl Caption="Nieuwe naam:"/>
     <lblRegexpNotes Caption="Let op:&lt;BR&gt;- \ teken kan gebruikt worden  om speciale tekens te maskeren (zoals $ en anderen), gebruik een \\ voor een simpele \ in nieuwe naam (indien je de nieuwe naam naar een andere map wilt sturen)&lt;BR&gt;- Gebruik ^ om het begin van de naam aan te geven en $ voor het einde van de naam&lt;BR&gt;- De nieuwe naam moet $1, $2, etc. bevatten om aan te geven waar gevonden karakters zullen komen&lt;BR&gt;zie &lt;LINK&gt;Help&lt;/LINK&gt; voor meer informatie over regular expressions"/>
     <lblExifMask Caption="Masker:"/>
-<n/>    <lblExifOffset Caption="Offset:"/>
-<n/>    <lblExifOffsetSec Caption="seconds"/>
+    <lblExifOffset Caption="Verschuiving:"/>
+    <lblExifOffsetSec Caption="seconden"/>
     <lblExifNotes Caption="Let op:&lt;BR&gt;- %name% = Origineel bestandsnaam (zonder extentie)&lt;BR&gt;- %ext% = Orginele extentie (inclusief de punt)&lt;BR&gt;- %datetimeoriginal% of %datetime% = Orginele datum en tijd van de afbeelding&lt;BR&gt;- %orientation% = Afbeelding orientatie&lt;BR&gt;- %flash% = Flits was aan of uit&lt;BR&gt;- %% = % character&lt;BR&gt;zie &lt;LINK&gt;Help&lt;/LINK&gt; voor meer informatie en voor complete lijst van EXIF tags"/>
     <lstLog Hint="|Log"/>
     <VarMessages>
@@ -247,7 +248,7 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
       <Item Name="stradCharDel" Value="Wis %d karakters"/>
       <Item Name="stradCharDelPos" Value=" op positie %d"/>
       <Item Name="stradCharDelStr" Value=" Achter de reeks &#34;%s&#34;"/>
-<n/>      <Item Name="stradCharDelStr2" Value=" before the string &#34;%s&#34;"/>
+      <Item Name="stradCharDelStr2" Value=" vóór de tekenreeks &quot;%s&quot;"/>
       <Item Name="stradEnum" Value="Genereer een opsomming met &#34;%s&#34; van %d tot %d met %d"/>
       <Item Name="stradMP3" Value="Genereer namen met MP3 tags, gebaseerd op het masker &#34;%s&#34;"/>
       <Item Name="stradMP3TwoDigit" Value=", voeg '0' in in track nummer indien nodig"/>
@@ -258,7 +259,7 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
       <Item Name="stradDateTimeCreat" Value=" gebruik aanmaakdatum"/>
       <Item Name="stradDateTimeModif" Value=" gebruik laatste wijzigingsdatum"/>
       <Item Name="stradDateTimeSuffix" Value=", achtervoegsel toevoegen indien nodig"/>
-<n/>      <Item Name="stradDateTimeOffset" Value=" with %d s offset"/>
+      <Item Name="stradDateTimeOffset" Value=" met %d s verschuiving"/>
       <Item Name="stradRandom" Value="Genereer willekeurige namen middels masker &#34;%s&#34;"/>
       <Item Name="stradRandomNumbers" Value=", met nummers"/>
       <Item Name="stradRandomTick" Value=", gebruik Windows' tick counter"/>
@@ -276,7 +277,7 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
       <Item Name="stradExif" Value="Genereer namen met EXIF info, gebaseerd op het masker &#34;%s&#34;"/>
       <Item Name="straeFromListEmpty" Value="Lege regels"/>
       <Item Name="straeFromListEnd" Value="Einde van lijst"/>
-<n/>      <Item Name="straeExifNoInfo" Value="No EXIF info found"/>
+      <Item Name="straeExifNoInfo" Value="Geen EXIF-info gevonden"/>
       <Item Name="strfsNotRenamed" Value="%s was niet hernoemd : %s"/>
       <Item Name="strfsRenamed" Value="%s hernoemd naar %s"/>
       <Item Name="strfsReverted" Value="%s teruggezet naar vorige naam %s"/>
@@ -287,7 +288,23 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
       <Item Name="strfeIdentical" Value="nieuwe naam is hetzelfde als oude naam"/>
       <Item Name="strhintNotAgain" Value="Toon deze tip niet opnieuw"/>
       <Item Name="strhintShowPreview" Value="Voorbeeld kolom is nu zichtbaar. Indien je het wilt verbergen, klik de rechtermuisknop op de kolomkop van de bestanden lijst."/>
+      <Item Name="stradStringReplWild" Value=", met jokertekens"/>
+      <Item Name="stradStringReplBegin" Value=", alleen aan het begin"/>
+      <Item Name="stradStringReplEnd" Value=", alleen aan het einde"/>
+      <Item Name="stradEpub" Value="Namen maken met EPUB-metagegevens, volgens het masker &quot;%s&quot;"/>
+      <Item Name="stradEpubTwoDigit" Value=", '0' in het reeksnummer invoegen indien nodig"/>
+      <Item Name="straeNoUsableTag" Value="Geen bruikbare tag: de nieuwe naam zou leeg zijn"/>
+      <Item Name="straeDateTimeNoDate" Value="Kan de bestandsdatum niet ophalen"/>
     </VarMessages>
+    <ActionChangedOnly Caption="Alleen gewijzigde" Hint="Alleen gewijzigde|Alleen de bestanden tonen waarvan de naam in het voorbeeld verandert"/>
+    <cbxStrReplWildcards Caption="Jokertekens gebruiken (* = willekeurige tekst, ? = willekeurig teken)"/>
+    <rbtStrReplAnywhere Caption="Overal in de naam"/>
+    <rbtStrReplBegin Caption="Alleen aan het begin"/>
+    <rbtStrReplEnd Caption="Alleen aan het einde"/>
+    <cbxEnumSharePairs Caption="Zelfde nummer voor bestanden met dezelfde naam en verschillende extensies (bijv. JPG + RAW + XMP)"/>
+    <cbxExifNumSharePairs Caption="Zelfde nummer voor bestanden met dezelfde naam en verschillende extensies (bijv. JPG + RAW + XMP)"/>
+    <cbxEpubTwoDigit Caption="Serienummer van twee cijfers (indien nodig een '0' voor het nummer zetten)"/>
+    <lblEpubNotes Caption="Opmerkingen:&lt;BR&gt;- %author% = Auteur (meerdere auteurs worden met &quot; &amp; &quot; verbonden)&lt;BR&gt;- %title% = Titel&lt;BR&gt;- %year% = Jaar van uitgave&lt;BR&gt;- %publisher% = Uitgever&lt;BR&gt;- %lang% = Taal&lt;BR&gt;- %isbn% = ISBN&lt;BR&gt;- %series% = Reeks&lt;BR&gt;- %seriesnum% = Nummer in de reeks&lt;BR&gt;- %name% = Oorspronkelijke bestandsnaam (zonder extensie)&lt;BR&gt;- %ext% = Oorspronkelijke extensie (met punt)&lt;BR&gt;- %folderN% = Mapnaam, waarbij N het niveau is (1 = huidige, 2 = bovenliggende, enz.)&lt;BR&gt;- %% = teken %&lt;BR&gt;- $if(voorwaarde,waarde-indien-waar,waarde-indien-onwaar)&lt;BR&gt;Voorbeeld, zonder los koppelteken als er geen reeksnummer is: %author% - %title%$if(%seriesnum%, - %seriesnum%,)%ext%&lt;BR&gt;zie de &lt;LINK&gt;Help&lt;/LINK&gt; voor meer informatie"/>
   </MainForm>
   <AboutForm Caption="Over dit programma">
     <btn1 Caption="Geschiedenis"/>
@@ -323,7 +340,7 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
     <tshDisplay Caption="Weergeven"/>
     <tshAdding Caption="Bestanden &#38;&#38; Mappen"/>
     <tshProcessing Caption="Verwerken"/>
-<n/>    <tshEvents Caption="Events"/>
+    <tshEvents Caption="Gebeurtenissen"/>
     <tshLanguage Caption="Taal"/>
     <lbhLists Caption="Lijsten"/>
     <cbxRealtimeUpdate Caption="Real-time update tijdens hernoemen bestanden"/>
@@ -365,12 +382,12 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
     <lbhRenaming Caption="Bestandhernoeming"/>
     <cbxCopy Caption="Kopieer in plaats van Hernoemen"/>
     <cbxGenerLog Caption="Genereer log"/>
-<n/>    <cbxDSTRelativeToFile Caption="DST offset related to file date"/> <!-- note for translators: DST = daylight saving time -->
-<n/>    <lbhFoldersRules Caption="Folder rules"/>
+    <cbxDSTRelativeToFile Caption="Zomertijdverschuiving volgens de bestandsdatum"/> <!-- note for translators: DST = daylight saving time -->
+    <lbhFoldersRules Caption="Mapregels"/>
     <cbxForceDir Caption="Forceer mappen (staat toe mappen te maken indien er &#34;\&#34; in namen zijn)"/>
     <cbxDetectAbsdir Caption="Detecteer een &#34;:\&#34; of &#34;\\&#34; als absoluut pad (mag bestanden waar dan ook heen verplaatsen)"/>
-<n/>    <cbxFolderExt Caption="Consider the last &#34;.&#34; in a folder name as extension delimiter, like for files"/>
-<n/>    <lbhWhenStarted Caption="When renaming starts"/>
+    <cbxFolderExt Caption="De laatste &quot;.&quot; in een mapnaam als scheiding van de extensie beschouwen, net als bij bestanden"/>
+    <lbhWhenStarted Caption="Bij het begin van het hernoemen"/>
     <cbxStartSwitch Caption="Schakel naar:"/>
     <cmbStartSwitch>
       <Items>
@@ -380,7 +397,7 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
       </Items>
     </cmbStartSwitch>
     <cbxStartClearLog Caption="Wis log"/>
-<n/>    <lbhWhenFinished Caption="When renaming ends"/>
+    <lbhWhenFinished Caption="Aan het einde van het hernoemen"/>
     <cbxFinishSwitch Caption="Schakel naar:"/>
     <cmbFinishSwitch>
       <Items>
@@ -430,4 +447,260 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
     </Options>
     <cbxNotAgain Caption="Venster niet nogmaals tonen (onthou geselecteerde opties)"/>
   </DragdropOptionsForm>
+  <QtPort>
+    <Item Name="portableModeKeepThe" Value="Draagbare modus: instellingen in de programmamap bewaren"/>
+    <Item Name="settingsStorage" Value="Opslag van de instellingen"/>
+    <Item Name="couldNotWriteThe" Value="Kan de instellingen niet in de programmamap schrijven."/>
+    <Item Name="theNewLanguageIs" Value="De nieuwe taal wordt bij de volgende start van het programma gebruikt."/>
+    <Item Name="naturalSortInFiles" Value="Natuurlijke sortering in de bestandslijst (2 vóór 10) in plaats van alfabetisch"/>
+    <Item Name="modernInterfaceLayoutUsed" Value="Moderne interface"/>
+    <Item Name="theNewInterfaceIs" Value="De nieuwe interface wordt bij de volgende start van het programma gebruikt."/>
+    <Item Name="modify" Value="Wijzigen"/>
+    <Item Name="pagesLayoutModernInterface" Value="Indeling van de pagina's (moderne interface):"/>
+    <Item Name="tabs" Value="Tabbladen"/>
+    <Item Name="theme" Value="Thema:"/>
+    <Item Name="followTheSystem" Value="Systeem volgen"/>
+    <Item Name="light" Value="Licht"/>
+    <Item Name="dark" Value="Donker"/>
+    <Item Name="lightDark" Value="Licht / donker"/>
+    <Item Name="switchBetweenTheLight" Value="Wisselen tussen het lichte en het donkere thema"/>
+    <Item Name="singleScreenInBands" Value="Eén scherm, in stroken"/>
+    <Item Name="singleScreenInColumns" Value="Eén scherm, in kolommen"/>
+    <Item Name="validateTheModification" Value="Wijziging bevestigen"/>
+    <Item Name="cancelTheModification" Value="Wijziging annuleren"/>
+    <Item Name="modificationOfAction" Value="Wijziging van actie %1"/>
+    <Item Name="replaceTheSelectedAction" Value="De geselecteerde actie vervangen door de huidige instellingen (dubbelklik op een actie om de instellingen te laden)"/>
+    <Item Name="settingsLoadedChangeThem" Value="Instellingen geladen: pas ze aan en bevestig de wijziging"/>
+    <Item Name="windowsExplorer" Value="Windows Verkenner"/>
+    <Item Name="addToAntRenamer" Value="Toevoegen aan Ant Renamer Qt"/>
+    <Item Name="addAddToAnt" Value="&quot;Toevoegen aan Ant Renamer Qt&quot; toevoegen aan het contextmenu van bestanden en mappen"/>
+    <Item Name="onWindowsTheEntry" Value="In Windows 11 staat het item onder &quot;Meer opties weergeven&quot; (of Shift+F10)."/>
+    <Item Name="couldNotChangeThe" Value="Kan het contextmenu van Verkenner niet wijzigen."/>
+    <Item Name="alsoRenameTheSidecar" Value="Ook de bijbehorende bestanden (.xmp, .dop) van een hernoemde foto hernoemen"/>
+    <Item Name="numberFilesGivenThe" Value="Bestanden nummeren die door datum en tijd of EXIF dezelfde naam krijgen (_01, _02...)"/>
+    <Item Name="sidecarFileRenamedTo" Value="bijbehorend bestand %1 hernoemd naar %2"/>
+    <Item Name="sidecarFileNotRenamed" Value="bijbehorend bestand %1 niet hernoemd: %2"/>
+    <Item Name="noFileFoundIn" Value="Geen bestand gevonden in %1"/>
+    <Item Name="alreadyRunning" Value="Ant Renamer Qt is al actief: er kan maar één exemplaar tegelijk open zijn."/>
+    <Item Name="iptckeywordsXmptitleIptcAnd" Value="%IptcKeywords%, %XmpTitle%... = IPTC- en XMP-gegevens (trefwoorden, titel, auteur, plaats...)"/>
+    <Item Name="position" Value="Positie:"/>
+    <Item Name="string" Value="Tekenreeks:"/>
+    <Item Name="license" Value="Licentie:"/>
+    <Item Name="webSiteAddress" Value="Website:"/>
+    <Item Name="eMailAddress" Value="E-mailadres:"/>
+    <Item Name="antRenamerQtIs" Value="Ant Renamer Qt is een C++/Qt-versie van Ant Renamer van Antoine Potten, parallel aan het oorspronkelijke programma ontwikkeld. Overzetting (Windows en Linux): Frédéric Biron."/>
+    <Item Name="antRenamerQtSupport" Value="Ondersteuning voor Ant Renamer Qt:"/>
+    <Item Name="issuesAndDiscussions" Value="meldingen en discussies"/>
+    <Item Name="supportByEmail" Value="Ondersteuning per e-mail (geen GitHub-account nodig):"/>
+    <Item Name="port" Value="Overzetting:"/>
+    <Item Name="cQtPortAnd" Value="Overzetting naar C++/Qt 6 en Linux:"/>
+    <Item Name="components" Value="Onderdelen:"/>
+    <Item Name="icons" Value="Pictogrammen:"/>
+    <Item Name="thanksAuthorOriginal" Value="auteur van het oorspronkelijke programma"/>
+    <Item Name="thanksChineseOriginal" Value="oorspronkelijke vertaling in het Chinees (vereenvoudigd)"/>
+    <Item Name="thanksChineseUpdate" Value="bijwerking van de vertaling in het Chinees (vereenvoudigd)"/>
+    <Item Name="translations" Value="Vertalingen:"/>
+    <Item Name="thanksTo" Value="Met dank aan:"/>
+    <Item Name="andAllThePeople" Value="...en iedereen die mij suggesties en opmerkingen heeft gestuurd"/>
+    <Item Name="thisProgramIsFree" Value="Dit programma is vrije software; u kunt het verspreiden en/of wijzigen onder de voorwaarden van de GNU General Public License zoals gepubliceerd door de Free Software Foundation, ofwel versie 2 van de licentie, ofwel (naar keuze) een latere versie. Dit programma wordt verspreid in de hoop dat het nuttig zal zijn, maar ZONDER ENIGE GARANTIE; zelfs zonder de impliciete garantie van VERKOOPBAARHEID of GESCHIKTHEID VOOR EEN BEPAALD DOEL. Zie de &lt;a href='https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'&gt;GNU General Public License&lt;/a&gt; voor meer informatie."/>
+    <Item Name="updatesHeader" Value="Updates"/>
+    <Item Name="updatesCheckAtStart" Value="Bij het starten naar een nieuwe versie zoeken (eenmaal per dag, vraagt GitHub; er wordt verder niets verzonden)"/>
+    <Item Name="updatesIncludePre" Value="Ook melding van bèta- en kandidaatversies (anders alleen definitieve versies)"/>
+    <Item Name="updatesCheckButton" Value="Controleren op updates"/>
+    <Item Name="updatesTitle" Value="Updatecontrole"/>
+    <Item Name="updatesError" Value="Kan niet op updates controleren: %1"/>
+    <Item Name="updatesUpToDate" Value="Deze versie is actueel."/>
+    <Item Name="updatesAvailable" Value="Er is een nieuwe versie: %1 (u hebt %2). Downloadpagina openen?"/>
+    <Item Name="updatesDownloadForSystem" Value="Downloaden voor mijn systeem"/>
+    <Item Name="addHiddenFiles" Value="Verborgen en systeembestanden meenemen bij het toevoegen van een map"/>
+    <Item Name="renameHiddenWarning" Value="%1 verborgen of systeembestand(en) staan in de lijst en worden hernoemd. Hernoemen kan programma's of het systeem beschadigen. Doorgaan?"/>
+    <Item Name="showHiddenCaption" Value="Verborgen bestanden"/>
+    <Item Name="showHiddenHint" Value="De verborgen en systeembestanden van de lijst tonen; indien verborgen worden ze niet hernoemd"/>
+    <Item Name="undoHistoryHint" Value="Hernoemrondes: teruggaan naar een bepaalde ronde"/>
+    <Item Name="undoHistoryTitle" Value="Hernoemgeschiedenis"/>
+    <Item Name="undoHistoryInfo" Value="Rondes, nieuwste eerst, per sessie (bewaard wanneer het programma wordt gesloten). Binnen een sessie worden rondes na elkaar ongedaan gemaakt, te beginnen met de laatste: een ronde kiezen maakt die en de latere rondes van dezelfde sessie ongedaan. De andere sessies blijven ongemoeid."/>
+    <Item Name="undoHistorySession" Value="Sessie van %1"/>
+    <Item Name="undoHistoryRow" Value="#%1  %2  -  %3 verplaatsing(en)  -  %4"/>
+    <Item Name="undoHistoryButton" Value="Ongedaan maken tot en met deze ronde"/>
+    <Item Name="undoHistoryConfirm" Value="%1 rondes ongedaan maken?"/>
+    <Item Name="undoNothing" Value="Niets om ongedaan te maken: geen hernoemronde in de geschiedenis."/>
+    <Item Name="undoHistoryClear" Value="Geschiedenis wissen"/>
+    <Item Name="undoHistoryClearConfirm" Value="Alle rondes vergeten? Ze kunnen dan niet meer ongedaan worden gemaakt."/>
+    <Item Name="undoChanged" Value="Het bestand is na het hernoemen gewijzigd"/>
+    <Item Name="undoCopyNotDeleted" Value="Kan de kopie %1 niet verwijderen"/>
+    <Item Name="undoCopyDeleted" Value="Kopie %1 verwijderd"/>
+    <Item Name="dateChangeFailed" Value="Kan de datum van %1 niet wijzigen: %2"/>
+    <Item Name="dateChanged" Value="%1: wijzigingsdatum veranderd van %2 naar %3"/>
+    <Item Name="dateUndone" Value="%1: wijzigingsdatum teruggezet op %2"/>
+    <Item Name="datePassSummary" Value="De wijzigingsdatum instellen op de EXIF-opnamedatum"/>
+    <Item Name="dateNotChanged" Value="%1 is niet gewijzigd: %2"/>
+    <Item Name="dateAlready" Value="de wijzigingsdatum is al de EXIF-opnamedatum"/>
+    <Item Name="dateNoExif" Value="geen EXIF-opnamedatum"/>
+    <Item Name="dateFolder" Value="een map heeft geen EXIF-datum"/>
+    <Item Name="dateHidden" Value="verborgen bestand"/>
+    <Item Name="dateAlreadyIs" Value="%1: de wijzigingsdatum is al %2"/>
+    <Item Name="dateSidecarsFollowed" Value="(%1 bijbehorend(e) bestand(en) kregen dezelfde datum)"/>
+    <Item Name="dateFollows" Value="volgt zijn foto"/>
+    <Item Name="dateWillChangeSidecars" Value="wordt gewijzigd, met %1 bijbehorend(e) bestand(en)"/>
+    <Item Name="dateMenu" Value="Datums uit EXIF..."/>
+    <Item Name="dateMenuHint" Value="De EXIF-opnamedatum als wijzigingsdatum aan de bestanden geven"/>
+    <Item Name="dateDlgTitle" Value="Datums instellen uit EXIF"/>
+    <Item Name="dateNoFiles" Value="Geen bestand: voeg eerst bestanden toe."/>
+    <Item Name="dateIntro" Value="De wijzigingsdatum van elk bestand hieronder wordt de opnamedatum uit de EXIF-gegevens. Alleen de datum die het bestandssysteem bewaart verandert: de inhoud van het bestand, de EXIF-gegevens en de tags blijven onaangeroerd. Een bestand zonder EXIF-opnamedatum wordt niet gewijzigd.&#10;&#10;De wijzigingsdatum is geen bewijs van echtheid. Werk voor originelen die als bewijs moeten dienen op kopieën (optie &quot;Kopiëren in plaats van hernoemen&quot;). Dit kan via de geschiedenis ongedaan worden gemaakt."/>
+    <Item Name="dateColFile" Value="Bestand"/>
+    <Item Name="dateColCurrent" Value="Wijzigingsdatum"/>
+    <Item Name="dateColShot" Value="EXIF-opnamedatum"/>
+    <Item Name="dateColResult" Value="Resultaat"/>
+    <Item Name="dateWillChange" Value="wordt gewijzigd"/>
+    <Item Name="dateAlreadyRight" Value="al juist"/>
+    <Item Name="dateCount" Value="%1 bestand(en) krijgen een nieuwe wijzigingsdatum."/>
+    <Item Name="dateGo" Value="Datums instellen"/>
+    <Item Name="dateLogStart" Value="Wijzigingsdatums instellen op de EXIF-opnamedatums"/>
+    <Item Name="dateLogEnd" Value="Instellen van datums voltooid"/>
+    <Item Name="dateLogSummary" Value="Gewijzigde datums: %1, fouten: %2"/>
+    <Item Name="undoLogStart" Value="De laatste hernoemrondes worden ongedaan gemaakt"/>
+    <Item Name="undoOptHeader" Value="Knop Ongedaan maken"/>
+    <Item Name="undoOptLabel" Value="De knop Ongedaan maken:"/>
+    <Item Name="undoOptLast" Value="maakt de laatste ronde ongedaan"/>
+    <Item Name="undoOptHistory" Value="opent de geschiedenis van de rondes"/>
+    <Item Name="saveLogCaption" Value="Logboek opslaan"/>
+    <Item Name="textFilesTxtAll" Value="Tekstbestanden (*.txt);;Alle bestanden (*.*)"/>
+    <Item Name="textFilesLog" Value="Tekstbestanden (*.log *.txt)"/>
+    <Item Name="versionNumber" Value="Versie %1"/>
+    <Item Name="helpBack" Value="Terug"/>
+    <Item Name="helpForward" Value="Vooruit"/>
+    <Item Name="exportPreviewMenu" Value="Voorbeeld exporteren..."/>
+    <Item Name="filterMenu" Value="Bestanden filteren..."/>
+    <Item Name="filterTitle" Value="Bestanden filteren"/>
+    <Item Name="filterDateKind" Value="Te controleren datum:"/>
+    <Item Name="filterModified" Value="Wijzigingsdatum"/>
+    <Item Name="filterCreated" Value="Aanmaakdatum"/>
+    <Item Name="filterShot" Value="Opnamedatum (EXIF; anders wijzigingsdatum)"/>
+    <Item Name="filterFrom" Value="Van"/>
+    <Item Name="filterTo" Value="Tot"/>
+    <Item Name="filterTimeFrom" Value="Tijdstip van de dag, van"/>
+    <Item Name="filterTimeTo" Value="tot"/>
+    <Item Name="filterMin" Value="Grootte minstens"/>
+    <Item Name="filterMax" Value="Grootte hoogstens"/>
+    <Item Name="filterKeep" Value="Overeenkomende bestanden behouden"/>
+    <Item Name="filterRemove" Value="Overeenkomende bestanden verwijderen"/>
+    <Item Name="filterNothing" Value="Niets te filteren: vink minstens één criterium aan."/>
+    <Item Name="filterCount" Value="%1 bestanden, %2 verborgen door het filter"/>
+    <Item Name="filterActiveHint" Value="Een filter verbergt %1 bestand(en) van de lijst. Klik om het aan te passen of te wissen."/>
+    <Item Name="filterClear" Value="Filter wissen"/>
+    <Item Name="filterHint" Value="Bestanden in de lijst behouden of verwijderen op naam, datum, tijdstip en grootte"/>
+    <Item Name="filterPutBack" Value="Zet eerst de %1 door het vorige filter verwijderde bestand(en) terug"/>
+    <Item Name="filterNoFile" Value="Geen bestand om te filteren: voeg eerst bestanden toe."/>
+    <Item Name="exportPreview" Value="Voorbeeld exporteren"/>
+    <Item Name="exportPreviewCsv" Value="CSV-bestand, huidige en nieuwe namen (*.csv)"/>
+    <Item Name="saveLogCsv" Value="CSV-bestand (*.csv)"/>
+    <Item Name="exportPreviewTxt" Value="Tekstbestand, alleen nieuwe namen (*.txt)"/>
+    <Item Name="typeFolderPath" Value="Of typ het pad van een map"/>
+    <Item Name="webSiteQt" Value="Website van Ant Renamer Qt:"/>
+    <Item Name="onlineHelp" Value="Online help:"/>
+    <Item Name="webSiteOriginal" Value="Website van het oorspronkelijke programma (Antoine Potten):"/>
+    <Item Name="batchFilterXml" Value="Ant Renamer-batchbestanden (*.arb *.xml)"/>
+    <Item Name="batchFilter" Value="Ant Renamer-batchbestanden (*.arb)"/>
+    <Item Name="couldNotRead" Value="Kan %1 niet lezen"/>
+    <Item Name="couldNotWriteFile" Value="Kan %1 niet schrijven"/>
+    <Item Name="invalidRegexp" Value="Ongeldige reguliere expressie: %1"/>
+    <Item Name="logReverted" Value="Teruggezet"/>
+    <Item Name="helpNotFound" Value="De helpbestanden zijn niet gevonden in:&#10;%1&#10;&#10;In plaats daarvan de online help openen?"/>
+    <Item Name="newNameInvalidChar" Value="de nieuwe naam bevat een ongeldig teken"/>
+    <Item Name="nameTooLongBytes" Value="naam te lang (%1 bytes, limiet %2)"/>
+    <Item Name="nameTooLongChars" Value="naam te lang (%1 tekens, limiet %2)"/>
+    <Item Name="shortenNames" Value="Namen die te lang zijn voor het doel inkorten (het einde van de naam wordt afgekapt, de extensie blijft)"/>
+    <Item Name="trayHeader" Value="Systeemvak"/>
+    <Item Name="startMinimized" Value="Geminimaliseerd starten"/>
+    <Item Name="minToTray" Value="Naar het systeemvak minimaliseren"/>
+    <Item Name="closeToTray" Value="Knop Sluiten (X): verbergen in het systeemvak in plaats van afsluiten"/>
+    <Item Name="noTrayHere" Value="Op dit bureaublad is geen systeemvak gevonden: deze optie doet hier niets"/>
+    <Item Name="trayShow" Value="Ant Renamer Qt tonen"/>
+    <Item Name="renameSummary" Value="Hernoemde bestanden: %1, fouten: %2"/>
+    <Item Name="pasteFolder" Value="Plakken van klembord"/>
+    <Item Name="addFolderButton" Value="Map toevoegen..."/>
+    <Item Name="whatChanges" Value="Wat verandert:"/>
+    <Item Name="flatpakSingleFilesWarning" Value="Bestanden die één voor één aan de Flatpak-sandbox worden gegeven (slepen en neerzetten, bestandskiezer) kunnen niet worden hernoemd: het programma weigert en er verandert niets. Voeg de map toe die ze bevat (Mappen toevoegen of sleep de map)."/>
+    <Item Name="flatpakAskFileFolder" Value="Bestanden die één voor één aan de Flatpak-sandbox worden gegeven kunnen niet worden hernoemd. Het programma toegang geven tot de map die ze bevat (het systeem bewaart deze toestemming)?"/>
+    <Item Name="flatpakDropInvisible" Value="De Flatpak-sandbox kan niet zien wat deze bestandsbeheerder heeft neergezet. Gebruik Mappen toevoegen of Bestanden toevoegen."/>
+    <Item Name="flatpakAskDroppedFolder" Value="De map &quot;%1&quot; is door slepen aan de Flatpak-sandbox gegeven: ze kan worden gelezen, maar hernoemen kan mislukken. Opnieuw selecteren om het programma blijvende toegang te geven (het systeem bewaart deze toestemming)?"/>
+    <Item Name="flatpakNotSameFolder" Value="Dit is niet dezelfde map: de neergezette map blijft behouden."/>
+    <Item Name="flatpakSingleFileRefused" Value="bestand afzonderlijk aan de Flatpak-sandbox gegeven (slepen en neerzetten, bestandskiezer): het kan niet worden hernoemd, er is niets gewijzigd. Voeg de map toe die het bevat (Mappen toevoegen of sleep de map)"/>
+    <Item Name="findAction" Value="Zoeken in de lijst..."/>
+    <Item Name="findHint" Value="Een bestand in de lijst zoeken op naam, map, datum of tijd en het selecteren"/>
+    <Item Name="findTitle" Value="Zoeken in de lijst"/>
+    <Item Name="findPlaceholder" Value="Naam, map, datum (2024-05-01) of tijd (14:30)"/>
+    <Item Name="findPrevious" Value="Vorige"/>
+    <Item Name="findNext" Value="Volgende"/>
+    <Item Name="findNone" Value="Geen bestand gevonden"/>
+    <Item Name="findCount" Value="%1 bestand(en) gevonden"/>
+    <Item Name="findAt" Value="%1 van %2"/>
+    <Item Name="findSelected" Value="%1 bestand(en) geselecteerd"/>
+    <Item Name="maskPlaceholder" Value="bijv. *.jpg;*.png (leeg: alle bestanden)"/>
+    <Item Name="maskTip" Value="Alleen de bestanden met een passende naam worden toegevoegd (mappen vallen hier niet onder). Maskers: * en ?, meerdere gescheiden door ; . Met het vakje aangevinkt: een reguliere expressie, overal in de naam gezocht. Niet onthouden voor de volgende keer."/>
+    <Item Name="maskLabel" Value="Alleen bestanden met de naam:"/>
+    <Item Name="badRegex" Value="Deze reguliere expressie is ongeldig: %1"/>
+    <Item Name="filterNameMatches" Value="Naam komt overeen met"/>
+    <Item Name="filterNamePlaceholder" Value="bijv. *.jpg;*.png"/>
+    <Item Name="filterNameMasks" Value="Maskers (* en ?, meerdere gescheiden door ;)"/>
+    <Item Name="filterNameRegex" Value="Reguliere expressie (overal in de naam gezocht)"/>
+    <Item Name="cliNeedsValue" Value="%1 heeft een waarde nodig"/>
+    <Item Name="cliUnknown" Value="Onbekende optie %1"/>
+    <Item Name="cliBadValue" Value="%1: de waarde &quot;%2&quot; wordt niet begrepen"/>
+    <Item Name="cliFilterGone" Value="Filter: %1 bestand(en) uit de lijst gehaald"/>
+    <Item Name="presetsLabel" Value="Voorinstellingen:"/>
+    <Item Name="numberAsLabel" Value="Nummeren met:"/>
+    <Item Name="styleDigits" Value="Cijfers"/>
+    <Item Name="styleCapitals" Value="Hoofdletters (A, B... Z, AA, AB...)"/>
+    <Item Name="styleLower" Value="Kleine letters (a, b... z, aa, ab...)"/>
+    <Item Name="repairEncoding" Value="Namen herstellen die in UTF-8 geschreven maar als ISO-8859-1 gelezen zijn (CafÃ© wordt Café)"/>
+    <Item Name="repairEncodingDesc" Value=", als ISO-8859-1 gelezen UTF-8-namen herstellen"/>
+    <Item Name="randomSetMethod" Value="Tekens uit een verzameling (hieronder)"/>
+    <Item Name="randomSetDesc" Value=", %1 tekens uit een gekozen verzameling"/>
+    <Item Name="randomDigits" Value="Cijfers"/>
+    <Item Name="randomLower" Value="Kleine letters"/>
+    <Item Name="randomUpper" Value="Hoofdletters"/>
+    <Item Name="randomOther" Value="Andere tekens:"/>
+    <Item Name="randomNoLookalike" Value="Op elkaar lijkende tekens weglaten (0 O o 1 l I)"/>
+    <Item Name="randomLength" Value="Aantal tekens:"/>
+    <Item Name="randomBefore" Value="Tekst ervoor:"/>
+    <Item Name="randomAfter" Value="Tekst erna:"/>
+    <Item Name="presetSpacesToUnderscores" Value="Spaties naar onderstrepingstekens"/>
+    <Item Name="presetUnderscoresToSpaces" Value="Onderstrepingstekens naar spaties"/>
+    <Item Name="presetSuffixWeb" Value="Achtervoegsel _web vóór de extensie"/>
+    <Item Name="presetPrefixParent" Value="Naam van de bovenliggende map ervoor zetten"/>
+    <Item Name="presetRemoveFirst5" Value="De eerste 5 tekens verwijderen"/>
+    <Item Name="presetAppendBak" Value=".bak aan de naam toevoegen"/>
+    <Item Name="presetEnumKeepName" Value="Naam behouden, _001 toevoegen"/>
+    <Item Name="presetEnumRestart" Value="In elke map opnieuw bij 1 beginnen"/>
+    <Item Name="presetEnumCountdown" Value="Aftellen vanaf 100"/>
+    <Item Name="presetEnumLetters" Value="Letters: naam_A, naam_B..."/>
+    <Item Name="presetDateFront" Value="Bestandsdatum vooraan: 2026-10-15_naam"/>
+    <Item Name="presetDateTimeFront" Value="Datum en tijd vooraan: 20261015_223515_naam"/>
+    <Item Name="presetYearMonth" Value="Mappen per jaar/maand: 2026/10/naam"/>
+    <Item Name="presetExifDate" Value="Opnamedatum"/>
+    <Item Name="presetExifCamera" Value="Camera en opnamedatum"/>
+    <Item Name="presetExifCounter" Value="Opnamedatum en teller"/>
+    <Item Name="presetMp3ArtistTitle" Value="Artiest - Titel"/>
+    <Item Name="presetMp3TrackTitle" Value="Track - Titel"/>
+    <Item Name="presetRandomGuid" Value="Anonimiseren met GUID's"/>
+    <Item Name="presetRandomReadable" Value="Anonimiseren met 8 leesbare tekens"/>
+    <Item Name="presetCaseWords" Value="Elk woord met een hoofdletter"/>
+    <Item Name="presetCaseLower" Value="Alles in kleine letters, ook de extensie"/>
+    <Item Name="presetCaseExt" Value="Extensie in kleine letters"/>
+    <Item Name="presetReNumPrefix" Value="Een numeriek voorvoegsel verwijderen (001 - )"/>
+    <Item Name="presetReSpaces" Value="Meervoudige spaties samenvoegen"/>
+    <Item Name="presetReDots" Value="Punten naar spaties, behalve die van de extensie"/>
+    <Item Name="presetReSwap" Value="Artiest - Titel omwisselen"/>
+    <Item Name="presetReYear" Value="Jaar eerst: Film (1999)"/>
+    <Item Name="presetReImg" Value="Alleen het nummer van IMG_0042_x behouden"/>
+    <Item Name="presetShippedTip" Value="Kant-en-klare voorinstelling, met het programma meegeleverd"/>
+    <Item Name="presetReBrackets" Value="Tekst tussen haakjes verwijderen"/>
+    <Item Name="importAsk" Value="Op deze computer is een versie van Ant Renamer Qt geïnstalleerd. Wilt u de gegevens ervan in deze draagbare kopie overnemen?"/>
+    <Item Name="importSettings" Value="Instellingen en geschiedenis"/>
+    <Item Name="importPresets" Value="Mijn voorinstellingen"/>
+    <Item Name="importBtn" Value="Importeren uit de geïnstalleerde versie..."/>
+    <Item Name="importTip" Value="Neemt de instellingen en geschiedenis en/of de voorinstellingen van de op deze computer geïnstalleerde versie over"/>
+    <Item Name="importDone" Value="Gegevens geïmporteerd. Start het programma opnieuw om de instellingen toe te passen."/>
+  </QtPort>
 </Application>

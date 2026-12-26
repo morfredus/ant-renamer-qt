@@ -5,7 +5,7 @@ Name=Bulgarian
 LocalName=Български
 Version=2.12
 VersionFormat=2.13
-Comments=Don't Worry Be Happy
+Comments=Don't Worry Be Happy|Част е преведена с онлайн преводач. Съобщете за грешки или неудачни изрази: https://github.com/morfredus/ant-renamer-qt/issues
 Authors=N.Nedelev|
 -->
 <!--
@@ -17,7 +17,7 @@ Replace the English text by the correct translation, and once done you can send 
     <tbTabs Caption="Pages"/>
     <tbProgram Caption="Program"/>
     <tbFiles Caption="Files"/>
-    <tbMove Caption="Move Items"/>
+    <tbMove Caption="Преместване на елементи"/>
     <tbActions Caption="Actions"/>
     <tbLog Caption="Log"/>
     <ActionBatchAddAction Caption="Добави в пакет" Hint="Добави в пакет|Добавяне на избраното действие и неговите настройки към пакета"/>
@@ -36,10 +36,10 @@ Replace the English text by the correct translation, and once done you can send 
     <ActionFromListOpen Caption="Отвори..." Hint="Отвори|Зареждане на списък от файл"/>
     <ActionFromListSave Caption="Запиши..." Hint="Запиши|Запишете този списък във файл"/>
     <ActionMultistrReplClear Caption="Изчисти" Hint="Изчиства съдържанието на мрежата"/>
-<n/>    <ActionMultistrReplCopy Caption="Copy/Export" Hint="|Copy the whole string table to the clipboard as tab-delimited text for importing in Excel or text editors"/>
-<n/>    <ActionMultistrReplPaste Caption="Paste/Import" Hint="|Paste the whole string table from the clipboard as tab-delimited text, for importing from Excel or text editors"/>
+    <ActionMultistrReplCopy Caption="Копиране/Изнасяне" Hint="|Копиране на цялата таблица с низове в клипборда като текст, разделен с табулации, за внасяне в Excel или текстови редактори"/>
+    <ActionMultistrReplPaste Caption="Поставяне/Внасяне" Hint="|Поставяне на цялата таблица с низове от клипборда като текст, разделен с табулации, за внасяне от Excel или текстови редактори"/>
     <ActionMultistrReplSave Caption="Запиши" Hint="|Запиши текущия набор под името, написано по-горе"/>
-    <ActionMultistrReplDelete Caption="Изтрий" Hint="|Delete currently selected set name"/>
+    <ActionMultistrReplDelete Caption="Изтрий" Hint="|Изтриване на избраното име на набор"/>
     <ActionMoveUp Caption="Up" Hint="Премести нагоре|Преместване на избраните обекти нагоре"/>
     <ActionMoveDown Caption="Down" Hint="Премести надолу|Преместване на избраните обекти надолу"/>
     <ActionMoveTop Caption="В началото" Hint="Премести най-отгоре|Преместване на избраните елементи в началото на списъка"/>
@@ -101,6 +101,7 @@ Replace the English text by the correct translation, and once done you can send 
         <Item Index="11" Value="Вземете имена от списъка"/>
         <Item Index="12" Value="Регулярни изрази"/>
         <Item Index="13" Value="Използвайте EXIF информация"/>
+        <Item Name="14" Value="Използване на информация от EPUB"/>
       </Items>
     </lstActions>
     <lblChangeExt Caption="Замяна на оригиналното разширение на:"/>
@@ -155,8 +156,8 @@ Replace the English text by the correct translation, and once done you can send 
     <lblDTWhich Caption="Използвай дата:"/>
     <rbtDTWhichCreation Caption="Създаване:"/>
     <rbtDTWhichModif Caption="Последна промяна:"/>
-<n/>    <lblDTOffset Caption="Offset:"/>
-<n/>    <lblDTOffsetSec Caption="seconds"/>
+    <lblDTOffset Caption="Отместване:"/>
+    <lblDTOffsetSec Caption="секунди"/>
     <lblDTNotes Caption="Забележка:"/>
     <lblDTNotes2>
       <Lines>
@@ -210,8 +211,8 @@ a/p	Използвай 12-часов формат за h или hh
     <lblRegexpRepl Caption="Ново име:"/>
     <lblRegexpNotes Caption="Забележка:&lt;BR&gt;- Символът \ може да се използва да се избягват специални символи (като $ и др.), използвайте \\ за да получите символа \ в новото име (Ако искате да поставите файла с ново име в друга папка)&lt;BR&gt;- използвайте символа ^ за да посочи началото на името и $ за края на името&lt;BR&gt;- Новото име трябва да съдържа $ 1, $ 2, и т.н. за да се обозначи къде ще намерите новите символите&lt;BR&gt;виж &lt;LINK&gt;Помощ&lt;/LINK&gt; За повече информация за регулярните изрази"/>
     <lblExifMask Caption="Маска:"/>
-<n/>    <lblExifOffset Caption="Offset:"/>
-<n/>    <lblExifOffsetSec Caption="seconds"/>
+    <lblExifOffset Caption="Отместване:"/>
+    <lblExifOffsetSec Caption="секунди"/>
     <lblExifNotes Caption="Забележка:&lt;BR&gt;- %name% = Оригинално име на файла (без разширение)&lt;BR&gt;- %ext% = Оригинално разширение (включително точката)&lt;BR&gt;- %datetimeoriginal% или %datetime% = Оригинална дата и час на снимката&lt;BR&gt;- %orientation% = Ориентация на изображението&lt;BR&gt;- %flash% = Светкавицата е включена или изключена&lt;BR&gt;- %% = % символ&lt;BR&gt;Виж &lt;LINK&gt;Помощ&lt;/LINK&gt; за повече информация и за пълен списък на EXIF тагове"/>
     <lstLog Hint="|Лог"/>
     <VarMessages>
@@ -247,7 +248,7 @@ a/p	Използвай 12-часов формат за h или hh
       <Item Name="stradCharDel" Value="Изтриване на %d символи"/>
       <Item Name="stradCharDelPos" Value=" в позиция %d"/>
       <Item Name="stradCharDelStr" Value=" След низа &#34;%s&#34;"/>
-<n/>      <Item Name="stradCharDelStr2" Value=" before the string &#34;%s&#34;"/>
+      <Item Name="stradCharDelStr2" Value=" преди низа &quot;%s&quot;"/>
       <Item Name="stradEnum" Value="Генериране на номерация с помощта &#34;%s&#34; от %d до %d с %d"/>
       <Item Name="stradMP3" Value="Генериране на имена с MP3 тагове, въз основа на маската EDIT &#34;%s&#34;"/>
       <Item Name="stradMP3TwoDigit" Value=", въведете '0' в номера на песента, ако е необходимо"/>
@@ -258,7 +259,7 @@ a/p	Използвай 12-часов формат за h или hh
       <Item Name="stradDateTimeCreat" Value=" използване дата на създаване"/>
       <Item Name="stradDateTimeModif" Value=" използване на датата на последно модифициране"/>
       <Item Name="stradDateTimeSuffix" Value=", добавяне на суфикс, ако е необходимо"/>
-<n/>      <Item Name="stradDateTimeOffset" Value=" with %d s offset"/>
+      <Item Name="stradDateTimeOffset" Value=" с отместване %d с"/>
       <Item Name="stradRandom" Value="Генериране на произволни имена с помощта на маска &#34;%s&#34;"/>
       <Item Name="stradRandomNumbers" Value=", използване на случайни числа"/>
       <Item Name="stradRandomTick" Value=", използване на часовника на Windows EDIT"/>
@@ -276,7 +277,7 @@ a/p	Използвай 12-часов формат за h или hh
       <Item Name="stradExif" Value="Генериране на имена, съдържащи EXIF информация, въз основа на маската &#34;%s&#34;"/>
       <Item Name="straeFromListEmpty" Value="Празен ред"/>
       <Item Name="straeFromListEnd" Value="Край на списъка"/>
-<n/>      <Item Name="straeExifNoInfo" Value="No EXIF info found"/>
+      <Item Name="straeExifNoInfo" Value="Не е намерена информация EXIF"/>
       <Item Name="strfsNotRenamed" Value="%s не беше преименуван : %s"/>
       <Item Name="strfsRenamed" Value="%s преименуван на %s"/>
       <Item Name="strfsReverted" Value="%s ВЪРНАТО към предишното име %s"/>
@@ -287,7 +288,23 @@ a/p	Използвай 12-часов формат за h или hh
       <Item Name="strfeIdentical" Value="Новото име е същото като старото име"/>
       <Item Name="strhintNotAgain" Value="Не показвай това отново"/>
       <Item Name="strhintShowPreview" Value="Визуализацията на колоната е видима. Ако искате да скриете, щракнете с десен бутон на мишката върху заглавията на колоните в списъка с файлове."/>
+      <Item Name="stradStringReplWild" Value=", със заместващи знаци"/>
+      <Item Name="stradStringReplBegin" Value=", само в началото"/>
+      <Item Name="stradStringReplEnd" Value=", само в края"/>
+      <Item Name="stradEpub" Value="Създаване на имена от метаданните на EPUB по маската &quot;%s&quot;"/>
+      <Item Name="stradEpubTwoDigit" Value=", добавяне на '0' в номера на поредицата при нужда"/>
+      <Item Name="straeNoUsableTag" Value="Няма използваем етикет: новото име би било празно"/>
+      <Item Name="straeDateTimeNoDate" Value="Датата на файла не можа да бъде получена"/>
     </VarMessages>
+    <ActionChangedOnly Caption="Само променяните" Hint="Само променяните|Показване само на файловете, чието име се променя в прегледа"/>
+    <cbxStrReplWildcards Caption="Заместващи знаци (* = произволен текст, ? = произволен знак)"/>
+    <rbtStrReplAnywhere Caption="Навсякъде в името"/>
+    <rbtStrReplBegin Caption="Само в началото"/>
+    <rbtStrReplEnd Caption="Само в края"/>
+    <cbxEnumSharePairs Caption="Един и същ номер за файлове с еднакво име и различни разширения (напр. JPG + RAW + XMP)"/>
+    <cbxExifNumSharePairs Caption="Един и същ номер за файлове с еднакво име и различни разширения (напр. JPG + RAW + XMP)"/>
+    <cbxEpubTwoDigit Caption="Двуцифрен номер в поредицата (при нужда се добавя '0' пред числото)"/>
+    <lblEpubNotes Caption="Бележки:&lt;BR&gt;- %author% = Автор (няколко автори се съединяват с &quot; &amp; &quot;)&lt;BR&gt;- %title% = Заглавие&lt;BR&gt;- %year% = Година на издаване&lt;BR&gt;- %publisher% = Издател&lt;BR&gt;- %lang% = Език&lt;BR&gt;- %isbn% = ISBN&lt;BR&gt;- %series% = Поредица&lt;BR&gt;- %seriesnum% = Номер в поредицата&lt;BR&gt;- %name% = Оригинално име на файла (без разширение)&lt;BR&gt;- %ext% = Оригинално разширение (с точката)&lt;BR&gt;- %folderN% = Име на папка, където N е нивото (1 = текуща, 2 = родителска и т.н.)&lt;BR&gt;- %% = знакът %&lt;BR&gt;- $if(условие,стойност-ако-вярно,стойност-ако-невярно)&lt;BR&gt;Пример без излишно тире, когато няма номер в поредицата: %author% - %title%$if(%seriesnum%, - %seriesnum%,)%ext%&lt;BR&gt;вижте &lt;LINK&gt;Help&lt;/LINK&gt; за повече информация"/>
   </MainForm>
   <AboutForm Caption="За тази програма">
     <btn1 Caption="История"/>
@@ -365,11 +382,11 @@ a/p	Използвай 12-часов формат за h или hh
     <lbhRenaming Caption="Преименуване на файл"/>
     <cbxCopy Caption="Направи ново преименувано копие"/>
     <cbxGenerLog Caption="Генериране на Лог файл"/>
-<n/>    <cbxDSTRelativeToFile Caption="DST offset related to file date"/> <!-- note for translators: DST = daylight saving time -->
+    <cbxDSTRelativeToFile Caption="Отместване за лятно време спрямо датата на файла"/> <!-- note for translators: DST = daylight saving time -->
     <lbhFoldersRules Caption="Правилата за папките"/>
     <cbxForceDir Caption="Създаване на папки (Ако има знак &#34;\&#34; в имената на файловете)"/>
     <cbxDetectAbsdir Caption="Считай &#34;:\&#34; или &#34;\\&#34; като абсолютен път (При преместване на файлове)"/>
-<n/>    <cbxFolderExt Caption="Consider the last &#34;.&#34; in a folder name as extension delimiter, like for files"/>
+    <cbxFolderExt Caption="Последната &quot;.&quot; в името на папка се приема за разделител на разширение, както при файловете"/>
     <lbhWhenStarted Caption="При започване на преименуването"/>
     <cbxStartSwitch Caption="Премини към:"/>
     <cmbStartSwitch>
@@ -430,4 +447,260 @@ a/p	Използвай 12-часов формат за h или hh
     </Options>
     <cbxNotAgain Caption="Не показвай отново (запази настройките за следващия път)"/>
   </DragdropOptionsForm>
+  <QtPort>
+    <Item Name="portableModeKeepThe" Value="Преносим режим: настройките се пазят в папката на програмата"/>
+    <Item Name="settingsStorage" Value="Съхранение на настройките"/>
+    <Item Name="couldNotWriteThe" Value="Настройките не можаха да бъдат записани в папката на програмата."/>
+    <Item Name="theNewLanguageIs" Value="Новият език ще се използва при следващото стартиране на програмата."/>
+    <Item Name="naturalSortInFiles" Value="Естествено подреждане на списъка с файлове (2 преди 10) вместо азбучно"/>
+    <Item Name="modernInterfaceLayoutUsed" Value="Модерен интерфейс"/>
+    <Item Name="theNewInterfaceIs" Value="Новият интерфейс ще се използва при следващото стартиране на програмата."/>
+    <Item Name="modify" Value="Промяна"/>
+    <Item Name="pagesLayoutModernInterface" Value="Подредба на страниците (модерен интерфейс):"/>
+    <Item Name="tabs" Value="Раздели"/>
+    <Item Name="theme" Value="Тема:"/>
+    <Item Name="followTheSystem" Value="Според системата"/>
+    <Item Name="light" Value="Светла"/>
+    <Item Name="dark" Value="Тъмна"/>
+    <Item Name="lightDark" Value="Светла / тъмна"/>
+    <Item Name="switchBetweenTheLight" Value="Превключване между светла и тъмна тема"/>
+    <Item Name="singleScreenInBands" Value="Един екран, на ленти"/>
+    <Item Name="singleScreenInColumns" Value="Един екран, на колони"/>
+    <Item Name="validateTheModification" Value="Потвърждаване на промяната"/>
+    <Item Name="cancelTheModification" Value="Отказ от промяната"/>
+    <Item Name="modificationOfAction" Value="Промяна на действие %1"/>
+    <Item Name="replaceTheSelectedAction" Value="Замяна на избраното действие с текущите настройки (двойно щракване върху действие зарежда настройките му)"/>
+    <Item Name="settingsLoadedChangeThem" Value="Настройките са заредени: променете ги и потвърдете промяната"/>
+    <Item Name="windowsExplorer" Value="Файлов мениджър на Windows"/>
+    <Item Name="addToAntRenamer" Value="Добавяне в Ant Renamer Qt"/>
+    <Item Name="addAddToAnt" Value="Добавяне на &quot;Добавяне в Ant Renamer Qt&quot; в контекстното меню на файлове и папки"/>
+    <Item Name="onWindowsTheEntry" Value="В Windows 11 командата е в &quot;Показване на още опции&quot; (или Shift+F10)."/>
+    <Item Name="couldNotChangeThe" Value="Контекстното меню на файловия мениджър не можа да бъде променено."/>
+    <Item Name="alsoRenameTheSidecar" Value="Преименуване и на придружаващите файлове (.xmp, .dop) на преименувана снимка"/>
+    <Item Name="numberFilesGivenThe" Value="Номериране на файловете, които получават еднакво име по дата и час или EXIF (_01, _02...)"/>
+    <Item Name="sidecarFileRenamedTo" Value="придружаващият файл %1 е преименуван на %2"/>
+    <Item Name="sidecarFileNotRenamed" Value="придружаващият файл %1 не е преименуван: %2"/>
+    <Item Name="noFileFoundIn" Value="Не са намерени файлове в %1"/>
+    <Item Name="alreadyRunning" Value="Ant Renamer Qt вече работи: може да бъде отворено само едно копие."/>
+    <Item Name="iptckeywordsXmptitleIptcAnd" Value="%IptcKeywords%, %XmpTitle%... = данни IPTC и XMP (ключови думи, заглавие, автор, място...)"/>
+    <Item Name="position" Value="Позиция:"/>
+    <Item Name="string" Value="Низ:"/>
+    <Item Name="license" Value="Лиценз:"/>
+    <Item Name="webSiteAddress" Value="Уебсайт:"/>
+    <Item Name="eMailAddress" Value="Адрес за е-поща:"/>
+    <Item Name="antRenamerQtIs" Value="Ant Renamer Qt е версия на C++/Qt на Ant Renamer от Antoine Potten, разработвана успоредно с оригиналната програма. Пренасяне (Windows и Linux): Fr&#233;d&#233;ric Biron."/>
+    <Item Name="antRenamerQtSupport" Value="Поддръжка на Ant Renamer Qt:"/>
+    <Item Name="issuesAndDiscussions" Value="проблеми и обсъждания"/>
+    <Item Name="supportByEmail" Value="Поддръжка по е-поща (без нужда от акаунт в GitHub):"/>
+    <Item Name="port" Value="Пренасяне:"/>
+    <Item Name="cQtPortAnd" Value="Пренасяне към C++/Qt 6 и Linux:"/>
+    <Item Name="components" Value="Компоненти:"/>
+    <Item Name="icons" Value="Икони:"/>
+    <Item Name="thanksAuthorOriginal" Value="автор на оригиналната програма"/>
+    <Item Name="thanksChineseOriginal" Value="първоначален превод на китайски (опростен)"/>
+    <Item Name="thanksChineseUpdate" Value="обновяване на превода на китайски (опростен)"/>
+    <Item Name="translations" Value="Преводи:"/>
+    <Item Name="thanksTo" Value="Благодарности на:"/>
+    <Item Name="andAllThePeople" Value="...и всички, които ми изпратиха предложения и коментари"/>
+    <Item Name="thisProgramIsFree" Value="Тази програма е свободен софтуер; можете да я разпространявате и/или променяте при условията на GNU General Public License, публикуван от Free Software Foundation: версия 2 на лиценза или (по ваш избор) всяка по-нова версия. Програмата се разпространява с надеждата, че ще бъде полезна, но БЕЗ НИКАКВА ГАРАНЦИЯ, дори без подразбиращата се гаранция за ПРОДАВАЕМОСТ или ПРИГОДНОСТ ЗА ОПРЕДЕЛЕНА ЦЕЛ. Вижте &lt;a href='https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'&gt;GNU General Public License&lt;/a&gt; за повече подробности."/>
+    <Item Name="updatesHeader" Value="Обновления"/>
+    <Item Name="updatesCheckAtStart" Value="Търсене на нова версия при стартиране (веднъж дневно, пита GitHub; нищо друго не се изпраща)"/>
+    <Item Name="updatesIncludePre" Value="Уведомяване и за бета версии и кандидат-издания (иначе само за окончателни версии)"/>
+    <Item Name="updatesCheckButton" Value="Проверка за обновления"/>
+    <Item Name="updatesTitle" Value="Проверка за обновления"/>
+    <Item Name="updatesError" Value="Проверката за обновления не успя: %1"/>
+    <Item Name="updatesUpToDate" Value="Тази версия е актуална."/>
+    <Item Name="updatesAvailable" Value="Налична е нова версия: %1 (имате %2). Да се отвори ли страницата за изтегляне?"/>
+    <Item Name="updatesDownloadForSystem" Value="Изтегляне за моята система"/>
+    <Item Name="addHiddenFiles" Value="Включване на скритите и системните файлове при добавяне на папка"/>
+    <Item Name="renameHiddenWarning" Value="В списъка има %1 скрити или системни файла и те ще бъдат преименувани. Това може да повреди програми или системата. Продължаване?"/>
+    <Item Name="showHiddenCaption" Value="Скрити файлове"/>
+    <Item Name="showHiddenHint" Value="Показване на скритите и системните файлове от списъка; когато са скрити, не се преименуват"/>
+    <Item Name="undoHistoryHint" Value="Преминавания на преименуване: връщане към дадено преминаване"/>
+    <Item Name="undoHistoryTitle" Value="История на преименуванията"/>
+    <Item Name="undoHistoryInfo" Value="Преминавания, най-новите първо, по сесии (пазят се след затваряне на програмата). В рамките на сесия преминаванията се отменят едно след друго от последното: изборът на преминаване отменя него и направените след него в същата сесия. Другите сесии не се засягат."/>
+    <Item Name="undoHistorySession" Value="Сесия от %1"/>
+    <Item Name="undoHistoryRow" Value="№%1  %2  -  %3 премествания  -  %4"/>
+    <Item Name="undoHistoryButton" Value="Отмяна до това преминаване"/>
+    <Item Name="undoHistoryConfirm" Value="Да се отменят ли %1 преминавания?"/>
+    <Item Name="undoNothing" Value="Няма какво да се отмени: в историята няма преминавания."/>
+    <Item Name="undoHistoryClear" Value="Изчистване на историята"/>
+    <Item Name="undoHistoryClearConfirm" Value="Да се забравят ли всички преминавания? Вече няма да могат да бъдат отменени."/>
+    <Item Name="undoChanged" Value="Файлът е променен след преименуването"/>
+    <Item Name="undoCopyNotDeleted" Value="Копието %1 не можа да бъде изтрито"/>
+    <Item Name="undoCopyDeleted" Value="Копието %1 е изтрито"/>
+    <Item Name="dateChangeFailed" Value="Датата на %1 не можа да бъде променена: %2"/>
+    <Item Name="dateChanged" Value="%1: датата на промяна е сменена от %2 на %3"/>
+    <Item Name="dateUndone" Value="%1: датата на промяна е върната на %2"/>
+    <Item Name="datePassSummary" Value="Задаване на датата на промяна от датата на заснемане в EXIF"/>
+    <Item Name="dateNotChanged" Value="%1 не е променен: %2"/>
+    <Item Name="dateAlready" Value="датата на промяна вече е датата на заснемане от EXIF"/>
+    <Item Name="dateNoExif" Value="няма дата на заснемане в EXIF"/>
+    <Item Name="dateFolder" Value="папката няма дата EXIF"/>
+    <Item Name="dateHidden" Value="скрит файл"/>
+    <Item Name="dateAlreadyIs" Value="%1: датата на промяна вече е %2"/>
+    <Item Name="dateSidecarsFollowed" Value="(същата дата е зададена на %1 придружаващи файла)"/>
+    <Item Name="dateFollows" Value="следва своята снимка"/>
+    <Item Name="dateWillChangeSidecars" Value="ще бъде променен, заедно с %1 придружаващи файла"/>
+    <Item Name="dateMenu" Value="Дати от EXIF..."/>
+    <Item Name="dateMenuHint" Value="Задаване на датата на заснемане от EXIF като дата на промяна на файловете"/>
+    <Item Name="dateDlgTitle" Value="Задаване на датите от EXIF"/>
+    <Item Name="dateNoFiles" Value="Няма файлове: първо добавете файлове."/>
+    <Item Name="dateIntro" Value="Датата на промяна на всеки файл по-долу ще стане датата на заснемане, записана в неговите данни EXIF. Променя се само датата, пазена от файловата система: съдържанието на файла, данните EXIF и етикетите не се пипат. Файл без дата на заснемане в EXIF остава непроменен.&#10;&#10;Датата на промяна не е доказателство за автентичност. За оригинали, които трябва да останат доказателство, работете с копия (опция &quot;Копиране вместо преименуване&quot;). Действието може да се отмени от историята."/>
+    <Item Name="dateColFile" Value="Файл"/>
+    <Item Name="dateColCurrent" Value="Дата на промяна"/>
+    <Item Name="dateColShot" Value="Дата на заснемане (EXIF)"/>
+    <Item Name="dateColResult" Value="Резултат"/>
+    <Item Name="dateWillChange" Value="ще бъде променена"/>
+    <Item Name="dateAlreadyRight" Value="вече е вярна"/>
+    <Item Name="dateCount" Value="%1 файла ще получат нова дата на промяна."/>
+    <Item Name="dateGo" Value="Задаване на датите"/>
+    <Item Name="dateLogStart" Value="Задаване на датите на промяна по датите на заснемане"/>
+    <Item Name="dateLogEnd" Value="Задаването на датите приключи"/>
+    <Item Name="dateLogSummary" Value="Променени дати: %1, грешки: %2"/>
+    <Item Name="undoLogStart" Value="Отмяна на последните преименувания"/>
+    <Item Name="undoOptHeader" Value="Бутон за отмяна"/>
+    <Item Name="undoOptLabel" Value="Бутонът за отмяна:"/>
+    <Item Name="undoOptLast" Value="отменя последното преминаване"/>
+    <Item Name="undoOptHistory" Value="отваря историята на преминаванията"/>
+    <Item Name="saveLogCaption" Value="Запазване на дневника"/>
+    <Item Name="textFilesTxtAll" Value="Текстови файлове (*.txt);;Всички файлове (*.*)"/>
+    <Item Name="textFilesLog" Value="Текстови файлове (*.log *.txt)"/>
+    <Item Name="versionNumber" Value="Версия %1"/>
+    <Item Name="helpBack" Value="Назад"/>
+    <Item Name="helpForward" Value="Напред"/>
+    <Item Name="exportPreviewMenu" Value="Изнасяне на прегледа..."/>
+    <Item Name="filterMenu" Value="Филтриране на файлове..."/>
+    <Item Name="filterTitle" Value="Филтриране на файлове"/>
+    <Item Name="filterDateKind" Value="Дата за проверка:"/>
+    <Item Name="filterModified" Value="Дата на промяна"/>
+    <Item Name="filterCreated" Value="Дата на създаване"/>
+    <Item Name="filterShot" Value="Дата на заснемане (EXIF; иначе дата на промяна)"/>
+    <Item Name="filterFrom" Value="От"/>
+    <Item Name="filterTo" Value="До"/>
+    <Item Name="filterTimeFrom" Value="Час от денонощието, от"/>
+    <Item Name="filterTimeTo" Value="до"/>
+    <Item Name="filterMin" Value="Размер поне"/>
+    <Item Name="filterMax" Value="Размер най-много"/>
+    <Item Name="filterKeep" Value="Запазване на съвпадащите файлове"/>
+    <Item Name="filterRemove" Value="Премахване на съвпадащите файлове"/>
+    <Item Name="filterNothing" Value="Няма какво да се филтрира: отметнете поне един критерий."/>
+    <Item Name="filterCount" Value="%1 файла, %2 скрити от филтъра"/>
+    <Item Name="filterActiveHint" Value="Филтър скрива %1 файла от списъка. Натиснете, за да го коригирате или изчистите."/>
+    <Item Name="filterClear" Value="Изчистване на филтъра"/>
+    <Item Name="filterHint" Value="Запазване или премахване на файлове от списъка по име, дата, час и размер"/>
+    <Item Name="filterPutBack" Value="Първо върнете %1 файла, премахнати от предишния филтър"/>
+    <Item Name="filterNoFile" Value="Няма файлове за филтриране: първо добавете файлове."/>
+    <Item Name="exportPreview" Value="Изнасяне на прегледа"/>
+    <Item Name="exportPreviewCsv" Value="CSV файл, текущи и нови имена (*.csv)"/>
+    <Item Name="saveLogCsv" Value="CSV файл (*.csv)"/>
+    <Item Name="exportPreviewTxt" Value="Текстов файл, само новите имена (*.txt)"/>
+    <Item Name="typeFolderPath" Value="Или въведете пътя до папка"/>
+    <Item Name="webSiteQt" Value="Уебсайт на Ant Renamer Qt:"/>
+    <Item Name="onlineHelp" Value="Помощ онлайн:"/>
+    <Item Name="webSiteOriginal" Value="Уебсайт на оригиналната програма (Antoine Potten):"/>
+    <Item Name="batchFilterXml" Value="Пакетни файлове на Ant Renamer (*.arb *.xml)"/>
+    <Item Name="batchFilter" Value="Пакетни файлове на Ant Renamer (*.arb)"/>
+    <Item Name="couldNotRead" Value="%1 не можа да бъде прочетен"/>
+    <Item Name="couldNotWriteFile" Value="%1 не можа да бъде записан"/>
+    <Item Name="invalidRegexp" Value="Невалиден регулярен израз: %1"/>
+    <Item Name="logReverted" Value="Възстановено"/>
+    <Item Name="helpNotFound" Value="Помощните файлове не са намерени в:&#10;%1&#10;&#10;Да се отвори ли вместо това помощта онлайн?"/>
+    <Item Name="newNameInvalidChar" Value="новото име съдържа невалиден знак"/>
+    <Item Name="nameTooLongBytes" Value="името е твърде дълго (%1 байта, ограничение %2)"/>
+    <Item Name="nameTooLongChars" Value="името е твърде дълго (%1 знака, ограничение %2)"/>
+    <Item Name="shortenNames" Value="Скъсяване на имената, твърде дълги за местоназначението (краят на името се отрязва, разширението се запазва)"/>
+    <Item Name="trayHeader" Value="Област за уведомяване"/>
+    <Item Name="startMinimized" Value="Стартиране минимизирано"/>
+    <Item Name="minToTray" Value="Минимизиране в областта за уведомяване"/>
+    <Item Name="closeToTray" Value="Бутон за затваряне (X): скриване в областта за уведомяване вместо изход"/>
+    <Item Name="noTrayHere" Value="На този работен плот няма област за уведомяване: тук тази опция не прави нищо"/>
+    <Item Name="trayShow" Value="Показване на Ant Renamer Qt"/>
+    <Item Name="renameSummary" Value="Преименувани файлове: %1, грешки: %2"/>
+    <Item Name="pasteFolder" Value="Поставяне от клипборда"/>
+    <Item Name="addFolderButton" Value="Добавяне на папка..."/>
+    <Item Name="whatChanges" Value="Какво се променя:"/>
+    <Item Name="flatpakSingleFilesWarning" Value="Файлове, подадени един по един към изолираната среда на Flatpak (влачене и пускане, избор на файлове), не могат да бъдат преименувани: програмата ще откаже и нищо няма да се промени. Добавете вместо това папката, която ги съдържа (Добавяне на папки или я плъзнете)."/>
+    <Item Name="flatpakAskFileFolder" Value="Файлове, подадени един по един към изолираната среда на Flatpak, не могат да бъдат преименувани. Да се даде ли на програмата достъп до папката, която ги съдържа (системата пази това разрешение)?"/>
+    <Item Name="flatpakDropInvisible" Value="Изолираната среда на Flatpak не вижда пуснатото от този файлов мениджър. Използвайте &quot;Добавяне на папки&quot; или &quot;Добавяне на файлове&quot;."/>
+    <Item Name="flatpakAskDroppedFolder" Value="Папката &quot;%1&quot; е подадена към изолираната среда на Flatpak чрез влачене: може да се чете, но преименуването може да се провали. Да се избере ли отново, за да получи програмата траен достъп (системата пази това разрешение)?"/>
+    <Item Name="flatpakNotSameFolder" Value="Това не е същата папка: запазва се пуснатата папка."/>
+    <Item Name="flatpakSingleFileRefused" Value="файл, подаден сам към изолираната среда на Flatpak (влачене и пускане, избор на файлове): не може да бъде преименуван, нищо не е променено. Добавете вместо това папката, която го съдържа (Добавяне на папки или я плъзнете)"/>
+    <Item Name="findAction" Value="Търсене в списъка..."/>
+    <Item Name="findHint" Value="Търсене на файл в списъка по име, папка, дата или час и избирането му"/>
+    <Item Name="findTitle" Value="Търсене в списъка"/>
+    <Item Name="findPlaceholder" Value="Име, папка, дата (2024-05-01) или час (14:30)"/>
+    <Item Name="findPrevious" Value="Предишен"/>
+    <Item Name="findNext" Value="Следващ"/>
+    <Item Name="findNone" Value="Не са намерени файлове"/>
+    <Item Name="findCount" Value="Намерени файлове: %1"/>
+    <Item Name="findAt" Value="%1 от %2"/>
+    <Item Name="findSelected" Value="Избрани файлове: %1"/>
+    <Item Name="maskPlaceholder" Value="напр. *.jpg;*.png (празно: всички файлове)"/>
+    <Item Name="maskTip" Value="Добавят се само файловете с подходящо име (папките не се засягат). Маски: * и ?, няколко, разделени с ; . С отметнато квадратче: регулярен израз, търсен навсякъде в името. Не се запомня за следващото добавяне."/>
+    <Item Name="maskLabel" Value="Само файлове с име:"/>
+    <Item Name="badRegex" Value="Този регулярен израз не е валиден: %1"/>
+    <Item Name="filterNameMatches" Value="Името съвпада с"/>
+    <Item Name="filterNamePlaceholder" Value="напр. *.jpg;*.png"/>
+    <Item Name="filterNameMasks" Value="Маски (* и ?, няколко, разделени с ;)"/>
+    <Item Name="filterNameRegex" Value="Регулярен израз (търси се навсякъде в името)"/>
+    <Item Name="cliNeedsValue" Value="%1 изисква стойност"/>
+    <Item Name="cliUnknown" Value="Непозната опция %1"/>
+    <Item Name="cliBadValue" Value="%1: стойността &quot;%2&quot; не е разбрана"/>
+    <Item Name="cliFilterGone" Value="Филтър: %1 файла са извадени от списъка"/>
+    <Item Name="presetsLabel" Value="Шаблони:"/>
+    <Item Name="numberAsLabel" Value="Номериране с:"/>
+    <Item Name="styleDigits" Value="Цифри"/>
+    <Item Name="styleCapitals" Value="Главни букви (A, B... Z, AA, AB...)"/>
+    <Item Name="styleLower" Value="Малки букви (a, b... z, aa, ab...)"/>
+    <Item Name="repairEncoding" Value="Поправяне на имена, записани в UTF-8, но прочетени като ISO-8859-1 (Caf&#195;© става Caf&#233;)"/>
+    <Item Name="repairEncodingDesc" Value=", поправяне на UTF-8 имена, прочетени като ISO-8859-1"/>
+    <Item Name="randomSetMethod" Value="Знаци от набор (по-долу)"/>
+    <Item Name="randomSetDesc" Value=", %1 знака от избран набор"/>
+    <Item Name="randomDigits" Value="Цифри"/>
+    <Item Name="randomLower" Value="Малки букви"/>
+    <Item Name="randomUpper" Value="Главни букви"/>
+    <Item Name="randomOther" Value="Други знаци:"/>
+    <Item Name="randomNoLookalike" Value="Без приличащи си знаци (0 O o 1 l I)"/>
+    <Item Name="randomLength" Value="Брой знаци:"/>
+    <Item Name="randomBefore" Value="Текст отпред:"/>
+    <Item Name="randomAfter" Value="Текст отзад:"/>
+    <Item Name="presetSpacesToUnderscores" Value="Интервалите в долни черти"/>
+    <Item Name="presetUnderscoresToSpaces" Value="Долните черти в интервали"/>
+    <Item Name="presetSuffixWeb" Value="Наставка _web преди разширението"/>
+    <Item Name="presetPrefixParent" Value="Добавяне отпред на името на родителската папка"/>
+    <Item Name="presetRemoveFirst5" Value="Премахване на първите 5 знака"/>
+    <Item Name="presetAppendBak" Value="Добавяне на .bak към името"/>
+    <Item Name="presetEnumKeepName" Value="Запазване на името, добавяне на _001"/>
+    <Item Name="presetEnumRestart" Value="Във всяка папка отначало от 1"/>
+    <Item Name="presetEnumCountdown" Value="Обратно броене от 100"/>
+    <Item Name="presetEnumLetters" Value="Букви: име_A, име_B..."/>
+    <Item Name="presetDateFront" Value="Дата на файла отпред: 2026-10-15_име"/>
+    <Item Name="presetDateTimeFront" Value="Дата и час отпред: 20261015_223515_име"/>
+    <Item Name="presetYearMonth" Value="Папки по година/месец: 2026/10/име"/>
+    <Item Name="presetExifDate" Value="Дата на заснемане"/>
+    <Item Name="presetExifCamera" Value="Фотоапарат и дата на заснемане"/>
+    <Item Name="presetExifCounter" Value="Дата на заснемане и брояч"/>
+    <Item Name="presetMp3ArtistTitle" Value="Изпълнител - Заглавие"/>
+    <Item Name="presetMp3TrackTitle" Value="Песен - Заглавие"/>
+    <Item Name="presetRandomGuid" Value="Анонимизиране с GUID"/>
+    <Item Name="presetRandomReadable" Value="Анонимизиране с 8 четими знака"/>
+    <Item Name="presetCaseWords" Value="Главна буква на всяка дума"/>
+    <Item Name="presetCaseLower" Value="Всичко с малки букви, включително разширението"/>
+    <Item Name="presetCaseExt" Value="Разширението с малки букви"/>
+    <Item Name="presetReNumPrefix" Value="Премахване на числов префикс (001 - )"/>
+    <Item Name="presetReSpaces" Value="Свиване на многократните интервали"/>
+    <Item Name="presetReDots" Value="Точките в интервали, освен тази на разширението"/>
+    <Item Name="presetReSwap" Value="Размяна на Изпълнител - Заглавие"/>
+    <Item Name="presetReYear" Value="Годината първа: Филм (1999)"/>
+    <Item Name="presetReImg" Value="Запазване само на номера от IMG_0042_x"/>
+    <Item Name="presetShippedTip" Value="Готов шаблон, доставен с програмата"/>
+    <Item Name="presetReBrackets" Value="Премахване на текста в скоби"/>
+    <Item Name="importAsk" Value="На този компютър е инсталирана версия на Ant Renamer Qt. Искате ли да пренесете данните &#1117; в това преносимо копие?"/>
+    <Item Name="importSettings" Value="Настройки и история"/>
+    <Item Name="importPresets" Value="Моите шаблони"/>
+    <Item Name="importBtn" Value="Внасяне от инсталираната версия..."/>
+    <Item Name="importTip" Value="Пренася настройките с историята и/или шаблоните на инсталираната на този компютър версия"/>
+    <Item Name="importDone" Value="Данните са внесени. Рестартирайте програмата, за да се приложат настройките."/>
+  </QtPort>
 </Application>

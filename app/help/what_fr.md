@@ -36,9 +36,9 @@ Notez que le contenu de cette liste n'est pas définitif. À part pour ce qui es
 ## Limitations connues
 
 - L'annulation remonte passe après passe, toujours à partir de la dernière (une opération du job est une passe) ; l'historique garde les 50 dernières passes, session par session, et est conservé quand le programme est fermé. Une passe au milieu ne peut pas être annulée seule. Un fichier copié avec « Copier au lieu de renommer » est supprimé par l'annulation s'il n'a pas été modifié depuis (sinon il est gardé et le journal le dit) ; l'original n'est jamais touché.
-- EXIF : 36 tags sont lus, et la MakerNote (données privées des fabricants d'appareils) n'est pas décodée. L'IPTC n'est lu que dans les fichiers JPEG. Voir [Tags EXIF, IPTC et XMP](metadata_tags_fr.md).
+- EXIF : 39 tags sont lus, et la MakerNote (données privées des fabricants d'appareils) n'est pas décodée. L'IPTC n'est lu que dans les fichiers JPEG. Voir [Tags EXIF, IPTC et XMP](metadata_tags_fr.md).
 - EPUB : seules les métadonnées du fichier OPF sont lues (Dublin Core, série Calibre ou EPUB 3) ; elles sont parfois incomplètes ou approximatives, surtout pour les livres téléchargés.
 - Les tags audio sont les tags ID3 des fichiers MP3 ; les autres formats (FLAC, OGG, M4A...) ne sont pas lus.
 - La date de création d'un fichier n'est pas conservée par tous les systèmes de fichiers (elle manque souvent sous Linux) : la date de modification est alors utilisée.
-- L'aide existe en anglais, français, croate et tamoul ; l'interface elle-même existe en 28 langues (l'anglais et 27 traductions). Les pages écrites pour Ant Renamer Qt (disposition moderne, tags, fichiers associés...) peuvent n'exister qu'en anglais et en français, les autres langues affichent alors le texte anglais.
+- L'aide existe en anglais et en français ; l'interface elle-même existe en 28 langues (l'anglais et 27 traductions). Pour les autres langues de l'interface, l'aide est affichée en anglais.
 - Windows 11 : l'entrée ajoutée au menu contextuel de l'Explorateur est dans le menu « Afficher plus d'options » (ou Maj+F10), le menu court n'est pas pris en charge.

@@ -11,6 +11,8 @@ GPL v2 or later). Batch file renaming: replace, insert, move, delete, enumerate,
 expressions, names from a list, file date, MP3 tags (ID3v1/v2), EXIF / IPTC / XMP, EPUB metadata. Also: filter the list by name (masks or regular expression), date,
 time of the day and size, find a file in the list, and put the shooting date of photos back as their modification date (with safeguards).
 
+Free and open source batch file renamer for Windows and Linux, written in C++20 and Qt 6: a native Linux alternative to Ant Renamer, with the same workflow, the same language files and the same help.
+
 **Ant Renamer Qt** is the official name of this port, agreed with the author of the original program. It is
 developed in parallel with the original Ant Renamer and has its own executable, installation folder, settings and
 package names, so both can be installed side by side without confusion.
@@ -34,7 +36,7 @@ gpg --import antrenamer-qt-public.asc
 gpg --verify AntRenamerQt-X.Y.Z-linux-amd64.deb.asc AntRenamerQt-X.Y.Z-linux-amd64.deb
 ```
 
-The Windows files are not digitally signed: Windows may show a warning (SmartScreen) the first time you run the installer. The checksums are in `SHA256SUMS.txt`.
+The Windows files of the GitHub releases are not digitally signed: Windows may show a warning (SmartScreen) the first time you run the installer, and an antivirus may now and then flag a new file by mistake (a false positive, the source code is public). To avoid this, install from the Microsoft Store (the package is signed by Microsoft) or with winget (the installer is checked against the hash published in the winget manifest, and a file installed this way does not trigger the SmartScreen warning). You can also compare the file with the checksums in `SHA256SUMS.txt`.
 
 Build requirements: Qt 6 and a C++20 compiler, nothing else.
 
@@ -115,14 +117,6 @@ only some of the added files, `--log-keep` chooses what the log file keeps (see 
 The program does not use the network, except for the new-version check, which is **off by default** (Options > Display): when you turn it on, it asks `api.github.com` once a day for the list of releases of this project, and nothing else is sent. If GitHub cannot be reached, nothing happens and the program works as usual.
 
 Full text: [docs/PRIVACY.md](docs/PRIVACY.md).
-
-## Code signing policy
-
-Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org) (application sent, not granted yet). Until it is granted, the Windows files are not signed.
-
-- **Team roles.** The project has a single maintainer, Frédéric Biron ([morfredus](https://github.com/morfredus)), who is the author and committer, the reviewer and the approver of every release. Two-factor authentication is enabled on GitHub.
-- **What will be signed.** The Windows installer and the program files built by this project, produced from the tagged source by the GitHub Actions workflow. Every release is approved by hand. Third-party libraries shipped with the program (Qt) are not re-signed.
-- **Privacy.** This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. See [Privacy](#privacy).
 
 ## Support
 

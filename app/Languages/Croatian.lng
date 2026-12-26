@@ -5,7 +5,7 @@ Name=Croatian
 LocalName=Hrvatski
 Version=2.10
 VersionFormat=2.13
-Comments=Sve moguæe greške, nedostatke, prigovore ili sugestije na prijevod, molim, napišite na damir13@windowslive.com
+Comments=Sve moguæe greške, nedostatke, prigovore ili sugestije na prijevod, molim, napišite na damir13@windowslive.com|Dio je preveden internetskim prevoditeljem. Prijavite pogreške ili nespretne izraze: https://github.com/morfredus/ant-renamer-qt/issues
 Authors=Damir13|damir13@windowslive.com
 -->
 <!--
@@ -36,8 +36,8 @@ Replace the English text by the correct translation, and once done you can send 
     <ActionFromListOpen Caption="Otvori..." Hint="Otvaranje|Uèitavanje liste iz datoteke"/>
     <ActionFromListSave Caption="Spremi..." Hint="Spremanje|Spremanje liste u datoteku"/>
     <ActionMultistrReplClear Caption="Oèisti mrežu" Hint="Oèisti mrežu niza znakova"/>
-<n/>    <ActionMultistrReplCopy Caption="Copy/Export" Hint="|Copy the whole string table to the clipboard as tab-delimited text for importing in Excel or text editors"/>
-<n/>    <ActionMultistrReplPaste Caption="Paste/Import" Hint="|Paste the whole string table from the clipboard as tab-delimited text, for importing from Excel or text editors"/>
+    <ActionMultistrReplCopy Caption="Kopiraj/Izvezi" Hint="|Kopiraj cijelu tablicu nizova u meðuspremnik kao tekst odvojen tabulatorima za uvoz u Excel ili ureðivaèe teksta"/>
+    <ActionMultistrReplPaste Caption="Zalijepi/Uvezi" Hint="|Zalijepi cijelu tablicu nizova iz meðuspremnika kao tekst odvojen tabulatorima, za uvoz iz Excela ili ureðivaèa teksta"/>
     <ActionMultistrReplSave Caption="Spremi" Hint="|Spremanje trenutne postavke pod nazivom napisanim iznad"/>
     <ActionMultistrReplDelete Caption="Obriši" Hint="|Brisanje trenutnih postavki naslova"/>
     <ActionMoveUp Caption="Gore" Hint="Pomicanje gore|Pomicanje izabrane stavke gore"/>
@@ -101,6 +101,7 @@ Replace the English text by the correct translation, and once done you can send 
         <Item Index="11" Value="Uzmi nazive sa spiska"/>
         <Item Index="12" Value="Regularni izrazi"/>
         <Item Index="13" Value="Koristi EXIF info"/>
+        <Item Name="14" Value="Koristi podatke iz EPUB-a"/>
       </Items>
     </lstActions>
     <lblChangeExt Caption="Zamijeni datoteèni nastavak s:"/>
@@ -155,8 +156,8 @@ Replace the English text by the correct translation, and once done you can send 
     <lblDTWhich Caption="Koristi datum:"/>
     <rbtDTWhichCreation Caption="Izrada"/>
     <rbtDTWhichModif Caption="Zadnja promjena"/>
-<n/>    <lblDTOffset Caption="Offset:"/>
-<n/>    <lblDTOffsetSec Caption="seconds"/>
+    <lblDTOffset Caption="Pomak:"/>
+    <lblDTOffsetSec Caption="sekunde"/>
     <lblDTNotes Caption="Napomena:"/>
     <lblDTNotes2>
       <Lines>
@@ -181,8 +182,8 @@ n	Minute bez nule na poèetku (0-59)
 nn	Minute s nulom na poèetku (00-59)
 s	Sekunde bez nule na poèetku (0-59)
 ss	Sekunde s nulom na poèetku (00-59)
-z	Millisecond without a leading zero (0-999)
-zzz	Millisecond with a leading zero (000-999)
+z	Milisekunde bez nule na poèetku (0-999)
+zzz	Milisekunde s nulom na poèetku (000-999)
 am/pm	Koristi 12-satni sat za h ili hh
 a/p	Koristi 12-satni sat za h ili hh
 'xx'/"xx"	Znakovi unutar jednostrukih ili dvostrukih navodnika ostaju nepromijenjeni
@@ -210,8 +211,8 @@ Ako se m ili mm odmah nastavljaju na h ili hh, koristi minute, a ne mjesec]]>
     <lblRegexpRepl Caption="Novo ime:"/>
     <lblRegexpNotes Caption="Napomena:&lt;BR&gt;- \ znak se može koristiti za izbjegavanje posebnih znakova (kao $ i drugi), koristite \\ za jedan \ u novom imenu (ako želite smjestiti novo ime na drugu mapu)&lt;BR&gt;- Koristite ^ za odreðivanje poèetka imena i $ za kraj imena&lt;BR&gt;- Novo ime mora sadržavati $1, $2, itd. da bi odredili gdje æe doæi pronaðeni znakovi&lt;BR&gt;pogledajte &lt;LINK&gt;Pomoæ&lt;/LINK&gt; za više informacija o regularnim izrazima"/>
     <lblExifMask Caption="Oblik naziva:"/>
-<n/>    <lblExifOffset Caption="Offset:"/>
-<n/>    <lblExifOffsetSec Caption="seconds"/>
+    <lblExifOffset Caption="Pomak:"/>
+    <lblExifOffsetSec Caption="sekunde"/>
     <lblExifNotes Caption="Napomena:&lt;BR&gt;- %name% = Izvorni naziv datoteke (bez dat.nastavka)&lt;BR&gt;- %ext% = Izvorni dat.nastavak (ukljuèujuæi toèku)&lt;BR&gt;- %datetimeoriginal% / %datetime% = Izvorni datum i vrijeme slike&lt;BR&gt;- %orientation% = Orijentacija slike&lt;BR&gt;- %flash% = Bljeskalica ukljuèena ili iskljuèena&lt;BR&gt;- %% = % znak&lt;BR&gt;pogledajte &lt;LINK&gt;Pomoæ&lt;/LINK&gt; za više informacija i cjelokupni spisak EXIF oznaka"/>
     <lstLog Hint="|Log"/>
     <VarMessages>
@@ -247,7 +248,7 @@ Ako se m ili mm odmah nastavljaju na h ili hh, koristi minute, a ne mjesec]]>
       <Item Name="stradCharDel" Value="Obriši %d znaka/ova"/>
       <Item Name="stradCharDelPos" Value=" na mjesto %d"/>
       <Item Name="stradCharDelStr" Value=" iza niza znakova &#34;%s&#34;"/>
-<n/>      <Item Name="stradCharDelStr2" Value=" before the string &#34;%s&#34;"/>
+      <Item Name="stradCharDelStr2" Value=" prije niza &quot;%s&quot;"/>
       <Item Name="stradEnum" Value="Generiraj brojèani naziv &#34;%s&#34; iz %d na %d s %d"/>
       <Item Name="stradMP3" Value="Generiraj imena s MP3 oznaka, na temelju oblik naziva &#34;%s&#34;"/>
       <Item Name="stradMP3TwoDigit" Value=", ako treba umetni '0' u broj zapisa"/>
@@ -258,7 +259,7 @@ Ako se m ili mm odmah nastavljaju na h ili hh, koristi minute, a ne mjesec]]>
       <Item Name="stradDateTimeCreat" Value=" koristeæi datum izrade"/>
       <Item Name="stradDateTimeModif" Value=" koristeæi zadnji datum promijene"/>
       <Item Name="stradDateTimeSuffix" Value=", ako je potrebno dodaj sufiks"/>
-<n/>      <Item Name="stradDateTimeOffset" Value=" with %d s offset"/>
+      <Item Name="stradDateTimeOffset" Value=" s pomakom od %d s"/>
       <Item Name="stradRandom" Value="Generiraj sluèajno ime koristeæi oblik naziva &#34;%s&#34;"/>
       <Item Name="stradRandomNumbers" Value=", s brojevima"/>
       <Item Name="stradRandomTick" Value=", koristeæi Windows' nasumièni brojaè"/>
@@ -276,7 +277,7 @@ Ako se m ili mm odmah nastavljaju na h ili hh, koristi minute, a ne mjesec]]>
       <Item Name="stradExif" Value="Generiraj imena iz EXIF info, na temelju oblik naziva &#34;%s&#34;"/>
       <Item Name="straeFromListEmpty" Value="Prazan red"/>
       <Item Name="straeFromListEnd" Value="Kraj liste"/>
-<n/>      <Item Name="straeExifNoInfo" Value="No EXIF info found"/>
+      <Item Name="straeExifNoInfo" Value="Nisu pronaðeni EXIF podaci"/>
       <Item Name="strfsNotRenamed" Value="%s nije preimenovano : %s"/>
       <Item Name="strfsRenamed" Value="%s preimenovano u %s"/>
       <Item Name="strfsReverted" Value="%s vraæeno na prethodno ime %s"/>
@@ -287,7 +288,23 @@ Ako se m ili mm odmah nastavljaju na h ili hh, koristi minute, a ne mjesec]]>
       <Item Name="strfeIdentical" Value="Novo ime je isto kao i staro ime"/>
       <Item Name="strhintNotAgain" Value="Ne prikazuj opet ovaj savjet"/>
       <Item Name="strhintShowPreview" Value="Prikaz stupca je sada vidljiv. Ako ga želite sakriti, kliknite desnom tipkom miša na zaglavlje stupca popisa datoteka."/>
+      <Item Name="stradStringReplWild" Value=", sa zamjenskim znakovima"/>
+      <Item Name="stradStringReplBegin" Value=", samo na poèetku"/>
+      <Item Name="stradStringReplEnd" Value=", samo na kraju"/>
+      <Item Name="stradEpub" Value="Stvori nazive iz EPUB metapodataka prema maski &quot;%s&quot;"/>
+      <Item Name="stradEpubTwoDigit" Value=", po potrebi umetni '0' u broj serijala"/>
+      <Item Name="straeNoUsableTag" Value="Nema upotrebljive oznake: novi naziv bio bi prazan"/>
+      <Item Name="straeDateTimeNoDate" Value="Nije moguæe dobiti datum datoteke"/>
     </VarMessages>
+    <ActionChangedOnly Caption="Samo promijenjene" Hint="Samo promijenjene|Prikaži samo datoteke kojima se naziv mijenja u pregledu"/>
+    <cbxStrReplWildcards Caption="Koristi zamjenske znakove (* = bilo koji tekst, ? = bilo koji znak)"/>
+    <rbtStrReplAnywhere Caption="Bilo gdje u nazivu"/>
+    <rbtStrReplBegin Caption="Samo na poèetku"/>
+    <rbtStrReplEnd Caption="Samo na kraju"/>
+    <cbxEnumSharePairs Caption="Isti broj za datoteke istog naziva i razlièitih nastavaka (npr. JPG + RAW + XMP)"/>
+    <cbxExifNumSharePairs Caption="Isti broj za datoteke istog naziva i razlièitih nastavaka (npr. JPG + RAW + XMP)"/>
+    <cbxEpubTwoDigit Caption="Dvoznamenkasti broj u serijalu (po potrebi umetnuti '0' ispred broja)"/>
+    <lblEpubNotes Caption="Napomene:&lt;BR&gt;- %author% = Autor (više autora spaja se s &quot; &amp; &quot;)&lt;BR&gt;- %title% = Naslov&lt;BR&gt;- %year% = Godina izdanja&lt;BR&gt;- %publisher% = Izdavaè&lt;BR&gt;- %lang% = Jezik&lt;BR&gt;- %isbn% = ISBN&lt;BR&gt;- %series% = Serijal&lt;BR&gt;- %seriesnum% = Broj u serijalu&lt;BR&gt;- %name% = Izvorni naziv datoteke (bez nastavka)&lt;BR&gt;- %ext% = Izvorni nastavak (s toèkom)&lt;BR&gt;- %folderN% = Naziv mape, gdje je N razina (1 = trenutna, 2 = nadreðena itd.)&lt;BR&gt;- %% = znak %&lt;BR&gt;- $if(uvjet,vrijednost-ako-toèno,vrijednost-ako-netoèno)&lt;BR&gt;Primjer bez suvišne crtice kada nema broja u serijalu: %author% - %title%$if(%seriesnum%, - %seriesnum%,)%ext%&lt;BR&gt;za više informacija pogledajte &lt;LINK&gt;Help&lt;/LINK&gt;"/>
   </MainForm>
   <AboutForm Caption="O ovom programu">
     <btn1 Caption="Povijest"/>
@@ -323,7 +340,7 @@ Ako se m ili mm odmah nastavljaju na h ili hh, koristi minute, a ne mjesec]]>
     <tshDisplay Caption="Prikaz"/>
     <tshAdding Caption="Datoteke &#38;&#38; Mape"/>
     <tshProcessing Caption="Obrada"/>
-<n/>    <tshEvents Caption="Events"/>
+    <tshEvents Caption="Dogaðaji"/>
     <tshLanguage Caption="Jezik"/>
     <lbhLists Caption="Liste"/>
     <cbxRealtimeUpdate Caption="Ažuriranje u stvarnom vremenu kod preimenovanja "/>
@@ -365,12 +382,12 @@ Ako se m ili mm odmah nastavljaju na h ili hh, koristi minute, a ne mjesec]]>
     <lbhRenaming Caption="Preimenovanje datoteke"/>
     <cbxCopy Caption="Kopiraj umjesto preimenovanja"/>
     <cbxGenerLog Caption="Generiraj zapisnik"/>
-<n/>    <cbxDSTRelativeToFile Caption="DST offset related to file date"/> <!-- note for translators: DST = daylight saving time -->
-<n/>    <lbhFoldersRules Caption="Folder rules"/>
+    <cbxDSTRelativeToFile Caption="Pomak ljetnog vremena prema datumu datoteke"/> <!-- note for translators: DST = daylight saving time -->
+    <lbhFoldersRules Caption="Pravila za mape"/>
     <cbxForceDir Caption="Prisilni direktorij (omoguæava izradu mape s &#34;\&#34; znakovima u nazivu)"/>
     <cbxDetectAbsdir Caption="Otkriveno &#34;:\&#34; ili &#34;\\&#34; kao apsolutna putanja (moguæe micanje dat. bilo gdje)"/>
-<n/>    <cbxFolderExt Caption="Consider the last &#34;.&#34; in a folder name as extension delimiter, like for files"/>
-<n/>    <lbhWhenStarted Caption="When renaming starts"/>
+    <cbxFolderExt Caption="Posljednju &quot;.&quot; u nazivu mape smatraj graniènikom nastavka, kao kod datoteka"/>
+    <lbhWhenStarted Caption="Na poèetku preimenovanja"/>
     <cbxStartSwitch Caption="Prebaci na:"/>
     <cmbStartSwitch>
       <Items>
@@ -380,7 +397,7 @@ Ako se m ili mm odmah nastavljaju na h ili hh, koristi minute, a ne mjesec]]>
       </Items>
     </cmbStartSwitch>
     <cbxStartClearLog Caption="Oèisti zapisnik"/>
-<n/>    <lbhWhenFinished Caption="When renaming ends"/>
+    <lbhWhenFinished Caption="Po završetku preimenovanja"/>
     <cbxFinishSwitch Caption="Prebaci na:"/>
     <cmbFinishSwitch>
       <Items>
@@ -430,4 +447,260 @@ Ako se m ili mm odmah nastavljaju na h ili hh, koristi minute, a ne mjesec]]>
     </Options>
     <cbxNotAgain Caption="Ne prikazuj ponovno (saèuvaj izabrane opcije za iduæi puta)"/>
   </DragdropOptionsForm>
+  <QtPort>
+    <Item Name="portableModeKeepThe" Value="Prijenosni naèin: postavke èuvaj u mapi programa"/>
+    <Item Name="settingsStorage" Value="Spremanje postavki"/>
+    <Item Name="couldNotWriteThe" Value="Postavke nije moguæe zapisati u mapu programa."/>
+    <Item Name="theNewLanguageIs" Value="Novi jezik koristit æe se pri sljedeæem pokretanju programa."/>
+    <Item Name="naturalSortInFiles" Value="Prirodno razvrstavanje popisa datoteka (2 prije 10) umjesto abecednog"/>
+    <Item Name="modernInterfaceLayoutUsed" Value="Moderno suèelje"/>
+    <Item Name="theNewInterfaceIs" Value="Novo suèelje koristit æe se pri sljedeæem pokretanju programa."/>
+    <Item Name="modify" Value="Izmijeni"/>
+    <Item Name="pagesLayoutModernInterface" Value="Raspored stranica (moderno suèelje):"/>
+    <Item Name="tabs" Value="Kartice"/>
+    <Item Name="theme" Value="Tema:"/>
+    <Item Name="followTheSystem" Value="Prema sustavu"/>
+    <Item Name="light" Value="Svijetla"/>
+    <Item Name="dark" Value="Tamna"/>
+    <Item Name="lightDark" Value="Svijetla / tamna"/>
+    <Item Name="switchBetweenTheLight" Value="Prebacivanje izmeðu svijetle i tamne teme"/>
+    <Item Name="singleScreenInBands" Value="Jedan zaslon, u trakama"/>
+    <Item Name="singleScreenInColumns" Value="Jedan zaslon, u stupcima"/>
+    <Item Name="validateTheModification" Value="Potvrdi izmjenu"/>
+    <Item Name="cancelTheModification" Value="Odustani od izmjene"/>
+    <Item Name="modificationOfAction" Value="Izmjena radnje %1"/>
+    <Item Name="replaceTheSelectedAction" Value="Zamijeni odabranu radnju trenutnim postavkama (dvoklik na radnju uèitava njezine postavke)"/>
+    <Item Name="settingsLoadedChangeThem" Value="Postavke su uèitane: promijenite ih pa potvrdite izmjenu"/>
+    <Item Name="windowsExplorer" Value="Windows Explorer"/>
+    <Item Name="addToAntRenamer" Value="Dodaj u Ant Renamer Qt"/>
+    <Item Name="addAddToAnt" Value="Dodaj &quot;Dodaj u Ant Renamer Qt&quot; u kontekstni izbornik datoteka i mapa"/>
+    <Item Name="onWindowsTheEntry" Value="U sustavu Windows 11 stavka je u &quot;Prikaži više moguænosti&quot; (ili Shift+F10)."/>
+    <Item Name="couldNotChangeThe" Value="Nije moguæe promijeniti kontekstni izbornik Explorera."/>
+    <Item Name="alsoRenameTheSidecar" Value="Preimenuj i prateæe datoteke (.xmp, .dop) preimenovane slike"/>
+    <Item Name="numberFilesGivenThe" Value="Numeriraj datoteke koje po datumu i vremenu ili EXIF-u dobiju isti naziv (_01, _02...)"/>
+    <Item Name="sidecarFileRenamedTo" Value="prateæa datoteka %1 preimenovana u %2"/>
+    <Item Name="sidecarFileNotRenamed" Value="prateæa datoteka %1 nije preimenovana: %2"/>
+    <Item Name="noFileFoundIn" Value="U %1 nije pronaðena nijedna datoteka"/>
+    <Item Name="alreadyRunning" Value="Ant Renamer Qt veæ je pokrenut: istodobno može biti otvoren samo jedan primjerak."/>
+    <Item Name="iptckeywordsXmptitleIptcAnd" Value="%IptcKeywords%, %XmpTitle%... = IPTC i XMP podaci (kljuène rijeèi, naslov, autor, mjesto...)"/>
+    <Item Name="position" Value="Položaj:"/>
+    <Item Name="string" Value="Niz:"/>
+    <Item Name="license" Value="Licenca:"/>
+    <Item Name="webSiteAddress" Value="Web-stranica:"/>
+    <Item Name="eMailAddress" Value="Adresa e-pošte:"/>
+    <Item Name="antRenamerQtIs" Value="Ant Renamer Qt je inaèica programa Ant Renamer (Antoine Potten) u C++/Qt, koja se razvija usporedno s izvornim programom. Prijenos (Windows i Linux): Frédéric Biron."/>
+    <Item Name="antRenamerQtSupport" Value="Podrška za Ant Renamer Qt:"/>
+    <Item Name="issuesAndDiscussions" Value="prijave problema i rasprave"/>
+    <Item Name="supportByEmail" Value="Podrška e-poštom (nije potreban GitHub raèun):"/>
+    <Item Name="port" Value="Prijenos:"/>
+    <Item Name="cQtPortAnd" Value="Prijenos na C++/Qt 6 i na Linux:"/>
+    <Item Name="components" Value="Komponente:"/>
+    <Item Name="icons" Value="Ikone:"/>
+    <Item Name="thanksAuthorOriginal" Value="autor izvornog programa"/>
+    <Item Name="thanksChineseOriginal" Value="izvorni prijevod na kineski (pojednostavljeni)"/>
+    <Item Name="thanksChineseUpdate" Value="ažuriranje prijevoda na kineski (pojednostavljeni)"/>
+    <Item Name="translations" Value="Prijevodi:"/>
+    <Item Name="thanksTo" Value="Zahvale:"/>
+    <Item Name="andAllThePeople" Value="...i svima koji su mi slali prijedloge i komentare"/>
+    <Item Name="thisProgramIsFree" Value="Ovaj program je slobodan softver; možete ga dijeliti i/ili mijenjati prema uvjetima GNU General Public License koju je objavila Free Software Foundation, inaèice 2 licence ili (po vašem izboru) bilo koje novije inaèice. Program se dijeli u nadi da æe biti koristan, ali BEZ IKAKVOG JAMSTVA, èak i bez podrazumijevanog jamstva PRODAJNOSTI ili PRIKLADNOSTI ZA ODREÐENU SVRHU. Pojedinosti potražite u &lt;a href='https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'&gt;GNU General Public License&lt;/a&gt;."/>
+    <Item Name="updatesHeader" Value="Ažuriranja"/>
+    <Item Name="updatesCheckAtStart" Value="Potraži novu inaèicu pri pokretanju (jednom dnevno, upit GitHubu; ništa drugo se ne šalje)"/>
+    <Item Name="updatesIncludePre" Value="Obavijesti me i o beta inaèicama i kandidatima za izdanje (inaèe samo o konaènim inaèicama)"/>
+    <Item Name="updatesCheckButton" Value="Provjeri ažuriranja"/>
+    <Item Name="updatesTitle" Value="Provjera ažuriranja"/>
+    <Item Name="updatesError" Value="Nije moguæe provjeriti ažuriranja: %1"/>
+    <Item Name="updatesUpToDate" Value="Ova inaèica je najnovija."/>
+    <Item Name="updatesAvailable" Value="Dostupna je nova inaèica: %1 (imate %2). Otvoriti stranicu za preuzimanje?"/>
+    <Item Name="updatesDownloadForSystem" Value="Preuzmi za moj sustav"/>
+    <Item Name="addHiddenFiles" Value="Ukljuèi skrivene i sistemske datoteke pri dodavanju mape"/>
+    <Item Name="renameHiddenWarning" Value="Na popisu su skrivene ili sistemske datoteke (%1) i bit æe preimenovane. To može oštetiti programe ili sustav. Nastaviti?"/>
+    <Item Name="showHiddenCaption" Value="Skrivene datoteke"/>
+    <Item Name="showHiddenHint" Value="Prikaži skrivene i sistemske datoteke s popisa; kad su skrivene, ne preimenuju se"/>
+    <Item Name="undoHistoryHint" Value="Prolazi preimenovanja: povratak na odreðeni prolaz"/>
+    <Item Name="undoHistoryTitle" Value="Povijest preimenovanja"/>
+    <Item Name="undoHistoryInfo" Value="Prolazi od najnovijih, po sesijama (èuvaju se nakon zatvaranja programa). Unutar sesije prolazi se poništavaju jedan za drugim od posljednjeg: odabirom prolaza poništavaju se on i oni nakon njega u istoj sesiji. Ostale sesije se ne diraju."/>
+    <Item Name="undoHistorySession" Value="Sesija od %1"/>
+    <Item Name="undoHistoryRow" Value="#%1  %2  -  premještanja: %3  -  %4"/>
+    <Item Name="undoHistoryButton" Value="Poništi do ovog prolaza"/>
+    <Item Name="undoHistoryConfirm" Value="Poništiti prolaze (%1)?"/>
+    <Item Name="undoNothing" Value="Nema se što poništiti: u povijesti nema prolaza."/>
+    <Item Name="undoHistoryClear" Value="Obriši povijest"/>
+    <Item Name="undoHistoryClearConfirm" Value="Zaboraviti sve prolaze? Više ih neæe biti moguæe poništiti."/>
+    <Item Name="undoChanged" Value="Datoteka je promijenjena nakon preimenovanja"/>
+    <Item Name="undoCopyNotDeleted" Value="Kopiju %1 nije moguæe izbrisati"/>
+    <Item Name="undoCopyDeleted" Value="Kopija %1 je izbrisana"/>
+    <Item Name="dateChangeFailed" Value="Nije moguæe promijeniti datum za %1: %2"/>
+    <Item Name="dateChanged" Value="%1: datum izmjene promijenjen s %2 na %3"/>
+    <Item Name="dateUndone" Value="%1: datum izmjene vraæen na %2"/>
+    <Item Name="datePassSummary" Value="Postavi datum izmjene prema datumu snimanja iz EXIF-a"/>
+    <Item Name="dateNotChanged" Value="%1 nije promijenjen: %2"/>
+    <Item Name="dateAlready" Value="datum izmjene veæ je datum snimanja iz EXIF-a"/>
+    <Item Name="dateNoExif" Value="nema datuma snimanja u EXIF-u"/>
+    <Item Name="dateFolder" Value="mapa nema EXIF datum"/>
+    <Item Name="dateHidden" Value="skrivena datoteka"/>
+    <Item Name="dateAlreadyIs" Value="%1: datum izmjene veæ je %2"/>
+    <Item Name="dateSidecarsFollowed" Value="(isti datum dodijeljen prateæim datotekama: %1)"/>
+    <Item Name="dateFollows" Value="prati svoju sliku"/>
+    <Item Name="dateWillChangeSidecars" Value="bit æe promijenjena, s prateæim datotekama: %1"/>
+    <Item Name="dateMenu" Value="Datumi iz EXIF-a..."/>
+    <Item Name="dateMenuHint" Value="Dodijeli datotekama datum snimanja iz EXIF-a kao datum izmjene"/>
+    <Item Name="dateDlgTitle" Value="Postavi datume iz EXIF-a"/>
+    <Item Name="dateNoFiles" Value="Nema datoteka: najprije ih dodajte."/>
+    <Item Name="dateIntro" Value="Datum izmjene svake datoteke u nastavku postat æe datum snimanja zapisan u njezinim EXIF podacima. Mijenja se samo datum koji èuva datoteèni sustav: sadržaj datoteke, EXIF podaci i oznake ne diraju se. Datoteka bez datuma snimanja u EXIF-u ostaje kakva jest.&#10;&#10;Datum izmjene nije dokaz vjerodostojnosti. Za izvornike koji moraju ostati dokaz radite na kopijama (opcija &quot;Kopiraj umjesto preimenovanja&quot;). Ovo se može poništiti iz povijesti."/>
+    <Item Name="dateColFile" Value="Datoteka"/>
+    <Item Name="dateColCurrent" Value="Datum izmjene"/>
+    <Item Name="dateColShot" Value="Datum snimanja (EXIF)"/>
+    <Item Name="dateColResult" Value="Rezultat"/>
+    <Item Name="dateWillChange" Value="bit æe promijenjen"/>
+    <Item Name="dateAlreadyRight" Value="veæ je toèan"/>
+    <Item Name="dateCount" Value="Broj datoteka koje dobivaju novi datum izmjene: %1."/>
+    <Item Name="dateGo" Value="Postavi datume"/>
+    <Item Name="dateLogStart" Value="Postavljanje datuma izmjene prema datumima snimanja"/>
+    <Item Name="dateLogEnd" Value="Postavljanje datuma je završeno"/>
+    <Item Name="dateLogSummary" Value="Promijenjeni datumi: %1, pogreške: %2"/>
+    <Item Name="undoLogStart" Value="Poništavanje posljednjih prolaza preimenovanja"/>
+    <Item Name="undoOptHeader" Value="Gumb Poništi"/>
+    <Item Name="undoOptLabel" Value="Gumb Poništi:"/>
+    <Item Name="undoOptLast" Value="poništava posljednji prolaz"/>
+    <Item Name="undoOptHistory" Value="otvara povijest prolaza"/>
+    <Item Name="saveLogCaption" Value="Spremi dnevnik"/>
+    <Item Name="textFilesTxtAll" Value="Tekstne datoteke (*.txt);;Sve datoteke (*.*)"/>
+    <Item Name="textFilesLog" Value="Tekstne datoteke (*.log *.txt)"/>
+    <Item Name="versionNumber" Value="Inaèica %1"/>
+    <Item Name="helpBack" Value="Natrag"/>
+    <Item Name="helpForward" Value="Naprijed"/>
+    <Item Name="exportPreviewMenu" Value="Izvezi pregled..."/>
+    <Item Name="filterMenu" Value="Filtriraj datoteke..."/>
+    <Item Name="filterTitle" Value="Filtriraj datoteke"/>
+    <Item Name="filterDateKind" Value="Datum koji se provjerava:"/>
+    <Item Name="filterModified" Value="Datum izmjene"/>
+    <Item Name="filterCreated" Value="Datum stvaranja"/>
+    <Item Name="filterShot" Value="Datum snimanja (EXIF; inaèe datum izmjene)"/>
+    <Item Name="filterFrom" Value="Od"/>
+    <Item Name="filterTo" Value="Do"/>
+    <Item Name="filterTimeFrom" Value="Doba dana, od"/>
+    <Item Name="filterTimeTo" Value="do"/>
+    <Item Name="filterMin" Value="Velièina najmanje"/>
+    <Item Name="filterMax" Value="Velièina najviše"/>
+    <Item Name="filterKeep" Value="Zadrži datoteke koje odgovaraju"/>
+    <Item Name="filterRemove" Value="Ukloni datoteke koje odgovaraju"/>
+    <Item Name="filterNothing" Value="Nema se što filtrirati: oznaèite barem jedan kriterij."/>
+    <Item Name="filterCount" Value="Datoteka: %1, skrivenih filtrom: %2"/>
+    <Item Name="filterActiveHint" Value="Filtar skriva datoteke s popisa: %1. Pritisnite za ispravak ili brisanje filtra."/>
+    <Item Name="filterClear" Value="Obriši filtar"/>
+    <Item Name="filterHint" Value="Zadrži ili ukloni datoteke s popisa po nazivu, datumu, dobu dana i velièini"/>
+    <Item Name="filterPutBack" Value="Najprije vratite datoteke uklonjene prethodnim filtrom: %1"/>
+    <Item Name="filterNoFile" Value="Nema datoteka za filtriranje: najprije ih dodajte."/>
+    <Item Name="exportPreview" Value="Izvoz pregleda"/>
+    <Item Name="exportPreviewCsv" Value="CSV datoteka, trenutni i novi nazivi (*.csv)"/>
+    <Item Name="saveLogCsv" Value="CSV datoteka (*.csv)"/>
+    <Item Name="exportPreviewTxt" Value="Tekstna datoteka, samo novi nazivi (*.txt)"/>
+    <Item Name="typeFolderPath" Value="Ili upišite putanju mape"/>
+    <Item Name="webSiteQt" Value="Web-stranica Ant Renamer Qt:"/>
+    <Item Name="onlineHelp" Value="Pomoæ na internetu:"/>
+    <Item Name="webSiteOriginal" Value="Web-stranica izvornog programa (Antoine Potten):"/>
+    <Item Name="batchFilterXml" Value="Skupne datoteke Ant Renamera (*.arb *.xml)"/>
+    <Item Name="batchFilter" Value="Skupne datoteke Ant Renamera (*.arb)"/>
+    <Item Name="couldNotRead" Value="Nije moguæe proèitati %1"/>
+    <Item Name="couldNotWriteFile" Value="Nije moguæe zapisati %1"/>
+    <Item Name="invalidRegexp" Value="Neispravan regularni izraz: %1"/>
+    <Item Name="logReverted" Value="Vraæeno"/>
+    <Item Name="helpNotFound" Value="Datoteke pomoæi nisu pronaðene u:&#10;%1&#10;&#10;Otvoriti umjesto toga pomoæ na internetu?"/>
+    <Item Name="newNameInvalidChar" Value="novi naziv sadrži nedopušten znak"/>
+    <Item Name="nameTooLongBytes" Value="naziv je predug (bajtova: %1, ogranièenje %2)"/>
+    <Item Name="nameTooLongChars" Value="naziv je predug (znakova: %1, ogranièenje %2)"/>
+    <Item Name="shortenNames" Value="Skraæuj nazive preduge za odredište (reže se kraj naziva, nastavak ostaje)"/>
+    <Item Name="trayHeader" Value="Podruèje obavijesti"/>
+    <Item Name="startMinimized" Value="Pokreni minimizirano"/>
+    <Item Name="minToTray" Value="Minimiziraj u podruèje obavijesti"/>
+    <Item Name="closeToTray" Value="Gumb Zatvori (X): sakrij u podruèje obavijesti umjesto izlaska"/>
+    <Item Name="noTrayHere" Value="Na ovoj radnoj površini nema podruèja obavijesti: ova opcija ovdje ne radi ništa"/>
+    <Item Name="trayShow" Value="Prikaži Ant Renamer Qt"/>
+    <Item Name="renameSummary" Value="Preimenovane datoteke: %1, pogreške: %2"/>
+    <Item Name="pasteFolder" Value="Zalijepi iz meðuspremnika"/>
+    <Item Name="addFolderButton" Value="Dodaj mapu..."/>
+    <Item Name="whatChanges" Value="Što se mijenja:"/>
+    <Item Name="flatpakSingleFilesWarning" Value="Datoteke predane Flatpak izoliranom okruženju jedna po jedna (povlaèenje i ispuštanje, biraè datoteka) ne mogu se preimenovati: program æe odbiti i ništa se neæe promijeniti. Umjesto toga dodajte mapu koja ih sadrži (Dodaj mape ili povucite mapu)."/>
+    <Item Name="flatpakAskFileFolder" Value="Datoteke predane Flatpak izoliranom okruženju jedna po jedna ne mogu se preimenovati. Dati programu pristup mapi koja ih sadrži (sustav pamti to dopuštenje)?"/>
+    <Item Name="flatpakDropInvisible" Value="Flatpak izolirano okruženje ne vidi ono što je ovaj upravitelj datoteka ispustio. Koristite &quot;Dodaj mape&quot; ili &quot;Dodaj datoteke&quot;."/>
+    <Item Name="flatpakAskDroppedFolder" Value="Mapa &quot;%1&quot; predana je Flatpak izoliranom okruženju povlaèenjem: može se èitati, ali preimenovanje može ne uspjeti. Odabrati je ponovno kako bi program dobio trajan pristup (sustav pamti to dopuštenje)?"/>
+    <Item Name="flatpakNotSameFolder" Value="To nije ista mapa: zadržava se ispuštena mapa."/>
+    <Item Name="flatpakSingleFileRefused" Value="datoteka predana zasebno Flatpak izoliranom okruženju (povlaèenje i ispuštanje, biraè datoteka): ne može se preimenovati, ništa nije promijenjeno. Umjesto toga dodajte mapu koja je sadrži (Dodaj mape ili povucite mapu)"/>
+    <Item Name="findAction" Value="Pronaði na popisu..."/>
+    <Item Name="findHint" Value="Pronaði datoteku na popisu po nazivu, mapi, datumu ili vremenu i odaberi je"/>
+    <Item Name="findTitle" Value="Pronaði na popisu"/>
+    <Item Name="findPlaceholder" Value="Naziv, mapa, datum (2024-05-01) ili vrijeme (14:30)"/>
+    <Item Name="findPrevious" Value="Prethodno"/>
+    <Item Name="findNext" Value="Sljedeæe"/>
+    <Item Name="findNone" Value="Nije pronaðena nijedna datoteka"/>
+    <Item Name="findCount" Value="Pronaðene datoteke: %1"/>
+    <Item Name="findAt" Value="%1 od %2"/>
+    <Item Name="findSelected" Value="Odabrane datoteke: %1"/>
+    <Item Name="maskPlaceholder" Value="npr. *.jpg;*.png (prazno: sve datoteke)"/>
+    <Item Name="maskTip" Value="Dodaju se samo datoteke odgovarajuæeg naziva (mape nisu obuhvaæene). Maske: * i ?, više njih odvojenih s ; . S oznaèenim okvirom: regularni izraz koji se traži bilo gdje u nazivu. Ne pamti se za sljedeæe dodavanje."/>
+    <Item Name="maskLabel" Value="Samo datoteke naziva:"/>
+    <Item Name="badRegex" Value="Ovaj regularni izraz nije ispravan: %1"/>
+    <Item Name="filterNameMatches" Value="Naziv odgovara"/>
+    <Item Name="filterNamePlaceholder" Value="npr. *.jpg;*.png"/>
+    <Item Name="filterNameMasks" Value="Maske (* i ?, više njih odvojenih s ;)"/>
+    <Item Name="filterNameRegex" Value="Regularni izraz (traži se bilo gdje u nazivu)"/>
+    <Item Name="cliNeedsValue" Value="%1 zahtijeva vrijednost"/>
+    <Item Name="cliUnknown" Value="Nepoznata opcija %1"/>
+    <Item Name="cliBadValue" Value="%1: vrijednost &quot;%2&quot; nije razumljiva"/>
+    <Item Name="cliFilterGone" Value="Filtar: s popisa uklonjeno datoteka: %1"/>
+    <Item Name="presetsLabel" Value="Predlošci:"/>
+    <Item Name="numberAsLabel" Value="Numeriraj:"/>
+    <Item Name="styleDigits" Value="Znamenke"/>
+    <Item Name="styleCapitals" Value="Velika slova (A, B... Z, AA, AB...)"/>
+    <Item Name="styleLower" Value="Mala slova (a, b... z, aa, ab...)"/>
+    <Item Name="repairEncoding" Value="Popravi nazive zapisane u UTF-8, a proèitane kao ISO-8859-1 (Caf&#195;© postaje Café)"/>
+    <Item Name="repairEncodingDesc" Value=", popravi UTF-8 nazive proèitane kao ISO-8859-1"/>
+    <Item Name="randomSetMethod" Value="Znakovi iz skupa (dolje)"/>
+    <Item Name="randomSetDesc" Value=", %1 znakova iz odabranog skupa"/>
+    <Item Name="randomDigits" Value="Znamenke"/>
+    <Item Name="randomLower" Value="Mala slova"/>
+    <Item Name="randomUpper" Value="Velika slova"/>
+    <Item Name="randomOther" Value="Ostali znakovi:"/>
+    <Item Name="randomNoLookalike" Value="Izostavi sliène znakove (0 O o 1 l I)"/>
+    <Item Name="randomLength" Value="Broj znakova:"/>
+    <Item Name="randomBefore" Value="Tekst ispred:"/>
+    <Item Name="randomAfter" Value="Tekst iza:"/>
+    <Item Name="presetSpacesToUnderscores" Value="Razmaci u podvlake"/>
+    <Item Name="presetUnderscoresToSpaces" Value="Podvlake u razmake"/>
+    <Item Name="presetSuffixWeb" Value="Sufiks _web ispred nastavka"/>
+    <Item Name="presetPrefixParent" Value="Na poèetak dodaj naziv nadreðene mape"/>
+    <Item Name="presetRemoveFirst5" Value="Ukloni prvih 5 znakova"/>
+    <Item Name="presetAppendBak" Value="Dodaj .bak na naziv"/>
+    <Item Name="presetEnumKeepName" Value="Zadrži naziv, dodaj _001"/>
+    <Item Name="presetEnumRestart" Value="U svakoj mapi poèni od 1"/>
+    <Item Name="presetEnumCountdown" Value="Odbrojavaj od 100"/>
+    <Item Name="presetEnumLetters" Value="Slova: naziv_A, naziv_B..."/>
+    <Item Name="presetDateFront" Value="Datum datoteke ispred: 2026-10-15_naziv"/>
+    <Item Name="presetDateTimeFront" Value="Datum i vrijeme ispred: 20261015_223515_naziv"/>
+    <Item Name="presetYearMonth" Value="Mape po godini/mjesecu: 2026/10/naziv"/>
+    <Item Name="presetExifDate" Value="Datum snimanja"/>
+    <Item Name="presetExifCamera" Value="Fotoaparat i datum snimanja"/>
+    <Item Name="presetExifCounter" Value="Datum snimanja i brojaè"/>
+    <Item Name="presetMp3ArtistTitle" Value="Izvoðaè - Naslov"/>
+    <Item Name="presetMp3TrackTitle" Value="Pjesma - Naslov"/>
+    <Item Name="presetRandomGuid" Value="Anonimiziraj pomoæu GUID-a"/>
+    <Item Name="presetRandomReadable" Value="Anonimiziraj s 8 èitljivih znakova"/>
+    <Item Name="presetCaseWords" Value="Veliko poèetno slovo svake rijeèi"/>
+    <Item Name="presetCaseLower" Value="Sve malim slovima, i nastavak"/>
+    <Item Name="presetCaseExt" Value="Nastavak malim slovima"/>
+    <Item Name="presetReNumPrefix" Value="Ukloni brojèani prefiks (001 - )"/>
+    <Item Name="presetReSpaces" Value="Sažmi višestruke razmake"/>
+    <Item Name="presetReDots" Value="Toèke u razmake, osim toèke nastavka"/>
+    <Item Name="presetReSwap" Value="Zamijeni Izvoðaè - Naslov"/>
+    <Item Name="presetReYear" Value="Prvo godina: Film (1999)"/>
+    <Item Name="presetReImg" Value="Zadrži samo broj iz IMG_0042_x"/>
+    <Item Name="presetShippedTip" Value="Gotov predložak isporuèen s programom"/>
+    <Item Name="presetReBrackets" Value="Ukloni tekst u zagradama"/>
+    <Item Name="importAsk" Value="Na ovom je raèunalu instaliran Ant Renamer Qt. Želite li prenijeti njegove podatke u ovu prijenosnu kopiju?"/>
+    <Item Name="importSettings" Value="Postavke i povijest"/>
+    <Item Name="importPresets" Value="Moji predlošci"/>
+    <Item Name="importBtn" Value="Uvezi iz instalirane inaèice..."/>
+    <Item Name="importTip" Value="Prenosi postavke s poviješæu i/ili predloške inaèice instalirane na ovom raèunalu"/>
+    <Item Name="importDone" Value="Podaci su uvezeni. Ponovno pokrenite program da biste primijenili postavke."/>
+  </QtPort>
 </Application>

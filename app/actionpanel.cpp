@@ -725,7 +725,7 @@ void ActionPanel::buildPages() {
         bind(dtWhich, &ActionDateTime::whichDate);
         bind(dtOffset, &ActionDateTime::offset);
         p.v->addWidget(new QLabel(tr("Notes:")));
-        auto* memo = new QPlainTextEdit(
+        const QString dtHelp =
             tr("f\tOriginal filename (without extension)\ne\tOriginal extension (including dot)\n"
                "c\tDate and time using the standard format in Windows\nd\tDay without a leading zero (1-31)\n"
                "dd\tDay with a leading zero (01-31)\nddd\tDay, short name (Sun-Sat)\ndddd\tDay, full name (Sunday-Saturday)\n"
@@ -739,7 +739,8 @@ void ActionPanel::buildPages() {
                "z\tMillisecond without a leading zero (0-999)\nzzz\tMillisecond with a leading zero (000-999)\n"
                "am/pm\tUses the 12-hour clock for the preceding h or hh\na/p\tUses the 12-hour clock for the preceding h or hh\n"
                "\"xx\"\tCharacters enclosed in quotes remain unchanged\n"
-               "If m or mm immediately follows h or hh, minute rather than month is used"));
+               "If m or mm immediately follows h or hh, minute rather than month is used");
+        auto* memo = new QPlainTextEdit(lngTranslator() ? lngTranslator()->control(u"lblDTNotes2"_s, dtHelp) : dtHelp);
         // The tags c, ddddd and dddddd (date in the Windows format) of the original program do not exist here: their lines
         // are cut from the translated text (the English text stays as it is, it is the key of the .lng translations).
         QStringList lines = memo->toPlainText().split(u'\n');

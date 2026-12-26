@@ -5,7 +5,7 @@ Name=Japanese
 LocalName=日本語
 Version=2.09
 VersionFormat=2.13
-Comments=ウィンドウ サイズが小さいと表示が途切れることが|あります。サイズを調整してください。
+Comments=ウィンドウ サイズが小さいと表示が途切れることが|あります。サイズを調整してください。|一部はオンライン翻訳ツールで翻訳しました。誤りや不自然な表現があればお知らせください: https://github.com/morfredus/ant-renamer-qt/issues
 Authors=Asabukuro (麻袋)|fistechen@gmail.com
 -->
 <!--
@@ -14,12 +14,12 @@ Replace the English text by the correct translation, and once done you can send 
 -->
 <Application>
   <MainForm>
-<n/>    <tbTabs Caption="Pages"/>
-<n/>    <tbProgram Caption="Program"/>
-<n/>    <tbFiles Caption="Files"/>
-<n/>    <tbMove Caption="Move Items"/>
-<n/>    <tbActions Caption="Actions"/>
-<n/>    <tbLog Caption="Log"/>
+    <tbTabs Caption="ページ"/>
+    <tbProgram Caption="プログラム"/>
+    <tbFiles Caption="ファイル"/>
+    <tbMove Caption="項目の移動"/>
+    <tbActions Caption="操作"/>
+    <tbLog Caption="ログ"/>
     <ActionBatchAddAction Caption="バッチに追加" Hint="バッチに追加|選択操作をバッチ（一括処理）に追加"/>
     <ActionBatchOpen Caption="開く..." Hint="開く|バッチ ファイルを開く"/>
     <ActionBatchSaveAs Caption="保存..." Hint="保存|このバッチ（一括処理）をファイルに保存"/>
@@ -36,8 +36,8 @@ Replace the English text by the correct translation, and once done you can send 
     <ActionFromListOpen Caption="開く..." Hint="開く|ファイルに保存されたリストを開く"/>
     <ActionFromListSave Caption="保存..." Hint="保存|リストをファイルに保存"/>
     <ActionMultistrReplClear Caption="枠線消去" Hint=" 枠線を消去"/>
-<n/>    <ActionMultistrReplCopy Caption="Copy/Export" Hint="|Copy the whole string table to the clipboard as tab-delimited text for importing in Excel or text editors"/>
-<n/>    <ActionMultistrReplPaste Caption="Paste/Import" Hint="|Paste the whole string table from the clipboard as tab-delimited text, for importing from Excel or text editors"/>
+    <ActionMultistrReplCopy Caption="コピー/書き出し" Hint="|文字列の表全体をタブ区切りテキストとしてクリップボードにコピーします (Excel やテキストエディターへの取り込み用)"/>
+    <ActionMultistrReplPaste Caption="貼り付け/取り込み" Hint="|クリップボードからタブ区切りテキストとして文字列の表全体を貼り付けます (Excel やテキストエディターからの取り込み用)"/>
     <ActionMultistrReplSave Caption="保存" Hint="|上記の名称でこの設定を保存"/>
     <ActionMultistrReplDelete Caption="削除" Hint="|選択された設定を消去"/>
     <ActionMoveUp Caption="上へ" Hint="上へ移動|選択アイテムを上へ移動"/>
@@ -101,6 +101,7 @@ Replace the English text by the correct translation, and once done you can send 
         <Item Index="11" Value="リストから名称を取得"/>
         <Item Index="12" Value="正規表現"/>
         <Item Index="13" Value="EXIF情報から取得"/>
+        <Item Name="14" Value="EPUB 情報を使う"/>
       </Items>
     </lstActions>
     <lblChangeExt Caption="変更後の拡張子名:"/>
@@ -155,8 +156,8 @@ Replace the English text by the correct translation, and once done you can send 
     <lblDTWhich Caption="使用する日時:"/>
     <rbtDTWhichCreation Caption="作成日時"/>
     <rbtDTWhichModif Caption="更新日時"/>
-<n/>    <lblDTOffset Caption="Offset:"/>
-<n/>    <lblDTOffsetSec Caption="seconds"/>
+    <lblDTOffset Caption="ずらし:"/>
+    <lblDTOffsetSec Caption="秒"/>
     <lblDTNotes Caption="注意:"/>
     <lblDTNotes2>
       <Lines>
@@ -181,8 +182,8 @@ n	分： 0 の接頭なし (0-59)
 nn	分： 0 の接頭あり (00-59)
 s	秒： 0 の接頭なし (0-59)
 ss	秒： 0 の接頭あり (00-59)
-z	Millisecond without a leading zero (0-999)
-zzz	Millisecond with a leading zero (000-999)
+z	ミリ秒： 0 の接頭なし (0-999)
+zzz	ミリ秒： 0 の接頭あり (000-999)
 am/pm	時刻を 12 時間表記（h, hh に優先）し、午前/午後を am/pm で表記
 a/p	時刻を 12 時間表記（h, hh に優先）し、午前/午後を a/p で表記
 ・「'xx'」「"xx"」のようにシングル、ダブルクォートでくくられた文字は変更に関与せず、そのまま名称中使用されます
@@ -210,8 +211,8 @@ a/p	時刻を 12 時間表記（h, hh に優先）し、午前/午後を a/p で表記
     <lblRegexpRepl Caption="新規名称:"/>
     <lblRegexpNotes Caption="注意:&lt;BR&gt;- \ をエスケープ文字として使用できます（$ 等と同様）。別のフォルダを作成する場合など、新規名称中に \ を使用しなければならないときは \\ と入力&lt;BR&gt;- キャレット ^ は名称の先頭、ダラー $ は末尾を示します&lt;BR&gt;- 新規名称に $1、$2...等を含ませて、正規表現式の () で括られた項の順次を指定します&lt;BR&gt;・詳しい情報は&lt;LINK&gt;[ヘルプ]&lt;/LINK&gt;の Regular expressions をご覧ください"/>
     <lblExifMask Caption="マスク:"/>
-<n/>    <lblExifOffset Caption="Offset:"/>
-<n/>    <lblExifOffsetSec Caption="seconds"/>
+    <lblExifOffset Caption="ずらし:"/>
+    <lblExifOffsetSec Caption="秒"/>
     <lblExifNotes Caption="注意:&lt;BR&gt;- %name% = 元のファイル名（拡張子ぬき）&lt;BR&gt;- %ext% = 元の拡張子（ドットを含む）&lt;BR&gt;- %datetimeoriginal% / %datetime% = 画像の元のタイムスタンプ&lt;BR&gt;- %orientation% = 画像の向き&lt;BR&gt;- %flash% = フラッシュの発光、未発光&lt;BR&gt;- %% = %（パーセント）を名称中に使用するとき&lt;BR&gt;・詳しい情報は&lt;LINK&gt;[ヘルプ]&lt;/LINK&gt;の EXIF Tags をご覧ください"/>
     <lstLog Hint="|ログ"/>
     <VarMessages>
@@ -247,7 +248,7 @@ a/p	時刻を 12 時間表記（h, hh に優先）し、午前/午後を a/p で表記
       <Item Name="stradCharDel" Value="%d 文字を削除"/>
       <Item Name="stradCharDelPos" Value="「位置 %d "/>
       <Item Name="stradCharDelStr" Value=" 文字列 &#34;%s&#34; のあとに"/>
-<n/>      <Item Name="stradCharDelStr2" Value=" before the string &#34;%s&#34;"/>
+      <Item Name="stradCharDelStr2" Value="、文字列 &quot;%s&quot; の前"/>
       <Item Name="stradEnum" Value=" &#34;%s&#34; に使用する連番を開始値 %d, 桁数 %d, 増分 %d, で生成"/>
       <Item Name="stradMP3" Value="マスク &#34;%s&#34; で MP3 タグより名称を生成 "/>
       <Item Name="stradMP3TwoDigit" Value=", 一桁のトラック番号に '0' を接頭"/>
@@ -258,7 +259,7 @@ a/p	時刻を 12 時間表記（h, hh に優先）し、午前/午後を a/p で表記
       <Item Name="stradDateTimeCreat" Value=" 作成日時"/>
       <Item Name="stradDateTimeModif" Value=" 更新日時"/>
       <Item Name="stradDateTimeSuffix" Value=", 必要なら接尾辞を付加"/>
-<n/>      <Item Name="stradDateTimeOffset" Value=" with %d s offset"/>
+      <Item Name="stradDateTimeOffset" Value="、%d 秒ずらす"/>
       <Item Name="stradRandom" Value="マスク &#34;%s&#34; でランダムな名称を生成"/>
       <Item Name="stradRandomNumbers" Value=", 番号付加"/>
       <Item Name="stradRandomTick" Value=", Windows のティック カウンタを使用"/>
@@ -276,7 +277,7 @@ a/p	時刻を 12 時間表記（h, hh に優先）し、午前/午後を a/p で表記
       <Item Name="stradExif" Value="&#34;%s&#34; をマスクとして EXIF 情報より名称を生成"/>
       <Item Name="straeFromListEmpty" Value="空の行"/>
       <Item Name="straeFromListEnd" Value="リストの終わり"/>
-<n/>      <Item Name="straeExifNoInfo" Value="No EXIF info found"/>
+      <Item Name="straeExifNoInfo" Value="EXIF 情報がありません"/>
       <Item Name="strfsNotRenamed" Value=" %s はリネームされませんでした: %s "/>
       <Item Name="strfsRenamed" Value="%s は %s にリネームされました"/>
       <Item Name="strfsReverted" Value="%s は元の名称に戻されました %s "/>
@@ -287,7 +288,23 @@ a/p	時刻を 12 時間表記（h, hh に優先）し、午前/午後を a/p で表記
       <Item Name="strfeIdentical" Value="新、現同一名称"/>
       <Item Name="strhintNotAgain" Value="以降は表示しない"/>
       <Item Name="strhintShowPreview" Value="プレビュー項目が表示中です。カラム ヘッダの右クリック メニューでチェックをはずせば隠せます。"/>
+      <Item Name="stradStringReplWild" Value="、ワイルドカード使用"/>
+      <Item Name="stradStringReplBegin" Value="、先頭のみ"/>
+      <Item Name="stradStringReplEnd" Value="、末尾のみ"/>
+      <Item Name="stradEpub" Value="マスク &quot;%s&quot; に従って EPUB メタデータから名前を作成"/>
+      <Item Name="stradEpubTwoDigit" Value="、必要に応じてシリーズ番号に '0' を挿入"/>
+      <Item Name="straeNoUsableTag" Value="使えるタグがありません: 新しい名前が空になります"/>
+      <Item Name="straeDateTimeNoDate" Value="ファイルの日付を取得できません"/>
     </VarMessages>
+    <ActionChangedOnly Caption="変更分のみ" Hint="変更分のみ|プレビューで名前が変わるファイルだけを表示"/>
+    <cbxStrReplWildcards Caption="ワイルドカードを使う (* = 任意の文字列、? = 任意の 1 文字)"/>
+    <rbtStrReplAnywhere Caption="名前のどこでも"/>
+    <rbtStrReplBegin Caption="先頭のみ"/>
+    <rbtStrReplEnd Caption="末尾のみ"/>
+    <cbxEnumSharePairs Caption="名前が同じで拡張子が違うファイルには同じ番号を付ける (例: JPG + RAW + XMP)"/>
+    <cbxExifNumSharePairs Caption="名前が同じで拡張子が違うファイルには同じ番号を付ける (例: JPG + RAW + XMP)"/>
+    <cbxEpubTwoDigit Caption="2 桁のシリーズ番号 (必要に応じて数字の前に '0' を入れる)"/>
+    <lblEpubNotes Caption="注:&lt;BR&gt;- %author% = 著者 (複数の著者は &quot; &amp; &quot; で連結)&lt;BR&gt;- %title% = タイトル&lt;BR&gt;- %year% = 出版年&lt;BR&gt;- %publisher% = 出版社&lt;BR&gt;- %lang% = 言語&lt;BR&gt;- %isbn% = ISBN&lt;BR&gt;- %series% = シリーズ&lt;BR&gt;- %seriesnum% = シリーズ内の番号&lt;BR&gt;- %name% = 元のファイル名 (拡張子なし)&lt;BR&gt;- %ext% = 元の拡張子 (ドット付き)&lt;BR&gt;- %folderN% = フォルダー名。N は階層 (1 = 現在、2 = 親、など)&lt;BR&gt;- %% = % の文字&lt;BR&gt;- $if(条件,真の場合の値,偽の場合の値)&lt;BR&gt;例 (シリーズ番号がないとき余分なハイフンを残さない): %author% - %title%$if(%seriesnum%, - %seriesnum%,)%ext%&lt;BR&gt;詳しくは&lt;LINK&gt;Help&lt;/LINK&gt;を参照"/>
   </MainForm>
   <AboutForm Caption="このプログラムについて">
     <btn1 Caption="履歴"/>
@@ -323,7 +340,7 @@ a/p	時刻を 12 時間表記（h, hh に優先）し、午前/午後を a/p で表記
     <tshDisplay Caption="表示"/>
     <tshAdding Caption="ファイル &#38;&#38; フォルダ"/>
     <tshProcessing Caption="操作"/>
-<n/>    <tshEvents Caption="Events"/>
+    <tshEvents Caption="イベント"/>
     <tshLanguage Caption="表示言語"/>
     <lbhLists Caption="リスト"/>
     <cbxRealtimeUpdate Caption="リネーム作業時にリアルタイムで更新"/>
@@ -365,12 +382,12 @@ a/p	時刻を 12 時間表記（h, hh に優先）し、午前/午後を a/p で表記
     <lbhRenaming Caption="ファイルのリネーム時の処理"/>
     <cbxCopy Caption="リネームに代えてコピーする"/>
     <cbxGenerLog Caption="ログの作成"/>
-<n/>    <cbxDSTRelativeToFile Caption="DST offset related to file date"/> <!-- note for translators: DST = daylight saving time -->
-<n/>    <lbhFoldersRules Caption="Folder rules"/>
+    <cbxDSTRelativeToFile Caption="ファイルの日付に応じた夏時間の補正"/> <!-- note for translators: DST = daylight saving time -->
+    <lbhFoldersRules Caption="フォルダーの規則"/>
     <cbxForceDir Caption="強制的に階層化（名称に &#34;\&#34; を含むときフォルダを作成）"/>
     <cbxDetectAbsdir Caption="&#34;:\&#34; や &#34;\\&#34; を含むとき絶対パスと解釈（ファイルの移動を許可）"/>
-<n/>    <cbxFolderExt Caption="Consider the last &#34;.&#34; in a folder name as extension delimiter, like for files"/>
-<n/>    <lbhWhenStarted Caption="When renaming starts"/>
+    <cbxFolderExt Caption="ファイルと同様に、フォルダー名の最後の &quot;.&quot; を拡張子の区切りとみなす"/>
+    <lbhWhenStarted Caption="名前変更の開始時"/>
     <cbxStartSwitch Caption="表示画面:"/>
     <cmbStartSwitch>
       <Items>
@@ -380,7 +397,7 @@ a/p	時刻を 12 時間表記（h, hh に優先）し、午前/午後を a/p で表記
       </Items>
     </cmbStartSwitch>
     <cbxStartClearLog Caption="ログを消去"/>
-<n/>    <lbhWhenFinished Caption="When renaming ends"/>
+    <lbhWhenFinished Caption="名前変更の終了時"/>
     <cbxFinishSwitch Caption="次を表示:"/>
     <cmbFinishSwitch>
       <Items>
@@ -430,4 +447,260 @@ a/p	時刻を 12 時間表記（h, hh に優先）し、午前/午後を a/p で表記
     </Options>
     <cbxNotAgain Caption="以降は確認しない（次回から、この選択を適用）"/>
   </DragdropOptionsForm>
+  <QtPort>
+    <Item Name="portableModeKeepThe" Value="ポータブルモード: 設定をプログラムのフォルダーに保存"/>
+    <Item Name="settingsStorage" Value="設定の保存先"/>
+    <Item Name="couldNotWriteThe" Value="プログラムのフォルダーに設定を書き込めません。"/>
+    <Item Name="theNewLanguageIs" Value="新しい言語は次回の起動時から使われます。"/>
+    <Item Name="naturalSortInFiles" Value="ファイル一覧をアルファベット順ではなく自然順で並べる (10 より 2 が先)"/>
+    <Item Name="modernInterfaceLayoutUsed" Value="モダンな画面レイアウト"/>
+    <Item Name="theNewInterfaceIs" Value="新しい画面は次回の起動時から使われます。"/>
+    <Item Name="modify" Value="変更"/>
+    <Item Name="pagesLayoutModernInterface" Value="ページの配置 (モダン画面):"/>
+    <Item Name="tabs" Value="タブ"/>
+    <Item Name="theme" Value="テーマ:"/>
+    <Item Name="followTheSystem" Value="システムに合わせる"/>
+    <Item Name="light" Value="ライト"/>
+    <Item Name="dark" Value="ダーク"/>
+    <Item Name="lightDark" Value="ライト / ダーク"/>
+    <Item Name="switchBetweenTheLight" Value="ライトテーマとダークテーマを切り替える"/>
+    <Item Name="singleScreenInBands" Value="1 画面、帯状に配置"/>
+    <Item Name="singleScreenInColumns" Value="1 画面、列に配置"/>
+    <Item Name="validateTheModification" Value="変更を確定"/>
+    <Item Name="cancelTheModification" Value="変更を取り消す"/>
+    <Item Name="modificationOfAction" Value="操作 %1 の変更"/>
+    <Item Name="replaceTheSelectedAction" Value="選択した操作を現在の設定に置き換える (操作をダブルクリックすると設定を読み込みます)"/>
+    <Item Name="settingsLoadedChangeThem" Value="設定を読み込みました: 変更してから確定してください"/>
+    <Item Name="windowsExplorer" Value="Windows エクスプローラー"/>
+    <Item Name="addToAntRenamer" Value="Ant Renamer Qt に追加"/>
+    <Item Name="addAddToAnt" Value="ファイルとフォルダーの右クリックメニューに「Ant Renamer Qt に追加」を追加"/>
+    <Item Name="onWindowsTheEntry" Value="Windows 11 では「その他のオプションを確認」(または Shift+F10) にあります。"/>
+    <Item Name="couldNotChangeThe" Value="エクスプローラーの右クリックメニューを変更できません。"/>
+    <Item Name="alsoRenameTheSidecar" Value="名前を変えた画像の付属ファイル (.xmp, .dop) の名前も変更"/>
+    <Item Name="numberFilesGivenThe" Value="日時や EXIF により同じ名前になるファイルに番号を付ける (_01, _02...)"/>
+    <Item Name="sidecarFileRenamedTo" Value="付属ファイル %1 を %2 に変更しました"/>
+    <Item Name="sidecarFileNotRenamed" Value="付属ファイル %1 は変更されませんでした: %2"/>
+    <Item Name="noFileFoundIn" Value="%1 にファイルが見つかりません"/>
+    <Item Name="alreadyRunning" Value="Ant Renamer Qt はすでに起動しています: 同時に開けるのは 1 つだけです。"/>
+    <Item Name="iptckeywordsXmptitleIptcAnd" Value="%IptcKeywords%, %XmpTitle%... = IPTC と XMP のデータ (キーワード、タイトル、作者、場所...)"/>
+    <Item Name="position" Value="位置:"/>
+    <Item Name="string" Value="文字列:"/>
+    <Item Name="license" Value="ライセンス:"/>
+    <Item Name="webSiteAddress" Value="ウェブサイト:"/>
+    <Item Name="eMailAddress" Value="メールアドレス:"/>
+    <Item Name="antRenamerQtIs" Value="Ant Renamer Qt は Antoine Potten 氏の Ant Renamer を C++/Qt に移植したもので、オリジナルと並行して開発されています。移植 (Windows と Linux): Fr&#233;d&#233;ric Biron。"/>
+    <Item Name="antRenamerQtSupport" Value="Ant Renamer Qt のサポート:"/>
+    <Item Name="issuesAndDiscussions" Value="不具合報告とディスカッション"/>
+    <Item Name="supportByEmail" Value="メールでのサポート (GitHub アカウント不要):"/>
+    <Item Name="port" Value="移植:"/>
+    <Item Name="cQtPortAnd" Value="C++/Qt 6 への移植と Linux 移植:"/>
+    <Item Name="components" Value="コンポーネント:"/>
+    <Item Name="icons" Value="アイコン:"/>
+    <Item Name="thanksAuthorOriginal" Value="オリジナルプログラムの作者"/>
+    <Item Name="thanksChineseOriginal" Value="最初の中国語 (簡体字) 翻訳"/>
+    <Item Name="thanksChineseUpdate" Value="中国語 (簡体字) 翻訳の更新"/>
+    <Item Name="translations" Value="翻訳:"/>
+    <Item Name="thanksTo" Value="謝辞:"/>
+    <Item Name="andAllThePeople" Value="...そして提案やコメントを送ってくださったすべての方々"/>
+    <Item Name="thisProgramIsFree" Value="このプログラムはフリーソフトウェアです。Free Software Foundation が発行する GNU General Public License のバージョン 2、または (選択により) それ以降のバージョンの条件で再配布および改変ができます。このプログラムは役立つことを願って配布されていますが、一切の保証はありません。商品性や特定の目的への適合性についての黙示の保証もありません。詳しくは &lt;a href='https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'&gt;GNU General Public License&lt;/a&gt; をご覧ください。"/>
+    <Item Name="updatesHeader" Value="更新"/>
+    <Item Name="updatesCheckAtStart" Value="起動時に新しいバージョンを確認する (1 日 1 回、GitHub に問い合わせます。他には何も送信しません)"/>
+    <Item Name="updatesIncludePre" Value="ベータ版とリリース候補版も知らせる (それ以外は正式版のみ)"/>
+    <Item Name="updatesCheckButton" Value="更新を確認"/>
+    <Item Name="updatesTitle" Value="更新の確認"/>
+    <Item Name="updatesError" Value="更新を確認できませんでした: %1"/>
+    <Item Name="updatesUpToDate" Value="このバージョンは最新です。"/>
+    <Item Name="updatesAvailable" Value="新しいバージョンがあります: %1 (現在は %2)。ダウンロードページを開きますか?"/>
+    <Item Name="updatesDownloadForSystem" Value="このシステム用をダウンロード"/>
+    <Item Name="addHiddenFiles" Value="フォルダーの追加時に隠しファイルとシステムファイルを含める"/>
+    <Item Name="renameHiddenWarning" Value="一覧にある隠しファイルまたはシステムファイル %1 個の名前が変更されます。プログラムやシステムが壊れるおそれがあります。続行しますか?"/>
+    <Item Name="showHiddenCaption" Value="隠しファイル"/>
+    <Item Name="showHiddenHint" Value="一覧の隠しファイルとシステムファイルを表示する。非表示のものは名前を変更しません"/>
+    <Item Name="undoHistoryHint" Value="名前変更の実行回: 指定した回まで戻る"/>
+    <Item Name="undoHistoryTitle" Value="名前変更の履歴"/>
+    <Item Name="undoHistoryInfo" Value="実行回はセッションごとに新しい順で表示されます (プログラムを閉じても残ります)。同じセッション内では最後の回から順に元に戻します。ある回を選ぶと、その回と同じセッションでそれ以降に行った回が元に戻ります。他のセッションは変わりません。"/>
+    <Item Name="undoHistorySession" Value="%1 のセッション"/>
+    <Item Name="undoHistoryRow" Value="#%1  %2  -  移動 %3 件  -  %4"/>
+    <Item Name="undoHistoryButton" Value="この回まで元に戻す"/>
+    <Item Name="undoHistoryConfirm" Value="%1 回分を元に戻しますか?"/>
+    <Item Name="undoNothing" Value="元に戻すものはありません: 履歴に名前変更がありません。"/>
+    <Item Name="undoHistoryClear" Value="履歴を消去"/>
+    <Item Name="undoHistoryClearConfirm" Value="すべての回を破棄しますか? 以後は元に戻せません。"/>
+    <Item Name="undoChanged" Value="名前の変更後にファイルが変更されています"/>
+    <Item Name="undoCopyNotDeleted" Value="コピー %1 を削除できません"/>
+    <Item Name="undoCopyDeleted" Value="コピー %1 を削除しました"/>
+    <Item Name="dateChangeFailed" Value="%1 の日付を変更できません: %2"/>
+    <Item Name="dateChanged" Value="%1: 更新日時を %2 から %3 に変更しました"/>
+    <Item Name="dateUndone" Value="%1: 更新日時を %2 に戻しました"/>
+    <Item Name="datePassSummary" Value="EXIF の撮影日時から更新日時を設定"/>
+    <Item Name="dateNotChanged" Value="%1 は変更されませんでした: %2"/>
+    <Item Name="dateAlready" Value="更新日時はすでに EXIF の撮影日時です"/>
+    <Item Name="dateNoExif" Value="EXIF の撮影日時がありません"/>
+    <Item Name="dateFolder" Value="フォルダーには EXIF の日付がありません"/>
+    <Item Name="dateHidden" Value="隠しファイル"/>
+    <Item Name="dateAlreadyIs" Value="%1: 更新日時はすでに %2 です"/>
+    <Item Name="dateSidecarsFollowed" Value="(付属ファイル %1 個にも同じ日時を設定)"/>
+    <Item Name="dateFollows" Value="画像に合わせる"/>
+    <Item Name="dateWillChangeSidecars" Value="付属ファイル %1 個とともに変更されます"/>
+    <Item Name="dateMenu" Value="EXIF から日時を設定..."/>
+    <Item Name="dateMenuHint" Value="EXIF の撮影日時をファイルの更新日時にする"/>
+    <Item Name="dateDlgTitle" Value="EXIF から日時を設定"/>
+    <Item Name="dateNoFiles" Value="ファイルがありません: 先に追加してください。"/>
+    <Item Name="dateIntro" Value="下の各ファイルの更新日時が、EXIF データに記録された撮影日時になります。変わるのはファイルシステムが保持する日時だけです。ファイルの内容、EXIF データ、タグは変更しません。EXIF の撮影日時がないファイルはそのままです。&#10;&#10;更新日時は真正性の証明にはなりません。証拠として残す必要がある原本は、コピーで作業してください (オプション「名前を変えずにコピー」)。この操作は履歴から元に戻せます。"/>
+    <Item Name="dateColFile" Value="ファイル"/>
+    <Item Name="dateColCurrent" Value="更新日時"/>
+    <Item Name="dateColShot" Value="EXIF 撮影日時"/>
+    <Item Name="dateColResult" Value="結果"/>
+    <Item Name="dateWillChange" Value="変更されます"/>
+    <Item Name="dateAlreadyRight" Value="すでに正しい"/>
+    <Item Name="dateCount" Value="%1 個のファイルに新しい更新日時が設定されます。"/>
+    <Item Name="dateGo" Value="日時を設定"/>
+    <Item Name="dateLogStart" Value="EXIF の撮影日時から更新日時を設定しています"/>
+    <Item Name="dateLogEnd" Value="日時の設定が完了しました"/>
+    <Item Name="dateLogSummary" Value="変更した日時: %1、エラー: %2"/>
+    <Item Name="undoLogStart" Value="直近の名前変更を元に戻しています"/>
+    <Item Name="undoOptHeader" Value="元に戻すボタン"/>
+    <Item Name="undoOptLabel" Value="元に戻すボタン:"/>
+    <Item Name="undoOptLast" Value="最後の回を元に戻す"/>
+    <Item Name="undoOptHistory" Value="実行回の履歴を開く"/>
+    <Item Name="saveLogCaption" Value="ログを保存"/>
+    <Item Name="textFilesTxtAll" Value="テキストファイル (*.txt);;すべてのファイル (*.*)"/>
+    <Item Name="textFilesLog" Value="テキストファイル (*.log *.txt)"/>
+    <Item Name="versionNumber" Value="バージョン %1"/>
+    <Item Name="helpBack" Value="戻る"/>
+    <Item Name="helpForward" Value="進む"/>
+    <Item Name="exportPreviewMenu" Value="プレビューを書き出す..."/>
+    <Item Name="filterMenu" Value="ファイルの絞り込み..."/>
+    <Item Name="filterTitle" Value="ファイルの絞り込み"/>
+    <Item Name="filterDateKind" Value="対象の日付:"/>
+    <Item Name="filterModified" Value="更新日時"/>
+    <Item Name="filterCreated" Value="作成日時"/>
+    <Item Name="filterShot" Value="撮影日時 (EXIF。なければ更新日時)"/>
+    <Item Name="filterFrom" Value="開始"/>
+    <Item Name="filterTo" Value="終了"/>
+    <Item Name="filterTimeFrom" Value="時刻の範囲、開始"/>
+    <Item Name="filterTimeTo" Value="終了"/>
+    <Item Name="filterMin" Value="最小サイズ"/>
+    <Item Name="filterMax" Value="最大サイズ"/>
+    <Item Name="filterKeep" Value="条件に合うファイルを残す"/>
+    <Item Name="filterRemove" Value="条件に合うファイルを除く"/>
+    <Item Name="filterNothing" Value="絞り込む条件がありません: 少なくとも 1 つ選んでください。"/>
+    <Item Name="filterCount" Value="%1 個のファイル、うち %2 個を絞り込みで非表示"/>
+    <Item Name="filterActiveHint" Value="絞り込みにより一覧の %1 個が非表示です。押すと修正または解除できます。"/>
+    <Item Name="filterClear" Value="絞り込みを解除"/>
+    <Item Name="filterHint" Value="名前、日付、時刻、サイズで一覧のファイルを残すか除くかします"/>
+    <Item Name="filterPutBack" Value="先に前回の絞り込みで除いた %1 個を戻してください"/>
+    <Item Name="filterNoFile" Value="絞り込むファイルがありません: 先に追加してください。"/>
+    <Item Name="exportPreview" Value="プレビューの書き出し"/>
+    <Item Name="exportPreviewCsv" Value="CSV ファイル、現在の名前と新しい名前 (*.csv)"/>
+    <Item Name="saveLogCsv" Value="CSV ファイル (*.csv)"/>
+    <Item Name="exportPreviewTxt" Value="テキストファイル、新しい名前のみ (*.txt)"/>
+    <Item Name="typeFolderPath" Value="またはフォルダーのパスを入力"/>
+    <Item Name="webSiteQt" Value="Ant Renamer Qt のウェブサイト:"/>
+    <Item Name="onlineHelp" Value="オンラインヘルプ:"/>
+    <Item Name="webSiteOriginal" Value="オリジナルプログラムのウェブサイト (Antoine Potten):"/>
+    <Item Name="batchFilterXml" Value="Ant Renamer バッチファイル (*.arb *.xml)"/>
+    <Item Name="batchFilter" Value="Ant Renamer バッチファイル (*.arb)"/>
+    <Item Name="couldNotRead" Value="%1 を読み込めません"/>
+    <Item Name="couldNotWriteFile" Value="%1 に書き込めません"/>
+    <Item Name="invalidRegexp" Value="正規表現が正しくありません: %1"/>
+    <Item Name="logReverted" Value="元に戻しました"/>
+    <Item Name="helpNotFound" Value="次の場所にヘルプファイルが見つかりません:&#10;%1&#10;&#10;代わりにオンラインヘルプを開きますか?"/>
+    <Item Name="newNameInvalidChar" Value="新しい名前に使えない文字があります"/>
+    <Item Name="nameTooLongBytes" Value="名前が長すぎます (%1 バイト、上限 %2)"/>
+    <Item Name="nameTooLongChars" Value="名前が長すぎます (%1 文字、上限 %2)"/>
+    <Item Name="shortenNames" Value="保存先に対して長すぎる名前を短くする (名前の末尾を切り、拡張子は残します)"/>
+    <Item Name="trayHeader" Value="通知領域"/>
+    <Item Name="startMinimized" Value="最小化して起動"/>
+    <Item Name="minToTray" Value="通知領域に最小化"/>
+    <Item Name="closeToTray" Value="閉じるボタン (X): 終了せず通知領域に隠す"/>
+    <Item Name="noTrayHere" Value="このデスクトップには通知領域がありません: このオプションは無効です"/>
+    <Item Name="trayShow" Value="Ant Renamer Qt を表示"/>
+    <Item Name="renameSummary" Value="名前を変更したファイル: %1、エラー: %2"/>
+    <Item Name="pasteFolder" Value="クリップボードから貼り付け"/>
+    <Item Name="addFolderButton" Value="フォルダーを追加..."/>
+    <Item Name="whatChanges" Value="変更点:"/>
+    <Item Name="flatpakSingleFilesWarning" Value="Flatpak サンドボックスに個別に渡されたファイル (ドラッグ &amp; ドロップ、ファイル選択) は名前を変更できません。プログラムは拒否し、何も変わりません。代わりにそれらを含むフォルダーを追加してください (フォルダーの追加、またはフォルダーをドラッグ)。"/>
+    <Item Name="flatpakAskFileFolder" Value="Flatpak サンドボックスに個別に渡されたファイルは名前を変更できません。それらを含むフォルダーへのアクセスをプログラムに許可しますか (システムがこの許可を保持します)?"/>
+    <Item Name="flatpakDropInvisible" Value="このファイルマネージャーがドロップしたものは Flatpak サンドボックスから見えません。「フォルダーの追加」か「ファイルの追加」を使ってください。"/>
+    <Item Name="flatpakAskDroppedFolder" Value="フォルダー &quot;%1&quot; はドラッグ &amp; ドロップで Flatpak サンドボックスに渡されました。読み取りはできますが、名前変更に失敗する場合があります。恒久的なアクセスを与えるためにもう一度選択しますか (システムがこの許可を保持します)?"/>
+    <Item Name="flatpakNotSameFolder" Value="同じフォルダーではありません: ドロップしたフォルダーを保持します。"/>
+    <Item Name="flatpakSingleFileRefused" Value="Flatpak サンドボックスに単独で渡されたファイル (ドラッグ &amp; ドロップ、ファイル選択): 名前を変更できないため、何も変更していません。代わりにそれを含むフォルダーを追加してください (フォルダーの追加、またはフォルダーをドラッグ)"/>
+    <Item Name="findAction" Value="一覧内を検索..."/>
+    <Item Name="findHint" Value="名前、フォルダー、日付、時刻で一覧のファイルを検索して選択"/>
+    <Item Name="findTitle" Value="一覧内を検索"/>
+    <Item Name="findPlaceholder" Value="名前、フォルダー、日付 (2024-05-01) または時刻 (14:30)"/>
+    <Item Name="findPrevious" Value="前へ"/>
+    <Item Name="findNext" Value="次へ"/>
+    <Item Name="findNone" Value="ファイルが見つかりません"/>
+    <Item Name="findCount" Value="%1 個のファイルが見つかりました"/>
+    <Item Name="findAt" Value="%1 / %2"/>
+    <Item Name="findSelected" Value="%1 個のファイルを選択中"/>
+    <Item Name="maskPlaceholder" Value="例: *.jpg;*.png (空欄: すべてのファイル)"/>
+    <Item Name="maskTip" Value="名前が一致するファイルだけを追加します (フォルダーは対象外)。マスク: * と ?、複数は ; で区切ります。チェックを入れると正規表現となり、名前のどこでも一致します。次回の追加には引き継がれません。"/>
+    <Item Name="maskLabel" Value="次の名前のファイルのみ:"/>
+    <Item Name="badRegex" Value="この正規表現は正しくありません: %1"/>
+    <Item Name="filterNameMatches" Value="名前が一致"/>
+    <Item Name="filterNamePlaceholder" Value="例: *.jpg;*.png"/>
+    <Item Name="filterNameMasks" Value="マスク (* と ?、複数は ; で区切る)"/>
+    <Item Name="filterNameRegex" Value="正規表現 (名前のどこでも検索)"/>
+    <Item Name="cliNeedsValue" Value="%1 には値が必要です"/>
+    <Item Name="cliUnknown" Value="不明なオプション %1"/>
+    <Item Name="cliBadValue" Value="%1: 値 &quot;%2&quot; を解釈できません"/>
+    <Item Name="cliFilterGone" Value="絞り込み: 一覧から %1 個を除きました"/>
+    <Item Name="presetsLabel" Value="プリセット:"/>
+    <Item Name="numberAsLabel" Value="番号の形式:"/>
+    <Item Name="styleDigits" Value="数字"/>
+    <Item Name="styleCapitals" Value="大文字 (A, B... Z, AA, AB...)"/>
+    <Item Name="styleLower" Value="小文字 (a, b... z, aa, ab...)"/>
+    <Item Name="repairEncoding" Value="UTF-8 で書かれ ISO-8859-1 として読まれた名前を修復 (Caf&#195;&#169; が Caf&#233; に)"/>
+    <Item Name="repairEncodingDesc" Value="、ISO-8859-1 として読まれた UTF-8 の名前を修復"/>
+    <Item Name="randomSetMethod" Value="文字セットから選んだ文字 (下)"/>
+    <Item Name="randomSetDesc" Value="、選んだ文字セットから %1 文字"/>
+    <Item Name="randomDigits" Value="数字"/>
+    <Item Name="randomLower" Value="小文字"/>
+    <Item Name="randomUpper" Value="大文字"/>
+    <Item Name="randomOther" Value="その他の文字:"/>
+    <Item Name="randomNoLookalike" Value="紛らわしい文字を除く (0 O o 1 l I)"/>
+    <Item Name="randomLength" Value="文字数:"/>
+    <Item Name="randomBefore" Value="前に付ける文字:"/>
+    <Item Name="randomAfter" Value="後に付ける文字:"/>
+    <Item Name="presetSpacesToUnderscores" Value="スペースをアンダースコアに"/>
+    <Item Name="presetUnderscoresToSpaces" Value="アンダースコアをスペースに"/>
+    <Item Name="presetSuffixWeb" Value="拡張子の前に _web を付ける"/>
+    <Item Name="presetPrefixParent" Value="親フォルダー名を先頭に付ける"/>
+    <Item Name="presetRemoveFirst5" Value="先頭の 5 文字を削除"/>
+    <Item Name="presetAppendBak" Value="名前に .bak を追加"/>
+    <Item Name="presetEnumKeepName" Value="名前を残して _001 を追加"/>
+    <Item Name="presetEnumRestart" Value="フォルダーごとに 1 から"/>
+    <Item Name="presetEnumCountdown" Value="100 からカウントダウン"/>
+    <Item Name="presetEnumLetters" Value="英字: 名前_A, 名前_B..."/>
+    <Item Name="presetDateFront" Value="ファイルの日付を先頭に: 2026-10-15_名前"/>
+    <Item Name="presetDateTimeFront" Value="日付と時刻を先頭に: 20261015_223515_名前"/>
+    <Item Name="presetYearMonth" Value="年/月のフォルダー: 2026/10/名前"/>
+    <Item Name="presetExifDate" Value="撮影日時"/>
+    <Item Name="presetExifCamera" Value="カメラと撮影日時"/>
+    <Item Name="presetExifCounter" Value="撮影日時と連番"/>
+    <Item Name="presetMp3ArtistTitle" Value="アーティスト - タイトル"/>
+    <Item Name="presetMp3TrackTitle" Value="トラック - タイトル"/>
+    <Item Name="presetRandomGuid" Value="GUID で匿名化"/>
+    <Item Name="presetRandomReadable" Value="読みやすい 8 文字で匿名化"/>
+    <Item Name="presetCaseWords" Value="各単語の先頭を大文字に"/>
+    <Item Name="presetCaseLower" Value="拡張子も含めてすべて小文字"/>
+    <Item Name="presetCaseExt" Value="拡張子を小文字に"/>
+    <Item Name="presetReNumPrefix" Value="数字の接頭辞を削除 (001 - )"/>
+    <Item Name="presetReSpaces" Value="連続するスペースをまとめる"/>
+    <Item Name="presetReDots" Value="ドットをスペースに (拡張子のドットは除く)"/>
+    <Item Name="presetReSwap" Value="アーティスト - タイトルを入れ替え"/>
+    <Item Name="presetReYear" Value="年を先頭に: 映画 (1999)"/>
+    <Item Name="presetReImg" Value="IMG_0042_x の番号だけを残す"/>
+    <Item Name="presetShippedTip" Value="プログラム付属の定義済みプリセット"/>
+    <Item Name="presetReBrackets" Value="括弧内の文字を削除"/>
+    <Item Name="importAsk" Value="このコンピューターには Ant Renamer Qt がインストールされています。そのデータをこのポータブル版に取り込みますか?"/>
+    <Item Name="importSettings" Value="設定と履歴"/>
+    <Item Name="importPresets" Value="自分のプリセット"/>
+    <Item Name="importBtn" Value="インストール版から取り込む..."/>
+    <Item Name="importTip" Value="このコンピューターのインストール版の設定と履歴、およびプリセットを取り込みます"/>
+    <Item Name="importDone" Value="データを取り込みました。設定を反映するにはプログラムを再起動してください。"/>
+  </QtPort>
 </Application>

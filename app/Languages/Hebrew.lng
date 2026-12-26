@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Name=Hebrew
+LocalName=עברית
+Direction=RTL
+Version=3.6
+VersionFormat=2.13
+Comments=First section (main window toolbar, actions, file columns and action list) for review; remaining sections still to be translated in batches.
+Authors=John Sunday
+-->
+<Application>
+  <MainForm>
+    <tbTabs Caption="דפים"/>
+    <tbProgram Caption="תוכנית"/>
+    <tbFiles Caption="קבצים"/>
+    <tbMove Caption="הזזת פריטים"/>
+    <tbActions Caption="פעולות"/>
+    <tbLog Caption="יומן"/>
+    <ActionBatchAddAction Caption="הוספה לאצווה" Hint="הוספה לאצווה|הוספת הפעולה שנבחרה וההגדרות שלה לאצווה"/>
+    <ActionBatchOpen Caption="פתיחה..." Hint="פתיחה|פתיחת קובץ אצווה"/>
+    <ActionBatchSaveAs Caption="שמירה..." Hint="שמירה|שמירת האצווה הזו לקובץ"/>
+    <ActionBatchRemoveSel Caption="הסרת נבחרים" Hint="הסרת נבחרים|הסרת הפעולות שנבחרו מהאצווה"/>
+    <ActionBatchClear Caption="ניקוי" Hint="ניקוי אצווה|הסרת כל הפעולות מהאצווה"/>
+    <ActionBatchNoRecent Caption="(אין קובץ אחרון)"/>
+    <ActionAddFiles Caption="הוספת קבצים..." Hint="הוספת קבצים|הוספת קבצים לרשימה"/>
+    <ActionAddFolders Caption="הוספת תיקיות..." Hint="הוספת תיקיות|הוספת תיקיות או תוכן של תיקיות לרשימה"/>
+    <ActionRemoveSelected Caption="הסרת נבחרים" Hint="הסרת נבחרים|הסרת הקבצים שנבחרו מהרשימה"/>
+    <ActionRemoveAll Caption="הסרת הכול" Hint="הסרת הכול|הסרת כל הקבצים מהרשימה"/>
+    <ActionRemoveDead Caption="הסרת חסרים" Hint="הסרת חסרים|הסרת קבצים חסרים מהרשימה"/>
+    <ActionPreview Caption="תצוגה מקדימה" Hint="רענון תצוגה מקדימה|רענון עמודת התצוגה המקדימה עם הפעולות המתוכננות כרגע"/>
+    <ActionChangedOnly Caption="רק ששונו" Hint="רק ששונו|הצגת הקבצים ששמם משתנה בתצוגה המקדימה בלבד"/>
+    <ActionFromListClear Caption="ניקוי" Hint="ניקוי רשימה|ניקוי הרשימה"/>
+    <ActionFromListOpen Caption="פתיחה..." Hint="פתיחה|טעינת רשימה מקובץ"/>
+    <ActionFromListSave Caption="שמירה..." Hint="שמירה|שמירת הרשימה לקובץ"/>
+    <ActionMultistrReplClear Caption="ניקוי טבלה" Hint="|ניקוי טבלת המחרוזות"/>
+    <ActionMultistrReplCopy Caption="העתקה/ייצוא" Hint="|העתקת כל טבלת המחרוזות ללוח כטקסט מופרד בטאבים לייבוא לאקסל או לעורכי טקסט"/>
+    <ActionMultistrReplPaste Caption="הדבקה/ייבוא" Hint="|הדבקת כל טבלת המחרוזות מהלוח כטקסט מופרד בטאבים, לייבוא מאקסל או מעורכי טקסט"/>
+    <ActionMultistrReplSave Caption="שמירה" Hint="|שמירת הערכה הנוכחית בשם הכתוב למעלה"/>
+    <ActionMultistrReplDelete Caption="מחיקה" Hint="|מחיקת שם הערכה שנבחרה כרגע"/>
+    <ActionMoveUp Caption="למעלה" Hint="הזזה למעלה|הזזת הפריטים שנבחרו למעלה"/>
+    <ActionMoveDown Caption="למטה" Hint="הזזה למטה|הזזת הפריטים שנבחרו למטה"/>
+    <ActionMoveTop Caption="לראש הרשימה" Hint="הזזה לראש הרשימה|הזזת הפריטים שנבחרו לראש הרשימה"/>
+    <ActionMoveBottom Caption="לתחתית הרשימה" Hint="הזזה לתחתית הרשימה|הזזת הפריטים שנבחרו לתחתית הרשימה"/>
+    <ActionItemsUnsort Caption="פריטים לא ממוינים" Hint="|מסיר את סדר המיון הנוכחי"/>
+    <ActionItemsSelectAll Caption="בחירת הכול" Hint="בחירת הכול|בחירת כל הפריטים"/>
+    <ActionItemsSelectNone Caption="ביטול בחירה" Hint="ביטול בחירה|ביטול הבחירה של כל הפריטים"/>
+    <ActionItemsSelectInvert Caption="היפוך בחירה" Hint="היפוך בחירה|היפוך בחירת הפריטים"/>
+    <ActionLogClear Caption="ניקוי" Hint="ניקוי|ניקוי היומן"/>
+    <ActionLogSave Caption="שמירה..." Hint="שמירה|שמירת היומן לקובץ"/>
+    <ActionLogCopy Caption="העתקה" Hint="העתקה|העתקת היומן ללוח"/>
+    <ActionLogFilter Caption="סינון" Hint="סינון|סינון רשומות היומן"/>
+    <ActionLogFilterOk Caption="הצלחות" Hint="הצגת קבצים ששמם שונה|הצגת רשומות של קבצים ששמם שונה בהצלחה"/>
+    <ActionLogFilterError Caption="שגיאות" Hint="הצגת שגיאות|הצגת רשומות של שגיאות"/>
+    <ActionLogFilterNot Caption="לא שונו" Hint="הצגת קבצים שדולגו|הצגת רשומות של קבצים שדולגו"/>
+    <ActionActionGo Caption="הפעלה" Hint="הפעלה|התחלת תהליך שינוי השמות"/>
+    <ActionActionStop Caption="עצירה" Hint="עצירה|עצירת תהליך שינוי השמות"/>
+    <ActionOptions Caption="אפשרויות..." Hint="אפשרויות|שינוי אפשרויות התוכנית"/>
+    <ActionActionUndo Caption="ביטול" Hint="ביטול|ביטול שינוי השמות האחרון"/>
+    <ActionHelpContents Caption="עזרה" Hint="תוכן העזרה|פתיחת תוכן העזרה"/>
+    <ActionHelpAbout Caption="אודות..." Hint="אודות|אודות התוכנית הזו"/>
+    <ActionExit Caption="יציאה" Hint="יציאה|סגירת התוכנית"/>
+    <ActionAlwaysOnTop Caption="תמיד למעלה" Hint="תמיד למעלה|השארת החלון תמיד למעלה"/>
+    <ActionTabFiles Caption="קבצים" Hint="קבצים|הצגת קבצים"/>
+    <ActionTabActions Caption="פעולות" Hint="פעולות|הצגת פעולות"/>
+    <ActionTabLog Caption="יומן" Hint="יומן|הצגת יומן"/>
+    <lstFiles Hint="|רשימת קבצים - לחצו בלחצן הימני על הכותרות כדי להתאים את העמודות">
+      <Header>
+        <Columns>
+          <Item Index="0" Text="תיקייה"/>
+          <Item Index="1" Text="שם קובץ"/>
+          <Item Index="2" Text="נתיב מלא"/>
+          <Item Index="3" Text="סיומת"/>
+          <Item Index="4" Text="תצוגה מקדימה"/>
+          <Item Index="5" Text="גודל"/>
+          <Item Index="6" Text="תאריך יצירה"/>
+          <Item Index="7" Text="תאריך שינוי"/>
+        </Columns>
+      </Header>
+    </lstFiles>
+    <grpPreview Caption="       תצוגה מקדימה של הקובץ שנבחר "/>
+    <grpBatch Caption="       תוכן האצווה (פעולות מתוכננות) "/>
+    <lstBatch Hint="|תוכן האצווה (פעולות מתוכננות)"/>
+    <lblPreviewOld Caption="שם נוכחי:"/>
+    <lblPreviewNew Caption="דוגמה לשם חדש:"/>
+    <lstActions Hint="|רשימת פעולות">
+      <Items>
+        <Item Index="0" Value="שינוי סיומת"/>
+        <Item Index="1" Value="החלפת מחרוזת"/>
+        <Item Index="2" Value="החלפת מחרוזות מרובות"/>
+        <Item Index="3" Value="הכנסת מחרוזת"/>
+        <Item Index="4" Value="הזזת מחרוזת"/>
+        <Item Index="5" Value="מחיקת תווים"/>
+        <Item Index="6" Value="מספור"/>
+        <Item Index="7" Value="שימוש בפרטי תגית mp3"/>
+        <Item Index="8" Value="שימוש בתאריך ובשעה"/>
+        <Item Index="9" Value="שמות אקראיים"/>
+        <Item Index="10" Value="שינוי אותיות גדולות/קטנות"/>
+        <Item Index="11" Value="לקיחת שמות מרשימה"/>
+        <Item Index="12" Value="ביטוי רגולרי"/>
+        <Item Index="13" Value="שימוש בפרטי EXIF"/>
+        <Item Index="14" Value="שימוש בפרטי EPUB"/>
+      </Items>
+    </lstActions>
+  </MainForm>
+</Application>

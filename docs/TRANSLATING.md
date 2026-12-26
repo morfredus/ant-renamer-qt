@@ -3,6 +3,8 @@
 *How to add a language to the program, or fix an existing translation.*
 French version: [TRANSLATING_fr.md](TRANSLATING_fr.md). Overview of the code: [ARCHITECTURE.md](ARCHITECTURE.md), contribution rules: [CONTRIBUTING.md](../CONTRIBUTING.md).
 
+Right-to-left language (Arabic, Hebrew, Persian, Urdu)? Start from a ready template: [HELP-WANTED-RTL.md](HELP-WANTED-RTL.md).
+
 ## 1. How it works, in short
 
 Ant Renamer Qt does not use Qt `.ts` files. It reads the language files of the original program: `app/Languages/*.lng` (XML text files, one per language). The texts of the program are written in English in the source code; at run time each English text is looked up in the translation.
@@ -22,6 +24,7 @@ Ant Renamer Qt does not use Qt `.ts` files. It reads the language files of the o
    |---|---|
    | `Name` | Name of the language in English |
    | `LocalName` | Name of the language in itself (`Français`, `Deutsch`...), shown in the list |
+   | `Direction` | Optional. `RTL` for a right-to-left language (Arabic, Hebrew, Persian, Urdu): the interface is mirrored. Without it, those four language names are recognised anyway |
    | `Version` / `VersionFormat` | Version of the file, e.g. `3.1` (`VersionFormat` stays as in the model) |
    | `Comments` | Free text; `|` starts a new line |
    | `Authors` | Name(s) of the translator(s); `|` separates several values |
@@ -34,6 +37,8 @@ Ant Renamer Qt does not use Qt `.ts` files. It reads the language files of the o
 ## 3. Fix or complete an existing translation
 
 Edit the text of the key in the existing `app/Languages/<Language>.lng`, keeping its encoding, then test (section 5). The new texts of a version of the program (new buttons, options) are added to `English.lng` and to French by the project; for the other languages they stay in English until a translator adds the key. To find them: run the program with `ANTREN_MISSING=1` (section 5), or compare the keys of `English.lng` with those of your file with a comparison tool (`diff`, WinMerge, VS Code *Compare*): every line of `English.lng` that has no equivalent in your file is a text to translate.
+
+**Texts translated with an online translator.** Since 3.6.0, the texts that only existed in English and French have been translated with an online translator, in every language except Hebrew; the `Comments` field of each file says so. Native speakers are welcome to correct them, by a pull request or an [issue](https://github.com/morfredus/ant-renamer-qt/issues). To bring these files into an installed 3.5.x: [UPDATE-LANGUAGES.md](UPDATE-LANGUAGES.md).
 
 ## 4. Rules for the texts
 

@@ -61,4 +61,4 @@ Pour comprendre où sont les choses et comment un renommage se déroule, lisez [
 
 ## Licence
 
-Ant Renamer Qt est publié sous licence GPL v2 ou ultérieure, comme le programme d'origine. En contribuant, vous acceptez que votre contribution soit distribuée sous la même licence.
+Ant Renamer Qt est publié sous licence GPL v2 ou ultérieure (`GPL-2.0-or-later`), comme le programme d'origine. Toute contribution au projet (code, traductions, documentation, aide, images) est placée sous cette même licence. En la proposant, vous acceptez cette licence et confirmez avoir le droit de le faire. Vous gardez vos droits d'auteur.

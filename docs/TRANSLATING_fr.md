@@ -3,6 +3,8 @@
 *Comment ajouter une langue au programme, ou corriger une traduction existante.*
 English version: [TRANSLATING.md](TRANSLATING.md). Vue d'ensemble du code : [ARCHITECTURE_fr.md](ARCHITECTURE_fr.md), règles de contribution : [CONTRIBUTING_fr.md](../CONTRIBUTING_fr.md).
 
+Langue de droite à gauche (arabe, hébreu, persan, ourdou) ? Partez d'un gabarit prêt à remplir : [HELP-WANTED-RTL_fr.md](HELP-WANTED-RTL_fr.md).
+
 ## 1. Le principe, en bref
 
 Ant Renamer Qt n'utilise pas les fichiers `.ts` de Qt. Il lit les fichiers de langue du programme d'origine : `app/Languages/*.lng` (fichiers texte XML, un par langue). Les textes du programme sont écrits en anglais dans le code source ; à l'exécution, chaque texte anglais est cherché dans la traduction.
@@ -34,6 +36,8 @@ Ant Renamer Qt n'utilise pas les fichiers `.ts` de Qt. Il lit les fichiers de la
 ## 3. Corriger ou compléter une traduction existante
 
 Modifiez le texte de la clé dans le fichier existant `app/Languages/<Langue>.lng`, en gardant son encodage, puis testez (section 5). Les nouveaux textes d'une version du programme (nouveaux boutons, options) sont ajoutés à `English.lng` et au français par le projet ; pour les autres langues ils restent en anglais tant qu'un traducteur n'a pas ajouté la clé. Pour les trouver : lancez le programme avec `ANTREN_MISSING=1` (section 5), ou comparez les clés de `English.lng` avec celles de votre fichier avec un outil de comparaison (`diff`, WinMerge, *Comparer* de VS Code) : chaque ligne de `English.lng` sans équivalent dans votre fichier est un texte à traduire.
+
+**Textes traduits à l'aide d'un traducteur en ligne.** Depuis la 3.6.0, les textes qui n'existaient qu'en anglais et en français ont été traduits à l'aide d'un traducteur en ligne, dans toutes les langues sauf l'hébreu ; le champ `Comments` de chaque fichier le dit. Les locuteurs natifs peuvent les corriger, par une pull request ou une [issue](https://github.com/morfredus/ant-renamer-qt/issues). Pour apporter ces fichiers à une 3.5.x installée : [UPDATE-LANGUAGES_fr.md](UPDATE-LANGUAGES_fr.md).
 
 ## 4. Règles pour les textes
 

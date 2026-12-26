@@ -5,7 +5,7 @@ Name=Finnish
 LocalName=suomi
 Version=2.13
 VersionFormat=2.13
-Comments=Voit muokata tätä käännöstä tavallisella tekstieditorilla. Säilytä kopio alkuoperäisestä kaiken varalta.
+Comments=Voit muokata tätä käännöstä tavallisella tekstieditorilla. Säilytä kopio alkuoperäisestä kaiken varalta.|Osa on käännetty verkkokääntäjällä. Ilmoitathan virheistä ja kömpelöistä ilmauksista: https://github.com/morfredus/ant-renamer-qt/issues
 Authors=Kari Eveli|lexitec@lexitec.fi
 -->
 <Application>
@@ -98,6 +98,7 @@ editors"/>
         <Item Index="11" Value="Poimi nimet luettelosta"/>
         <Item Index="12" Value="Säännölliset lausekkeet"/>
         <Item Index="13" Value="Käytä EXIF-tietoja"/>
+        <Item Name="14" Value="Käytä EPUB-tietoja"/>
       </Items>
     </lstActions>
     <lblChangeExt Caption="Korvaa tiedostopääte merkkijonolla:"/>
@@ -284,7 +285,23 @@ Mikäli m tai mm seuraavat välittömästi h tai hh -merkintöjä, ne tulkitaan minuut
       <Item Name="strfeIdentical" Value="uusi nimi on sama kuin vanha nimi"/>
       <Item Name="strhintNotAgain" Value="Älä näytä tätä vinkkiä uudestaan"/>
       <Item Name="strhintShowPreview" Value="Esikatselusarake on nyt esillä. Napsauta hiiren oikeaa näppäintä sarakkeen otsakkeen kohdalla tiedostoluettelossa sen piilottamiseksi."/>
+      <Item Name="stradStringReplWild" Value=", jokerimerkeillä"/>
+      <Item Name="stradStringReplBegin" Value=", vain alussa"/>
+      <Item Name="stradStringReplEnd" Value=", vain lopussa"/>
+      <Item Name="stradEpub" Value="Luo nimet EPUB-metatiedoista maskin &quot;%s&quot; mukaan"/>
+      <Item Name="stradEpubTwoDigit" Value=", lisää '0' sarjanumeroon tarvittaessa"/>
+      <Item Name="straeNoUsableTag" Value="Ei käyttökelpoista tunnistetta: uusi nimi olisi tyhjä"/>
+      <Item Name="straeDateTimeNoDate" Value="Tiedoston päivämäärää ei saatu"/>
     </VarMessages>
+    <ActionChangedOnly Caption="Vain muuttuvat" Hint="Vain muuttuvat|Näytä vain tiedostot, joiden nimi muuttuu esikatselussa"/>
+    <cbxStrReplWildcards Caption="Käytä jokerimerkkejä (* = mikä tahansa teksti, ? = mikä tahansa merkki)"/>
+    <rbtStrReplAnywhere Caption="Missä tahansa nimessä"/>
+    <rbtStrReplBegin Caption="Vain alussa"/>
+    <rbtStrReplEnd Caption="Vain lopussa"/>
+    <cbxEnumSharePairs Caption="Sama numero tiedostoille, joilla on sama nimi ja eri tunniste (esim. JPG + RAW + XMP)"/>
+    <cbxExifNumSharePairs Caption="Sama numero tiedostoille, joilla on sama nimi ja eri tunniste (esim. JPG + RAW + XMP)"/>
+    <cbxEpubTwoDigit Caption="Kaksinumeroinen sarjanumero (lisää tarvittaessa '0' numeron eteen)"/>
+    <lblEpubNotes Caption="Huomautukset:&lt;BR&gt;- %author% = Tekijä (useat tekijät yhdistetään merkinnällä &quot; &amp; &quot;)&lt;BR&gt;- %title% = Nimi&lt;BR&gt;- %year% = Julkaisuvuosi&lt;BR&gt;- %publisher% = Kustantaja&lt;BR&gt;- %lang% = Kieli&lt;BR&gt;- %isbn% = ISBN&lt;BR&gt;- %series% = Sarja&lt;BR&gt;- %seriesnum% = Numero sarjassa&lt;BR&gt;- %name% = Alkuperäinen tiedostonimi (ilman tunnistetta)&lt;BR&gt;- %ext% = Alkuperäinen tunniste (pisteen kanssa)&lt;BR&gt;- %folderN% = Kansion nimi, jossa N on taso (1 = nykyinen, 2 = yläkansio jne.)&lt;BR&gt;- %% = merkki %&lt;BR&gt;- $if(ehto,arvo-jos-tosi,arvo-jos-epätosi)&lt;BR&gt;Esimerkki ilman ylimääräistä yhdysmerkkiä, kun sarjanumeroa ei ole: %author% - %title%$if(%seriesnum%, - %seriesnum%,)%ext%&lt;BR&gt;katso lisätietoja: &lt;LINK&gt;Help&lt;/LINK&gt;"/>
   </MainForm>
   <AboutForm Caption="Tietoja tästä ohjelmasta">
     <btn1 Caption="Historia"/>
@@ -427,4 +444,260 @@ Mikäli m tai mm seuraavat välittömästi h tai hh -merkintöjä, ne tulkitaan minuut
     </Options>
     <cbxNotAgain Caption="Älä näytä tätä ikkunaa uudestaan (ja säilytä valitut asetukset)"/>
   </DragdropOptionsForm>
+  <QtPort>
+    <Item Name="portableModeKeepThe" Value="Siirrettävä tila: säilytä asetukset ohjelman kansiossa"/>
+    <Item Name="settingsStorage" Value="Asetusten tallennus"/>
+    <Item Name="couldNotWriteThe" Value="Asetuksia ei voitu kirjoittaa ohjelman kansioon."/>
+    <Item Name="theNewLanguageIs" Value="Uusi kieli otetaan käyttöön, kun ohjelma seuraavan kerran käynnistetään."/>
+    <Item Name="naturalSortInFiles" Value="Luonnollinen lajittelu tiedostoluettelossa (2 ennen 10) aakkosjärjestyksen sijaan"/>
+    <Item Name="modernInterfaceLayoutUsed" Value="Moderni käyttöliittymä"/>
+    <Item Name="theNewInterfaceIs" Value="Uusi käyttöliittymä otetaan käyttöön, kun ohjelma seuraavan kerran käynnistetään."/>
+    <Item Name="modify" Value="Muokkaa"/>
+    <Item Name="pagesLayoutModernInterface" Value="Sivujen asettelu (moderni käyttöliittymä):"/>
+    <Item Name="tabs" Value="Välilehdet"/>
+    <Item Name="theme" Value="Teema:"/>
+    <Item Name="followTheSystem" Value="Järjestelmän mukaan"/>
+    <Item Name="light" Value="Vaalea"/>
+    <Item Name="dark" Value="Tumma"/>
+    <Item Name="lightDark" Value="Vaalea / tumma"/>
+    <Item Name="switchBetweenTheLight" Value="Vaihda vaalean ja tumman teeman välillä"/>
+    <Item Name="singleScreenInBands" Value="Yksi näkymä, vaakakaistoina"/>
+    <Item Name="singleScreenInColumns" Value="Yksi näkymä, sarakkeina"/>
+    <Item Name="validateTheModification" Value="Hyväksy muutos"/>
+    <Item Name="cancelTheModification" Value="Peruuta muutos"/>
+    <Item Name="modificationOfAction" Value="Toiminnon %1 muokkaus"/>
+    <Item Name="replaceTheSelectedAction" Value="Korvaa valittu toiminto nykyisillä asetuksilla (kaksoisnapsauta toimintoa ladataksesi sen asetukset)"/>
+    <Item Name="settingsLoadedChangeThem" Value="Asetukset ladattu: muuta niitä ja hyväksy muutos"/>
+    <Item Name="windowsExplorer" Value="Windowsin Resurssienhallinta"/>
+    <Item Name="addToAntRenamer" Value="Lisää Ant Renamer Qt:hen"/>
+    <Item Name="addAddToAnt" Value="Lisää &quot;Lisää Ant Renamer Qt:hen&quot; tiedostojen ja kansioiden pikavalikkoon"/>
+    <Item Name="onWindowsTheEntry" Value="Windows 11:ssä kohta on valikossa &quot;Näytä lisää asetuksia&quot; (tai Vaihto+F10)."/>
+    <Item Name="couldNotChangeThe" Value="Resurssienhallinnan pikavalikkoa ei voitu muuttaa."/>
+    <Item Name="alsoRenameTheSidecar" Value="Nimeä myös uudelleen nimetyn kuvan oheistiedostot (.xmp, .dop)"/>
+    <Item Name="numberFilesGivenThe" Value="Numeroi tiedostot, jotka saavat saman nimen päivämäärän ja ajan tai EXIF-tietojen perusteella (_01, _02...)"/>
+    <Item Name="sidecarFileRenamedTo" Value="oheistiedosto %1 nimettiin %2"/>
+    <Item Name="sidecarFileNotRenamed" Value="oheistiedostoa %1 ei nimetty uudelleen: %2"/>
+    <Item Name="noFileFoundIn" Value="Kohteesta %1 ei löytynyt tiedostoja"/>
+    <Item Name="alreadyRunning" Value="Ant Renamer Qt on jo käynnissä: vain yksi ikkuna voi olla auki kerrallaan."/>
+    <Item Name="iptckeywordsXmptitleIptcAnd" Value="%IptcKeywords%, %XmpTitle%... = IPTC- ja XMP-tiedot (avainsanat, otsikko, tekijä, paikka...)"/>
+    <Item Name="position" Value="Kohta:"/>
+    <Item Name="string" Value="Merkkijono:"/>
+    <Item Name="license" Value="Lisenssi:"/>
+    <Item Name="webSiteAddress" Value="Verkkosivusto:"/>
+    <Item Name="eMailAddress" Value="Sähköpostiosoite:"/>
+    <Item Name="antRenamerQtIs" Value="Ant Renamer Qt on Antoine Pottenin Ant Renamer -ohjelman C++/Qt-versio, jota kehitetään alkuperäisen ohjelman rinnalla. Siirto (Windows ja Linux): Frédéric Biron."/>
+    <Item Name="antRenamerQtSupport" Value="Ant Renamer Qt:n tuki:"/>
+    <Item Name="issuesAndDiscussions" Value="ongelmat ja keskustelut"/>
+    <Item Name="supportByEmail" Value="Tuki sähköpostitse (GitHub-tiliä ei tarvita):"/>
+    <Item Name="port" Value="Siirto:"/>
+    <Item Name="cQtPortAnd" Value="Siirto C++/Qt 6:een ja Linuxiin:"/>
+    <Item Name="components" Value="Osat:"/>
+    <Item Name="icons" Value="Kuvakkeet:"/>
+    <Item Name="thanksAuthorOriginal" Value="alkuperäisen ohjelman tekijä"/>
+    <Item Name="thanksChineseOriginal" Value="alkuperäinen käännös kiinaksi (yksinkertaistettu)"/>
+    <Item Name="thanksChineseUpdate" Value="kiinankielisen (yksinkertaistettu) käännöksen päivitys"/>
+    <Item Name="translations" Value="Käännökset:"/>
+    <Item Name="thanksTo" Value="Kiitokset:"/>
+    <Item Name="andAllThePeople" Value="...ja kaikille, jotka ovat lähettäneet ehdotuksia ja kommentteja"/>
+    <Item Name="thisProgramIsFree" Value="Tämä ohjelma on vapaa ohjelmisto; voit levittää ja/tai muuttaa sitä Free Software Foundationin julkaiseman GNU General Public License -lisenssin ehtojen mukaisesti, joko lisenssin version 2 tai (valintasi mukaan) minkä tahansa myöhemmän version mukaan. Ohjelmaa levitetään siinä toivossa, että siitä on hyötyä, mutta ILMAN MITÄÄN TAKUUTA, myös ilman hiljaista takuuta KAUPALLISESTI HYVÄKSYTTÄVÄSTÄ LAADUSTA tai SOVELTUVUUDESTA TIETTYYN TARKOITUKSEEN. Katso lisätietoja &lt;a href='https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'&gt;GNU General Public License&lt;/a&gt; -lisenssistä."/>
+    <Item Name="updatesHeader" Value="Päivitykset"/>
+    <Item Name="updatesCheckAtStart" Value="Tarkista uusi versio käynnistettäessä (kerran päivässä, kysyy GitHubista; muuta ei lähetetä)"/>
+    <Item Name="updatesIncludePre" Value="Ilmoita myös beeta- ja julkaisuehdokkaista (muuten vain lopulliset versiot)"/>
+    <Item Name="updatesCheckButton" Value="Tarkista päivitykset"/>
+    <Item Name="updatesTitle" Value="Päivitysten tarkistus"/>
+    <Item Name="updatesError" Value="Päivityksiä ei voitu tarkistaa: %1"/>
+    <Item Name="updatesUpToDate" Value="Tämä versio on ajan tasalla."/>
+    <Item Name="updatesAvailable" Value="Uusi versio on saatavilla: %1 (sinulla on %2). Avataanko lataussivu?"/>
+    <Item Name="updatesDownloadForSystem" Value="Lataa järjestelmälleni"/>
+    <Item Name="addHiddenFiles" Value="Sisällytä piilotetut ja järjestelmätiedostot kansiota lisättäessä"/>
+    <Item Name="renameHiddenWarning" Value="Luettelossa on %1 piilotettua tai järjestelmätiedostoa, jotka nimetään uudelleen. Se voi rikkoa ohjelmia tai järjestelmän. Jatketaanko?"/>
+    <Item Name="showHiddenCaption" Value="Piilotetut tiedostot"/>
+    <Item Name="showHiddenHint" Value="Näytä luettelon piilotetut ja järjestelmätiedostot; piilotettuina niitä ei nimetä uudelleen"/>
+    <Item Name="undoHistoryHint" Value="Nimeämiskerrat: palaa tiettyyn kertaan"/>
+    <Item Name="undoHistoryTitle" Value="Nimeämishistoria"/>
+    <Item Name="undoHistoryInfo" Value="Kerrat uusimmasta alkaen istunnoittain (säilyvät ohjelman sulkemisen jälkeen). Istunnon sisällä kerrat kumotaan yksi kerrallaan viimeisestä alkaen: kerran valitseminen kumoaa sen ja sen jälkeen samassa istunnossa tehdyt. Muihin istuntoihin ei kosketa."/>
+    <Item Name="undoHistorySession" Value="Istunto %1"/>
+    <Item Name="undoHistoryRow" Value="#%1  %2  -  %3 siirtoa  -  %4"/>
+    <Item Name="undoHistoryButton" Value="Kumoa tähän kertaan asti"/>
+    <Item Name="undoHistoryConfirm" Value="Kumotaanko %1 kertaa?"/>
+    <Item Name="undoNothing" Value="Ei kumottavaa: historiassa ei ole nimeämiskertoja."/>
+    <Item Name="undoHistoryClear" Value="Tyhjennä historia"/>
+    <Item Name="undoHistoryClearConfirm" Value="Unohdetaanko kaikki kerrat? Niitä ei voi enää kumota."/>
+    <Item Name="undoChanged" Value="Tiedostoa muutettiin uudelleennimeämisen jälkeen"/>
+    <Item Name="undoCopyNotDeleted" Value="Kopiota %1 ei voitu poistaa"/>
+    <Item Name="undoCopyDeleted" Value="Kopio %1 poistettu"/>
+    <Item Name="dateChangeFailed" Value="Kohteen %1 päivämäärää ei voitu muuttaa: %2"/>
+    <Item Name="dateChanged" Value="%1: muokkauspäivä muutettu %2 -&gt; %3"/>
+    <Item Name="dateUndone" Value="%1: muokkauspäivä palautettu: %2"/>
+    <Item Name="datePassSummary" Value="Aseta muokkauspäivä EXIF-kuvauspäivästä"/>
+    <Item Name="dateNotChanged" Value="%1 ei muutettu: %2"/>
+    <Item Name="dateAlready" Value="muokkauspäivä on jo EXIF-kuvauspäivä"/>
+    <Item Name="dateNoExif" Value="ei EXIF-kuvauspäivää"/>
+    <Item Name="dateFolder" Value="kansiolla ei ole EXIF-päivää"/>
+    <Item Name="dateHidden" Value="piilotettu tiedosto"/>
+    <Item Name="dateAlreadyIs" Value="%1: muokkauspäivä on jo %2"/>
+    <Item Name="dateSidecarsFollowed" Value="(sama päivämäärä asetettu %1 oheistiedostolle)"/>
+    <Item Name="dateFollows" Value="seuraa kuvaansa"/>
+    <Item Name="dateWillChangeSidecars" Value="muutetaan, mukana %1 oheistiedostoa"/>
+    <Item Name="dateMenu" Value="Päivämäärät EXIF-tiedoista..."/>
+    <Item Name="dateMenuHint" Value="Anna tiedostoille EXIF-kuvauspäivä muokkauspäiväksi"/>
+    <Item Name="dateDlgTitle" Value="Aseta päivämäärät EXIF-tiedoista"/>
+    <Item Name="dateNoFiles" Value="Ei tiedostoja: lisää ensin tiedostoja."/>
+    <Item Name="dateIntro" Value="Kunkin alla olevan tiedoston muokkauspäiväksi tulee sen EXIF-tietoihin kirjattu kuvauspäivä. Vain tiedostojärjestelmän säilyttämä päivämäärä muuttuu: tiedoston sisältöön, EXIF-tietoihin ja tunnisteisiin ei kosketa. Tiedosto, jossa ei ole EXIF-kuvauspäivää, jätetään ennalleen.&#10;&#10;Muokkauspäivä ei ole aitouden todiste. Jos alkuperäisten on säilyttävä todisteina, työskentele kopioilla (valinta &quot;Kopioi uudelleennimeämisen sijaan&quot;). Tämän voi kumota historiasta."/>
+    <Item Name="dateColFile" Value="Tiedosto"/>
+    <Item Name="dateColCurrent" Value="Muokkauspäivä"/>
+    <Item Name="dateColShot" Value="EXIF-kuvauspäivä"/>
+    <Item Name="dateColResult" Value="Tulos"/>
+    <Item Name="dateWillChange" Value="muutetaan"/>
+    <Item Name="dateAlreadyRight" Value="jo oikea"/>
+    <Item Name="dateCount" Value="%1 tiedostoa saa uuden muokkauspäivän."/>
+    <Item Name="dateGo" Value="Aseta päivämäärät"/>
+    <Item Name="dateLogStart" Value="Asetetaan muokkauspäiviä EXIF-kuvauspäivistä"/>
+    <Item Name="dateLogEnd" Value="Päivämäärien asetus valmis"/>
+    <Item Name="dateLogSummary" Value="Muutetut päivämäärät: %1, virheet: %2"/>
+    <Item Name="undoLogStart" Value="Kumotaan viimeisimmät nimeämiskerrat"/>
+    <Item Name="undoOptHeader" Value="Kumoa-painike"/>
+    <Item Name="undoOptLabel" Value="Kumoa-painike:"/>
+    <Item Name="undoOptLast" Value="kumoaa viimeisimmän kerran"/>
+    <Item Name="undoOptHistory" Value="avaa kertojen historian"/>
+    <Item Name="saveLogCaption" Value="Tallenna loki"/>
+    <Item Name="textFilesTxtAll" Value="Tekstitiedostot (*.txt);;Kaikki tiedostot (*.*)"/>
+    <Item Name="textFilesLog" Value="Tekstitiedostot (*.log *.txt)"/>
+    <Item Name="versionNumber" Value="Versio %1"/>
+    <Item Name="helpBack" Value="Takaisin"/>
+    <Item Name="helpForward" Value="Eteenpäin"/>
+    <Item Name="exportPreviewMenu" Value="Vie esikatselu..."/>
+    <Item Name="filterMenu" Value="Suodata tiedostot..."/>
+    <Item Name="filterTitle" Value="Suodata tiedostot"/>
+    <Item Name="filterDateKind" Value="Tarkasteltava päivämäärä:"/>
+    <Item Name="filterModified" Value="Muokkauspäivä"/>
+    <Item Name="filterCreated" Value="Luontipäivä"/>
+    <Item Name="filterShot" Value="Kuvauspäivä (EXIF; muuten muokkauspäivä)"/>
+    <Item Name="filterFrom" Value="Alkaen"/>
+    <Item Name="filterTo" Value="Päättyen"/>
+    <Item Name="filterTimeFrom" Value="Kellonaika, alkaen"/>
+    <Item Name="filterTimeTo" Value="päättyen"/>
+    <Item Name="filterMin" Value="Koko vähintään"/>
+    <Item Name="filterMax" Value="Koko enintään"/>
+    <Item Name="filterKeep" Value="Säilytä vastaavat tiedostot"/>
+    <Item Name="filterRemove" Value="Poista vastaavat tiedostot"/>
+    <Item Name="filterNothing" Value="Ei suodatettavaa: valitse ainakin yksi ehto."/>
+    <Item Name="filterCount" Value="%1 tiedostoa, suodatin piilottaa %2"/>
+    <Item Name="filterActiveHint" Value="Suodatin piilottaa %1 tiedostoa luettelosta. Paina korjataksesi tai poistaaksesi sen."/>
+    <Item Name="filterClear" Value="Poista suodatin"/>
+    <Item Name="filterHint" Value="Säilytä tai poista luettelon tiedostoja nimen, päivämäärän, kellonajan ja koon mukaan"/>
+    <Item Name="filterPutBack" Value="Palauta ensin edellisen suodattimen poistamat %1 tiedostoa"/>
+    <Item Name="filterNoFile" Value="Ei suodatettavia tiedostoja: lisää ensin tiedostoja."/>
+    <Item Name="exportPreview" Value="Vie esikatselu"/>
+    <Item Name="exportPreviewCsv" Value="CSV-tiedosto, nykyiset ja uudet nimet (*.csv)"/>
+    <Item Name="saveLogCsv" Value="CSV-tiedosto (*.csv)"/>
+    <Item Name="exportPreviewTxt" Value="Tekstitiedosto, vain uudet nimet (*.txt)"/>
+    <Item Name="typeFolderPath" Value="Tai kirjoita kansion polku"/>
+    <Item Name="webSiteQt" Value="Ant Renamer Qt:n verkkosivusto:"/>
+    <Item Name="onlineHelp" Value="Verkko-ohje:"/>
+    <Item Name="webSiteOriginal" Value="Alkuperäisen ohjelman verkkosivusto (Antoine Potten):"/>
+    <Item Name="batchFilterXml" Value="Ant Renamer -komentojonotiedostot (*.arb *.xml)"/>
+    <Item Name="batchFilter" Value="Ant Renamer -komentojonotiedostot (*.arb)"/>
+    <Item Name="couldNotRead" Value="Kohdetta %1 ei voitu lukea"/>
+    <Item Name="couldNotWriteFile" Value="Kohdetta %1 ei voitu kirjoittaa"/>
+    <Item Name="invalidRegexp" Value="Virheellinen säännöllinen lauseke: %1"/>
+    <Item Name="logReverted" Value="Palautettu"/>
+    <Item Name="helpNotFound" Value="Ohjetiedostoja ei löytynyt kohteesta:&#10;%1&#10;&#10;Avataanko sen sijaan verkko-ohje?"/>
+    <Item Name="newNameInvalidChar" Value="uudessa nimessä on kelpaamaton merkki"/>
+    <Item Name="nameTooLongBytes" Value="nimi on liian pitkä (%1 tavua, raja %2)"/>
+    <Item Name="nameTooLongChars" Value="nimi on liian pitkä (%1 merkkiä, raja %2)"/>
+    <Item Name="shortenNames" Value="Lyhennä kohteeseen liian pitkät nimet (nimen loppu katkaistaan, tunniste säilytetään)"/>
+    <Item Name="trayHeader" Value="Ilmoitusalue"/>
+    <Item Name="startMinimized" Value="Käynnistä pienennettynä"/>
+    <Item Name="minToTray" Value="Pienennä ilmoitusalueelle"/>
+    <Item Name="closeToTray" Value="Sulje-painike (X): piilota ilmoitusalueelle lopettamisen sijaan"/>
+    <Item Name="noTrayHere" Value="Tältä työpöydältä ei löytynyt ilmoitusaluetta: valinnalla ei ole vaikutusta"/>
+    <Item Name="trayShow" Value="Näytä Ant Renamer Qt"/>
+    <Item Name="renameSummary" Value="Uudelleen nimetyt tiedostot: %1, virheet: %2"/>
+    <Item Name="pasteFolder" Value="Liitä leikepöydältä"/>
+    <Item Name="addFolderButton" Value="Lisää kansio..."/>
+    <Item Name="whatChanges" Value="Mikä muuttuu:"/>
+    <Item Name="flatpakSingleFilesWarning" Value="Flatpak-hiekkalaatikolle yksitellen annettuja tiedostoja (vetäminen ja pudottaminen, tiedostovalitsin) ei voi nimetä uudelleen: ohjelma kieltäytyy eikä mitään muuteta. Lisää sen sijaan ne sisältävä kansio (Lisää kansioita tai vedä kansio)."/>
+    <Item Name="flatpakAskFileFolder" Value="Flatpak-hiekkalaatikolle yksitellen annettuja tiedostoja ei voi nimetä uudelleen. Annetaanko ohjelmalle käyttöoikeus ne sisältävään kansioon (järjestelmä säilyttää luvan)?"/>
+    <Item Name="flatpakDropInvisible" Value="Flatpak-hiekkalaatikko ei näe tämän tiedostonhallinnan pudottamaa sisältöä. Käytä Lisää kansioita tai Lisää tiedostoja."/>
+    <Item Name="flatpakAskDroppedFolder" Value="Kansio &quot;%1&quot; annettiin Flatpak-hiekkalaatikolle vetämällä: sitä voi lukea, mutta uudelleennimeäminen voi epäonnistua. Valitaanko se uudelleen pysyvän käyttöoikeuden antamiseksi (järjestelmä säilyttää luvan)?"/>
+    <Item Name="flatpakNotSameFolder" Value="Tämä ei ole sama kansio: pudotettu kansio säilytetään."/>
+    <Item Name="flatpakSingleFileRefused" Value="tiedosto annettu yksinään Flatpak-hiekkalaatikolle (vetäminen ja pudottaminen, tiedostovalitsin): sitä ei voi nimetä uudelleen, mitään ei muutettu. Lisää sen sijaan sen sisältävä kansio (Lisää kansioita tai vedä kansio)"/>
+    <Item Name="findAction" Value="Etsi luettelosta..."/>
+    <Item Name="findHint" Value="Etsi luettelosta tiedosto nimen, kansion, päivämäärän tai ajan perusteella ja valitse se"/>
+    <Item Name="findTitle" Value="Etsi luettelosta"/>
+    <Item Name="findPlaceholder" Value="Nimi, kansio, päivämäärä (2024-05-01) tai aika (14:30)"/>
+    <Item Name="findPrevious" Value="Edellinen"/>
+    <Item Name="findNext" Value="Seuraava"/>
+    <Item Name="findNone" Value="Tiedostoja ei löytynyt"/>
+    <Item Name="findCount" Value="%1 tiedostoa löytyi"/>
+    <Item Name="findAt" Value="%1/%2"/>
+    <Item Name="findSelected" Value="%1 tiedostoa valittu"/>
+    <Item Name="maskPlaceholder" Value="esim. *.jpg;*.png (tyhjä: kaikki tiedostot)"/>
+    <Item Name="maskTip" Value="Vain nimeltään vastaavat tiedostot lisätään (kansioihin tämä ei vaikuta). Maskit: * ja ?, useat eroteltuina merkillä ; . Ruutu valittuna: säännöllinen lauseke, jota haetaan mistä tahansa nimen kohdasta. Ei muisteta seuraavaa lisäystä varten."/>
+    <Item Name="maskLabel" Value="Vain tiedostot nimeltä:"/>
+    <Item Name="badRegex" Value="Säännöllinen lauseke ei kelpaa: %1"/>
+    <Item Name="filterNameMatches" Value="Nimi vastaa"/>
+    <Item Name="filterNamePlaceholder" Value="esim. *.jpg;*.png"/>
+    <Item Name="filterNameMasks" Value="Maskit (* ja ?, useat eroteltuina merkillä ;)"/>
+    <Item Name="filterNameRegex" Value="Säännöllinen lauseke (haetaan mistä tahansa nimen kohdasta)"/>
+    <Item Name="cliNeedsValue" Value="%1 tarvitsee arvon"/>
+    <Item Name="cliUnknown" Value="Tuntematon valitsin %1"/>
+    <Item Name="cliBadValue" Value="%1: arvoa &quot;%2&quot; ei ymmärretä"/>
+    <Item Name="cliFilterGone" Value="Suodatin: %1 tiedostoa poistettu luettelosta"/>
+    <Item Name="presetsLabel" Value="Esiasetukset:"/>
+    <Item Name="numberAsLabel" Value="Numeroi:"/>
+    <Item Name="styleDigits" Value="Numeroilla"/>
+    <Item Name="styleCapitals" Value="Isot kirjaimet (A, B... Z, AA, AB...)"/>
+    <Item Name="styleLower" Value="Pienet kirjaimet (a, b... z, aa, ab...)"/>
+    <Item Name="repairEncoding" Value="Korjaa UTF-8:na kirjoitetut mutta ISO-8859-1:nä luetut nimet (CafÃ© -&gt; Café)"/>
+    <Item Name="repairEncodingDesc" Value=", korjaa ISO-8859-1:nä luetut UTF-8-nimet"/>
+    <Item Name="randomSetMethod" Value="Merkit valitusta joukosta (alla)"/>
+    <Item Name="randomSetDesc" Value=", %1 merkkiä valitusta joukosta"/>
+    <Item Name="randomDigits" Value="Numeroilla"/>
+    <Item Name="randomLower" Value="Pienet kirjaimet"/>
+    <Item Name="randomUpper" Value="Isot kirjaimet"/>
+    <Item Name="randomOther" Value="Muut merkit:"/>
+    <Item Name="randomNoLookalike" Value="Jätä pois samannäköiset merkit (0 O o 1 l I)"/>
+    <Item Name="randomLength" Value="Merkkien määrä:"/>
+    <Item Name="randomBefore" Value="Teksti ennen:"/>
+    <Item Name="randomAfter" Value="Teksti jälkeen:"/>
+    <Item Name="presetSpacesToUnderscores" Value="Välilyönnit alaviivoiksi"/>
+    <Item Name="presetUnderscoresToSpaces" Value="Alaviivat välilyönneiksi"/>
+    <Item Name="presetSuffixWeb" Value="Pääte _web ennen tunnistetta"/>
+    <Item Name="presetPrefixParent" Value="Lisää yläkansion nimi alkuun"/>
+    <Item Name="presetRemoveFirst5" Value="Poista 5 ensimmäistä merkkiä"/>
+    <Item Name="presetAppendBak" Value="Lisää nimen loppuun .bak"/>
+    <Item Name="presetEnumKeepName" Value="Säilytä nimi, lisää _001"/>
+    <Item Name="presetEnumRestart" Value="Aloita joka kansiossa numerosta 1"/>
+    <Item Name="presetEnumCountdown" Value="Laske alaspäin 100:sta"/>
+    <Item Name="presetEnumLetters" Value="Kirjaimet: nimi_A, nimi_B..."/>
+    <Item Name="presetDateFront" Value="Tiedoston päivämäärä eteen: 2026-10-15_nimi"/>
+    <Item Name="presetDateTimeFront" Value="Päivämäärä ja aika eteen: 20261015_223515_nimi"/>
+    <Item Name="presetYearMonth" Value="Vuosi- ja kuukausikansiot: 2026/10/nimi"/>
+    <Item Name="presetExifDate" Value="Kuvauspäivä"/>
+    <Item Name="presetExifCamera" Value="Kamera ja kuvauspäivä"/>
+    <Item Name="presetExifCounter" Value="Kuvauspäivä ja laskuri"/>
+    <Item Name="presetMp3ArtistTitle" Value="Esittäjä - Kappale"/>
+    <Item Name="presetMp3TrackTitle" Value="Raita - Kappale"/>
+    <Item Name="presetRandomGuid" Value="Anonymisoi GUID-tunnuksilla"/>
+    <Item Name="presetRandomReadable" Value="Anonymisoi 8 luettavalla merkillä"/>
+    <Item Name="presetCaseWords" Value="Iso alkukirjain joka sanaan"/>
+    <Item Name="presetCaseLower" Value="Kaikki pienellä, myös tunniste"/>
+    <Item Name="presetCaseExt" Value="Tunniste pienellä"/>
+    <Item Name="presetReNumPrefix" Value="Poista numeroetuliite (001 - )"/>
+    <Item Name="presetReSpaces" Value="Yhdistä peräkkäiset välilyönnit"/>
+    <Item Name="presetReDots" Value="Pisteet välilyönneiksi, paitsi tunnisteen piste"/>
+    <Item Name="presetReSwap" Value="Vaihda Esittäjä - Kappale"/>
+    <Item Name="presetReYear" Value="Vuosi ensin: Elokuva (1999)"/>
+    <Item Name="presetReImg" Value="Säilytä vain IMG_0042_x:n numero"/>
+    <Item Name="presetShippedTip" Value="Valmis, ohjelman mukana tuleva esiasetus"/>
+    <Item Name="presetReBrackets" Value="Poista suluissa oleva teksti"/>
+    <Item Name="importAsk" Value="Tälle tietokoneelle on asennettu Ant Renamer Qt. Haluatko tuoda sen tiedot tähän siirrettävään kopioon?"/>
+    <Item Name="importSettings" Value="Asetukset ja historia"/>
+    <Item Name="importPresets" Value="Omat esiasetukset"/>
+    <Item Name="importBtn" Value="Tuo asennetusta versiosta..."/>
+    <Item Name="importTip" Value="Tuo tälle tietokoneelle asennetun version asetukset ja historian ja/tai esiasetukset"/>
+    <Item Name="importDone" Value="Tiedot tuotu. Käynnistä ohjelma uudelleen, jotta asetukset tulevat voimaan."/>
+  </QtPort>
 </Application>

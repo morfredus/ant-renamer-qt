@@ -4,7 +4,51 @@
 For the technical detail: [CHANGELOG](../CHANGELOG.md). For the road travelled since the original program (what is kept,
 the deliberate differences, what was added): [PRESENTATION.md](PRESENTATION.md).
 
-Current version: **3.5.0**.
+Current version: **3.6.0**.
+
+## 3.6.0
+
+| What is new | Since |
+|---|---|
+| **Final version**: everything of 3.6.0-beta.1 to rc.2 (below): GPS tags, names too long for the destination, notification area icon, portable zip that keeps the settings, settings backup, "Download for my system", completed translations, right-to-left interface. | 3.6.0 |
+
+## 3.6.0-rc.2
+
+| What is new | Since |
+|---|---|
+| **JPEG + RAW**: when a JPEG takes its RAW file along, the sidecar of that RAW (`IMG.DNG.xmp`, digiKam and darktable) follows too; it kept its old name. | 3.6.0-rc.2 |
+
+## 3.6.0-rc.1
+
+| What is new | Since |
+|---|---|
+| **Release candidate**: the code of 3.6.0 is frozen; it gathers everything 3.6.0-beta.1 to beta.3 brought (below). | 3.6.0-rc.1 |
+| **Settings backup**: at the first start of a new version, the settings file is copied to `antrenamer-qt.ini.bak`, next to it, before the program changes it. | 3.6.0-rc.1 |
+| **Help and guide** brought up to date with 3.5 and 3.6, screenshots remade on Linux. | 3.6.0-rc.1 |
+
+## 3.6.0-beta.3
+
+| What is new | Since |
+|---|---|
+| **Translations**: most texts that showed in English are now translated, with the help of an online translator, in every language except Hebrew; [reports from native speakers](https://github.com/morfredus/ant-renamer-qt/issues) are welcome. [Manual update for 3.5.x](UPDATE-LANGUAGES.md). | 3.6.0-beta.3 |
+| **Date format help** (Date & time action) translated; it stayed in English. | 3.6.0-beta.3 |
+
+## 3.6.0-beta.2
+
+| What is new | Since |
+|---|---|
+| **Hebrew**: first part of the translation, by John Sunday (main window: toolbar, actions, file columns, list of actions); the rest shows in English for now. The window is mirrored from version 3.6.0 (in older versions the Hebrew texts show but the layout stays left to right). | 3.6.0-beta.2 |
+| **Update window**: a "Download for my system" button starts the download of the installer, portable zip, AppImage or `.deb` that matches the running installation. | 3.6.0-beta.2 |
+
+## 3.6.0-beta.1
+
+| What is new | Since |
+|---|---|
+| **GPS tags** `%GPSLatitude%`, `%GPSLongitude%` (decimal degrees) and `%GPSAltitude%` (metres), for the EXIF actions and the filter. | 3.6.0-beta.1 |
+| **Names too long for the destination**: the preview shows them in red with the length and the limit, the rename is refused with that text; option to shorten the end of the name instead (Options > Processing, off by default). | 3.6.0-beta.1 |
+| **Notification area icon**: start minimized, minimize or close to the notification area (Options > Display, all off by default). A second launch brings the open window to the front. | 3.6.0-beta.1 |
+| **Portable zip**: unzipping a new version over an old copy keeps the settings and the history; a new portable copy can import them from the installed version. | 3.6.0-beta.1 |
+| **Right-to-left interface** for Arabic, Hebrew, Persian and Urdu (mirrored window, Exit and Undo arrows included). A first part of the Hebrew translation ships since 3.6.0-beta.2; for the others, [templates and a guide](HELP-WANTED-RTL.md) are provided. | 3.6.0-beta.1 |
 
 ## 3.5.0
 

@@ -5,7 +5,7 @@ Name=Catalan
 LocalName=Català
 Version=2.09
 VersionFormat=2.13
-Comments=Traducció d'AntRenamer al català
+Comments=Traducció d'AntRenamer al català|Una part s'ha traduït amb un traductor en línia. Aviseu-nos d'errors o frases mal traduïdes: https://github.com/morfredus/ant-renamer-qt/issues
 Authors=Hiro5|groccat@gmail.com
 -->
 <!--
@@ -14,12 +14,12 @@ Replace the English text by the correct translation, and once done you can send 
 -->
 <Application>
   <MainForm>
-<n/>    <tbTabs Caption="Pages"/>
-<n/>    <tbProgram Caption="Program"/>
-<n/>    <tbFiles Caption="Files"/>
-<n/>    <tbMove Caption="Move Items"/>
-<n/>    <tbActions Caption="Actions"/>
-<n/>    <tbLog Caption="Log"/>
+    <tbTabs Caption="Pàgines"/>
+    <tbProgram Caption="Programa"/>
+    <tbFiles Caption="Fitxers"/>
+    <tbMove Caption="Mou elements"/>
+    <tbActions Caption="Accions"/>
+    <tbLog Caption="Registre"/>
     <ActionBatchAddAction Caption="Afegeix al batch" Hint="Afegeix al batch|Afegeix l'acció seleccionada i els seus paràmetres al batch"/>
     <ActionBatchOpen Caption="Obre..." Hint="Obre|Obre un fitxer batch"/>
     <ActionBatchSaveAs Caption="Desa..." Hint="Desa|Desa aquest batch a un fitxer"/>
@@ -36,8 +36,8 @@ Replace the English text by the correct translation, and once done you can send 
     <ActionFromListOpen Caption="Obre..." Hint="Obre|Carrega una llista d'un fitxer"/>
     <ActionFromListSave Caption="Desa..." Hint="Desa|Desa la llista a un fitxer"/>
     <ActionMultistrReplClear Caption="Neteja la graella" Hint="Neteja la graella de cadena"/>
-<n/>    <ActionMultistrReplCopy Caption="Copy/Export" Hint="|Copy the whole string table to the clipboard as tab-delimited text for importing in Excel or text editors"/>
-<n/>    <ActionMultistrReplPaste Caption="Paste/Import" Hint="|Paste the whole string table from the clipboard as tab-delimited text, for importing from Excel or text editors"/>
+    <ActionMultistrReplCopy Caption="Copia/Exporta" Hint="|Copia tota la taula de cadenes al porta-retalls com a text delimitat per tabuladors, per importar-lo a l'Excel o a editors de text"/>
+    <ActionMultistrReplPaste Caption="Enganxa/Importa" Hint="|Enganxa tota la taula de cadenes del porta-retalls com a text delimitat per tabuladors, per importar des de l'Excel o editors de text"/>
     <ActionMultistrReplSave Caption="Desa" Hint="|Desa el joc actual sota el nom escrit a dalt"/>
     <ActionMultistrReplDelete Caption="Esborra" Hint="|Esborra el nom del joc actual seleccionat"/>
     <ActionMoveUp Caption="Amunt" Hint="Mou amunt|Mou amunt els elements seleccionats"/>
@@ -101,6 +101,7 @@ Replace the English text by the correct translation, and once done you can send 
         <Item Index="11" Value="Agafa noms de la llista"/>
         <Item Index="12" Value="Expressió regular"/>
         <Item Index="13" Value="Usa informació d'EXIF"/>
+        <Item Name="14" Value="Usa la informació EPUB"/>
       </Items>
     </lstActions>
     <lblChangeExt Caption="Reemplaça l'extensió per:"/>
@@ -155,8 +156,8 @@ Replace the English text by the correct translation, and once done you can send 
     <lblDTWhich Caption="Data a fer servir:"/>
     <rbtDTWhichCreation Caption="Creació"/>
     <rbtDTWhichModif Caption="Última modificació"/>
-<n/>    <lblDTOffset Caption="Offset:"/>
-<n/>    <lblDTOffsetSec Caption="seconds"/>
+    <lblDTOffset Caption="Desfasament:"/>
+    <lblDTOffsetSec Caption="segons"/>
     <lblDTNotes Caption="Notes:"/>
     <lblDTNotes2>
       <Lines>
@@ -181,8 +182,8 @@ n	Minuts sense zero inicial (0-59)
 nn	Minuts amb zero inicial (00-59)
 s	Segons sense zero inicial (0-59)
 ss	Segons amb zero inicial (00-59)
-z	Millisecond without a leading zero (0-999)
-zzz	Millisecond with a leading zero (000-999)
+z	Mil·lisegon sense zero inicial (0-999)
+zzz	Mil·lisegon amb zero inicial (000-999)
 am/pm	Fa servir el rellotge de 12 hores per al h o hh precedent
 a/p	Fa servir el rellotge de 12 hores per al h o hh precedent
 'xx'/"xx"	Els caràcters entre cometes senzilles o dobles es mantenen invariables
@@ -211,8 +212,8 @@ en comptes del mes es posarà els minuts]]>
     <lblRegexpRepl Caption="Nou nom:"/>
     <lblRegexpNotes Caption="Notes:&lt;BR&gt;- El caràcter \ es pot utilitzar per escapar caràcters especials (com $ i altres), utilitzeu un \\ per un \ simple al nom nou (si voleu posar el nou nom a una altra carpeta)&lt;BR&gt;- Utilitzeu ^ per indicar el començament del nom i $ pel final del nom&lt;BR&gt;- El nou nom ha de tindre $1, $2, etc. per indicar on aniran els caràcters trobats&lt;BR&gt;Consulteu l'&lt;LINK&gt;Ajuda&lt;/LINK&gt; per a més informació sobre expressions regulars"/>
     <lblExifMask Caption="Màscara:"/>
-<n/>    <lblExifOffset Caption="Offset:"/>
-<n/>    <lblExifOffsetSec Caption="seconds"/>
+    <lblExifOffset Caption="Desfasament:"/>
+    <lblExifOffsetSec Caption="segons"/>
     <lblExifNotes Caption="Notes:&lt;BR&gt;- %name% = Nom del fitxer original sense extensió&lt;BR&gt;- %ext% = Extensió original amb el punt&lt;BR&gt;- %datetimeoriginal% / %datetime% = Data i temps original de la imatge&lt;BR&gt;- %orientation% = Orientació de la imatge&lt;BR&gt;- %flash% = El flash estava encès o apagat&lt;BR&gt;- %% = El caràcter %&lt;BR&gt;Consulteu l'&lt;LINK&gt;Ajuda&lt;/LINK&gt; per a més informació i per una llista completa d'etiquetes d'EXIF"/>
     <lstLog Hint="|Registre"/>
     <VarMessages>
@@ -248,7 +249,7 @@ en comptes del mes es posarà els minuts]]>
       <Item Name="stradCharDel" Value="Esborra %d caràcters"/>
       <Item Name="stradCharDelPos" Value=" a la posició %d"/>
       <Item Name="stradCharDelStr" Value=" després de la cadena &#34;%s&#34;"/>
-<n/>      <Item Name="stradCharDelStr2" Value=" before the string &#34;%s&#34;"/>
+      <Item Name="stradCharDelStr2" Value=" abans de la cadena &quot;%s&quot;"/>
       <Item Name="stradEnum" Value="Genera numeració amb &#34;%s&#34; de %d a %d per %d"/>
       <Item Name="stradMP3" Value="Genera noms amb l'informació d'MP3, segons la màscara &#34;%s&#34;"/>
       <Item Name="stradMP3TwoDigit" Value=", afegeix el '0' al nombre de pista si és necessari"/>
@@ -259,7 +260,7 @@ en comptes del mes es posarà els minuts]]>
       <Item Name="stradDateTimeCreat" Value=" amb la data de creació"/>
       <Item Name="stradDateTimeModif" Value=" amb la data de modificació"/>
       <Item Name="stradDateTimeSuffix" Value=", afegeix sufix si és necessari"/>
-<n/>      <Item Name="stradDateTimeOffset" Value=" with %d s offset"/>
+      <Item Name="stradDateTimeOffset" Value=" amb un desfasament de %d s"/>
       <Item Name="stradRandom" Value="Genera noms aleatoris amb la màscara &#34;%s&#34;"/>
       <Item Name="stradRandomNumbers" Value=", amb nombres"/>
       <Item Name="stradRandomTick" Value=", amb el comptador de tics de Windows"/>
@@ -277,7 +278,7 @@ en comptes del mes es posarà els minuts]]>
       <Item Name="stradExif" Value="Genera noms amb informació d'EXIF, segons la màscara &#34;%s&#34;"/>
       <Item Name="straeFromListEmpty" Value="Línia en blanc"/>
       <Item Name="straeFromListEnd" Value="Fi de la llista"/>
-<n/>      <Item Name="straeExifNoInfo" Value="No EXIF info found"/>
+      <Item Name="straeExifNoInfo" Value="No s'ha trobat informació EXIF"/>
       <Item Name="strfsNotRenamed" Value="%s no s'ha canviat de nom : %s"/>
       <Item Name="strfsRenamed" Value="%s s'ha canviat de nom a %s"/>
       <Item Name="strfsReverted" Value="%s ha tornat al nom anterior %s"/>
@@ -288,7 +289,23 @@ en comptes del mes es posarà els minuts]]>
       <Item Name="strfeIdentical" Value="el nom nou és el mateix que l'antic"/>
       <Item Name="strhintNotAgain" Value="No tornis a mostrar aquest consell"/>
       <Item Name="strhintShowPreview" Value="La columna de previsualització està ara visible. Si la voleu amagar, feu clic dret del ratolí a les capçaleres de la columna de la llista de fitxers."/>
+      <Item Name="stradStringReplWild" Value=", amb comodins"/>
+      <Item Name="stradStringReplBegin" Value=", només al principi"/>
+      <Item Name="stradStringReplEnd" Value=", només al final"/>
+      <Item Name="stradEpub" Value="Genera noms amb les metadades EPUB, segons la màscara &quot;%s&quot;"/>
+      <Item Name="stradEpubTwoDigit" Value=", insereix '0' al número de sèrie si cal"/>
+      <Item Name="straeNoUsableTag" Value="Cap etiqueta utilitzable: el nom nou quedaria buit"/>
+      <Item Name="straeDateTimeNoDate" Value="No s'ha pogut obtenir la data del fitxer"/>
     </VarMessages>
+    <ActionChangedOnly Caption="Només canviats" Hint="Només canviats|Mostra només els fitxers el nom dels quals canvia a la previsualització"/>
+    <cbxStrReplWildcards Caption="Usa comodins (* = qualsevol text, ? = qualsevol caràcter)"/>
+    <rbtStrReplAnywhere Caption="A qualsevol lloc del nom"/>
+    <rbtStrReplBegin Caption="Només al principi"/>
+    <rbtStrReplEnd Caption="Només al final"/>
+    <cbxEnumSharePairs Caption="Mateix número per a fitxers amb el mateix nom i extensions diferents (p. ex. JPG + RAW + XMP)"/>
+    <cbxExifNumSharePairs Caption="Mateix número per a fitxers amb el mateix nom i extensions diferents (p. ex. JPG + RAW + XMP)"/>
+    <cbxEpubTwoDigit Caption="Número de sèrie de dues xifres (insereix un '0' davant del número si cal)"/>
+    <lblEpubNotes Caption="Notes:&lt;BR&gt;- %author% = Autor (diversos autors s'uneixen amb &quot; &amp; &quot;)&lt;BR&gt;- %title% = Títol&lt;BR&gt;- %year% = Any de publicació&lt;BR&gt;- %publisher% = Editorial&lt;BR&gt;- %lang% = Llengua&lt;BR&gt;- %isbn% = ISBN&lt;BR&gt;- %series% = Sèrie&lt;BR&gt;- %seriesnum% = Número dins la sèrie&lt;BR&gt;- %name% = Nom original del fitxer (sense extensió)&lt;BR&gt;- %ext% = Extensió original (amb el punt)&lt;BR&gt;- %folderN% = Nom de carpeta, on N és el nivell (1 = actual, 2 = superior, etc.)&lt;BR&gt;- %% = caràcter %&lt;BR&gt;- $if(condició,valor-si-cert,valor-si-fals)&lt;BR&gt;Exemple, sense guionet sobrant quan no hi ha número de sèrie: %author% - %title%$if(%seriesnum%, - %seriesnum%,)%ext%&lt;BR&gt;vegeu l'&lt;LINK&gt;Help&lt;/LINK&gt; per a més informació"/>
   </MainForm>
   <AboutForm Caption="Quant a aquest programa">
     <btn1 Caption="Historial"/>
@@ -324,7 +341,7 @@ en comptes del mes es posarà els minuts]]>
     <tshDisplay Caption="Visualització"/>
     <tshAdding Caption="Fitxers i Carpetes"/>
     <tshProcessing Caption="Processant"/>
-<n/>    <tshEvents Caption="Events"/>
+    <tshEvents Caption="Esdeveniments"/>
     <tshLanguage Caption="Idioma"/>
     <lbhLists Caption="Llistes"/>
     <cbxRealtimeUpdate Caption="Actualitza a temps real en canviar el nom dels fitxers"/>
@@ -366,12 +383,12 @@ en comptes del mes es posarà els minuts]]>
     <lbhRenaming Caption="Canvi de nom de fitxer"/>
     <cbxCopy Caption="Copia en comptes de canviar el nom"/>
     <cbxGenerLog Caption="Genera registre"/>
-<n/>    <cbxDSTRelativeToFile Caption="DST offset related to file date"/> <!-- note for translators: DST = daylight saving time -->
-<n/>    <lbhFoldersRules Caption="Folder rules"/>
+    <cbxDSTRelativeToFile Caption="Desfasament d'horari d'estiu segons la data del fitxer"/> <!-- note for translators: DST = daylight saving time -->
+    <lbhFoldersRules Caption="Regles de carpetes"/>
     <cbxForceDir Caption="Força els directoris (permet crear carpetes si es troben &#34;\&#34; als noms)"/>
     <cbxDetectAbsdir Caption="Detecta &#34;:\&#34; o &#34;\\&#34; com a camí complet (permet moure els fitxers a qualsevol lloc)"/>
-<n/>    <cbxFolderExt Caption="Consider the last &#34;.&#34; in a folder name as extension delimiter, like for files"/>
-<n/>    <lbhWhenStarted Caption="When renaming starts"/>
+    <cbxFolderExt Caption="Considera l'últim &quot;.&quot; del nom d'una carpeta com a delimitador d'extensió, com als fitxers"/>
+    <lbhWhenStarted Caption="En començar el canvi de nom"/>
     <cbxStartSwitch Caption="Canvia a:"/>
     <cmbStartSwitch>
       <Items>
@@ -381,7 +398,7 @@ en comptes del mes es posarà els minuts]]>
       </Items>
     </cmbStartSwitch>
     <cbxStartClearLog Caption="Neteja el registre"/>
-<n/>    <lbhWhenFinished Caption="When renaming ends"/>
+    <lbhWhenFinished Caption="En acabar el canvi de nom"/>
     <cbxFinishSwitch Caption="Canvia a:"/>
     <cmbFinishSwitch>
       <Items>
@@ -431,4 +448,260 @@ en comptes del mes es posarà els minuts]]>
     </Options>
     <cbxNotAgain Caption="No mostris aquesta finestra altre cop (manté les opcions seleccionades pels pròxims cops)"/>
   </DragdropOptionsForm>
+  <QtPort>
+    <Item Name="portableModeKeepThe" Value="Mode portàtil: desa la configuració a la carpeta del programa"/>
+    <Item Name="settingsStorage" Value="Emmagatzematge de la configuració"/>
+    <Item Name="couldNotWriteThe" Value="No s'ha pogut escriure la configuració a la carpeta del programa."/>
+    <Item Name="theNewLanguageIs" Value="La llengua nova s'usarà la propera vegada que s'iniciï el programa."/>
+    <Item Name="naturalSortInFiles" Value="Ordre natural a la llista de fitxers (2 abans que 10) en lloc d'alfabètic"/>
+    <Item Name="modernInterfaceLayoutUsed" Value="Interfície moderna"/>
+    <Item Name="theNewInterfaceIs" Value="La interfície nova s'usarà la propera vegada que s'iniciï el programa."/>
+    <Item Name="modify" Value="Modifica"/>
+    <Item Name="pagesLayoutModernInterface" Value="Disposició de les pàgines (interfície moderna):"/>
+    <Item Name="tabs" Value="Pestanyes"/>
+    <Item Name="theme" Value="Tema:"/>
+    <Item Name="followTheSystem" Value="Segueix el sistema"/>
+    <Item Name="light" Value="Clar"/>
+    <Item Name="dark" Value="Fosc"/>
+    <Item Name="lightDark" Value="Clar / fosc"/>
+    <Item Name="switchBetweenTheLight" Value="Canvia entre el tema clar i el fosc"/>
+    <Item Name="singleScreenInBands" Value="Una sola pantalla, en franges"/>
+    <Item Name="singleScreenInColumns" Value="Una sola pantalla, en columnes"/>
+    <Item Name="validateTheModification" Value="Valida la modificació"/>
+    <Item Name="cancelTheModification" Value="Cancel·la la modificació"/>
+    <Item Name="modificationOfAction" Value="Modificació de l'acció %1"/>
+    <Item Name="replaceTheSelectedAction" Value="Substitueix l'acció seleccionada per la configuració actual (doble clic en una acció per carregar-ne la configuració)"/>
+    <Item Name="settingsLoadedChangeThem" Value="Configuració carregada: canvieu-la i valideu la modificació"/>
+    <Item Name="windowsExplorer" Value="Explorador de fitxers del Windows"/>
+    <Item Name="addToAntRenamer" Value="Afegeix a Ant Renamer Qt"/>
+    <Item Name="addAddToAnt" Value="Afegeix &quot;Afegeix a Ant Renamer Qt&quot; al menú contextual de fitxers i carpetes"/>
+    <Item Name="onWindowsTheEntry" Value="Al Windows 11 l'entrada és a &quot;Mostra més opcions&quot; (o Maj+F10)."/>
+    <Item Name="couldNotChangeThe" Value="No s'ha pogut canviar el menú contextual de l'Explorador."/>
+    <Item Name="alsoRenameTheSidecar" Value="Canvia també el nom dels fitxers auxiliars (.xmp, .dop) d'una imatge reanomenada"/>
+    <Item Name="numberFilesGivenThe" Value="Numera els fitxers que reben el mateix nom per data i hora o EXIF (_01, _02...)"/>
+    <Item Name="sidecarFileRenamedTo" Value="fitxer auxiliar %1 reanomenat a %2"/>
+    <Item Name="sidecarFileNotRenamed" Value="fitxer auxiliar %1 no reanomenat: %2"/>
+    <Item Name="noFileFoundIn" Value="No s'ha trobat cap fitxer a %1"/>
+    <Item Name="alreadyRunning" Value="Ant Renamer Qt ja s'està executant: només hi pot haver una instància oberta alhora."/>
+    <Item Name="iptckeywordsXmptitleIptcAnd" Value="%IptcKeywords%, %XmpTitle%... = dades IPTC i XMP (paraules clau, títol, autor, lloc...)"/>
+    <Item Name="position" Value="Posició:"/>
+    <Item Name="string" Value="Cadena:"/>
+    <Item Name="license" Value="Llicència:"/>
+    <Item Name="webSiteAddress" Value="Lloc web:"/>
+    <Item Name="eMailAddress" Value="Adreça electrònica:"/>
+    <Item Name="antRenamerQtIs" Value="Ant Renamer Qt és una adaptació en C++/Qt de l'Ant Renamer d'Antoine Potten, desenvolupada en paral·lel al programa original. Adaptació (Windows i Linux): Frédéric Biron."/>
+    <Item Name="antRenamerQtSupport" Value="Assistència d'Ant Renamer Qt:"/>
+    <Item Name="issuesAndDiscussions" Value="incidències i debats"/>
+    <Item Name="supportByEmail" Value="Assistència per correu (no cal compte de GitHub):"/>
+    <Item Name="port" Value="Adaptació:"/>
+    <Item Name="cQtPortAnd" Value="Adaptació a C++/Qt 6 i a Linux:"/>
+    <Item Name="components" Value="Components:"/>
+    <Item Name="icons" Value="Icones:"/>
+    <Item Name="thanksAuthorOriginal" Value="autor del programa original"/>
+    <Item Name="thanksChineseOriginal" Value="traducció original al xinès (simplificat)"/>
+    <Item Name="thanksChineseUpdate" Value="actualització de la traducció al xinès (simplificat)"/>
+    <Item Name="translations" Value="Traduccions:"/>
+    <Item Name="thanksTo" Value="Gràcies a:"/>
+    <Item Name="andAllThePeople" Value="...i a totes les persones que m'han enviat suggeriments i comentaris"/>
+    <Item Name="thisProgramIsFree" Value="Aquest programa és programari lliure; podeu redistribuir-lo i/o modificar-lo segons els termes de la Llicència Pública General GNU publicada per la Free Software Foundation, sigui la versió 2 de la Llicència o (a elecció vostra) qualsevol versió posterior. Aquest programa es distribueix amb l'esperança que sigui útil, però SENSE CAP GARANTIA; ni tan sols la garantia implícita de COMERCIABILITAT o d'ADEQUACIÓ A UNA FINALITAT PARTICULAR. Vegeu la &lt;a href='https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'&gt;Llicència Pública General GNU&lt;/a&gt; per a més detalls."/>
+    <Item Name="updatesHeader" Value="Actualitzacions"/>
+    <Item Name="updatesCheckAtStart" Value="Cerca una versió nova en iniciar (un cop al dia, consulta GitHub; no s'envia res més)"/>
+    <Item Name="updatesIncludePre" Value="Avisa'm també de les versions beta i candidates (si no, només versions finals)"/>
+    <Item Name="updatesCheckButton" Value="Cerca actualitzacions"/>
+    <Item Name="updatesTitle" Value="Comprovació d'actualitzacions"/>
+    <Item Name="updatesError" Value="No s'han pogut cercar actualitzacions: %1"/>
+    <Item Name="updatesUpToDate" Value="Aquesta versió està actualitzada."/>
+    <Item Name="updatesAvailable" Value="Hi ha una versió nova: %1 (teniu la %2). Voleu obrir la pàgina de baixada?"/>
+    <Item Name="updatesDownloadForSystem" Value="Baixa per al meu sistema"/>
+    <Item Name="addHiddenFiles" Value="Inclou els fitxers ocults i del sistema en afegir una carpeta"/>
+    <Item Name="renameHiddenWarning" Value="A la llista hi ha %1 fitxer(s) ocult(s) o del sistema i se'ls canviarà el nom. Fer-ho pot malmetre programes o el sistema. Voleu continuar?"/>
+    <Item Name="showHiddenCaption" Value="Fitxers ocults"/>
+    <Item Name="showHiddenHint" Value="Mostra els fitxers ocults i del sistema de la llista; si estan amagats, no se'ls canvia el nom"/>
+    <Item Name="undoHistoryHint" Value="Passades de canvi de nom: torna a una passada concreta"/>
+    <Item Name="undoHistoryTitle" Value="Historial de canvis de nom"/>
+    <Item Name="undoHistoryInfo" Value="Passades, de la més nova a la més antiga, per sessió (es conserven en tancar el programa). Dins d'una sessió, les passades es desfan una rere l'altra des de l'última: en triar una passada es desfan aquesta i les posteriors de la mateixa sessió. Les altres sessions no es toquen."/>
+    <Item Name="undoHistorySession" Value="Sessió del %1"/>
+    <Item Name="undoHistoryRow" Value="#%1  %2  -  %3 moviment(s)  -  %4"/>
+    <Item Name="undoHistoryButton" Value="Desfés fins a aquesta passada"/>
+    <Item Name="undoHistoryConfirm" Value="Voleu desfer %1 passades?"/>
+    <Item Name="undoNothing" Value="No hi ha res a desfer: cap passada de canvi de nom a l'historial."/>
+    <Item Name="undoHistoryClear" Value="Buida l'historial"/>
+    <Item Name="undoHistoryClearConfirm" Value="Voleu oblidar totes les passades? Ja no es podran desfer."/>
+    <Item Name="undoChanged" Value="El fitxer s'ha modificat després del canvi de nom"/>
+    <Item Name="undoCopyNotDeleted" Value="No s'ha pogut suprimir la còpia %1"/>
+    <Item Name="undoCopyDeleted" Value="Còpia %1 suprimida"/>
+    <Item Name="dateChangeFailed" Value="No s'ha pogut canviar la data de %1: %2"/>
+    <Item Name="dateChanged" Value="%1: data de modificació canviada de %2 a %3"/>
+    <Item Name="dateUndone" Value="%1: data de modificació restablerta a %2"/>
+    <Item Name="datePassSummary" Value="Estableix la data de modificació a partir de la data de captura EXIF"/>
+    <Item Name="dateNotChanged" Value="%1 no s'ha modificat: %2"/>
+    <Item Name="dateAlready" Value="la data de modificació ja és la data de captura EXIF"/>
+    <Item Name="dateNoExif" Value="sense data de captura EXIF"/>
+    <Item Name="dateFolder" Value="una carpeta no té data EXIF"/>
+    <Item Name="dateHidden" Value="fitxer ocult"/>
+    <Item Name="dateAlreadyIs" Value="%1: la data de modificació ja és %2"/>
+    <Item Name="dateSidecarsFollowed" Value="(mateixa data posada a %1 fitxer(s) auxiliar(s))"/>
+    <Item Name="dateFollows" Value="segueix la seva imatge"/>
+    <Item Name="dateWillChangeSidecars" Value="es modificarà, amb %1 fitxer(s) auxiliar(s)"/>
+    <Item Name="dateMenu" Value="Dates a partir de l'EXIF..."/>
+    <Item Name="dateMenuHint" Value="Dona als fitxers la data de captura EXIF com a data de modificació"/>
+    <Item Name="dateDlgTitle" Value="Estableix les dates a partir de l'EXIF"/>
+    <Item Name="dateNoFiles" Value="Cap fitxer: afegiu fitxers primer."/>
+    <Item Name="dateIntro" Value="La data de modificació de cada fitxer de sota passarà a ser la data de captura escrita a les seves dades EXIF. Només canvia la data que desa el sistema de fitxers: no es toquen el contingut del fitxer, les dades EXIF ni les etiquetes. Un fitxer sense data de captura EXIF es deixa igual.&#10;&#10;La data de modificació no és una prova d'autenticitat. Per als originals que hagin de servir de prova, treballeu amb còpies (opció &quot;Copia en lloc de reanomenar&quot;). Això es pot desfer des de l'historial."/>
+    <Item Name="dateColFile" Value="Fitxer"/>
+    <Item Name="dateColCurrent" Value="Data de modificació"/>
+    <Item Name="dateColShot" Value="Data de captura EXIF"/>
+    <Item Name="dateColResult" Value="Resultat"/>
+    <Item Name="dateWillChange" Value="es modificarà"/>
+    <Item Name="dateAlreadyRight" Value="ja és correcta"/>
+    <Item Name="dateCount" Value="%1 fitxer(s) rebran una data de modificació nova."/>
+    <Item Name="dateGo" Value="Estableix les dates"/>
+    <Item Name="dateLogStart" Value="S'estan establint les dates de modificació a partir de les dates EXIF"/>
+    <Item Name="dateLogEnd" Value="Procés de dates acabat"/>
+    <Item Name="dateLogSummary" Value="Dates canviades: %1, errors: %2"/>
+    <Item Name="undoLogStart" Value="S'estan desfent les últimes passades de canvi de nom"/>
+    <Item Name="undoOptHeader" Value="Botó Desfés"/>
+    <Item Name="undoOptLabel" Value="El botó Desfés:"/>
+    <Item Name="undoOptLast" Value="desfà l'última passada"/>
+    <Item Name="undoOptHistory" Value="obre l'historial de passades"/>
+    <Item Name="saveLogCaption" Value="Desa el registre"/>
+    <Item Name="textFilesTxtAll" Value="Fitxers de text (*.txt);;Tots els fitxers (*.*)"/>
+    <Item Name="textFilesLog" Value="Fitxers de text (*.log *.txt)"/>
+    <Item Name="versionNumber" Value="Versió %1"/>
+    <Item Name="helpBack" Value="Enrere"/>
+    <Item Name="helpForward" Value="Endavant"/>
+    <Item Name="exportPreviewMenu" Value="Exporta la previsualització..."/>
+    <Item Name="filterMenu" Value="Filtra fitxers..."/>
+    <Item Name="filterTitle" Value="Filtra fitxers"/>
+    <Item Name="filterDateKind" Value="Data a examinar:"/>
+    <Item Name="filterModified" Value="Data de modificació"/>
+    <Item Name="filterCreated" Value="Data de creació"/>
+    <Item Name="filterShot" Value="Data de captura (EXIF; si no, data de modificació)"/>
+    <Item Name="filterFrom" Value="Des de"/>
+    <Item Name="filterTo" Value="Fins a"/>
+    <Item Name="filterTimeFrom" Value="Hora del dia, des de"/>
+    <Item Name="filterTimeTo" Value="fins a"/>
+    <Item Name="filterMin" Value="Mida mínima"/>
+    <Item Name="filterMax" Value="Mida màxima"/>
+    <Item Name="filterKeep" Value="Conserva els fitxers que coincideixen"/>
+    <Item Name="filterRemove" Value="Treu els fitxers que coincideixen"/>
+    <Item Name="filterNothing" Value="Res a filtrar: marqueu almenys un criteri."/>
+    <Item Name="filterCount" Value="%1 fitxers, %2 amagats pel filtre"/>
+    <Item Name="filterActiveHint" Value="Un filtre amaga %1 fitxer(s) de la llista. Premeu per corregir-lo o esborrar-lo."/>
+    <Item Name="filterClear" Value="Esborra el filtre"/>
+    <Item Name="filterHint" Value="Conserva o treu fitxers de la llista per nom, data, hora i mida"/>
+    <Item Name="filterPutBack" Value="Restaureu primer els %1 fitxer(s) trets pel filtre anterior"/>
+    <Item Name="filterNoFile" Value="Cap fitxer per filtrar: afegiu fitxers primer."/>
+    <Item Name="exportPreview" Value="Exporta la previsualització"/>
+    <Item Name="exportPreviewCsv" Value="Fitxer CSV, noms actuals i nous (*.csv)"/>
+    <Item Name="saveLogCsv" Value="Fitxer CSV (*.csv)"/>
+    <Item Name="exportPreviewTxt" Value="Fitxer de text, només noms nous (*.txt)"/>
+    <Item Name="typeFolderPath" Value="O escriviu el camí d'una carpeta"/>
+    <Item Name="webSiteQt" Value="Lloc web d'Ant Renamer Qt:"/>
+    <Item Name="onlineHelp" Value="Ajuda en línia:"/>
+    <Item Name="webSiteOriginal" Value="Lloc web del programa original (Antoine Potten):"/>
+    <Item Name="batchFilterXml" Value="Fitxers per lots d'Ant Renamer (*.arb *.xml)"/>
+    <Item Name="batchFilter" Value="Fitxers per lots d'Ant Renamer (*.arb)"/>
+    <Item Name="couldNotRead" Value="No s'ha pogut llegir %1"/>
+    <Item Name="couldNotWriteFile" Value="No s'ha pogut escriure %1"/>
+    <Item Name="invalidRegexp" Value="Expressió regular no vàlida: %1"/>
+    <Item Name="logReverted" Value="Revertit"/>
+    <Item Name="helpNotFound" Value="No s'han trobat els fitxers d'ajuda a:&#10;%1&#10;&#10;Voleu obrir l'ajuda en línia?"/>
+    <Item Name="newNameInvalidChar" Value="el nom nou conté un caràcter no vàlid"/>
+    <Item Name="nameTooLongBytes" Value="nom massa llarg (%1 bytes, límit %2)"/>
+    <Item Name="nameTooLongChars" Value="nom massa llarg (%1 caràcters, límit %2)"/>
+    <Item Name="shortenNames" Value="Escurça els noms massa llargs per a la destinació (es talla el final del nom i es conserva l'extensió)"/>
+    <Item Name="trayHeader" Value="Àrea de notificació"/>
+    <Item Name="startMinimized" Value="Inicia minimitzat"/>
+    <Item Name="minToTray" Value="Minimitza a l'àrea de notificació"/>
+    <Item Name="closeToTray" Value="Botó Tanca (X): amaga a l'àrea de notificació en lloc de sortir"/>
+    <Item Name="noTrayHere" Value="No s'ha trobat cap àrea de notificació en aquest escriptori: aquesta opció no fa res aquí"/>
+    <Item Name="trayShow" Value="Mostra Ant Renamer Qt"/>
+    <Item Name="renameSummary" Value="Fitxers reanomenats: %1, errors: %2"/>
+    <Item Name="pasteFolder" Value="Enganxa del porta-retalls"/>
+    <Item Name="addFolderButton" Value="Afegeix una carpeta..."/>
+    <Item Name="whatChanges" Value="Què canvia:"/>
+    <Item Name="flatpakSingleFilesWarning" Value="Els fitxers lliurats un a un a l'entorn aïllat de Flatpak (arrossegar i deixar anar, selector de fitxers) no es poden reanomenar: el programa s'hi negarà i no canviarà res. Afegiu la carpeta que els conté (Afegeix carpetes o arrossegueu la carpeta)."/>
+    <Item Name="flatpakAskFileFolder" Value="Els fitxers lliurats un a un a l'entorn aïllat de Flatpak no es poden reanomenar. Voleu donar al programa accés a la carpeta que els conté (el sistema conserva aquest permís)?"/>
+    <Item Name="flatpakDropInvisible" Value="L'entorn aïllat de Flatpak no pot veure el que ha deixat anar aquest gestor de fitxers. Useu Afegeix carpetes o Afegeix fitxers."/>
+    <Item Name="flatpakAskDroppedFolder" Value="La carpeta &quot;%1&quot; s'ha lliurat a l'entorn aïllat de Flatpak arrossegant-la: es pot llegir, però el canvi de nom pot fallar. Voleu tornar-la a seleccionar per donar al programa un accés durador (el sistema conserva aquest permís)?"/>
+    <Item Name="flatpakNotSameFolder" Value="No és la mateixa carpeta: es conserva la carpeta arrossegada."/>
+    <Item Name="flatpakSingleFileRefused" Value="fitxer lliurat sol a l'entorn aïllat de Flatpak (arrossegar i deixar anar, selector de fitxers): no es pot reanomenar, no s'ha canviat res. Afegiu la carpeta que el conté (Afegeix carpetes o arrossegueu la carpeta)"/>
+    <Item Name="findAction" Value="Cerca a la llista..."/>
+    <Item Name="findHint" Value="Cerca un fitxer de la llista per nom, carpeta, data o hora i selecciona'l"/>
+    <Item Name="findTitle" Value="Cerca a la llista"/>
+    <Item Name="findPlaceholder" Value="Nom, carpeta, data (2024-05-01) o hora (14:30)"/>
+    <Item Name="findPrevious" Value="Anterior"/>
+    <Item Name="findNext" Value="Següent"/>
+    <Item Name="findNone" Value="No s'ha trobat cap fitxer"/>
+    <Item Name="findCount" Value="%1 fitxer(s) trobat(s)"/>
+    <Item Name="findAt" Value="%1 de %2"/>
+    <Item Name="findSelected" Value="%1 fitxer(s) seleccionat(s)"/>
+    <Item Name="maskPlaceholder" Value="p. ex. *.jpg;*.png (buit: tots els fitxers)"/>
+    <Item Name="maskTip" Value="Només s'afegeixen els fitxers el nom dels quals coincideix (les carpetes no es veuen afectades). Màscares: * i ?, diverses separades per ; . Amb la casella marcada: una expressió regular, cercada a qualsevol lloc del nom. No es recorda per a la propera vegada."/>
+    <Item Name="maskLabel" Value="Només els fitxers anomenats:"/>
+    <Item Name="badRegex" Value="Aquesta expressió regular no és vàlida: %1"/>
+    <Item Name="filterNameMatches" Value="El nom coincideix amb"/>
+    <Item Name="filterNamePlaceholder" Value="p. ex. *.jpg;*.png"/>
+    <Item Name="filterNameMasks" Value="Màscares (* i ?, diverses separades per ;)"/>
+    <Item Name="filterNameRegex" Value="Expressió regular (cercada a qualsevol lloc del nom)"/>
+    <Item Name="cliNeedsValue" Value="%1 necessita un valor"/>
+    <Item Name="cliUnknown" Value="Opció desconeguda %1"/>
+    <Item Name="cliBadValue" Value="%1: no s'entén el valor &quot;%2&quot;"/>
+    <Item Name="cliFilterGone" Value="Filtre: %1 fitxer(s) trets de la llista"/>
+    <Item Name="presetsLabel" Value="Predefinits:"/>
+    <Item Name="numberAsLabel" Value="Numera amb:"/>
+    <Item Name="styleDigits" Value="Xifres"/>
+    <Item Name="styleCapitals" Value="Lletres majúscules (A, B... Z, AA, AB...)"/>
+    <Item Name="styleLower" Value="Lletres minúscules (a, b... z, aa, ab...)"/>
+    <Item Name="repairEncoding" Value="Repara noms escrits en UTF-8 però llegits com a ISO-8859-1 (CafÃ© passa a Café)"/>
+    <Item Name="repairEncodingDesc" Value=", repara noms UTF-8 llegits com a ISO-8859-1"/>
+    <Item Name="randomSetMethod" Value="Caràcters trets d'un conjunt (a sota)"/>
+    <Item Name="randomSetDesc" Value=", %1 caràcters trets d'un conjunt triat"/>
+    <Item Name="randomDigits" Value="Xifres"/>
+    <Item Name="randomLower" Value="Lletres minúscules"/>
+    <Item Name="randomUpper" Value="Lletres majúscules"/>
+    <Item Name="randomOther" Value="Altres caràcters:"/>
+    <Item Name="randomNoLookalike" Value="Exclou els caràcters semblants (0 O o 1 l I)"/>
+    <Item Name="randomLength" Value="Nombre de caràcters:"/>
+    <Item Name="randomBefore" Value="Text davant:"/>
+    <Item Name="randomAfter" Value="Text darrere:"/>
+    <Item Name="presetSpacesToUnderscores" Value="Espais a guions baixos"/>
+    <Item Name="presetUnderscoresToSpaces" Value="Guions baixos a espais"/>
+    <Item Name="presetSuffixWeb" Value="Sufix _web abans de l'extensió"/>
+    <Item Name="presetPrefixParent" Value="Posa al davant el nom de la carpeta superior"/>
+    <Item Name="presetRemoveFirst5" Value="Treu els 5 primers caràcters"/>
+    <Item Name="presetAppendBak" Value="Afegeix .bak al nom"/>
+    <Item Name="presetEnumKeepName" Value="Conserva el nom, afegeix _001"/>
+    <Item Name="presetEnumRestart" Value="Torna a començar per 1 a cada carpeta"/>
+    <Item Name="presetEnumCountdown" Value="Compte enrere des de 100"/>
+    <Item Name="presetEnumLetters" Value="Lletres: nom_A, nom_B..."/>
+    <Item Name="presetDateFront" Value="Data del fitxer al davant: 2026-10-15_nom"/>
+    <Item Name="presetDateTimeFront" Value="Data i hora al davant: 20261015_223515_nom"/>
+    <Item Name="presetYearMonth" Value="Carpetes per any i mes: 2026/10/nom"/>
+    <Item Name="presetExifDate" Value="Data de captura"/>
+    <Item Name="presetExifCamera" Value="Càmera i data de captura"/>
+    <Item Name="presetExifCounter" Value="Data de captura i comptador"/>
+    <Item Name="presetMp3ArtistTitle" Value="Artista - Títol"/>
+    <Item Name="presetMp3TrackTitle" Value="Pista - Títol"/>
+    <Item Name="presetRandomGuid" Value="Anonimitza amb GUID"/>
+    <Item Name="presetRandomReadable" Value="Anonimitza amb 8 caràcters llegibles"/>
+    <Item Name="presetCaseWords" Value="Majúscula inicial a cada paraula"/>
+    <Item Name="presetCaseLower" Value="Tot en minúscules, extensió inclosa"/>
+    <Item Name="presetCaseExt" Value="Extensió en minúscules"/>
+    <Item Name="presetReNumPrefix" Value="Treu un prefix numèric (001 - )"/>
+    <Item Name="presetReSpaces" Value="Redueix els espais múltiples"/>
+    <Item Name="presetReDots" Value="Punts a espais, excepte el de l'extensió"/>
+    <Item Name="presetReSwap" Value="Intercanvia Artista - Títol"/>
+    <Item Name="presetReYear" Value="L'any primer: Pel·lícula (1999)"/>
+    <Item Name="presetReImg" Value="Conserva només el número d'IMG_0042_x"/>
+    <Item Name="presetShippedTip" Value="Predefinit a punt, inclòs amb el programa"/>
+    <Item Name="presetReBrackets" Value="Treu el text entre parèntesis"/>
+    <Item Name="importAsk" Value="En aquest ordinador hi ha instal·lada una versió d'Ant Renamer Qt. Voleu portar les seves dades a aquesta còpia portàtil?"/>
+    <Item Name="importSettings" Value="Configuració i historial"/>
+    <Item Name="importPresets" Value="Els meus predefinits"/>
+    <Item Name="importBtn" Value="Importa de la versió instal·lada..."/>
+    <Item Name="importTip" Value="Porta la configuració i l'historial i/o els predefinits de la versió instal·lada en aquest ordinador"/>
+    <Item Name="importDone" Value="Dades importades. Reinicieu el programa per aplicar la configuració."/>
+  </QtPort>
 </Application>

@@ -4,7 +4,51 @@
 Pour le détail technique : [CHANGELOG](../CHANGELOG.md). Pour le chemin parcouru depuis le programme d'origine (ce qui est
 conservé, les différences voulues, ce qui a été ajouté) : [PRESENTATION_fr.md](PRESENTATION_fr.md).
 
-Version courante : **3.5.0**.
+Version courante : **3.6.0**.
+
+## 3.6.0
+
+| Nouveauté | Depuis |
+|---|---|
+| **Version finale** : tout ce qu'ont apporté les 3.6.0-beta.1 à rc.2 (ci-dessous) : balises GPS, noms trop longs pour la destination, icône dans la zone de notification, zip portable qui garde les réglages, sauvegarde des réglages, « Télécharger pour mon système », traductions complétées, interface de droite à gauche. | 3.6.0 |
+
+## 3.6.0-rc.2
+
+| Nouveauté | Depuis |
+|---|---|
+| **JPEG + RAW** : quand un JPEG emporte son fichier RAW, le fichier associé de ce RAW (`IMG.DNG.xmp`, digiKam et darktable) suit aussi ; il gardait son ancien nom. | 3.6.0-rc.2 |
+
+## 3.6.0-rc.1
+
+| Nouveauté | Depuis |
+|---|---|
+| **Version candidate** : le code de la 3.6.0 est figé ; elle réunit tout ce qu'ont apporté les 3.6.0-beta.1 à beta.3 (ci-dessous). | 3.6.0-rc.1 |
+| **Sauvegarde des réglages** : au premier lancement d'une nouvelle version, le fichier de réglages est copié en `antrenamer-qt.ini.bak`, à côté, avant que le programme le modifie. | 3.6.0-rc.1 |
+| **Aide et guide** mis à jour avec la 3.5 et la 3.6, captures refaites sous Linux. | 3.6.0-rc.1 |
+
+## 3.6.0-beta.3
+
+| Nouveauté | Depuis |
+|---|---|
+| **Traductions** : la plupart des textes affichés en anglais sont désormais traduits, à l'aide d'un traducteur en ligne, dans toutes les langues sauf l'hébreu ; les [signalements des locuteurs natifs](https://github.com/morfredus/ant-renamer-qt/issues) sont bienvenus. [Mise à jour manuelle pour la 3.5.x](UPDATE-LANGUAGES_fr.md). | 3.6.0-beta.3 |
+| **Aide des formats de date** (action Date et heure) traduite ; elle restait en anglais. | 3.6.0-beta.3 |
+
+## 3.6.0-beta.2
+
+| Nouveauté | Depuis |
+|---|---|
+| **Hébreu** : première partie de la traduction, par John Sunday (fenêtre principale : barre d'outils, actions, colonnes des fichiers, liste des actions) ; le reste s'affiche en anglais pour l'instant. La fenêtre est inversée à partir de la version 3.6.0 (dans les versions plus anciennes, les textes hébreux s'affichent mais la disposition reste de gauche à droite). | 3.6.0-beta.2 |
+| **Fenêtre de mise à jour** : un bouton « Télécharger pour mon système » lance le téléchargement de l'installeur, du zip portable, de l'AppImage ou du `.deb` qui correspond à l'installation en cours. | 3.6.0-beta.2 |
+
+## 3.6.0-beta.1
+
+| Nouveauté | Depuis |
+|---|---|
+| **Balises GPS** `%GPSLatitude%`, `%GPSLongitude%` (degrés décimaux) et `%GPSAltitude%` (mètres), pour les opérations EXIF et le filtre. | 3.6.0-beta.1 |
+| **Noms trop longs pour la destination** : l'aperçu les montre en rouge avec la longueur et la limite, le renommage est refusé avec ce texte ; option pour raccourcir la fin du nom à la place (Options > Traitement, désactivée par défaut). | 3.6.0-beta.1 |
+| **Icône dans la zone de notification** : démarrer réduit, réduire ou fermer vers la zone de notification (Options > Affichage, tout désactivé par défaut). Un second lancement ramène la fenêtre ouverte au premier plan. | 3.6.0-beta.1 |
+| **Zip portable** : le décompresser sur une ancienne copie garde les réglages et l'historique ; une nouvelle copie portable peut les importer depuis la version installée. | 3.6.0-beta.1 |
+| **Interface de droite à gauche** pour l'arabe, l'hébreu, le persan et l'ourdou (fenêtre inversée, flèches de Quitter et d'Annuler comprises). Une première partie de la traduction en hébreu est livrée depuis la 3.6.0-beta.2 ; pour les autres, des [gabarits et un guide](HELP-WANTED-RTL_fr.md) sont fournis. | 3.6.0-beta.1 |
 
 ## 3.5.0
 
