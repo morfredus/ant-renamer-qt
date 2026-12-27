@@ -11,6 +11,7 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 ### Fixed
 
 - Right-to-left interface (Arabic, Hebrew...): the folder and full path columns no longer show the trailing `\` in front of the path.
+- Right-to-left interface: file names and paths are no longer reordered in the log (display only, the copied or saved log is unchanged).
 
 ### Documentation
 

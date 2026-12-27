@@ -12,6 +12,24 @@ public:
         return QChar(0x2066) + value.toString() + QChar(0x2069);  // LEFT-TO-RIGHT ISOLATE ... POP DIRECTIONAL ISOLATE
     }
 };
+
+// The log mixes a translated sentence with names and paths: each piece without any Hebrew or Arabic letter is isolated as
+// left-to-right. Display only: "copy" and "save" read the text of the item.
+// ponytail: a name in Hebrew or Arabic, or ending with a bracket, is not isolated as a whole; that needs the core to mark
+// the names where it writes the messages.
+class LogDelegate : public QStyledItemDelegate {
+public:
+    using QStyledItemDelegate::QStyledItemDelegate;
+    QString displayText(const QVariant& value, const QLocale&) const override {
+        static const QRegularExpression ltr(
+            uR"(((?![\x{0590}-\x{08FF}])[\p{L}\p{N}_%$~\\/](?:[^\x{0590}-\x{08FF}]*(?![\x{0590}-\x{08FF}])[\p{L}\p{N}_%$~\\/])?))"_s);
+        QString text = value.toString();
+        if (QGuiApplication::isRightToLeft()) {
+            text.replace(ltr, QChar(0x2066) + u"\\1"_s + QChar(0x2069));
+        }
+        return text;
+    }
+};
 }  // namespace
 
 // --- ItemTree ---
@@ -779,6 +797,7 @@ void MainWindow::createPages() {
 
     // --- Log page
     logView_ = new QListWidget;
+    logView_->setItemDelegate(new LogDelegate(logView_));
     logView_->setSelectionMode(QAbstractItemView::NoSelection);
     logView_->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(logView_, &QWidget::customContextMenuRequested, this, [this](const QPoint& p) {
