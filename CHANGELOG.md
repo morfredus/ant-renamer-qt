@@ -8,6 +8,10 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+### macOS (experimental, branch port/macos)
+
+- CI build and tests on macOS, only on this branch; instructions and test list for volunteers in `docs/BUILD_MACOS.md`. macOS is not a supported platform.
+
 ## [3.6.0] - 2026-12-26
 
 Final version of 3.6.0: the code of 3.6.0-rc.2, no change in the program. It brings together 3.6.0-beta.1 to rc.2 (below).

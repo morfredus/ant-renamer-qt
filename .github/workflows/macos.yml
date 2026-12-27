@@ -1,0 +1,26 @@
+# Experimental macOS build, only on the branch port/macos. Not a supported platform, no package is produced.
+# Same commands as docs/BUILD_MACOS.md: keep both in step.
+name: macOS (experimental)
+
+on:
+  push:
+    branches: [port/macos]
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: macOS (build + tests)
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Dependencies
+        run: brew install cmake qt
+      - name: Build
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix qt)" && cmake --build build --parallel
+      - name: Tests
+        run: ctest --test-dir build --output-on-failure
+        env:
+          QT_QPA_PLATFORM: offscreen
