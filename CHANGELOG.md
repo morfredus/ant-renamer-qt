@@ -17,6 +17,7 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 - Translation templates (Arabic, Hebrew, Persian, Urdu): add the missing `updatesDownloadForSystem` text.
 - README (EN, FR): short paragraph for photographers near the top (sidecar files and RAW follow the picture, names from EXIF / IPTC / XMP, Undo).
+- TODO (EN, FR), "Set aside": why there is no macOS version for now (Apple certificate).
 
 ## [3.6.0] - 2026-12-26
 
