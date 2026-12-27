@@ -8,6 +8,10 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+### Fixed
+
+- Right-to-left interface (Arabic, Hebrew...): the folder and full path columns no longer show the trailing `\` in front of the path.
+
 ### Documentation
 
 - Translation templates (Arabic, Hebrew, Persian, Urdu): add the missing `updatesDownloadForSystem` text.

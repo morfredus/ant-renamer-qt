@@ -1,5 +1,19 @@
 #include "mainwindow_internal.h"
 
+#include <QStyledItemDelegate>
+
+namespace {
+// A path stays left-to-right in a right-to-left interface: without the isolate, its trailing "\" jumps to the front.
+// Display only: the text of the item is not changed.
+class PathDelegate : public QStyledItemDelegate {
+public:
+    using QStyledItemDelegate::QStyledItemDelegate;
+    QString displayText(const QVariant& value, const QLocale&) const override {
+        return QChar(0x2066) + value.toString() + QChar(0x2069);  // LEFT-TO-RIGHT ISOLATE ... POP DIRECTIONAL ISOLATE
+    }
+};
+}  // namespace
+
 // --- ItemTree ---
 ItemTree::ItemTree(bool acceptUrls) : acceptUrls_(acceptUrls) {
     setRootIsDecorated(false);
@@ -604,6 +618,9 @@ void MainWindow::createPages() {
     fileView_->setHeaderLabels({tr_("Folder"), tr_("Filename"), tr_("Full path"), tr_("Ext."), tr_("Preview"), tr_("Size"),
                                 tr_("Date created"), tr_("Date modified")});
     fileView_->setAllColumnsShowFocus(true);
+    auto* paths = new PathDelegate(fileView_);
+    fileView_->setItemDelegateForColumn(ColFolder, paths);
+    fileView_->setItemDelegateForColumn(ColFullPath, paths);
     fileView_->setContextMenuPolicy(Qt::CustomContextMenu);
     fileView_->header()->setContextMenuPolicy(Qt::CustomContextMenu);
     fileView_->header()->setSectionsClickable(true);
