@@ -10,6 +10,7 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ### Documentation
 
+- Translation templates (Arabic, Hebrew, Persian, Urdu): add the missing `updatesDownloadForSystem` text.
 - README (EN, FR): short paragraph for photographers near the top (sidecar files and RAW follow the picture, names from EXIF / IPTC / XMP, Undo).
 
 ## [3.6.0] - 2026-12-26
