@@ -9,6 +9,14 @@ Ce sont des idées, pas des promesses : certaines ne seront peut-être jamais fa
 - Les sources des demandes : le forum « Comments » du programme d'origine, forum.antp.be (120 sujets lus le 22/10/2026), puis les issues et discussions de ce projet.
 - Rien n'est écrit pour une idée dont personne n'a besoin : une idée attend une vraie demande ou un vrai problème.
 
+## Prochaine correction (3.6.1)
+
+Noté le 26/12/2026 en vérifiant les textes Flathub de la 3.6.0, à corriger dans la version suivante (le tag v3.6.0 ne change pas) :
+
+- **Runtime Flatpak** : la compilation Flathub de la 3.6.0 signale que org.kde.Platform 6.12 est disponible. Y passer dans le manifeste (projet et dépôt Flathub), après une compilation et un essai.
+- **MetaInfo, description** : citer les livres numériques EPUB à côté des tags MP3 et images (lus depuis la 3.2).
+- **MetaInfo, icône de la zone de notification** : le manifeste Flatpak ne donne pas la permission D-Bus nécessaire, elle y est donc grisée (constaté sur la version de test Flathub de la 3.6.0, le 26/12/2026). Soit ajouter la permission (à discuter d'abord), soit écrire dans les nouveautés qu'elle n'est pas disponible en Flatpak.
+
 ## Où nous en sommes (26/12/2026)
 
 - **3.6.0** publiée le 26/12/2026 : version finale, même code de programme que la 3.6.0-rc.2.

@@ -8,6 +8,10 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+### Documentation
+
+- README (EN, FR): short paragraph for photographers near the top (sidecar files and RAW follow the picture, names from EXIF / IPTC / XMP, Undo).
+
 ## [3.6.0] - 2026-12-26
 
 Final version of 3.6.0: the code of 3.6.0-rc.2, no change in the program. It brings together 3.6.0-beta.1 to rc.2 (below).

@@ -9,6 +9,14 @@ These are ideas, not promises: some may never be done, and nothing here is froze
 - The sources of the requests: the "Comments" forum of the original program, forum.antp.be (120 topics read on 2026-10-22), then the issues and discussions of this project.
 - Nothing is written for an idea that nobody needs: an idea waits for a real request or a real problem.
 
+## Next patch (3.6.1)
+
+Noted on 2026-12-26 while checking the Flathub texts of 3.6.0, to fix in the next version (the tag v3.6.0 does not change):
+
+- **Flatpak runtime**: the Flathub build of 3.6.0 warns that org.kde.Platform 6.12 is available. Move the manifest (project and Flathub repository) to it, after a build and a try.
+- **MetaInfo, description**: name the EPUB e-books next to the MP3 and image tags (read since 3.2).
+- **MetaInfo, notification area icon**: the Flatpak manifest has no D-Bus permission for it, so it is greyed out there (checked on the Flathub test build of 3.6.0, 2026-12-26). Either add the permission (to discuss first) or say in the release notes that it is not available in the Flatpak.
+
 ## Where we are (2026-12-26)
 
 - **3.6.0** published on 2026-12-26: final version, same program code as 3.6.0-rc.2.

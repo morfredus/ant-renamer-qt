@@ -11,6 +11,10 @@ GPL v2 or later). Batch file renaming: replace, insert, move, delete, enumerate,
 expressions, names from a list, file date, MP3 tags (ID3v1/v2), EXIF / IPTC / XMP, EPUB metadata. Also: filter the list by name (masks or regular expression), date,
 time of the day and size, find a file in the list, and put the shooting date of photos back as their modification date (with safeguards).
 
+**For photographers.** Rename a photo and its sidecar files follow (`.xmp`, `.dop`, `.pp3`, `.cos`...). Rename a JPEG
+and the RAW file of the same name follows too. Names can be built from EXIF, IPTC or XMP data (shooting date, camera,
+keywords...), and Undo gives every file its old name back. Details: [user guide](docs/USER_GUIDE.md), sidecar files.
+
 Free and open source batch file renamer for Windows and Linux, written in C++20 and Qt 6: a native Linux alternative to Ant Renamer, with the same workflow, the same language files and the same help.
 
 **Ant Renamer Qt** is the official name of this port, agreed with the author of the original program. It is

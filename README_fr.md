@@ -11,6 +11,11 @@ GPL v2 ou ultérieure). Renommage de fichiers par lots : remplacer, insérer, d�
 la casse, expressions régulières, noms depuis une liste, date du fichier, tags MP3 (ID3v1/v2), EXIF / IPTC / XMP, métadonnées EPUB. Aussi :
 filtrer la liste par nom (masques ou expression régulière), date, heure de la journée et taille, retrouver un fichier dans la liste, et remettre la date de prise de vue des photos comme date de modification (avec des garde-fous).
 
+**Pour les photographes.** Renommez une photo, ses fichiers associés suivent (`.xmp`, `.dop`, `.pp3`, `.cos`...).
+Renommez un JPEG, le fichier RAW de même nom suit aussi. Les noms peuvent être construits à partir des données EXIF,
+IPTC ou XMP (date de prise de vue, appareil, mots-clés...), et l'annulation rend à chaque fichier son ancien nom.
+Détails : [guide utilisateur](docs/USER_GUIDE_fr.md), fichiers associés.
+
 **Ant Renamer Qt** est le nom officiel de ce portage, convenu avec l'auteur du programme d'origine. Il est
 développé en parallèle de l'Ant Renamer d'origine et a son propre exécutable, son propre dossier d'installation,
 ses propres réglages et ses propres noms de paquets : les deux peuvent être installés côte à côte sans confusion.
