@@ -2,6 +2,8 @@
 
 Ant Renamer Qt, versions 3.x (portage C++/Qt 6 par Frédéric Biron, développé en parallèle de l'original) :
 
+- 3.6.1-beta.3 (28/12/2026)
+  - Traductions automatiques qui avaient perdu leur contexte corrigées, hébreu en tête. Nom de l'éditeur : morfredus.
 - 3.6.1-beta.2 (28/12/2026)
   - Changement : la fenêtre de mise à jour a trois boutons, Voir la version, Télécharger pour cet ordinateur et Plus tard.
   - Traductions : tous les fichiers de langue sont complets, hébreu compris (textes ajoutés par un traducteur en ligne).

@@ -8,6 +8,10 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+## [3.6.1-beta.3] - 2026-12-28
+
+Third beta of 3.6.1: machine translations corrected, Hebrew first.
+
 ### Changed
 
 - Publisher name: "morfredus" everywhere (Windows installer, `.deb` maintainer, privacy page, winget from the next version); Frédéric Biron stays in the About box and the copyright.

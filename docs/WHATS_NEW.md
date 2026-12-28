@@ -4,7 +4,14 @@
 For the technical detail: [CHANGELOG](../CHANGELOG.md). For the road travelled since the original program (what is kept,
 the deliberate differences, what was added): [PRESENTATION.md](PRESENTATION.md).
 
-Current version: **3.6.1-beta.2**.
+Current version: **3.6.1-beta.3**.
+
+## 3.6.1-beta.3
+
+| What is new | Since |
+|---|---|
+| **Translations**: machine translations that had lost their context are corrected (History, Open, Regular expression...), and the short Hebrew ones were redone | 3.6.1-beta.3 |
+| **Publisher name**: morfredus | 3.6.1-beta.3 |
 
 ## 3.6.1-beta.2
 

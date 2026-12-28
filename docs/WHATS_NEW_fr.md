@@ -4,7 +4,14 @@
 Pour le détail technique : [CHANGELOG](../CHANGELOG.md). Pour le chemin parcouru depuis le programme d'origine (ce qui est
 conservé, les différences voulues, ce qui a été ajouté) : [PRESENTATION_fr.md](PRESENTATION_fr.md).
 
-Version courante : **3.6.1-beta.2**.
+Version courante : **3.6.1-beta.3**.
+
+## 3.6.1-beta.3
+
+| Nouveauté | Depuis |
+|---|---|
+| **Traductions** : les traductions automatiques qui avaient perdu leur contexte sont corrigées (Historique, Ouvrir, Expression régulière...), et les textes courts en hébreu sont repris | 3.6.1-beta.3 |
+| **Nom de l'éditeur** : morfredus | 3.6.1-beta.3 |
 
 ## 3.6.1-beta.2
 
