@@ -4,7 +4,13 @@
 For the technical detail: [CHANGELOG](../CHANGELOG.md). For the road travelled since the original program (what is kept,
 the deliberate differences, what was added): [PRESENTATION.md](PRESENTATION.md).
 
-Current version: **3.6.1-beta.3**.
+Current version: **3.6.1-beta.4**.
+
+## 3.6.1-beta.4
+
+| What is new | Since |
+|---|---|
+| **Small screens**: the Options pages scroll, so OK stays on screen, and windows no longer open larger than the screen | 3.6.1-beta.4 |
 
 ## 3.6.1-beta.3
 

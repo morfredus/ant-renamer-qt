@@ -2,6 +2,8 @@
 
 Ant Renamer Qt, versions 3.x (portage C++/Qt 6 par Frédéric Biron, développé en parallèle de l'original) :
 
+- 3.6.1-beta.4 (28/12/2026)
+  - Correction : sur un petit écran, le bouton OK des options est de nouveau accessible, et les fenêtres ne s'ouvrent plus plus grandes que l'écran.
 - 3.6.1-beta.3 (28/12/2026)
   - Traductions automatiques qui avaient perdu leur contexte corrigées, hébreu en tête. Nom de l'éditeur : morfredus.
 - 3.6.1-beta.2 (28/12/2026)

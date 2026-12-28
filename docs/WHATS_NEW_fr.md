@@ -4,7 +4,13 @@
 Pour le détail technique : [CHANGELOG](../CHANGELOG.md). Pour le chemin parcouru depuis le programme d'origine (ce qui est
 conservé, les différences voulues, ce qui a été ajouté) : [PRESENTATION_fr.md](PRESENTATION_fr.md).
 
-Version courante : **3.6.1-beta.3**.
+Version courante : **3.6.1-beta.4**.
+
+## 3.6.1-beta.4
+
+| Nouveauté | Depuis |
+|---|---|
+| **Petits écrans** : les pages des Options défilent, OK reste donc visible, et les fenêtres ne s'ouvrent plus plus grandes que l'écran | 3.6.1-beta.4 |
 
 ## 3.6.1-beta.3
 
