@@ -449,7 +449,7 @@ m அல்லது mm உடனடியாக h அல்லது hh ஐப�
     <Item Name="settingsStorage" Value="அமைப்புகளின் சேமிப்பிடம்"/>
     <Item Name="couldNotWriteThe" Value="நிரல் அடைவில் அமைப்புகளை எழுத முடியவில்லை."/>
     <Item Name="theNewLanguageIs" Value="அடுத்த முறை நிரல் தொடங்கும்போது புதிய மொழி பயன்படும்."/>
-    <Item Name="history" Value="வரலாற்றை மாற்றவும்"/>
+    <Item Name="history" Value="வரலாறு"/>
     <Item Name="naturalSortInFiles" Value="கோப்புப் பட்டியலில் அகரவரிசைக்குப் பதில் இயல்பு வரிசை (10 க்கு முன் 2)"/>
     <Item Name="modernInterfaceLayoutUsed" Value="நவீன இடைமுக அமைப்பு"/>
     <Item Name="theNewInterfaceIs" Value="அடுத்த முறை நிரல் தொடங்கும்போது புதிய இடைமுகம் பயன்படும்."/>
@@ -510,14 +510,14 @@ m அல்லது mm உடனடியாக h அல்லது hh ஐப�
     <Item Name="updatesError" Value="புதுப்பிப்புகளைத் தேட முடியவில்லை: %1"/>
     <Item Name="updatesUpToDate" Value="இது அண்மைய பதிப்பு."/>
     <Item Name="updatesAvailable" Value="புதிய பதிப்பு உள்ளது: %1 (உங்களிடம் %2)."/>
-    <Item Name="updatesDownloadForSystem" Value="இந்தக் கணினியைப் பதிவிறக்கவும்"/>
+    <Item Name="updatesDownloadForSystem" Value="இந்தக் கணினிக்காகப் பதிவிறக்கு"/>
     <Item Name="updatesViewRelease" Value="பதிப்பைக் காட்டு"/>
     <Item Name="updatesLater" Value="பின்னர்"/>
     <Item Name="addHiddenFiles" Value="அடைவைச் சேர்க்கும்போது மறைக்கப்பட்ட, கணினிக் கோப்புகளையும் சேர்"/>
     <Item Name="renameHiddenWarning" Value="பட்டியலில் %1 மறைக்கப்பட்ட அல்லது கணினிக் கோப்புகள் உள்ளன; அவை பெயர் மாற்றப்படும். இது நிரல்களையோ கணினியையோ பாதிக்கலாம். தொடரவா?"/>
     <Item Name="showHiddenCaption" Value="மறைக்கப்பட்ட கோப்புகள்"/>
     <Item Name="showHiddenHint" Value="பட்டியலின் மறைக்கப்பட்ட, கணினிக் கோப்புகளைக் காட்டு; காட்டாதபோது அவை பெயர் மாற்றப்படா"/>
-    <Item Name="undoHistoryCaption" Value="வரலாற்றை மாற்றவும்"/>
+    <Item Name="undoHistoryCaption" Value="வரலாறு"/>
     <Item Name="undoHistoryHint" Value="பெயர்மாற்றச் சுற்றுகள்: ஒரு குறிப்பிட்ட சுற்றுக்குத் திரும்பு"/>
     <Item Name="undoHistoryTitle" Value="பெயர்மாற்ற வரலாறு"/>
     <Item Name="undoHistoryInfo" Value="சுற்றுகள் அமர்வு வாரியாக, புதியவை முதலில் (நிரலை மூடிய பின்னும் இருக்கும்). ஒரு அமர்வில் கடைசியிலிருந்து ஒவ்வொன்றாகச் செயல்தவிர்க்கப்படும்: ஒரு சுற்றைத் தேர்ந்தால் அதுவும் அதே அமர்வில் அதற்குப் பின் செய்தவையும் செயல்தவிர்க்கப்படும். மற்ற அமர்வுகள் மாறா."/>
@@ -565,7 +565,7 @@ m அல்லது mm உடனடியாக h அல்லது hh ஐப�
     <Item Name="undoOptLabel" Value="செயல்தவிர் பொத்தான்:"/>
     <Item Name="undoOptLast" Value="கடைசிச் சுற்றைச் செயல்தவிர்க்கும்"/>
     <Item Name="undoOptHistory" Value="சுற்றுகளின் வரலாற்றைத் திறக்கும்"/>
-    <Item Name="openCaption" Value="திறக்க"/>
+    <Item Name="openCaption" Value="திற"/>
     <Item Name="saveLogCaption" Value="பதிவைச் சேமி"/>
     <Item Name="textFilesTxtAll" Value="உரைக் கோப்புகள் (*.txt);;எல்லாக் கோப்புகளும் (*.*)"/>
     <Item Name="textFilesLog" Value="உரைக் கோப்புகள் (*.log *.txt)"/>
@@ -641,7 +641,7 @@ m அல்லது mm உடனடியாக h அல்லது hh ஐப�
     <Item Name="findCount" Value="%1 கோப்புகள் கிடைத்தன"/>
     <Item Name="findAt" Value="%2 இல் %1"/>
     <Item Name="findSelected" Value="%1 கோப்புகள் தேர்வாகியுள்ளன"/>
-    <Item Name="maskRegex" Value="வழக்கமான வெளிப்பாடு"/>
+    <Item Name="maskRegex" Value="சுருங்குறித்தொடர்"/>
     <Item Name="maskPlaceholder" Value="எ.கா. *.jpg;*.png (வெறுமை: எல்லாக் கோப்புகளும்)"/>
     <Item Name="maskTip" Value="பெயர் பொருந்தும் கோப்புகள் மட்டுமே சேர்க்கப்படும் (அடைவுகளுக்குப் பொருந்தாது). முகமூடிகள்: * மற்றும் ?, பலவற்றை ; கொண்டு பிரிக்கவும். பெட்டி தேர்வானால்: பெயரில் எங்கும் தேடப்படும் சுருங்குறித்தொடர். அடுத்த சேர்ப்புக்கு நினைவில் இருக்காது."/>
     <Item Name="maskLabel" Value="இப்பெயர் கொண்ட கோப்புகள் மட்டும்:"/>

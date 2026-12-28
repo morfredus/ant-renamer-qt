@@ -106,9 +106,9 @@ Authors=John Sunday
     <lblChangeExtNotes Caption="הערות:&lt;br&gt;- אל תכלול את הנקודה, פשוט הזן את התוסף החדש&lt;br&gt;- אם ברצונך ליצור הרחבה מוגברת, השתמש בפעולה &lt;LINK&gt;ספירה&lt;/LINK&gt;"/>
     <lblStrReplSearch Caption="חפש את:"/>
     <lblStrReplBy Caption="החלף ב:"/>
-    <cbxStrReplAll Caption="החלף את כל ההתרחשויות"/>
+    <cbxStrReplAll Caption="החלפת כל המופעים"/>
     <cbxStrReplCase Caption="רגיש לאותיות גדולות"/>
-    <cbxStrReplExt Caption="כלול הרחבה בחיפוש"/>
+    <cbxStrReplExt Caption="לכלול את הסיומת בחיפוש"/>
     <cbxStrReplOnlyExt Caption="החל על הרחבה במקום על שם"/>
     <cbxStrReplWildcards Caption="השתמש בתווים כלליים (* = כל טקסט, ? = כל תו)"/>
     <rbtStrReplAnywhere Caption="בכל מקום בשם"/>
@@ -116,17 +116,17 @@ Authors=John Sunday
     <rbtStrReplEnd Caption="רק בסוף"/>
     <lblMultstrSearch Caption="חפש את:"/>
     <lblMultstrReplBy Caption="החלף ב:"/>
-    <lblMultstrReplSet Caption="סטים מוגדרים מראש:"/>
-    <cbxMultstrReplExt Caption="כלול הרחבה בחיפוש"/>
+    <lblMultstrReplSet Caption="ערכות מוגדרות מראש:"/>
+    <cbxMultstrReplExt Caption="לכלול את הסיומת בחיפוש"/>
     <cbxMultstrCase Caption="רגיש לאותיות גדולות"/>
     <lblMultstrReplNotes Caption="הערות:&lt;BR&gt;- השתמש ב-Ctrl+Plus (+) ו-Ctrl+Minus (-) כדי להוסיף או למחוק שורה במיקום הנוכחי"/>
     <lblStrInsStr Caption="מחרוזת להוספה:"/>
-    <lblStrInsPos Caption="בעמדה:"/>
+    <lblStrInsPos Caption="במיקום:"/>
     <rbtStrInsBegin Caption="מההתחלה"/>
     <rbtStrInsEnd Caption="מהסוף"/>
     <cbxStrInsExt Caption="החל על הרחבה במקום על שם"/>
 <n/>    <lblStrInsNotes Caption="הערות:&lt;br&gt;- אם ברצונך להוסיף מחרוזת אחרי או לפני מחרוזת אחרת, השתמש בפעולה &lt;LINK&gt;החלפת מיתר&lt;/LINK&gt;&lt;br&gt;- %name% = שם הקובץ המקורי (ללא סיומת)&lt;BR&gt;- %ext% = תוסף מקורי (כולל הנקודה)&lt;BR&gt;- - %folderN% = שם התיקיה, כאשר N הוא הרמה (1 = נוכחי, 2 = אב וכו')&lt;BR&gt;- %% = % תו&lt;BR&gt;ראה &lt;LINK&gt;עזרה&lt;/LINK&gt; למידע נוסף"/>
-    <lblMoveStrFrom Caption="מהעמדה:"/>
+    <lblMoveStrFrom Caption="ממיקום:"/>
     <rbtMoveStrFromBegin Caption="מההתחלה"/>
     <rbtMoveStrFromEnd Caption="מהסוף"/>
     <lblMoveStrCount Caption="מספר התווים להזזה:"/>
@@ -135,31 +135,31 @@ Authors=John Sunday
     <rbtMoveStrToEnd Caption="מהסוף"/>
     <lblMoveStrNotes Caption="הערות:&lt;br&gt;- אם ברצונך להזיז מחרוזת שצוינה אך היא לא תמיד באותו מיקום, השתמש ב-&lt;link&gt;החלפת מיתר&lt;/link&gt; כדי למחוק אותה, ולאחר מכן ב-&lt;link&gt;הכנסת מחרוזת&lt;/link&gt; כדי להכניס אותה למקום החדש&lt;BR&gt;- הערך &#34;למיקום&#34; אינו כולל את התווים שהועברו (כלומר, זה כאילו שהם כבר נמחקו)"/>
     <lblCharDel Caption="מספר התווים למחיקה:"/>
-    <rbtCharDelPos Caption="מהעמדה:"/>
+    <rbtCharDelPos Caption="ממיקום:"/>
     <rbtCharDelBegin Caption="מההתחלה"/>
     <rbtCharDelEnd Caption="מהסוף"/>
     <rbtCharDelStr Caption="אחרי המחרוזת:"/>
     <rbtCharDelStr2 Caption="לפני המחרוזת:"/>
     <cbxCharDelExt Caption="החל על הרחבה במקום על שם"/>
     <lblCharDelNotes Caption="הערות:&lt;BR&gt;- כדי למחוק מחרוזת שצוינה, השתמש בפעולה &lt;LINK&gt;החלפת מיתר&lt;/LINK&gt; והחלף את המחרוזת במחרוזת ריקה"/>
-    <lblEnumMask Caption="מַסֵכָה:"/>
-    <lblEnumStart Caption="התחל ב:"/>
+    <lblEnumMask Caption="תבנית:"/>
+    <lblEnumStart Caption="להתחיל ב:"/>
     <lblEnumDigits Caption="מספר ספרות:"/>
-    <lblEnumIncr Caption="הגדל לפי:"/>
+    <lblEnumIncr Caption="להגדיל ב:"/>
     <cbxEnumRestart Caption="חזור לערך ההתחלה בעת שינוי תיקיה"/>
     <cbxEnumSharePairs Caption="אותו מספר עבור קבצים עם אותו שם והרחבות שונות (למשל JPG + RAW + XMP)"/>
     <cbxExifNumSharePairs Caption="אותו מספר עבור קבצים עם אותו שם והרחבות שונות (למשל JPG + RAW + XMP)"/>
 <n/>    <lblEnumNotes Caption="הערות:&lt;BR&gt;- %name% = שם הקובץ המקורי (ללא סיומת)&lt;BR&gt;- %ext% = תוסף מקורי (כולל הנקודה)&lt;BR&gt;- %num% = מספר&lt;BR&gt;- %folderN% = שם התיקיה, כאשר N הוא הרמה (1 = נוכחי, 2 = אב וכו')&lt;BR&gt;- %% = % תו&lt;BR&gt;ראה &lt;LINK&gt;עזרה&lt;/LINK&gt; למידע נוסף"/>
-    <lblMP3Mask Caption="מַסֵכָה:"/>
+    <lblMP3Mask Caption="תבנית:"/>
     <cbxMP3TwoDigit Caption="מספר רצועה דו ספרתי (הכנס '0' לפני המספר במידת הצורך)"/>
     <cbxMP3Convert Caption="המר תווים לא מורשים כמו ? / \ : &lt; &gt; | ¦ *"/>
 <n/>    <lblMP3Notes Caption="הערות:&lt;BR&gt;- %author% = מחבר&lt;BR&gt;- %title% = כותרת&lt;BR&gt;- %album% = אלבום&lt;BR&gt;- %year% = שנה&lt;BR&gt;- %genre% = ז'אנר&lt;BR&gt;- %comm% = הערה&lt;BR&gt;- %track% = מספר רצועה (ID3V1.1)&lt;BR&gt;- %name% = שם הקובץ המקורי (ללא סיומת)&lt;BR&gt;- %ext% = תוסף מקורי (כולל נקודה)&lt;BR&gt;- %folderN% = שם התיקיה, כאשר N הוא הרמה (1 = נוכחי, 2 = אב וכו')&lt;BR&gt;- %% = % תו&lt;BR&gt;- $if(condition,true-value,false-value)&lt;BR&gt;ראה &lt;LINK&gt;עזרה&lt;/LINK&gt; למידע נוסף"/>
-    <lblDTMask Caption="מַסֵכָה:"/>
+    <lblDTMask Caption="תבנית:"/>
     <cbxDTSuffix Caption="הוסף סיומת אם יותר מקובץ אחד עם אותו תאריך/שעה"/>
-    <lblDTWhich Caption="תאריך שימוש:"/>
-    <rbtDTWhichCreation Caption="יְצִירָה"/>
+    <lblDTWhich Caption="תאריך לשימוש:"/>
+    <rbtDTWhichCreation Caption="יצירה"/>
     <rbtDTWhichModif Caption="שינוי אחרון"/>
-<n/>    <lblDTOffset Caption="לְקַזֵז:"/>
+<n/>    <lblDTOffset Caption="היסט:"/>
 <n/>    <lblDTOffsetSec Caption="שניות"/>
     <lblDTNotes Caption="הערות:"/>
     <lblDTNotes2>
@@ -194,33 +194,33 @@ a/p	משתמש בשעון של 12 שעות עבור השעה או השעה הק�
 אם m או mm מיד אחרי h או hh, נעשה שימוש בדקה ולא בחודש]]>
       </Lines>
     </lblDTNotes2>
-    <lblRandomMask Caption="מַסֵכָה:"/>
-    <lblRandomMethod Caption="שִׁיטָה:"/>
+    <lblRandomMask Caption="תבנית:"/>
+    <lblRandomMethod Caption="שיטה:"/>
     <rbtRandomNumber Caption="מספר אקראי (8 ספרות)"/>
-    <rbtRandomTick Caption="ספירת קרציות של Windows"/>
+    <rbtRandomTick Caption="מונה הזמן של Windows"/>
     <rbtRandomGUID Caption="GUID"/>
     <lblRandomNotes Caption="הערות:&lt;BR&gt;- %name% = שם הקובץ המקורי (ללא סיומת)&lt;BR&gt;- %ext% = תוסף מקורי (כולל הנקודה)&lt;BR&gt;- %random% = מחרוזת שנוצרה באופן אקראי (לעולם לא זהה פעמיים בריצה)&lt;BR&gt;- %% = % תו&lt;BR&gt;ראה &lt;LINK&gt;עזרה&lt;/LINK&gt; למידע נוסף"/>
     <rbtCaseWords Caption="אות ראשונה עליונה אחרי כל אחד מהתווים הבאים:"/>
     <rbtCaseFirst Caption="למעלה האות הראשונה של שם הקובץ"/>
-    <rbtCaseUpper Caption="עֶלִיוֹן"/>
-    <rbtCaseLower Caption="לְהוֹרִיד"/>
+    <rbtCaseUpper Caption="אותיות גדולות"/>
+    <rbtCaseLower Caption="אותיות קטנות"/>
     <cbxCaseLocale Caption="השתמש בהגדרות המקום של Windows כדי לשנות תווים מודגשים"/>
-    <cbxCaseIncludeExt Caption="פנה גם להארכה"/>
+    <cbxCaseIncludeExt Caption="להחיל גם על הסיומת"/>
     <cbxCaseOnlyExt Caption="החל על הרחבה במקום על שם"/>
     <cbxFromListExt Caption="הוסף סיומת מקורית של הקובץ"/>
     <cbxFromListOnlyExt Caption="השתמש בפריטים בתור הרחבות במקום שמות"/>
     <lblFromListNotes Caption="הערות:&lt;BR&gt;- כל שורה מרשימה זו תשמש כשם לקובץ. פריטים משמשים ברצף&lt;BR&gt;- אם שורות ריקות או אם אין מספיק שורות, הקבצים המתאימים לא ישונו"/>
-    <lblRegexp Caption="הַבָּעָה:"/>
+    <lblRegexp Caption="ביטוי:"/>
     <lblRegexpRepl Caption="שם חדש:"/>
     <lblRegexpNotes Caption="הערות:&lt;BR&gt;- ניתן להשתמש בתו \ כדי להימלט תווים מיוחדים (כמו $ ואחרים), השתמש ב-\\ עבור \ פשוט בשם חדש (אם ברצונך למקד את השם החדש לתיקיה אחרת)&lt;BR&gt;- השתמש ב-^ כדי לציין את תחילת השם וב-$ עבור סוף השם&lt;BR&gt;- השם החדש חייב להכיל $1, $2 וכו' כדי לציין היכן יבואו התווים שנמצאו&lt;BR&gt;ראה &lt;LINK&gt;עזרה&lt;/LINK&gt; למידע נוסף על ביטויים רגולריים"/>
-    <lblExifMask Caption="מַסֵכָה:"/>
-<n/>    <lblExifOffset Caption="לְקַזֵז:"/>
+    <lblExifMask Caption="תבנית:"/>
+<n/>    <lblExifOffset Caption="היסט:"/>
 <n/>    <lblExifOffsetSec Caption="שניות"/>
     <lblExifNotes Caption="הערות:&lt;BR&gt;- %name% = שם הקובץ המקורי (ללא סיומת)&lt;BR&gt;- %ext% = תוסף מקורי (כולל הנקודה)&lt;BR&gt;- %datetimeoriginal% או %datetime% = התאריך והשעה המקוריים של התמונה&lt;BR&gt;- %orientation% = כיוון תמונה&lt;BR&gt;- %flash% = פלאש היה מופעל או כבוי&lt;BR&gt;- %% = % תו&lt;BR&gt;ראה &lt;LINK&gt;עזרה&lt;/LINK&gt; למידע נוסף ולרשימה המלאה של תגי EXIF, IPTC ו-XMP"/>
-    <lblEpubMask Caption="מַסֵכָה:"/>
+    <lblEpubMask Caption="תבנית:"/>
     <cbxEpubTwoDigit Caption="מספר סדרה דו ספרתי (הכנס '0' לפני המספר במידת הצורך)"/>
     <lblEpubNotes Caption="הערות:&lt;BR&gt;- %author% = מחבר (כמה מחברים מצטרפים עם &#34; &#38; &#34;)&lt;BR&gt;- %title% = כותרת&lt;BR&gt;- %year% = שנת פרסום&lt;BR&gt;- %publisher% = מוציא לאור&lt;BR&gt;- %lang% = שפה&lt;BR&gt;- %isbn% = ISBN&lt;BR&gt;- %series% = סדרה&lt;BR&gt;- %seriesnum% = מספר בסדרה&lt;BR&gt;- %name% = שם הקובץ המקורי (ללא סיומת)&lt;BR&gt;- %ext% = תוסף מקורי (כולל נקודה)&lt;BR&gt;- %folderN% = שם התיקיה, כאשר N הוא הרמה (1 = נוכחי, 2 = אב וכו')&lt;BR&gt;- %% = % תו&lt;BR&gt;- $if(condition,true-value,false-value)&lt;BR&gt;דוגמה, ללא מקף תלוי כשאין מספר סדרה: %author% - %title%$if(%seriesnum%, - %seriesnum%,)%ext%&lt;BR&gt;ראה &lt;LINK&gt;עזרה&lt;/LINK&gt; למידע נוסף"/>
-    <lstLog Hint="|עֵץ"/>
+    <lstLog Hint="|יומן"/>
     <VarMessages>
       <Item Name="strfltAllFiles" Value="כל הקבצים"/>
       <Item Name="strfltTextFiles" Value="קבצי טקסט"/>
@@ -233,29 +233,29 @@ a/p	משתמש בשעון של 12 שעות עבור השעה או השעה הק�
       <Item Name="strmsgBusy" Value="היישום עסוק: שינוי שם הפעולה מתבצע."/>
       <Item Name="strmsgNothingToDo" Value="אין מה לעשות: אנא בחר לפחות קובץ אחד ופעולה לביצוע."/>
       <Item Name="strlogStartRename" Value="תהליך שינוי השם החל"/>
-      <Item Name="strlogStartPreview" Value="תצוגה מקדימה מרעננת"/>
-      <Item Name="strlogStartRevert" Value="חזור לשמות קודמים"/>
+      <Item Name="strlogStartPreview" Value="רענון התצוגה המקדימה"/>
+      <Item Name="strlogStartRevert" Value="חזרה לשמות הקודמים"/>
       <Item Name="strlogEndRename" Value="תהליך שינוי השם הסתיים"/>
       <Item Name="strlogEndPreview" Value="תהליך התצוגה המקדימה הסתיים"/>
       <Item Name="strlogEndRevert" Value="תהליך החזרה הסתיים"/>
       <Item Name="strlogStoppedByUser" Value="הפעולה הופסקה על ידי המשתמש"/>
-      <Item Name="stradUnknown" Value="אל תעשה כלום"/>
-      <Item Name="stradInclExt" Value=", חלים גם על הארכה"/>
+      <Item Name="stradUnknown" Value="לא לעשות דבר"/>
+      <Item Name="stradInclExt" Value=", להחיל גם על הסיומת"/>
       <Item Name="stradOnlyExt" Value=", החל על סיומת במקום שם"/>
-      <Item Name="stradChangeExt" Value="שנה את התוסף ל&#34;%s&#34;"/>
-      <Item Name="stradChangeExtRmv" Value="הסר את התוסף"/>
-      <Item Name="stradChangeExtNoRepl" Value="הוסף את התוסף &#34;%s&#34;"/>
-      <Item Name="stradStringRepl" Value="החלף את &#34;%s&#34; ב-&#34;%s&#34;"/>
-      <Item Name="stradStringReplAll" Value=", החלף את כל ההתרחשויות"/>
+      <Item Name="stradChangeExt" Value="שינוי הסיומת ל-&#34;%s&#34;"/>
+      <Item Name="stradChangeExtRmv" Value="הסרת הסיומת"/>
+      <Item Name="stradChangeExtNoRepl" Value="הוספת הסיומת &#34;%s&#34;"/>
+      <Item Name="stradStringRepl" Value="החלפת &#34;%s&#34; ב-&#34;%s&#34;"/>
+      <Item Name="stradStringReplAll" Value=", החלפת כל המופעים"/>
       <Item Name="stradStringReplCase" Value=", תלוי רישיות"/>
       <Item Name="stradStringReplWild" Value=", עם תווים כלליים"/>
       <Item Name="stradStringReplBegin" Value=", רק בהתחלה"/>
       <Item Name="stradStringReplEnd" Value=", רק בסוף"/>
       <Item Name="stradMultstrRepl" Value="החלף מחרוזות מרובות באמצעות סט &#34;%s&#34;"/>
-      <Item Name="stradStringIns" Value="הכנס &#34;%s&#34; במיקום %d"/>
+      <Item Name="stradStringIns" Value="הוספת &#34;%s&#34; במיקום %d"/>
       <Item Name="stradMoveStr" Value="העבר %d תווים ממיקום %d% למיקום %d%"/>
-      <Item Name="stradCharDel" Value="מחק %d תווים"/>
-      <Item Name="stradCharDelPos" Value=" בעמדה %d"/>
+      <Item Name="stradCharDel" Value="מחיקת %d תווים"/>
+      <Item Name="stradCharDelPos" Value=" במיקום %d"/>
       <Item Name="stradCharDelStr" Value=" אחרי המחרוזת &#34;%s&#34;"/>
 <n/>      <Item Name="stradCharDelStr2" Value=" לפני המחרוזת &#34;%s&#34;"/>
       <Item Name="stradEnum" Value="צור ספירה עם &#34;%s&#34; מ-%d עד %d לפי %d"/>
@@ -267,20 +267,20 @@ a/p	משתמש בשעון של 12 שעות עבור השעה או השעה הק�
       <Item Name="stradDateTime" Value="צור שמות מתאריך ושעה של קבצים, על סמך המסכה &#34;%s&#34;"/>
       <Item Name="stradDateTimeCreat" Value=" באמצעות תאריך יצירה"/>
       <Item Name="stradDateTimeModif" Value=" באמצעות תאריך השינוי האחרון"/>
-      <Item Name="stradDateTimeSuffix" Value=", הוסף סיומת במידת הצורך"/>
+      <Item Name="stradDateTimeSuffix" Value=", להוסיף סיומת במקרה הצורך"/>
 <n/>      <Item Name="stradDateTimeOffset" Value=" עם היסט של %d"/>
       <Item Name="stradRandom" Value="צור שמות אקראיים באמצעות מסכה &#34;%s&#34;"/>
       <Item Name="stradRandomNumbers" Value=", עם מספרים"/>
       <Item Name="stradRandomTick" Value=", באמצעות מונה התיקונים של Windows"/>
       <Item Name="stradRandomGUID" Value=", באמצעות GUIDs"/>
-      <Item Name="stradCase" Value="שנה רישיות:"/>
+      <Item Name="stradCase" Value="שינוי רישיות:"/>
       <Item Name="stradCaseWords" Value=" האות הראשונה העליונה אחרי כל אחד מהתווים &#34;%s&#34;"/>
       <Item Name="stradCaseFirst" Value=" האות הראשונה העליונה של השם"/>
-      <Item Name="stradCaseUpper" Value=" הכל באותיות רישיות"/>
-      <Item Name="stradCaseLower" Value=" הכל באותיות קטנות"/>
+      <Item Name="stradCaseUpper" Value=" הכול באותיות גדולות"/>
+      <Item Name="stradCaseLower" Value=" הכול באותיות קטנות"/>
       <Item Name="stradCaseLocale" Value=", באמצעות הגדרות המקום של Windows"/>
       <Item Name="stradFromList" Value="שנה שם קבצים באמצעות רשימה שצוינה"/>
-      <Item Name="stradFromListExt" Value=", הוסף סיומת מקורית"/>
+      <Item Name="stradFromListExt" Value=", הוספת הסיומת המקורית"/>
       <Item Name="stradFromListOnlyExt" Value=", השתמש בפריטים בתור הרחבות במקום שמות"/>
       <Item Name="stradRegexp" Value="שנה שם קבצים באמצעות ביטוי רגולרי"/>
       <Item Name="stradExif" Value="צור שמות עם מידע EXIF, על סמך המסכה &#34;%s&#34;"/>
@@ -299,35 +299,35 @@ a/p	משתמש בשעון של 12 שעות עבור השעה או השעה הק�
       <Item Name="strfs404" Value="קובץ המקור לא נמצא"/>
       <Item Name="strfsAlreadyExist" Value="קובץ או תיקיה בשם זה כבר קיימים"/>
       <Item Name="strfeIdentical" Value="השם החדש זהה לשם הישן"/>
-      <Item Name="strhintNotAgain" Value="אל תציג את הרמז הזה שוב"/>
+      <Item Name="strhintNotAgain" Value="לא להציג שוב רמז זה"/>
       <Item Name="strhintShowPreview" Value="עמודת התצוגה המקדימה גלויה כעת. אם ברצונך להסתיר אותו, לחץ באמצעות לחצן העכבר הימני על כותרות העמודות של רשימת הקבצים."/>
     </VarMessages>
   </MainForm>
-  <AboutForm Caption="לגבי התוכנית הזו">
+  <AboutForm Caption="אודות התוכנית">
     <btn1 Caption="History"/>
     <btn2 Caption="Close"/>
     <tshGeneral Caption="General"/>
     <tshCredits Caption="Credits"/>
-    <btn1 Caption="הִיסטוֹרִיָה"/>
-    <btn2 Caption="לִסְגוֹר"/>
-    <tshGeneral Caption="כְּלָלִי"/>
+    <btn1 Caption="היסטוריה"/>
+    <btn2 Caption="סגירה"/>
+    <tshGeneral Caption="כללי"/>
     <tshCredits Caption="קרדיטים"/>
   </AboutForm>
   <MessageWin>
     <Captions>
       <Strings>
-        <Item Index="0" Value="אַזהָרָה"/>
-        <Item Index="1" Value="שְׁגִיאָה"/>
-        <Item Index="2" Value="מֵידָע"/>
-        <Item Index="3" Value="אִשׁוּר"/>
-        <Item Index="4" Value="כֵּן"/>
-        <Item Index="5" Value="לֹא"/>
-        <Item Index="6" Value="בְּסֵדֶר"/>
-        <Item Index="7" Value="לְבַטֵל"/>
-        <Item Index="8" Value="לְהַפִּיל"/>
-        <Item Index="9" Value="נסה שוב"/>
-        <Item Index="10" Value="לְהִתְעַלֵם"/>
-        <Item Index="11" Value="כֹּל"/>
+        <Item Index="0" Value="אזהרה"/>
+        <Item Index="1" Value="שגיאה"/>
+        <Item Index="2" Value="מידע"/>
+        <Item Index="3" Value="אישור"/>
+        <Item Index="4" Value="כן"/>
+        <Item Index="5" Value="לא"/>
+        <Item Index="6" Value="אישור"/>
+        <Item Index="7" Value="ביטול"/>
+        <Item Index="8" Value="ביטול"/>
+        <Item Index="9" Value="ניסיון חוזר"/>
+        <Item Index="10" Value="התעלמות"/>
+        <Item Index="11" Value="הכול"/>
         <Item Index="12" Value="לא לכולם"/>
         <Item Index="13" Value="כן לכולם"/>
         <Item Index="14" Value="עזרה"/>
@@ -369,19 +369,19 @@ a/p	משתמש בשעון של 12 שעות עבור השעה או השעה הק�
         <Item Index="2" Value="Blended light when inactive (XP style)"/>
         <Item Index="3" Value="Blended dark when inactive"/>
         <Item Index="4" Value="Always colored"/>
-        <Item Index="0" Value="אוֹטוֹמָטִי"/>
+        <Item Index="0" Value="אוטומטי"/>
         <Item Index="1" Value="אפור כאשר לא פעיל"/>
         <Item Index="2" Value="אור מעורבב כאשר אינו פעיל (סגנון XP)"/>
-        <Item Index="3" Value="מעורבב כהה כאשר אינו פעיל"/>
+        <Item Index="3" Value="כהה מעורבב כשאינו פעיל"/>
         <Item Index="4" Value="תמיד צבעוני"/>
       </Items>
     </cmbColorType>
     <cbxOfficeXP Caption="בסגנון Office XP"/>
-    <cbxOfficeXP Caption="Office XP style"/>
+    <cbxOfficeXP Caption="בסגנון Office XP"/>
     <lbhDragdrop Caption="גרור ושחרר"/>
-    <lbhDragdrop Caption="Drag &#38; Drop"/>
+    <lbhDragdrop Caption="גרירה ושחרור"/>
     <cbxDragdropNoAsk Caption="אל תשאל מה לעשות, השתמש תמיד באפשרויות הבאות:"/>
-    <cbxDragdropNoAsk Caption="Do not ask what to do, always use the following options:"/>
+    <cbxDragdropNoAsk Caption="לא לשאול מה לעשות, להשתמש תמיד באפשרויות הבאות:"/>
     <DragdropOptions>
       <cbxFiles Caption="Add files of selected folders"/>
       <cbxFolders Caption="Add selected folders"/>
@@ -391,36 +391,36 @@ a/p	משתמש בשעון של 12 שעות עבור השעה או השעה הק�
       <cbxRecursive Caption="החל את שתי האפשרויות הללו גם על תיקיות משנה"/>
     </DragdropOptions>
     <lbhBehaviour Caption="רשימת התנהגות"/>
-    <lbhBehaviour Caption="List behaviour"/>
+    <lbhBehaviour Caption="התנהגות הרשימה"/>
     <cbxLaunchFile Caption="הפעל את הקובץ בלחיצה כפולה"/>
-    <cbxLaunchFile Caption="Launch file on double click"/>
+    <cbxLaunchFile Caption="הפעלת הקובץ בלחיצה כפולה"/>
     <lbhRenaming Caption="שינוי שם הקובץ"/>
-    <lbhRenaming Caption="File renaming"/>
+    <lbhRenaming Caption="שינוי שמות קבצים"/>
     <cbxCopy Caption="העתק במקום שנה שם"/>
-    <cbxCopy Caption="Copy instead of Rename"/>
+    <cbxCopy Caption="העתקה במקום שינוי שם"/>
     <cbxGenerLog Caption="צור יומן"/>
-    <cbxGenerLog Caption="Generate log"/>
+    <cbxGenerLog Caption="יצירת יומן"/>
 <n/>    <cbxDSTRelativeToFile Caption="קיזוז DST הקשור לתאריך הקובץ"/> <!-- note for translators: DST = daylight saving time -->
-<n/>    <cbxDSTRelativeToFile Caption="DST offset related to file date"/> <!-- note for translators: DST = daylight saving time -->
+<n/>    <cbxDSTRelativeToFile Caption="היסט שעון הקיץ לפי תאריך הקובץ"/> <!-- note for translators: DST = daylight saving time -->
     <lbhFoldersRules Caption="כללי תיקיה"/>
 <n/>    <lblForceFont Caption="הערה: מומלץ להשתמש ב-Noto Sans, DejaVu Sans או Arial Unicode MS אם זמין"/>
     <lbhDropdown Caption="שדות נפתחים"/>
     <lblDropdownMax Caption="מספר הערכים שיש לשמור בהיסטוריה:"/>
     <cbxDropdownComplete Caption="השלמה אוטומטית עם ערכי היסטוריה בזמן ההקלדה"/>
     <lbhToolbars Caption="סרגלי כלים"/>
-    <lblIconSet Caption="ערכת אייקונים:"/>
-    <lblColorType Caption="סוג צבע:"/>
-    <lbhFoldersRules Caption="Folder rules"/>
+    <lblIconSet Caption="ערכת סמלים:"/>
+    <lblColorType Caption="סוג הצבע:"/>
+    <lbhFoldersRules Caption="כללים לתיקיות"/>
     <cbxForceDir Caption="כפה ספריות (מאפשר ליצור תיקיות אם &#34;\&#34; נמצאות בשמות)"/>
-    <cbxForceDir Caption="Force directories (allows to create folders if &#34;\&#34; are found in names)"/>
+    <cbxForceDir Caption="יצירת תיקיות כפויה (מאפשר ליצור תיקיות אם יש &#34;\&#34; בשמות)"/>
     <cbxDetectAbsdir Caption="זיהוי &#34;:\&#34; או &#34;\\&#34; כנתיב מוחלט (מאפשר להעביר קבצים לכל מקום)"/>
-    <cbxDetectAbsdir Caption="Detect a &#34;:\&#34; or &#34;\\&#34; as an absolute path (allows to move files to anywhere)"/>
+    <cbxDetectAbsdir Caption="לזהות &#34;:\&#34; או &#34;\\&#34; כנתיב מוחלט (מאפשר להעביר קבצים לכל מקום)"/>
     <cbxFolderExt Caption="שקול את ה&#34;.&#34; האחרון בשם תיקיה כמפריד סיומת, כמו עבור קבצים"/>
-    <cbxFolderExt Caption="Consider the last &#34;.&#34; in a folder name as extension delimiter, like for files"/>
+    <cbxFolderExt Caption="להתייחס ל-&#34;.&#34; האחרונה בשם תיקייה כמפריד סיומת, כמו בקבצים"/>
     <lbhWhenStarted Caption="כאשר שינוי השם מתחיל"/>
-    <lbhWhenStarted Caption="When renaming starts"/>
+    <lbhWhenStarted Caption="בתחילת שינוי השמות"/>
     <cbxStartSwitch Caption="עבור אל:"/>
-    <cbxStartSwitch Caption="Switch to:"/>
+    <cbxStartSwitch Caption="מעבר אל:"/>
     <cmbStartSwitch>
       <Items>
         <Item Index="0" Value="Files list"/>
@@ -432,11 +432,11 @@ a/p	משתמש בשעון של 12 שעות עבור השעה או השעה הק�
       </Items>
     </cmbStartSwitch>
     <cbxStartClearLog Caption="נקה יומן"/>
-    <cbxStartClearLog Caption="Clear log"/>
+    <cbxStartClearLog Caption="ניקוי היומן"/>
     <lbhWhenFinished Caption="כאשר שינוי השם מסתיים"/>
-    <lbhWhenFinished Caption="When renaming ends"/>
+    <lbhWhenFinished Caption="בסיום שינוי השמות"/>
     <cbxFinishSwitch Caption="עבור אל:"/>
-    <cbxFinishSwitch Caption="Switch to:"/>
+    <cbxFinishSwitch Caption="מעבר אל:"/>
     <cmbFinishSwitch>
       <Items>
         <Item Index="0" Value="Files list"/>
@@ -448,41 +448,41 @@ a/p	משתמש בשעון של 12 שעות עבור השעה או השעה הק�
       </Items>
     </cmbFinishSwitch>
     <cbxClearFilesList Caption="נקה את רשימת הקבצים"/>
-    <cbxClearFilesList Caption="Clear files list"/>
+    <cbxClearFilesList Caption="ניקוי רשימת הקבצים"/>
     <cbxClearBatchList Caption="נקה רשימת אצווה"/>
-    <cbxClearBatchList Caption="Clear batch list"/>
+    <cbxClearBatchList Caption="ניקוי רשימת האצווה"/>
     <cbxSaveLog Caption="שמור יומן בקובץ:"/>
-    <cbxSaveLog Caption="Save log to file:"/>
+    <cbxSaveLog Caption="שמירת היומן לקובץ:"/>
     <btnSaveLog Hint="לְדַפדֵף..."/>
-    <btnSaveLog Hint="Browse..."/>
+    <btnSaveLog Hint="עיון..."/>
     <cbxSaveLogAppend Caption="הוסף לקובץ הנוכחי"/>
-    <cbxSaveLogAppend Caption="Append to current file"/>
+    <cbxSaveLogAppend Caption="הוספה לקובץ הקיים"/>
     <lbhLanguage Caption="שָׂפָה"/>
-    <lbhLanguage Caption="Language"/>
+    <lbhLanguage Caption="שפה"/>
     <LanguageFrame>
       <lstLanguages>
         <Columns>
           <Column Index="0" Caption="Name"/>
           <Column Index="1" Caption="Local name"/>
-          <Column Index="0" Caption="שֵׁם"/>
+          <Column Index="0" Caption="שם"/>
           <Column Index="1" Caption="שם מקומי"/>
         </Columns>
       </lstLanguages>
       <lblVersion Caption="גִרְסָה:"/>
-      <lblVersion Caption="Version:"/>
+      <lblVersion Caption="גרסה:"/>
       <lblMadeby Caption="נעשה על ידי:"/>
-      <lblMadeby Caption="Made by:"/>
+      <lblMadeby Caption="מאת:"/>
       <lblComments Caption="הערות:"/>
-      <lblComments Caption="Comments:"/>
+      <lblComments Caption="הערות:"/>
     </LanguageFrame>
     <btn1 Caption="עזרה"/>
-    <btn2 Caption="לְבַטֵל"/>
-    <btn3 Caption="בְּסֵדֶר"/>
-    <tshDisplay Caption="לְהַצִיג"/>
+    <btn2 Caption="ביטול"/>
+    <btn3 Caption="אישור"/>
+    <tshDisplay Caption="תצוגה"/>
     <tshAdding Caption="קבצים &#38;&#38; תיקיות"/>
     <tshProcessing Caption="עיבוד"/>
     <tshEvents Caption="אירועים"/>
-    <tshLanguage Caption="שָׂפָה"/>
+    <tshLanguage Caption="שפה"/>
     <lbhLists Caption="רשימות"/>
     <cbxRealtimeUpdate Caption="עדכון בזמן אמת בעת שינוי שמות של קבצים"/>
     <cbxResizeColsFiles Caption="שנה אוטומטית את גודל העמודות של רשימת הקבצים"/>
@@ -504,9 +504,9 @@ a/p	משתמש בשעון של 12 שעות עבור השעה או השעה הק�
       <cbxRecursive Caption="החל את שתי האפשרויות הללו גם על תיקיות משנה"/>
     </Options>
     <btn1 Caption="עזרה"/>
-    <btn2 Caption="לְבַטֵל"/>
-    <btn3 Caption="בְּסֵדֶר"/>
-    <btn4 Caption="רֶשֶׁת..."/>
+    <btn2 Caption="ביטול"/>
+    <btn3 Caption="אישור"/>
+    <btn4 Caption="רשת..."/>
   </SelectDirectoryForm>
   <DragdropOptionsForm Caption="אפשרויות גרירה ושחרור">
     <btn1 Caption="Help"/>
@@ -522,10 +522,10 @@ a/p	משתמש בשעון של 12 שעות עבור השעה או השעה הק�
       <cbxRecursive Caption="החל את שתי האפשרויות הללו גם על תיקיות משנה"/>
     </Options>
     <cbxNotAgain Caption="אל תציג את החלון הזה שוב (שמור את האפשרויות שנבחרו לפעמים הבאות)"/>
-    <cbxNotAgain Caption="Do not show this window again (keep selected options for next times)"/>
+    <cbxNotAgain Caption="לא להציג חלון זה שוב (לשמור את האפשרויות שנבחרו לפעמים הבאות)"/>
     <btn1 Caption="עזרה"/>
-    <btn2 Caption="לְבַטֵל"/>
-    <btn3 Caption="בְּסֵדֶר"/>
+    <btn2 Caption="ביטול"/>
+    <btn3 Caption="אישור"/>
     <lblOptions Caption="אפשרויות לשימוש כדי להוסיף קבצים שנמחקו:"/>
   </DragdropOptionsForm>
   <QtPort>
@@ -533,23 +533,23 @@ a/p	משתמש בשעון של 12 שעות עבור השעה או השעה הק�
     <Item Name="settingsStorage" Value="אחסון הגדרות"/>
     <Item Name="couldNotWriteThe" Value="לא ניתן היה לכתוב את ההגדרות בתיקיית התוכנית."/>
     <Item Name="theNewLanguageIs" Value="השפה החדשה משמשת בפעם הבאה שהתוכנית מתחילה."/>
-    <Item Name="history" Value="שנה היסטוריה"/>
+    <Item Name="history" Value="היסטוריה"/>
     <Item Name="naturalSortInFiles" Value="מיון טבעי ברשימת הקבצים (2 לפני 10) במקום אלפביתי"/>
     <Item Name="modernInterfaceLayoutUsed" Value="פריסת ממשק מודרנית"/>
     <Item Name="theNewInterfaceIs" Value="הממשק החדש משמש בפעם הבאה שהתוכנית מתחילה."/>
-    <Item Name="modify" Value="לְשַׁנוֹת"/>
+    <Item Name="modify" Value="עריכה"/>
     <Item Name="pagesLayoutModernInterface" Value="פריסת דפים (ממשק מודרני):"/>
     <Item Name="tabs" Value="כרטיסיות"/>
-    <Item Name="theme" Value="נוֹשֵׂא:"/>
-    <Item Name="followTheSystem" Value="עקוב אחר המערכת"/>
-    <Item Name="light" Value="אוֹר"/>
-    <Item Name="dark" Value="כֵּהֶה"/>
+    <Item Name="theme" Value="ערכת נושא:"/>
+    <Item Name="followTheSystem" Value="לפי המערכת"/>
+    <Item Name="light" Value="בהיר"/>
+    <Item Name="dark" Value="כהה"/>
     <Item Name="lightDark" Value="בהיר / כהה"/>
     <Item Name="switchBetweenTheLight" Value="מעבר בין הנושא הבהיר והכהה"/>
-    <Item Name="singleScreenInBands" Value="מסך בודד, בלהקות"/>
-    <Item Name="singleScreenInColumns" Value="מסך בודד, בעמודות"/>
-    <Item Name="validateTheModification" Value="אמת את השינוי"/>
-    <Item Name="cancelTheModification" Value="בטל את השינוי"/>
+    <Item Name="singleScreenInBands" Value="מסך אחד, ברצועות"/>
+    <Item Name="singleScreenInColumns" Value="מסך אחד, בעמודות"/>
+    <Item Name="validateTheModification" Value="אישור השינוי"/>
+    <Item Name="cancelTheModification" Value="ביטול השינוי"/>
     <Item Name="modificationOfAction" Value="שינוי פעולה %1"/>
     <Item Name="replaceTheSelectedAction" Value="החלף את הפעולה שנבחרה בהגדרות הנוכחיות (לחץ פעמיים על פעולה כדי לטעון את ההגדרות שלה)"/>
     <Item Name="settingsLoadedChangeThem" Value="הגדרות שנטענו: שנה אותן, ולאחר מכן אמת את השינוי"/>
@@ -566,16 +566,16 @@ a/p	משתמש בשעון של 12 שעות עבור השעה או השעה הק�
     <Item Name="noFileFoundIn" Value="לא נמצא קובץ ב-%1"/>
     <Item Name="alreadyRunning" Value="Ant Renamer Qt כבר פועל: רק מופע אחד יכול להיות פתוח בכל פעם."/>
     <Item Name="iptckeywordsXmptitleIptcAnd" Value="%IptcKeywords%, %XmpTitle%... = נתוני IPTC ו-XMP (מילות מפתח, כותרת, מחבר, מקום...)"/>
-    <Item Name="position" Value="מַצָב:"/>
-    <Item Name="string" Value="חוּט:"/>
-    <Item Name="license" Value="רִשָׁיוֹן:"/>
+    <Item Name="position" Value="מיקום:"/>
+    <Item Name="string" Value="מחרוזת:"/>
+    <Item Name="license" Value="רישיון:"/>
     <Item Name="webSiteAddress" Value="כתובת אתר אינטרנט: "/>
     <Item Name="eMailAddress" Value="כתובת דואר אלקטרוני: "/>
     <Item Name="antRenamerQtIs" Value="Ant Renamer Qt הוא יציאת C++/Qt של Ant Renamer על ידי Antoine Potten, שפותחה במקביל לתוכנית המקורית. יציאה (Windows ו-Linux): Frédéric Biron."/>
     <Item Name="antRenamerQtSupport" Value="תמיכת Ant Renamer Qt: "/>
-    <Item Name="issuesAndDiscussions" Value="נושאים ודיונים"/>
+    <Item Name="issuesAndDiscussions" Value="תקלות ודיונים"/>
     <Item Name="supportByEmail" Value="תמיכה באמצעות דואר אלקטרוני (אין צורך בחשבון GitHub): "/>
-    <Item Name="port" Value="נָמָל:"/>
+    <Item Name="port" Value="הסבה:"/>
     <Item Name="cQtPortAnd" Value="יציאת C++/Qt 6 ויציאת Linux: "/>
     <Item Name="components" Value="רכיבים:"/>
     <Item Name="icons" Value="סמלים:"/>
@@ -583,34 +583,34 @@ a/p	משתמש בשעון של 12 שעות עבור השעה או השעה הק�
     <Item Name="thanksChineseOriginal" Value="תרגום מקורי לסינית (פשוטה)."/>
     <Item Name="thanksChineseUpdate" Value="עדכון של התרגום לסינית (פשוטה)."/>
     <Item Name="translations" Value="תרגומים:"/>
-    <Item Name="thanksTo" Value="תודה ל:"/>
+    <Item Name="thanksTo" Value="תודות:"/>
     <Item Name="andAllThePeople" Value="...וכל האנשים ששלחו לי הצעות והערות"/>
     <Item Name="thisProgramIsFree" Value="תוכנית זו היא תוכנה חופשית; אתה יכול להפיץ אותו מחדש ו/או לשנות אותו תחת תנאי הרישיון הציבורי הכללי של GNU כפי שפורסם על ידי קרן התוכנה החופשית; או גרסה 2 של הרישיון, או (לפי בחירתך) כל גרסה מאוחרת יותר. תוכנית זו מופצת בתקווה שהיא תהיה שימושית, אך ללא כל אחריות; אפילו ללא האחריות המשתמעת של סחירות או התאמה למטרה מסוימת. עיין ב&lt;a href='https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'&gt;רישיון הציבור הכללי של GNU&lt;/a&gt; לפרטים נוספים."/>
     <Item Name="updatesHeader" Value="עדכונים"/>
     <Item Name="updatesCheckAtStart" Value="חפש גרסה חדשה בהתחלה (פעם ביום, שואל GitHub; שום דבר אחר לא נשלח)"/>
     <Item Name="updatesIncludePre" Value="ספר לי גם על מועמדי בטא ושחרור (אחרת גרסאות סופיות בלבד)"/>
-    <Item Name="updatesCheckButton" Value="בדוק אם יש עדכונים"/>
-    <Item Name="updatesTitle" Value="בדיקת עדכון"/>
+    <Item Name="updatesCheckButton" Value="בדיקת עדכונים"/>
+    <Item Name="updatesTitle" Value="בדיקת עדכונים"/>
     <Item Name="updatesError" Value="לא ניתן היה לחפש עדכונים: %1"/>
     <Item Name="updatesUpToDate" Value="גרסה זו מעודכנת."/>
     <Item Name="updatesAvailable" Value="גרסה חדשה זמינה: %1 (יש לך %2)."/>
-    <Item Name="updatesDownloadForSystem" Value="הורד עבור מחשב זה"/>
-    <Item Name="updatesViewRelease" Value="הצג גרסה"/>
-    <Item Name="updatesLater" Value="מְאוּחָר יוֹתֵר"/>
+    <Item Name="updatesDownloadForSystem" Value="הורדה למחשב זה"/>
+    <Item Name="updatesViewRelease" Value="הצגת הגרסה"/>
+    <Item Name="updatesLater" Value="אחר כך"/>
     <Item Name="addHiddenFiles" Value="כלול קבצי מערכת מוסתרים בעת הוספת תיקיה"/>
-    <Item Name="renameHiddenWarning" Value="%1 קבצי מערכת מוסתרים או קבצי מערכת נמצאים ברשימה ושמותיהם ישתנו. שינוי שמם יכול לשבור תוכניות או את המערכת. לְהַמשִׁיך?"/>
+    <Item Name="renameHiddenWarning" Value="%1 קבצי מערכת מוסתרים או קבצי מערכת נמצאים ברשימה ושמותיהם ישתנו. שינוי שמם יכול לשבור תוכניות או את המערכת. להמשיך?"/>
     <Item Name="showHiddenCaption" Value="קבצים נסתרים"/>
     <Item Name="showHiddenHint" Value="הצג את הקבצים המוסתרים וקבצי המערכת של הרשימה; מוסתרים, שמם לא שונה"/>
-    <Item Name="undoHistoryCaption" Value="שנה היסטוריה"/>
+    <Item Name="undoHistoryCaption" Value="היסטוריה"/>
     <Item Name="undoHistoryHint" Value="שינוי שם כרטיסים: חוזר למעבר נתון"/>
-    <Item Name="undoHistoryTitle" Value="שינוי שם ההיסטוריה"/>
+    <Item Name="undoHistoryTitle" Value="היסטוריית שינויי השמות"/>
     <Item Name="undoHistoryInfo" Value="עוברים, הכי חדש ראשון, לפי הפעלה (נשמר כשהתוכנית סגורה). בתוך הפעלה, מעברים מתבטלים בזה אחר זה מהקודם: בחירה במעבר מבטלת אותו והמעברים שבוצעו אחריו באותה הפעלה. במפגשים האחרים לא נוגעים."/>
-    <Item Name="undoHistorySession" Value="הפעלה של %1"/>
+    <Item Name="undoHistorySession" Value="הפעלה מ-%1"/>
     <Item Name="undoHistoryRow" Value="#%1 %2 - %3 מהלכים - %4"/>
-    <Item Name="undoHistoryButton" Value="בטל עד המעבר הזה"/>
-    <Item Name="undoHistoryConfirm" Value="לבטל %1 מעברים?"/>
+    <Item Name="undoHistoryButton" Value="ביטול עד סבב זה"/>
+    <Item Name="undoHistoryConfirm" Value="לבטל %1 סבבים?"/>
     <Item Name="undoNothing" Value="אין מה לבטל: שום שינוי שם בהיסטוריה."/>
-    <Item Name="undoHistoryClear" Value="נקה את ההיסטוריה"/>
+    <Item Name="undoHistoryClear" Value="ניקוי ההיסטוריה"/>
     <Item Name="undoHistoryClearConfirm" Value="שכח את כל האישורים? לא ניתן עוד לבטל אותם."/>
     <Item Name="undoChanged" Value="הקובץ שונה לאחר שינוי השם"/>
     <Item Name="undoCopyNotDeleted" Value="לא ניתן למחוק את העותק %1"/>
@@ -628,53 +628,53 @@ a/p	משתמש בשעון של 12 שעות עבור השעה או השעה הק�
     <Item Name="dateSidecarsFollowed" Value="(%1 קבצים צדדיים ניתנים באותו תאריך)"/>
     <Item Name="dateFollows" Value="עוקב אחר התמונה שלו"/>
     <Item Name="dateWillChangeSidecars" Value="ישתנה, עם %1 קבצים צדדיים"/>
-    <Item Name="dateMenu" Value="קבע תאריכים מ-EXIF..."/>
+    <Item Name="dateMenu" Value="קביעת תאריכים מ-EXIF..."/>
     <Item Name="dateMenuHint" Value="תן לקבצים את תאריך הצילום ב-EXIF כתאריך השינוי שלהם"/>
-    <Item Name="dateDlgTitle" Value="הגדר את התאריכים מ-EXIF"/>
-    <Item Name="dateNoFiles" Value="אין קובץ: הוסף קבצים תחילה."/>
+    <Item Name="dateDlgTitle" Value="קביעת התאריכים מ-EXIF"/>
+    <Item Name="dateNoFiles" Value="אין קבצים: יש להוסיף קבצים תחילה."/>
     <Item Name="dateIntro" Value="תאריך השינוי של כל קובץ למטה יהפוך לתאריך הצילום הכתוב בנתוני ה-EXIF שלו. רק התאריך שנשמר על ידי מערכת הקבצים משנה: את תוכן הקובץ, נתוני ה-EXIF שלו והתגים שלו לא נוגעים. קובץ ללא תאריך צילום EXIF ​​נשאר לבד.&#10;&#10;תאריך השינוי אינו הוכחה לאותנטיות. עבור מסמכי מקור שחייבים להישאר עדות, עבדו על עותקים (אפשרות &#34;העתק במקום לשנות שם&#34;). אפשר לבטל את זה מההיסטוריה."/>
-    <Item Name="dateColFile" Value="קוֹבֶץ"/>
+    <Item Name="dateColFile" Value="קובץ"/>
     <Item Name="dateColCurrent" Value="תאריך שינוי"/>
     <Item Name="dateColShot" Value="תאריך צילום EXIF"/>
-    <Item Name="dateColResult" Value="תוֹצָאָה"/>
+    <Item Name="dateColResult" Value="תוצאה"/>
     <Item Name="dateWillChange" Value="ישתנה"/>
-    <Item Name="dateAlreadyRight" Value="כבר צודק"/>
+    <Item Name="dateAlreadyRight" Value="כבר נכון"/>
     <Item Name="dateCount" Value="%1 קבצים יקבלו תאריך שינוי חדש."/>
-    <Item Name="dateGo" Value="קבעו את התאריכים"/>
+    <Item Name="dateGo" Value="קביעת התאריכים"/>
     <Item Name="dateLogStart" Value="הגדרת תאריכי השינוי מתאריכי הצילום ב-EXIF"/>
     <Item Name="dateLogEnd" Value="תהליך קביעת התאריך הסתיים"/>
     <Item Name="dateLogSummary" Value="תאריכים השתנו: %1, שגיאות: %2"/>
     <Item Name="undoLogStart" Value="ביטול שינוי השם האחרון עובר"/>
-    <Item Name="undoOptHeader" Value="לחצן בטל"/>
-    <Item Name="undoOptLabel" Value="כפתור בטל:"/>
-    <Item Name="undoOptLast" Value="מבטל את המעבר האחרון"/>
+    <Item Name="undoOptHeader" Value="לחצן הביטול"/>
+    <Item Name="undoOptLabel" Value="לחצן הביטול:"/>
+    <Item Name="undoOptLast" Value="מבטל את הסבב האחרון"/>
     <Item Name="undoOptHistory" Value="פותח את ההיסטוריה של הפסים"/>
-    <Item Name="openCaption" Value="כדי לפתוח"/>
-    <Item Name="saveLogCaption" Value="שמור יומן"/>
+    <Item Name="openCaption" Value="פתיחה"/>
+    <Item Name="saveLogCaption" Value="שמירת היומן"/>
     <Item Name="textFilesTxtAll" Value="קבצי טקסט (*.txt);;כל הקבצים (*.*)"/>
     <Item Name="textFilesLog" Value="קבצי טקסט (*.log *.txt)"/>
     <Item Name="versionNumber" Value="גרסה %1"/>
-    <Item Name="helpBack" Value="בְּחֲזָרָה"/>
-    <Item Name="helpForward" Value="קָדִימָה"/>
-    <Item Name="exportPreviewMenu" Value="ייצא תצוגה מקדימה..."/>
+    <Item Name="helpBack" Value="הקודם"/>
+    <Item Name="helpForward" Value="הבא"/>
+    <Item Name="exportPreviewMenu" Value="ייצוא התצוגה המקדימה..."/>
     <Item Name="filterMenu" Value="סינון קבצים..."/>
     <Item Name="filterTitle" Value="סינון קבצים"/>
-    <Item Name="filterDateKind" Value="תאריך להסתכל עליו:"/>
+    <Item Name="filterDateKind" Value="תאריך לבדיקה:"/>
     <Item Name="filterModified" Value="תאריך שינוי"/>
     <Item Name="filterCreated" Value="תאריך יצירה"/>
     <Item Name="filterShot" Value="תאריך צילום (EXIF; תאריך שינוי אחר)"/>
-    <Item Name="filterFrom" Value="מִן"/>
-    <Item Name="filterTo" Value="אֶל"/>
-    <Item Name="filterTimeFrom" Value="שעה ביום, מ"/>
-    <Item Name="filterTimeTo" Value="אֶל"/>
-    <Item Name="filterMin" Value="גודל לפחות"/>
-    <Item Name="filterMax" Value="גודל לכל היותר"/>
-    <Item Name="filterKeep" Value="שמור את הקבצים התואמים"/>
-    <Item Name="filterRemove" Value="הסר את הקבצים התואמים"/>
+    <Item Name="filterFrom" Value="מתאריך"/>
+    <Item Name="filterTo" Value="עד"/>
+    <Item Name="filterTimeFrom" Value="שעה ביום, מ-"/>
+    <Item Name="filterTimeTo" Value="עד"/>
+    <Item Name="filterMin" Value="גודל מינימלי"/>
+    <Item Name="filterMax" Value="גודל מרבי"/>
+    <Item Name="filterKeep" Value="להשאיר את הקבצים המתאימים"/>
+    <Item Name="filterRemove" Value="להסיר את הקבצים המתאימים"/>
     <Item Name="filterNothing" Value="אין מה לסנן: סמן לפחות קריטריון אחד."/>
     <Item Name="filterCount" Value="%1 קבצים, %2 מוסתרים על ידי המסנן"/>
     <Item Name="filterActiveHint" Value="מסנן מסתיר %1 קבצים מהרשימה. לחץ כדי לתקן אותו או כדי לנקות אותו."/>
-    <Item Name="filterClear" Value="נקה את המסנן"/>
+    <Item Name="filterClear" Value="ניקוי המסנן"/>
     <Item Name="filterHint" Value="שמור או הסר את קבצי הרשימה לפי שם, תאריך, שעה ביום וגודל"/>
     <Item Name="filterPutBack" Value="החזר תחילה את %1 הקבצים שהוסרו על ידי המסנן הקודם"/>
     <Item Name="filterNoFile" Value="אין קובץ לסינון: הוסף תחילה קבצים."/>
@@ -682,7 +682,7 @@ a/p	משתמש בשעון של 12 שעות עבור השעה או השעה הק�
     <Item Name="exportPreviewCsv" Value="קובץ CSV, שמות נוכחיים וחדשים (*.csv)"/>
     <Item Name="saveLogCsv" Value="קובץ CSV (*.csv)"/>
     <Item Name="exportPreviewTxt" Value="קובץ טקסט, שמות חדשים בלבד (*.txt)"/>
-    <Item Name="typeFolderPath" Value="או הקלד את הנתיב של תיקיה"/>
+    <Item Name="typeFolderPath" Value="או להקליד נתיב של תיקייה"/>
     <Item Name="webSiteQt" Value="אתר האינטרנט Ant Renamer Qt: "/>
     <Item Name="onlineHelp" Value="עזרה מקוונת: "/>
     <Item Name="webSiteOriginal" Value="אתר האינטרנט של התוכנית המקורית (אנטואן פוטן): "/>
@@ -691,22 +691,22 @@ a/p	משתמש בשעון של 12 שעות עבור השעה או השעה הק�
     <Item Name="couldNotRead" Value="לא ניתן היה לקרוא את %1"/>
     <Item Name="couldNotWriteFile" Value="לא ניתן היה לכתוב את %1"/>
     <Item Name="invalidRegexp" Value="ביטוי רגולרי לא חוקי: %1"/>
-    <Item Name="logReverted" Value="הוחזר"/>
+    <Item Name="logReverted" Value="שוחזר"/>
     <Item Name="helpNotFound" Value="קבצי העזרה לא נמצאו ב:&#10;%1&#10;&#10;לפתוח את העזרה המקוונת במקום?"/>
     <Item Name="newNameInvalidChar" Value="השם החדש מכיל תו לא חוקי"/>
     <Item Name="nameTooLongBytes" Value="השם ארוך מדי (%1 בייטים, הגבלה של %2)"/>
     <Item Name="nameTooLongChars" Value="השם ארוך מדי (%1 תווים, הגבלה %2)"/>
     <Item Name="shortenNames" Value="קיצור שמות ארוכים מדי עבור היעד (סוף השם נחתך, הסיומת נשמרת)"/>
     <Item Name="trayHeader" Value="אזור הודעות"/>
-    <Item Name="startMinimized" Value="התחל ממוזער"/>
+    <Item Name="startMinimized" Value="הפעלה ממוזערת"/>
     <Item Name="minToTray" Value="מזעור לאזור ההודעות"/>
     <Item Name="closeToTray" Value="לחצן סגור (X): הסתר באזור ההודעות במקום לצאת"/>
     <Item Name="noTrayHere" Value="לא נמצא אזור הודעות בשולחן העבודה הזה: אפשרות זו אינה עושה דבר כאן"/>
     <Item Name="trayShow" Value="הצג Ant Renamer Qt"/>
     <Item Name="renameSummary" Value="שם קבצים שונה: %1, שגיאות: %2"/>
-    <Item Name="pasteFolder" Value="הדבק מהלוח"/>
-    <Item Name="addFolderButton" Value="הוסף תיקיה..."/>
-    <Item Name="removeSelectedButton" Value="הסר את הבחירה"/>
+    <Item Name="pasteFolder" Value="הדבקה מהלוח"/>
+    <Item Name="addFolderButton" Value="הוספת תיקייה..."/>
+    <Item Name="removeSelectedButton" Value="הסרת הנבחרים"/>
     <Item Name="whatChanges" Value="מה משתנה:"/>
     <Item Name="flatpakSingleFilesWarning" Value="לא ניתן לשנות את שמם של קבצים שניתנו אחד אחד לארגז החול של Flatpak (גרור ושחרר, בוחר קבצים): התוכנית תסרב, שום דבר לא ישתנה. הוסף את התיקיה המכילה אותם במקום זאת (הוסף תיקיות, או גרור את התיקיה)."/>
     <Item Name="flatpakAskFileFolder" Value="לא ניתן לשנות את שמם של קבצים שניתנו אחד אחד לארגז החול של Flatpak. לתת לתוכנית גישה לתיקייה שמכילה אותם (המערכת שומרת את ההרשאה הזו)?"/>
@@ -714,34 +714,34 @@ a/p	משתמש בשעון של 12 שעות עבור השעה או השעה הק�
     <Item Name="flatpakAskDroppedFolder" Value="התיקיה &#34;%1&#34; ניתנה לארגז החול של Flatpak באמצעות גרירה ושחרור: ניתן לקרוא אותה, אך שינוי השם עלול להיכשל. בחר בו שוב כדי לתת לתוכנית גישה מתמשכת (המערכת שומרת הרשאה זו)?"/>
     <Item Name="flatpakNotSameFolder" Value="זו לא אותה תיקייה: התיקיה שנשמטה נשמרת."/>
     <Item Name="flatpakSingleFileRefused" Value="הקובץ שניתן לבד לארגז החול של Flatpak (גרור ושחרר, בוחר קבצים): לא ניתן לשנות את שמו, שום דבר לא השתנה. הוסף במקום זאת את התיקיה המכילה אותה (הוסף תיקיות, או גרור את התיקיה)"/>
-    <Item Name="findAction" Value="מצא ברשימה..."/>
+    <Item Name="findAction" Value="חיפוש ברשימה..."/>
     <Item Name="findHint" Value="מצא קובץ מהרשימה לפי שם, תיקיה, תאריך או שעה ובחר בו"/>
-    <Item Name="findTitle" Value="מצא ברשימה"/>
+    <Item Name="findTitle" Value="חיפוש ברשימה"/>
     <Item Name="findPlaceholder" Value="שם, תיקייה, תאריך (2024-05-01) או שעה (14:30)"/>
-    <Item Name="findPrevious" Value="קוֹדֵם"/>
-    <Item Name="findNext" Value="הַבָּא"/>
+    <Item Name="findPrevious" Value="הקודם"/>
+    <Item Name="findNext" Value="הבא"/>
     <Item Name="findSelectAll" Value="בחירת הכול"/>
     <Item Name="findNone" Value="לא נמצא קובץ"/>
     <Item Name="findCount" Value="נמצאו %1 קבצים"/>
     <Item Name="findAt" Value="%1 מתוך %2"/>
     <Item Name="findSelected" Value="נבחרו %1 קבצים"/>
     <Item Name="maskRegex" Value="ביטוי רגולרי"/>
-    <Item Name="maskPlaceholder" Value="לְמָשָׁל *.jpg;*.png (ריק: כל קובץ)"/>
+    <Item Name="maskPlaceholder" Value="למשל *.jpg;*.png (ריק: כל קובץ)"/>
     <Item Name="maskTip" Value="רק הקבצים ששמם מתאים מתווספים (לא מדובר בתיקיות). מסכות: * ו-?, כמה מופרדים ב-; . כשהתיבה מסומנת: ביטוי רגולרי, שנמצא בכל מקום בשם. לא זכור לתוספת הבאה."/>
     <Item Name="maskLabel" Value="רק קבצים בשם:"/>
     <Item Name="addFilesTitle" Value="הוספת קבצים"/>
     <Item Name="badRegex" Value="ביטוי רגולרי זה אינו חוקי: %1"/>
-    <Item Name="filterNameMatches" Value="שמות תואמים"/>
-    <Item Name="filterNamePlaceholder" Value="לְמָשָׁל *.jpg;*.png"/>
+    <Item Name="filterNameMatches" Value="השם תואם"/>
+    <Item Name="filterNamePlaceholder" Value="לדוגמה *.jpg;*.png"/>
     <Item Name="filterNameMasks" Value="מסכות (* ו-?, כמה מופרדות על ידי ;)"/>
     <Item Name="filterNameRegex" Value="ביטוי רגולרי (נמצא בכל מקום בשם)"/>
     <Item Name="filterCase" Value="רגיש לאותיות גדולות"/>
-    <Item Name="cliNeedsValue" Value="%1 צריך ערך"/>
-    <Item Name="cliUnknown" Value="אפשרות לא ידועה %1"/>
+    <Item Name="cliNeedsValue" Value="%1 דורש ערך"/>
+    <Item Name="cliUnknown" Value="אפשרות לא מוכרת %1"/>
     <Item Name="cliBadValue" Value="%1: הערך &#34;%2&#34; אינו מובן"/>
     <Item Name="cliFilterGone" Value="סנן: %1 קבצים שהוצאו מהרשימה"/>
-    <Item Name="presetsLabel" Value="הגדרות קבועות מראש:"/>
-    <Item Name="numberAsLabel" Value="מספר כמו:"/>
+    <Item Name="presetsLabel" Value="הגדרות מוכנות:"/>
+    <Item Name="numberAsLabel" Value="מספור באמצעות:"/>
     <Item Name="styleDigits" Value="ספרות"/>
     <Item Name="styleCapitals" Value="אותיות גדולות (A, B...Z, AA, AB...)"/>
     <Item Name="styleLower" Value="אותיות קטנות (a, b... z, aa, ab...)"/>
@@ -752,45 +752,45 @@ a/p	משתמש בשעון של 12 שעות עבור השעה או השעה הק�
     <Item Name="randomDigits" Value="ספרות"/>
     <Item Name="randomLower" Value="אותיות קטנות"/>
     <Item Name="randomUpper" Value="אותיות גדולות"/>
-    <Item Name="randomOther" Value="דמויות אחרות:"/>
+    <Item Name="randomOther" Value="תווים אחרים:"/>
     <Item Name="randomNoLookalike" Value="השאירו דמויות דומות (0 O o 1 l I)"/>
     <Item Name="randomLength" Value="מספר תווים:"/>
     <Item Name="randomBefore" Value="טקסט לפני:"/>
     <Item Name="randomAfter" Value="טקסט אחרי:"/>
-    <Item Name="presetSpacesToUnderscores" Value="רווחים להדגשה"/>
-    <Item Name="presetUnderscoresToSpaces" Value="מדגיש לרווחים"/>
+    <Item Name="presetSpacesToUnderscores" Value="רווחים לקווים תחתונים"/>
+    <Item Name="presetUnderscoresToSpaces" Value="קווים תחתונים לרווחים"/>
     <Item Name="presetSuffixWeb" Value="סיומת _web לפני ההרחבה"/>
     <Item Name="presetPrefixParent" Value="קידומת עם שם תיקיית האב"/>
     <Item Name="presetRemoveFirst5" Value="הסר את 5 התווים הראשונים"/>
-    <Item Name="presetAppendBak" Value="הוסף .bak לשם"/>
-    <Item Name="presetEnumKeepName" Value="שמור את השם, הוסף _001"/>
-    <Item Name="presetEnumRestart" Value="הפעל מחדש ב-1 בכל תיקיה"/>
-    <Item Name="presetEnumCountdown" Value="סופר לאחור מ-100"/>
+    <Item Name="presetAppendBak" Value="הוספת .bak לשם"/>
+    <Item Name="presetEnumKeepName" Value="שמירת השם והוספת _001"/>
+    <Item Name="presetEnumRestart" Value="התחלה מחדש מ-1 בכל תיקייה"/>
+    <Item Name="presetEnumCountdown" Value="ספירה לאחור מ-100"/>
     <Item Name="presetEnumLetters" Value="אותיות: name_A, name_B..."/>
     <Item Name="presetDateFront" Value="תאריך קובץ לפני: 2026-10-15_name"/>
     <Item Name="presetDateTimeFront" Value="תאריך ושעה לפני: 20261015_223515_name"/>
     <Item Name="presetYearMonth" Value="תיקיות שנה/חודש: 2026/10/שם"/>
     <Item Name="presetExifDate" Value="תאריך צילום"/>
-    <Item Name="presetExifCamera" Value="תאריך צילום ומצלמה"/>
+    <Item Name="presetExifCamera" Value="מצלמה ותאריך צילום"/>
     <Item Name="presetExifCounter" Value="תאריך צילום ומונה"/>
     <Item Name="presetMp3ArtistTitle" Value="אמן - כותרת"/>
-    <Item Name="presetMp3TrackTitle" Value="מסלול - כותרת"/>
-    <Item Name="presetRandomGuid" Value="אנונימי עם GUIDs"/>
+    <Item Name="presetMp3TrackTitle" Value="רצועה - כותרת"/>
+    <Item Name="presetRandomGuid" Value="אנונימיזציה עם GUID"/>
     <Item Name="presetRandomReadable" Value="אנונימי עם 8 תווים קריא"/>
-    <Item Name="presetCaseWords" Value="אות גדולה על כל מילה"/>
+    <Item Name="presetCaseWords" Value="אות ראשונה גדולה בכל מילה"/>
     <Item Name="presetCaseLower" Value="הכל באותיות קטנות, כולל הרחבה"/>
-    <Item Name="presetCaseExt" Value="הארכה קטנה"/>
+    <Item Name="presetCaseExt" Value="סיומת באותיות קטנות"/>
     <Item Name="presetReNumPrefix" Value="הסר קידומת מספרית (001 - )"/>
-    <Item Name="presetReSpaces" Value="כווץ רווחים מרובים"/>
+    <Item Name="presetReSpaces" Value="איחוד רווחים כפולים"/>
     <Item Name="presetReDots" Value="נקודות לרווחים, למעט של ההרחבה"/>
-    <Item Name="presetReSwap" Value="החלפת אמן - כותרת"/>
-    <Item Name="presetReYear" Value="סרט שנה ראשונה: (1999)"/>
+    <Item Name="presetReSwap" Value="החלפה בין אמן לכותרת"/>
+    <Item Name="presetReYear" Value="שנה תחילה: סרט (1999)"/>
     <Item Name="presetReImg" Value="שמור רק את המספר של IMG_0042_x"/>
     <Item Name="presetShippedTip" Value="הגדרה מראש מוכנה, מסופקת עם התוכנית"/>
     <Item Name="presetReBrackets" Value="הסר טקסט בסוגריים"/>
     <Item Name="importAsk" Value="גרסה של Ant Renamer Qt מותקנת במחשב זה. האם אתה רוצה להביא את הנתונים שלו לתוך העותק הנייד הזה?"/>
     <Item Name="importSettings" Value="הגדרות והיסטוריה"/>
-    <Item Name="importPresets" Value="ההגדרות הקבועות שלי"/>
+    <Item Name="importPresets" Value="ההגדרות המוכנות שלי"/>
     <Item Name="importBtn" Value="ייבא מהגרסה המותקנת..."/>
     <Item Name="importTip" Value="מביא את ההגדרות וההיסטוריה ו/או ההגדרות המוגדרות מראש של הגרסה המותקנת במחשב זה"/>
     <Item Name="importDone" Value="נתונים מיובאים. הפעל מחדש את התוכנית כדי להחיל את ההגדרות."/>

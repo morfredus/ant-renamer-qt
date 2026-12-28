@@ -1,6 +1,7 @@
 #pragma once
 // Minimal EXIF reader (JPEG APP1 / bare TIFF): IFD0 + Exif IFD, common tags only. Values are formatted simply (ASCII as-is,
 // rationals as decimals, ExposureTime as "1/250").
+#include <QDateTime>
 #include <QMap>
 #include <QString>
 #include <QStringList>
@@ -10,6 +11,9 @@ namespace ren {
 // Tag name -> value (EXIF, IPTC and XMP; the XMP sidecar of the file, if any, is read first and wins).
 // Returns false if nothing was found.
 bool readExif(const QString& path, QMap<QString, QString>& tags);
+
+// The shooting date of the tags read above (DateTimeOriginal, else DateTime); invalid if there is none.
+QDateTime exifShotDate(const QMap<QString, QString>& tags);
 
 // Extensions of the sidecar files that follow a picture when it is renamed: XMP (Lightroom, Capture One,
 // digiKam, darktable...), DxO PhotoLab .dop, RawTherapee .pp3, Capture One .cos, Camera Raw .acr, ON1 .on1,

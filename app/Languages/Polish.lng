@@ -454,7 +454,7 @@ Je¿eli m lub mm bezpoœrednio nastêpuje po h lub hh, wówczas bêdzie u¿yta minuta 
     <Item Name="settingsStorage" Value="Przechowywanie ustawieñ"/>
     <Item Name="couldNotWriteThe" Value="Nie mo¿na zapisaæ ustawieñ w folderze programu."/>
     <Item Name="theNewLanguageIs" Value="Nowy jêzyk zostanie u¿yty przy nastêpnym uruchomieniu programu."/>
-    <Item Name="history" Value="Zmieñ historiê"/>
+    <Item Name="history" Value="Historia"/>
     <Item Name="naturalSortInFiles" Value="Naturalne sortowanie listy plików (2 przed 10) zamiast alfabetycznego"/>
     <Item Name="modernInterfaceLayoutUsed" Value="Nowoczesny interfejs"/>
     <Item Name="theNewInterfaceIs" Value="Nowy interfejs zostanie u¿yty przy nastêpnym uruchomieniu programu."/>
@@ -496,7 +496,7 @@ Je¿eli m lub mm bezpoœrednio nastêpuje po h lub hh, wówczas bêdzie u¿yta minuta 
     <Item Name="antRenamerQtSupport" Value="Pomoc dla Ant Renamer Qt:"/>
     <Item Name="issuesAndDiscussions" Value="zg³oszenia i dyskusje"/>
     <Item Name="supportByEmail" Value="Pomoc przez e-mail (konto GitHub niepotrzebne):"/>
-    <Item Name="port" Value="Przeniesienie:"/>
+    <Item Name="port" Value="Portowanie:"/>
     <Item Name="cQtPortAnd" Value="Wersja C++/Qt 6 i wersja dla Linuksa:"/>
     <Item Name="components" Value="Sk³adniki:"/>
     <Item Name="icons" Value="Ikony:"/>
@@ -522,7 +522,7 @@ Je¿eli m lub mm bezpoœrednio nastêpuje po h lub hh, wówczas bêdzie u¿yta minuta 
     <Item Name="renameHiddenWarning" Value="Na liœcie s¹ ukryte lub systemowe pliki (%1) i ich nazwy zostan¹ zmienione. Mo¿e to uszkodziæ programy lub system. Kontynuowaæ?"/>
     <Item Name="showHiddenCaption" Value="Pliki ukryte"/>
     <Item Name="showHiddenHint" Value="Pokazuj ukryte i systemowe pliki z listy; niewidoczne nie s¹ zmieniane"/>
-    <Item Name="undoHistoryCaption" Value="Zmieñ historiê"/>
+    <Item Name="undoHistoryCaption" Value="Historia"/>
     <Item Name="undoHistoryHint" Value="Przebiegi zmiany nazw: wróæ do wybranego przebiegu"/>
     <Item Name="undoHistoryTitle" Value="Historia zmian nazw"/>
     <Item Name="undoHistoryInfo" Value="Przebiegi od najnowszych, wed³ug sesji (zachowywane po zamkniêciu programu). W obrêbie sesji przebiegi cofa siê kolejno od ostatniego: wybranie przebiegu cofa go oraz wykonane po nim w tej samej sesji. Inne sesje pozostaj¹ bez zmian."/>
@@ -570,7 +570,7 @@ Je¿eli m lub mm bezpoœrednio nastêpuje po h lub hh, wówczas bêdzie u¿yta minuta 
     <Item Name="undoOptLabel" Value="Przycisk Cofnij:"/>
     <Item Name="undoOptLast" Value="cofa ostatni przebieg"/>
     <Item Name="undoOptHistory" Value="otwiera historiê przebiegów"/>
-    <Item Name="openCaption" Value="Aby otworzyæ"/>
+    <Item Name="openCaption" Value="Otwórz"/>
     <Item Name="saveLogCaption" Value="Zapisz dziennik"/>
     <Item Name="textFilesTxtAll" Value="Pliki tekstowe (*.txt);;Wszystkie pliki (*.*)"/>
     <Item Name="textFilesLog" Value="Pliki tekstowe (*.log *.txt)"/>

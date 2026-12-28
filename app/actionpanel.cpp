@@ -36,6 +36,17 @@ using namespace ren;
 using namespace Qt::StringLiterals;
 
 // --- HistoryCombo ---
+namespace {
+// Returns a function that appends a button to `row` and calls `fn` of `context` when it is clicked.
+auto buttonAdder(QHBoxLayout* row, QObject* context) {
+    return [row, context](const QString& text, auto fn) {
+        auto* b = new QPushButton(text);
+        QObject::connect(b, &QPushButton::clicked, context, fn);
+        row->addWidget(b);
+    };
+}
+}  // namespace
+
 HistoryCombo::HistoryCombo() {
     setEditable(true);
     setInsertPolicy(QComboBox::NoInsert);
@@ -887,11 +898,7 @@ void ActionPanel::buildMultstr(Page& p) {
     table_->installEventFilter(this);
 
     auto* btns = new QHBoxLayout;
-    auto add = [&](const QString& t, auto fn) {
-        auto* b = new QPushButton(t);
-        connect(b, &QPushButton::clicked, this, fn);
-        btns->addWidget(b);
-    };
+    const auto add = buttonAdder(btns, this);
     add(tr("Clear Table"), [this] {
         setTableText({});
         emit changed();
@@ -1004,11 +1011,7 @@ void ActionPanel::buildFromList(Page& p) {
     p.v->addWidget(listEdit_, 1);
     connect(listEdit_, &QPlainTextEdit::textChanged, this, &ActionPanel::changed);
     auto* btns = new QHBoxLayout;
-    auto add = [&](const QString& t, auto fn) {
-        auto* b = new QPushButton(t);
-        connect(b, &QPushButton::clicked, this, fn);
-        btns->addWidget(b);
-    };
+    const auto add = buttonAdder(btns, this);
     add(tr("Clear"), [this] { listEdit_->clear(); });
     add(tr("Open..."), [this] {
         const QString f = QFileDialog::getOpenFileName(this, tr("Open"), {}, tr("Text files (*.txt);;All files (*.*)"));

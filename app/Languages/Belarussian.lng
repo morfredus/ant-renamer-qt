@@ -495,7 +495,7 @@ a/p	12-гадзінны фармат для папярэдняга h або hh
     <Item Name="antRenamerQtSupport" Value="Падтрымка Ant Renamer Qt:"/>
     <Item Name="issuesAndDiscussions" Value="паведамленні пра праблемы і абмеркаванні"/>
     <Item Name="supportByEmail" Value="Падтрымка па эл. пошце (уліковы запіс GitHub не патрэбны):"/>
-    <Item Name="port" Value="Перанос:"/>
+    <Item Name="port" Value="Партаванне:"/>
     <Item Name="cQtPortAnd" Value="Перанос на C++/Qt 6 і пад Linux:"/>
     <Item Name="components" Value="Кампаненты:"/>
     <Item Name="icons" Value="Значкі:"/>
@@ -569,7 +569,7 @@ a/p	12-гадзінны фармат для папярэдняга h або hh
     <Item Name="undoOptLabel" Value="Кнопка скасавання:"/>
     <Item Name="undoOptLast" Value="скасоўвае апошні праход"/>
     <Item Name="undoOptHistory" Value="адкрывае гісторыю праходаў"/>
-    <Item Name="openCaption" Value="Каб адкрыць"/>
+    <Item Name="openCaption" Value="Адкрыць"/>
     <Item Name="saveLogCaption" Value="Захаваць журнал"/>
     <Item Name="textFilesTxtAll" Value="Тэкставыя файлы (*.txt);;Усе файлы (*.*)"/>
     <Item Name="textFilesLog" Value="Тэкставыя файлы (*.log *.txt)"/>

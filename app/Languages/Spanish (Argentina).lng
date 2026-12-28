@@ -571,7 +571,7 @@ Si m o mm sigue inmediatamente h o hh, utilizar minutos en lugar de meses]]>
     <Item Name="undoOptLabel" Value="El botón Deshacer:"/>
     <Item Name="undoOptLast" Value="deshace la última pasada"/>
     <Item Name="undoOptHistory" Value="abre el historial de pasadas"/>
-    <Item Name="openCaption" Value="para abrir"/>
+    <Item Name="openCaption" Value="Abrir"/>
     <Item Name="saveLogCaption" Value="Guardar registro"/>
     <Item Name="textFilesTxtAll" Value="Archivos de texto (*.txt);;Todos los archivos (*.*)"/>
     <Item Name="textFilesLog" Value="Archivos de texto (*.log *.txt)"/>

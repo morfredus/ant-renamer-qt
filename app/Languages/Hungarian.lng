@@ -570,7 +570,7 @@ Ha m vagy mm közvetlenül h vagy hh után következik, hónap helyett percként értel
     <Item Name="undoOptLabel" Value="A Visszavonás gomb:"/>
     <Item Name="undoOptLast" Value="visszavonja az utolsó menetet"/>
     <Item Name="undoOptHistory" Value="megnyitja a menetek elõzményeit"/>
-    <Item Name="openCaption" Value="Megnyitni"/>
+    <Item Name="openCaption" Value="Megnyitás"/>
     <Item Name="saveLogCaption" Value="Napló mentése"/>
     <Item Name="textFilesTxtAll" Value="Szövegfájlok (*.txt);;Minden fájl (*.*)"/>
     <Item Name="textFilesLog" Value="Szövegfájlok (*.log *.txt)"/>

@@ -454,7 +454,7 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
     <Item Name="settingsStorage" Value="Opslag van de instellingen"/>
     <Item Name="couldNotWriteThe" Value="Kan de instellingen niet in de programmamap schrijven."/>
     <Item Name="theNewLanguageIs" Value="De nieuwe taal wordt bij de volgende start van het programma gebruikt."/>
-    <Item Name="history" Value="Verander de geschiedenis"/>
+    <Item Name="history" Value="Geschiedenis"/>
     <Item Name="naturalSortInFiles" Value="Natuurlijke sortering in de bestandslijst (2 vóór 10) in plaats van alfabetisch"/>
     <Item Name="modernInterfaceLayoutUsed" Value="Moderne interface"/>
     <Item Name="theNewInterfaceIs" Value="De nieuwe interface wordt bij de volgende start van het programma gebruikt."/>
@@ -496,7 +496,7 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
     <Item Name="antRenamerQtSupport" Value="Ondersteuning voor Ant Renamer Qt:"/>
     <Item Name="issuesAndDiscussions" Value="meldingen en discussies"/>
     <Item Name="supportByEmail" Value="Ondersteuning per e-mail (geen GitHub-account nodig):"/>
-    <Item Name="port" Value="Overzetting:"/>
+    <Item Name="port" Value="Porting:"/>
     <Item Name="cQtPortAnd" Value="Overzetting naar C++/Qt 6 en Linux:"/>
     <Item Name="components" Value="Onderdelen:"/>
     <Item Name="icons" Value="Pictogrammen:"/>
@@ -522,7 +522,7 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
     <Item Name="renameHiddenWarning" Value="%1 verborgen of systeembestand(en) staan in de lijst en worden hernoemd. Hernoemen kan programma's of het systeem beschadigen. Doorgaan?"/>
     <Item Name="showHiddenCaption" Value="Verborgen bestanden"/>
     <Item Name="showHiddenHint" Value="De verborgen en systeembestanden van de lijst tonen; indien verborgen worden ze niet hernoemd"/>
-    <Item Name="undoHistoryCaption" Value="Verander de geschiedenis"/>
+    <Item Name="undoHistoryCaption" Value="Geschiedenis"/>
     <Item Name="undoHistoryHint" Value="Hernoemrondes: teruggaan naar een bepaalde ronde"/>
     <Item Name="undoHistoryTitle" Value="Hernoemgeschiedenis"/>
     <Item Name="undoHistoryInfo" Value="Rondes, nieuwste eerst, per sessie (bewaard wanneer het programma wordt gesloten). Binnen een sessie worden rondes na elkaar ongedaan gemaakt, te beginnen met de laatste: een ronde kiezen maakt die en de latere rondes van dezelfde sessie ongedaan. De andere sessies blijven ongemoeid."/>
@@ -570,7 +570,7 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
     <Item Name="undoOptLabel" Value="De knop Ongedaan maken:"/>
     <Item Name="undoOptLast" Value="maakt de laatste ronde ongedaan"/>
     <Item Name="undoOptHistory" Value="opent de geschiedenis van de rondes"/>
-    <Item Name="openCaption" Value="Om te openen"/>
+    <Item Name="openCaption" Value="Openen"/>
     <Item Name="saveLogCaption" Value="Logboek opslaan"/>
     <Item Name="textFilesTxtAll" Value="Tekstbestanden (*.txt);;Alle bestanden (*.*)"/>
     <Item Name="textFilesLog" Value="Tekstbestanden (*.log *.txt)"/>

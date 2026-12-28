@@ -495,7 +495,7 @@ a/p	12-часовой формат для предшествующего h или hh
     <Item Name="antRenamerQtSupport" Value="Поддержка Ant Renamer Qt:"/>
     <Item Name="issuesAndDiscussions" Value="сообщения о проблемах и обсуждения"/>
     <Item Name="supportByEmail" Value="Поддержка по эл. почте (учётная запись GitHub не нужна):"/>
-    <Item Name="port" Value="Перенос:"/>
+    <Item Name="port" Value="Портирование:"/>
     <Item Name="cQtPortAnd" Value="Перенос на C++/Qt 6 и под Linux:"/>
     <Item Name="components" Value="Компоненты:"/>
     <Item Name="icons" Value="Значки:"/>
@@ -569,7 +569,7 @@ a/p	12-часовой формат для предшествующего h или hh
     <Item Name="undoOptLabel" Value="Кнопка отмены:"/>
     <Item Name="undoOptLast" Value="отменяет последний проход"/>
     <Item Name="undoOptHistory" Value="открывает историю проходов"/>
-    <Item Name="openCaption" Value="Чтобы открыть"/>
+    <Item Name="openCaption" Value="Открыть"/>
     <Item Name="saveLogCaption" Value="Сохранить журнал"/>
     <Item Name="textFilesTxtAll" Value="Текстовые файлы (*.txt);;Все файлы (*.*)"/>
     <Item Name="textFilesLog" Value="Текстовые файлы (*.log *.txt)"/>
@@ -645,7 +645,7 @@ a/p	12-часовой формат для предшествующего h или hh
     <Item Name="findCount" Value="Найдено файлов: %1"/>
     <Item Name="findAt" Value="%1 из %2"/>
     <Item Name="findSelected" Value="Выбрано файлов: %1"/>
-    <Item Name="maskRegex" Value="Постоянное выражение"/>
+    <Item Name="maskRegex" Value="Регулярное выражение"/>
     <Item Name="maskPlaceholder" Value="напр. *.jpg;*.png (пусто: все файлы)"/>
     <Item Name="maskTip" Value="Добавляются только файлы с подходящим именем (папок это не касается). Маски: * и ?, несколько через ; . Если флажок установлен: регулярное выражение, которое ищется в любом месте имени. До следующего добавления не запоминается."/>
     <Item Name="maskLabel" Value="Только файлы с именем:"/>

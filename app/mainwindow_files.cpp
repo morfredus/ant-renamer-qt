@@ -500,17 +500,21 @@ void MainWindow::renumberFiles() {
     files_.sort();
 }
 
+void MainWindow::removeRow(QTreeWidgetItem* it) {
+    if (File* f = fileOf(it)) {
+        rows_.remove(f->id());
+        files_.remove(f);
+    }
+    delete it;
+}
+
 void MainWindow::removeSelectedFiles() {
     if (worker_) {
         return;
     }
     const auto sel = fileView_->selectedItems();
     for (QTreeWidgetItem* it : sel) {
-        if (File* f = fileOf(it)) {
-            rows_.remove(f->id());
-            files_.remove(f);
-        }
-        delete it;
+        removeRow(it);
     }
     setStatus();
     updateSamplePreview();
@@ -536,9 +540,7 @@ void MainWindow::removeDeadFiles() {
         QTreeWidgetItem* it = fileView_->topLevelItem(i);
         File* f = fileOf(it);
         if (f && !f->exists()) {
-            rows_.remove(f->id());
-            files_.remove(f);
-            delete it;
+            removeRow(it);
         }
     }
     setStatus();
@@ -724,11 +726,7 @@ int MainWindow::applyFileFilter(const ren::FileFilter& flt, bool keep) {
         }
     }
     for (QTreeWidgetItem* it : std::as_const(gone)) {
-        if (File* f = fileOf(it)) {
-            rows_.remove(f->id());
-            files_.remove(f);
-        }
-        delete it;
+        removeRow(it);
     }
     filterRemoved_ += removed;
     lastFilter_ = flt;

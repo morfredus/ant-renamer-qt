@@ -453,7 +453,7 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
     <Item Name="settingsStorage" Value="Speicherort der Einstellungen"/>
     <Item Name="couldNotWriteThe" Value="Die Einstellungen konnten nicht in den Programmordner geschrieben werden."/>
     <Item Name="theNewLanguageIs" Value="Die neue Sprache wird beim nächsten Programmstart verwendet."/>
-    <Item Name="history" Value="Geschichte ändern"/>
+    <Item Name="history" Value="Verlauf"/>
     <Item Name="naturalSortInFiles" Value="Natürliche Sortierung in der Dateiliste (2 vor 10) statt alphabetisch"/>
     <Item Name="modernInterfaceLayoutUsed" Value="Moderne Oberfläche"/>
     <Item Name="theNewInterfaceIs" Value="Die neue Oberfläche wird beim nächsten Programmstart verwendet."/>
@@ -521,7 +521,7 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
     <Item Name="renameHiddenWarning" Value="%1 versteckte Datei(en) oder Systemdatei(en) stehen in der Liste und werden umbenannt. Das Umbenennen kann Programme oder das System beschädigen. Fortfahren?"/>
     <Item Name="showHiddenCaption" Value="Versteckte Dateien"/>
     <Item Name="showHiddenHint" Value="Versteckte Dateien und Systemdateien der Liste anzeigen; ausgeblendet werden sie nicht umbenannt"/>
-    <Item Name="undoHistoryCaption" Value="Geschichte ändern"/>
+    <Item Name="undoHistoryCaption" Value="Verlauf"/>
     <Item Name="undoHistoryHint" Value="Umbenennungsdurchläufe: zu einem bestimmten Durchlauf zurückkehren"/>
     <Item Name="undoHistoryTitle" Value="Umbenennungsverlauf"/>
     <Item Name="undoHistoryInfo" Value="Durchläufe, neueste zuerst, nach Sitzung (bleiben nach dem Schließen des Programms erhalten). Innerhalb einer Sitzung werden Durchläufe nacheinander ab dem letzten rückgängig gemacht: Die Wahl eines Durchlaufs macht ihn und die danach in derselben Sitzung ausgeführten rückgängig. Die anderen Sitzungen bleiben unberührt."/>
@@ -569,7 +569,7 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
     <Item Name="undoOptLabel" Value="Die Schaltfläche Rückgängig:"/>
     <Item Name="undoOptLast" Value="macht den letzten Durchlauf rückgängig"/>
     <Item Name="undoOptHistory" Value="öffnet den Verlauf der Durchläufe"/>
-    <Item Name="openCaption" Value="Zum Öffnen"/>
+    <Item Name="openCaption" Value="Öffnen"/>
     <Item Name="saveLogCaption" Value="Protokoll speichern"/>
     <Item Name="textFilesTxtAll" Value="Textdateien (*.txt);;Alle Dateien (*.*)"/>
     <Item Name="textFilesLog" Value="Textdateien (*.log *.txt)"/>

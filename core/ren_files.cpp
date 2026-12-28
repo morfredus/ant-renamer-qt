@@ -881,11 +881,7 @@ static QDateTime filterDate(const File& f, FileFilter::DateKind kind) {
     if (kind == FileFilter::DateKind::Shot && !f.isFolder()) {
         QMap<QString, QString> t;
         if (readExif(f.filePath(), t)) {
-            QString v = t.value(u"DateTimeOriginal"_s);
-            if (v.isEmpty()) {
-                v = t.value(u"DateTime"_s);
-            }
-            const QDateTime d = QDateTime::fromString(v, u"yyyy:MM:dd HH:mm:ss"_s);
+            const QDateTime d = exifShotDate(t);
             if (d.isValid()) {
                 return d;
             }

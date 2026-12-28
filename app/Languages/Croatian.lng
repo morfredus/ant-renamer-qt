@@ -496,7 +496,7 @@ Ako se m ili mm odmah nastavljaju na h ili hh, koristi minute, a ne mjesec]]>
     <Item Name="antRenamerQtSupport" Value="Podrška za Ant Renamer Qt:"/>
     <Item Name="issuesAndDiscussions" Value="prijave problema i rasprave"/>
     <Item Name="supportByEmail" Value="Podrška e-poštom (nije potreban GitHub raèun):"/>
-    <Item Name="port" Value="Prijenos:"/>
+    <Item Name="port" Value="Prilagodba:"/>
     <Item Name="cQtPortAnd" Value="Prijenos na C++/Qt 6 i na Linux:"/>
     <Item Name="components" Value="Komponente:"/>
     <Item Name="icons" Value="Ikone:"/>
@@ -570,7 +570,7 @@ Ako se m ili mm odmah nastavljaju na h ili hh, koristi minute, a ne mjesec]]>
     <Item Name="undoOptLabel" Value="Gumb Poništi:"/>
     <Item Name="undoOptLast" Value="poništava posljednji prolaz"/>
     <Item Name="undoOptHistory" Value="otvara povijest prolaza"/>
-    <Item Name="openCaption" Value="Za otvaranje"/>
+    <Item Name="openCaption" Value="Otvori"/>
     <Item Name="saveLogCaption" Value="Spremi dnevnik"/>
     <Item Name="textFilesTxtAll" Value="Tekstne datoteke (*.txt);;Sve datoteke (*.*)"/>
     <Item Name="textFilesLog" Value="Tekstne datoteke (*.log *.txt)"/>

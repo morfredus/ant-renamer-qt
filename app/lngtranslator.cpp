@@ -109,7 +109,7 @@ QHash<QString, QString> parse(const QString& xml, const QString& fileName = {}) 
     // What was read before the error is kept (a damaged file still translates what it can), but it must not go unnoticed
     if (r.hasError() && !fileName.isEmpty()) {
         std::fprintf(stderr, "Language file %s: XML error at line %lld: %s (%zu texts read before it)\n", qPrintable(fileName),
-                     static_cast<long long>(r.lineNumber()), qPrintable(r.errorString()), size_t(out.size()));
+                     r.lineNumber(), qPrintable(r.errorString()), size_t(out.size()));
     }
     return out;
 }

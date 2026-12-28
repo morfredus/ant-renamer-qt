@@ -151,6 +151,7 @@ private:
     void updateItem(QTreeWidgetItem* item);
     void updateAllItems();
     ren::File* fileOf(QTreeWidgetItem* item) const;
+    void removeRow(QTreeWidgetItem* item);  // the row and its file
     ren::Action* actionOf(QTreeWidgetItem* item);
     bool confirmHiddenFiles();
     void showPreviewHint();

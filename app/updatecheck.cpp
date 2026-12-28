@@ -63,7 +63,7 @@ void reportUpdate(QWidget* parent, bool ok, const QString& version, const QStrin
         }
     } else {
         // LRI...PDI: in a right-to-left sentence, "3.6.1-beta.1" keeps its order.
-        auto isolated = [](const QString& v) { return QString(QChar(0x2066) + v + QChar(0x2069)); };
+        auto isolated = [](const QString& v) -> QString { return QChar(0x2066) + v + QChar(0x2069); };
         QDialog dlg(parent);
         dlg.setWindowTitle(title);
         dlg.resize(560, 460);

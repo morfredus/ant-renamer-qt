@@ -570,7 +570,7 @@ a/p	時刻を 12 時間表記（h, hh に優先）し、午前/午後を a/p で表記
     <Item Name="undoOptLabel" Value="元に戻すボタン:"/>
     <Item Name="undoOptLast" Value="最後の回を元に戻す"/>
     <Item Name="undoOptHistory" Value="実行回の履歴を開く"/>
-    <Item Name="openCaption" Value="開くには"/>
+    <Item Name="openCaption" Value="開く"/>
     <Item Name="saveLogCaption" Value="ログを保存"/>
     <Item Name="textFilesTxtAll" Value="テキストファイル (*.txt);;すべてのファイル (*.*)"/>
     <Item Name="textFilesLog" Value="テキストファイル (*.log *.txt)"/>

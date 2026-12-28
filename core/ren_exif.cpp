@@ -230,7 +230,7 @@ struct Reader {
     bool le = true;
 
     // True when [o, o + n) lies inside the buffer; written so that o + n is never computed.
-    bool has(qint64 o, qint64 n) const { return o >= 0 && n >= 0 && o <= qint64(d.size()) - n; }
+    bool has(qint64 o, qint64 n) const { return o >= 0 && n >= 0 && o <= d.size() - n; }
 
     quint16 u16(qint64 o) const {
         if (!has(o, 2)) {
@@ -416,6 +416,14 @@ QStringList sidecarCandidates(const QString& path, const QStringList& exts) {
         r << stem + u'.' + e << stem + u'.' + e.toUpper() << path + u'.' + e << path + u'.' + e.toUpper();
     }
     return r;
+}
+
+QDateTime exifShotDate(const QMap<QString, QString>& tags) {
+    QString v = tags.value(QStringLiteral("DateTimeOriginal"));
+    if (v.isEmpty()) {
+        v = tags.value(QStringLiteral("DateTime"));
+    }
+    return QDateTime::fromString(v, QStringLiteral("yyyy:MM:dd HH:mm:ss"));
 }
 
 bool readExif(const QString& path, QMap<QString, QString>& tags) {

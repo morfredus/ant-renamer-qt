@@ -564,7 +564,7 @@ a/p	对前面的 h 或 hh 使用 12 小时制
     <Item Name="thanksChineseUpdate" Value="简体中文翻译更新"/>
     <Item Name="updatesDownloadForSystem" Value="为这台电脑下载"/>
     <Item Name="updatesViewRelease" Value="显示版本"/>
-    <Item Name="updatesLater" Value="之后"/>
+    <Item Name="updatesLater" Value="稍后"/>
     <Item Name="undoCopyNotDeleted" Value="无法删除副本 %1"/>
     <Item Name="undoCopyDeleted" Value="已删除副本 %1"/>
     <Item Name="dateChangeFailed" Value="无法更改 %1 的日期：%2"/>

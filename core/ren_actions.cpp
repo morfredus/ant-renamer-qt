@@ -94,6 +94,11 @@ QString withExt(const QString& fn, const QString& ext) {
     return changeFileExt(extractFileName(fn), ext.isEmpty() ? QString() : u'.' + ext);
 }
 
+// The name of `fn` without its folder nor its extension.
+QString nameWithoutExt(const QString& fn) {
+    return changeFileExt(extractFileName(fn), QString());
+}
+
 QString padNum(int v, int digits) {  // Delphi '%.Nd'
     QString s = QString::number(qAbs(qint64(v)));
     while (s.size() < digits) {
@@ -377,11 +382,7 @@ static bool isListedSidecar(FileList& list, const File& f) {
 static qint64 shotMs(const QString& path) {
     QMap<QString, QString> t;
     if (readExif(path, t)) {
-        QString v = t.value(u"DateTimeOriginal"_s);
-        if (v.isEmpty()) {
-            v = t.value(u"DateTime"_s);
-        }
-        const QDateTime d = QDateTime::fromString(v, u"yyyy:MM:dd HH:mm:ss"_s);
+        const QDateTime d = exifShotDate(t);
         if (d.isValid()) {
             return d.toMSecsSinceEpoch() + t.value(u"SubSecTimeOriginal"_s).leftJustified(3, u'0').left(3).toInt();
         }
@@ -617,6 +618,21 @@ QString ActionChangeExt::description() const {
     }
     return newExtension.isEmpty() ? tr("Remove extension") : tr("Change extension to \"%1\"").arg(newExtension);
 }
+bool Action::editedPart(const QString& fn, bool ext, QString& part) const {
+    if (!plainFolder()) {
+        part = ext ? extractFileExt(fn).mid(1) : nameWithoutExt(fn);
+        return true;
+    }
+    part = extractFileName(fn);
+    return !ext;
+}
+QString Action::rebuilt(const QString& fn, bool ext, const QString& part) const {
+    if (plainFolder()) {
+        return part;
+    }
+    return ext ? withExt(fn, part) : part + extractFileExt(fn);
+}
+
 QString ActionChangeExt::makeNewName(const QString& fn, bool isFolder) {
     Action::makeNewName(fn, isFolder);
     QString r = extractFileName(fn);
@@ -670,7 +686,7 @@ QString ActionStringRepl::makeNewName(const QString& fn, bool isFolder) {
     } else if (inclExt || plainFolder()) {
         oldName = extractFileName(fn);
     } else {
-        oldName = changeFileExt(extractFileName(fn), QString());
+        oldName = nameWithoutExt(fn);
     }
     QString r = oldName;
     if (!search.isEmpty() && wildcards) {
@@ -810,20 +826,12 @@ QString ActionStringIns::description() const {
 QString ActionStringIns::makeNewName(const QString& fn, bool isFolder) {
     Action::makeNewName(fn, isFolder);
     QString r;
-    if (!plainFolder()) {
-        r = ext ? extractFileExt(fn).mid(1) : changeFileExt(extractFileName(fn), QString());
-    } else {
-        r = extractFileName(fn);
-        if (ext) {
-            return r;
-        }
+    if (!editedPart(fn, ext, r)) {
+        return r;
     }
     const int insPos = fromBegin ? pos + 1 : int(r.size()) - pos + 1;
     pasInsert(advancedFormat(newString, [this](auto& t, auto& v) { return getTag(t, v); }), r, insPos);
-    if (!plainFolder()) {
-        return ext ? withExt(fn, r) : r + extractFileExt(fn);
-    }
-    return r;
+    return rebuilt(fn, ext, r);
 }
 void ActionStringIns::save(QXmlStreamWriter& w) const {
     begin(w, "StrIns", {{"Str", newString}, {"Pos", pos}, {"FromBegin", fromBegin}, {"Ext", ext}});
@@ -847,13 +855,14 @@ QString ActionMoveStr::description() const {
 }
 QString ActionMoveStr::makeNewName(const QString& fn, bool isFolder) {
     Action::makeNewName(fn, isFolder);
-    QString r = plainFolder() ? extractFileName(fn) : changeFileExt(extractFileName(fn), QString());
+    QString r;
+    editedPart(fn, false, r);
     int real = fromBegin ? fromPos + 1 : int(r.size()) - fromPos - count + 1;
     const QString moved = pasCopy(r, real, count);
     pasDelete(r, real, count);
     real = toBegin ? toPos + 1 : int(r.size()) - toPos + 1;
     pasInsert(moved, r, real);
-    return plainFolder() ? r : r + extractFileExt(fn);
+    return rebuilt(fn, false, r);
 }
 void ActionMoveStr::save(QXmlStreamWriter& w) const {
     begin(w, "MoveStr",
@@ -890,13 +899,8 @@ QString ActionCharDel::description() const {
 QString ActionCharDel::makeNewName(const QString& fn, bool isFolder) {
     Action::makeNewName(fn, isFolder);
     QString r;
-    if (!plainFolder()) {
-        r = ext ? extractFileExt(fn).mid(1) : changeFileExt(extractFileName(fn), QString());
-    } else {
-        r = extractFileName(fn);
-        if (ext) {
-            return r;
-        }
+    if (!editedPart(fn, ext, r)) {
+        return r;
     }
     const int found = r.indexOf(str) + 1;  // 1-based like Pos(); 0 = not found
     switch (afterString) {
@@ -918,10 +922,7 @@ QString ActionCharDel::makeNewName(const QString& fn, bool isFolder) {
         default:
             pasDelete(r, fromBegin ? pos + 1 : int(r.size()) - pos - nbChar + 1, nbChar);
     }
-    if (!plainFolder()) {
-        return ext ? withExt(fn, r) : r + extractFileExt(fn);
-    }
-    return r;
+    return rebuilt(fn, ext, r);
 }
 void ActionCharDel::save(QXmlStreamWriter& w) const {
     begin(w, "CharDel",
@@ -1100,7 +1101,7 @@ QString ActionDateTime::makeNewName(const QString& fn, bool isFolder) {
     bool inside = false;
     for (const QChar c : mask) {
         if (!inside && c == u'f') {
-            fmt += u'"' + changeFileExt(extractFileName(fn), QString()) + u'"';
+            fmt += u'"' + nameWithoutExt(fn) + u'"';
         } else if (!inside && c == u'e') {
             if (!plainFolder()) {
                 fmt += u'"' + extractFileExt(fn) + u'"';
@@ -1271,7 +1272,7 @@ QString ActionCase::makeNewName(const QString& fn, bool isFolder) {
     Action::makeNewName(fn, isFolder);
     QString r;
     if (!plainFolder()) {
-        r = onlyExt ? extractFileExt(fn) : includeExt ? extractFileName(fn) : changeFileExt(extractFileName(fn), QString());
+        r = onlyExt ? extractFileExt(fn) : includeExt ? extractFileName(fn) : nameWithoutExt(fn);
     } else {
         r = extractFileName(fn);
         if (onlyExt) {

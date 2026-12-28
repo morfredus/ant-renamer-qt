@@ -496,7 +496,7 @@ Ak hneï po h alebo hh nasleduje m alebo mm, sú prednostne použité mínúty, nie me
     <Item Name="antRenamerQtSupport" Value="Podpora Ant Renamer Qt:"/>
     <Item Name="issuesAndDiscussions" Value="hlásenia problémov a diskusie"/>
     <Item Name="supportByEmail" Value="Podpora e-mailom (úèet GitHub nie je potrebný):"/>
-    <Item Name="port" Value="Prevod:"/>
+    <Item Name="port" Value="Portovanie:"/>
     <Item Name="cQtPortAnd" Value="Prevod do C++/Qt 6 a pre Linux:"/>
     <Item Name="components" Value="Súèasti:"/>
     <Item Name="icons" Value="Ikony:"/>
@@ -515,7 +515,7 @@ Ak hneï po h alebo hh nasleduje m alebo mm, sú prednostne použité mínúty, nie me
     <Item Name="updatesError" Value="Aktualizácie sa nepodarilo skontrolova: %1"/>
     <Item Name="updatesUpToDate" Value="Táto verzia je aktuálna."/>
     <Item Name="updatesAvailable" Value="Je dostupná nová verzia: %1 (máte %2)."/>
-    <Item Name="updatesDownloadForSystem" Value="Stiahnite si pre tento poèítaè"/>
+    <Item Name="updatesDownloadForSystem" Value="Stiahnu pre tento poèítaè"/>
     <Item Name="updatesViewRelease" Value="Zobrazi verziu"/>
     <Item Name="updatesLater" Value="Neskôr"/>
     <Item Name="addHiddenFiles" Value="Zahrnú skryté a systémové súbory pri pridávaní prieèinka"/>
@@ -570,7 +570,7 @@ Ak hneï po h alebo hh nasleduje m alebo mm, sú prednostne použité mínúty, nie me
     <Item Name="undoOptLabel" Value="Tlaèidlo Spä:"/>
     <Item Name="undoOptLast" Value="vráti posledný prechod"/>
     <Item Name="undoOptHistory" Value="otvorí históriu prechodov"/>
-    <Item Name="openCaption" Value="Na otvorenie"/>
+    <Item Name="openCaption" Value="Otvori"/>
     <Item Name="saveLogCaption" Value="Uloži protokol"/>
     <Item Name="textFilesTxtAll" Value="Textové súbory (*.txt);;Všetky súbory (*.*)"/>
     <Item Name="textFilesLog" Value="Textové súbory (*.log *.txt)"/>

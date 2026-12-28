@@ -8,11 +8,15 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
-## [Unreleased]
-
 ### Changed
 
 - Publisher name: "morfredus" everywhere (Windows installer, `.deb` maintainer, privacy page, winget from the next version); Frédéric Biron stays in the About box and the copyright.
+- Internal cleanup with no change in behaviour: shared code for some renaming actions, the EXIF shooting date, rows of buttons and the removal of list rows.
+
+### Fixed
+
+- Machine translations that had lost their context (History, Open, Regular expression, Case sensitive, Port, Download for this computer, Later), in the languages concerned.
+- Hebrew: the short machine translations were redone (wrong meanings, texts left in English, vowel points removed). The texts of John Sunday are unchanged. Not proofread by a native speaker.
 
 ## [3.6.1-beta.2] - 2026-12-28
 

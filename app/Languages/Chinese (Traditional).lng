@@ -517,7 +517,7 @@ a/p	使用12時制
     <Item Name="updatesAvailable" Value="有新版本：%1（您的版本為 %2）。"/>
     <Item Name="updatesDownloadForSystem" Value="為這台電腦下載"/>
     <Item Name="updatesViewRelease" Value="顯示版本"/>
-    <Item Name="updatesLater" Value="之後"/>
+    <Item Name="updatesLater" Value="稍後"/>
     <Item Name="addHiddenFiles" Value="加入資料夾時包含隱藏檔與系統檔"/>
     <Item Name="renameHiddenWarning" Value="清單中有 %1 個隱藏檔或系統檔，它們將被重新命名。重新命名可能損壞程式或系統。要繼續嗎？"/>
     <Item Name="showHiddenCaption" Value="隱藏檔"/>
@@ -570,7 +570,7 @@ a/p	使用12時制
     <Item Name="undoOptLabel" Value="復原按鈕："/>
     <Item Name="undoOptLast" Value="復原最後一個批次"/>
     <Item Name="undoOptHistory" Value="開啟批次記錄"/>
-    <Item Name="openCaption" Value="要打開"/>
+    <Item Name="openCaption" Value="開啟"/>
     <Item Name="saveLogCaption" Value="儲存記錄檔"/>
     <Item Name="textFilesTxtAll" Value="文字檔 (*.txt);;所有檔案 (*.*)"/>
     <Item Name="textFilesLog" Value="文字檔 (*.log *.txt)"/>

@@ -496,7 +496,7 @@ Pokud okamžitì po h nebo hh následuje m nebo mm, jsou použity radìji minuty než 
     <Item Name="antRenamerQtSupport" Value="Podpora Ant Renamer Qt:"/>
     <Item Name="issuesAndDiscussions" Value="hlášení problémù a diskuse"/>
     <Item Name="supportByEmail" Value="Podpora e-mailem (úèet GitHub není potøeba):"/>
-    <Item Name="port" Value="Pøevod:"/>
+    <Item Name="port" Value="Portace:"/>
     <Item Name="cQtPortAnd" Value="Pøevod do C++/Qt 6 a pro Linux:"/>
     <Item Name="components" Value="Souèásti:"/>
     <Item Name="icons" Value="Ikony:"/>
@@ -570,7 +570,7 @@ Pokud okamžitì po h nebo hh následuje m nebo mm, jsou použity radìji minuty než 
     <Item Name="undoOptLabel" Value="Tlaèítko Zpìt:"/>
     <Item Name="undoOptLast" Value="vrátí poslední prùchod"/>
     <Item Name="undoOptHistory" Value="otevøe historii prùchodù"/>
-    <Item Name="openCaption" Value="Chcete-li otevøít"/>
+    <Item Name="openCaption" Value="Otevøít"/>
     <Item Name="saveLogCaption" Value="Uložit protokol"/>
     <Item Name="textFilesTxtAll" Value="Textové soubory (*.txt);;Všechny soubory (*.*)"/>
     <Item Name="textFilesLog" Value="Textové soubory (*.log *.txt)"/>
@@ -646,7 +646,7 @@ Pokud okamžitì po h nebo hh následuje m nebo mm, jsou použity radìji minuty než 
     <Item Name="findCount" Value="Nalezené soubory: %1"/>
     <Item Name="findAt" Value="%1 z %2"/>
     <Item Name="findSelected" Value="Vybrané soubory: %1"/>
-    <Item Name="maskRegex" Value="Normální výraz"/>
+    <Item Name="maskRegex" Value="Regulární výraz"/>
     <Item Name="maskPlaceholder" Value="napø. *.jpg;*.png (prázdné: všechny soubory)"/>
     <Item Name="maskTip" Value="Pøidají se jen soubory s vyhovujícím názvem (složek se to netýká). Masky: * a ?, více oddìlených ; . Se zaškrtnutým políèkem: regulární výraz hledaný kdekoli v názvu. Pro pøíští pøidání se neukládá."/>
     <Item Name="maskLabel" Value="Jen soubory s názvem:"/>

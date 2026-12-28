@@ -495,7 +495,7 @@ a/p	Използвай 12-часов формат за h или hh
     <Item Name="antRenamerQtSupport" Value="Поддръжка на Ant Renamer Qt:"/>
     <Item Name="issuesAndDiscussions" Value="проблеми и обсъждания"/>
     <Item Name="supportByEmail" Value="Поддръжка по е-поща (без нужда от акаунт в GitHub):"/>
-    <Item Name="port" Value="Пренасяне:"/>
+    <Item Name="port" Value="Портиране:"/>
     <Item Name="cQtPortAnd" Value="Пренасяне към C++/Qt 6 и Linux:"/>
     <Item Name="components" Value="Компоненти:"/>
     <Item Name="icons" Value="Икони:"/>
@@ -569,7 +569,7 @@ a/p	Използвай 12-часов формат за h или hh
     <Item Name="undoOptLabel" Value="Бутонът за отмяна:"/>
     <Item Name="undoOptLast" Value="отменя последното преминаване"/>
     <Item Name="undoOptHistory" Value="отваря историята на преминаванията"/>
-    <Item Name="openCaption" Value="За отваряне"/>
+    <Item Name="openCaption" Value="Отваряне"/>
     <Item Name="saveLogCaption" Value="Запазване на дневника"/>
     <Item Name="textFilesTxtAll" Value="Текстови файлове (*.txt);;Всички файлове (*.*)"/>
     <Item Name="textFilesLog" Value="Текстови файлове (*.log *.txt)"/>

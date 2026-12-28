@@ -449,7 +449,7 @@ m  mm  h  hh  
     <Item Name="settingsStorage" Value=" "/>
     <Item Name="couldNotWriteThe" Value="    ."/>
     <Item Name="theNewLanguageIs" Value="      ."/>
-    <Item Name="history" Value=" "/>
+    <Item Name="history" Value=""/>
     <Item Name="naturalSortInFiles" Value="      (10   2)"/>
     <Item Name="modernInterfaceLayoutUsed" Value="  "/>
     <Item Name="theNewInterfaceIs" Value="      ."/>
@@ -510,14 +510,14 @@ m  mm  h  hh  
     <Item Name="updatesError" Value="  : %1"/>
     <Item Name="updatesUpToDate" Value="  ."/>
     <Item Name="updatesAvailable" Value="  : %1 ( %2)."/>
-    <Item Name="updatesDownloadForSystem" Value="  "/>
+    <Item Name="updatesDownloadForSystem" Value="  "/>
     <Item Name="updatesViewRelease" Value=" "/>
     <Item Name="updatesLater" Value=""/>
     <Item Name="addHiddenFiles" Value="  ,   "/>
     <Item Name="renameHiddenWarning" Value=" %1     ;   .    . ?"/>
     <Item Name="showHiddenCaption" Value=" "/>
     <Item Name="showHiddenHint" Value=" ,   ;    "/>
-    <Item Name="undoHistoryCaption" Value=" "/>
+    <Item Name="undoHistoryCaption" Value=""/>
     <Item Name="undoHistoryHint" Value=" :    "/>
     <Item Name="undoHistoryTitle" Value=" "/>
     <Item Name="undoHistoryInfo" Value="  ,   (   ).     :          .   ."/>
@@ -565,7 +565,7 @@ m  mm  h  hh  
     <Item Name="undoOptLabel" Value=" :"/>
     <Item Name="undoOptLast" Value="  "/>
     <Item Name="undoOptHistory" Value="  "/>
-    <Item Name="openCaption" Value=""/>
+    <Item Name="openCaption" Value=""/>
     <Item Name="saveLogCaption" Value=" "/>
     <Item Name="textFilesTxtAll" Value="  (*.txt);;  (*.*)"/>
     <Item Name="textFilesLog" Value="  (*.log *.txt)"/>
@@ -641,7 +641,7 @@ m  mm  h  hh  
     <Item Name="findCount" Value="%1  "/>
     <Item Name="findAt" Value="%2  %1"/>
     <Item Name="findSelected" Value="%1  "/>
-    <Item Name="maskRegex" Value=" "/>
+    <Item Name="maskRegex" Value=""/>
     <Item Name="maskPlaceholder" Value=".. *.jpg;*.png (:  )"/>
     <Item Name="maskTip" Value="     ( ). : *  ?,  ;  .  :    .    ."/>
     <Item Name="maskLabel" Value="   :"/>

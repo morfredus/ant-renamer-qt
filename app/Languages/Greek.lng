@@ -117,7 +117,7 @@ Replace the English text by the correct translation, and once done you can send 
     <lblMultstrReplBy Caption="Αντικατασταση με:"/>
     <lblMultstrReplSet Caption="Ετημη λιστα:"/>
     <cbxMultstrReplExt Caption="Ενσωματωση σηματος στο ψαξιμο"/>
-    <cbxMultstrCase Caption="Ευαισθησια"/>
+    <cbxMultstrCase Caption="Διάκριση πεζών-κεφαλαίων"/>
     <cbxMultstrReplCase Caption="Ευαισθησια"/>
     <lblMultstrReplNotes Caption="Προσοχη:&lt;BR&gt;- Η πατηση των πληκτρων Ctrl+Συν (+) και Ctrl+Μειον (-) οδηγει στην ενσωματωση η στο διωξιμο ολων"/>
     <lblStrInsStr Caption="Σειρα στοιχειων:"/>
@@ -570,7 +570,7 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
     <Item Name="undoOptLabel" Value="Το κουμπί Αναίρεση:"/>
     <Item Name="undoOptLast" Value="αναιρεί το τελευταίο πέρασμα"/>
     <Item Name="undoOptHistory" Value="ανοίγει το ιστορικό των περασμάτων"/>
-    <Item Name="openCaption" Value="Να ανοίξει"/>
+    <Item Name="openCaption" Value="’νοιγμα"/>
     <Item Name="saveLogCaption" Value="Αποθήκευση καταγραφής"/>
     <Item Name="textFilesTxtAll" Value="Αρχεία κειμένου (*.txt);;Όλα τα αρχεία (*.*)"/>
     <Item Name="textFilesLog" Value="Αρχεία κειμένου (*.log *.txt)"/>
@@ -656,7 +656,7 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
     <Item Name="filterNamePlaceholder" Value="π.χ. *.jpg;*.png"/>
     <Item Name="filterNameMasks" Value="Μάσκες (* και ?, πολλές χωρισμένες με ;)"/>
     <Item Name="filterNameRegex" Value="Κανονική έκφραση (αναζητείται οπουδήποτε στο όνομα)"/>
-    <Item Name="filterCase" Value="Ευαισθησια"/>
+    <Item Name="filterCase" Value="Διάκριση πεζών-κεφαλαίων"/>
     <Item Name="cliNeedsValue" Value="Το %1 χρειάζεται τιμή"/>
     <Item Name="cliUnknown" Value="’γνωστη επιλογή %1"/>
     <Item Name="cliBadValue" Value="%1: η τιμή &quot;%2&quot; δεν είναι κατανοητή"/>

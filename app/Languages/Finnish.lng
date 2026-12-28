@@ -492,7 +492,7 @@ Mikäli m tai mm seuraavat välittömästi h tai hh -merkintöjä, ne tulkitaan minuut
     <Item Name="antRenamerQtSupport" Value="Ant Renamer Qt:n tuki:"/>
     <Item Name="issuesAndDiscussions" Value="ongelmat ja keskustelut"/>
     <Item Name="supportByEmail" Value="Tuki sähköpostitse (GitHub-tiliä ei tarvita):"/>
-    <Item Name="port" Value="Siirto:"/>
+    <Item Name="port" Value="Portaus:"/>
     <Item Name="cQtPortAnd" Value="Siirto C++/Qt 6:een ja Linuxiin:"/>
     <Item Name="components" Value="Osat:"/>
     <Item Name="icons" Value="Kuvakkeet:"/>
@@ -566,7 +566,7 @@ Mikäli m tai mm seuraavat välittömästi h tai hh -merkintöjä, ne tulkitaan minuut
     <Item Name="undoOptLabel" Value="Kumoa-painike:"/>
     <Item Name="undoOptLast" Value="kumoaa viimeisimmän kerran"/>
     <Item Name="undoOptHistory" Value="avaa kertojen historian"/>
-    <Item Name="openCaption" Value="Avaamaan"/>
+    <Item Name="openCaption" Value="Avaa"/>
     <Item Name="saveLogCaption" Value="Tallenna loki"/>
     <Item Name="textFilesTxtAll" Value="Tekstitiedostot (*.txt);;Kaikki tiedostot (*.*)"/>
     <Item Name="textFilesLog" Value="Tekstitiedostot (*.log *.txt)"/>

@@ -570,7 +570,7 @@ Om m eller mm skrivs direkt efter h eller hh, används minuter i stället för måna
     <Item Name="undoOptLabel" Value="Ångra-knappen:"/>
     <Item Name="undoOptLast" Value="ångrar den senaste omgången"/>
     <Item Name="undoOptHistory" Value="öppnar omgångarnas historik"/>
-    <Item Name="openCaption" Value="Att öppna"/>
+    <Item Name="openCaption" Value="Öppna"/>
     <Item Name="saveLogCaption" Value="Spara loggen"/>
     <Item Name="textFilesTxtAll" Value="Textfiler (*.txt);;Alla filer (*.*)"/>
     <Item Name="textFilesLog" Value="Textfiler (*.log *.txt)"/>

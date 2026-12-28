@@ -515,7 +515,7 @@ Si m o mm están inmediatamente después de h o hh, el minuto es usado en vez del 
     <Item Name="updatesError" Value="No se pudieron buscar actualizaciones: %1"/>
     <Item Name="updatesUpToDate" Value="Esta versión está actualizada."/>
     <Item Name="updatesAvailable" Value="Hay una versión nueva: %1 (usted tiene la %2)."/>
-    <Item Name="updatesDownloadForSystem" Value="Descargar para esta computadora"/>
+    <Item Name="updatesDownloadForSystem" Value="Descargar para este equipo"/>
     <Item Name="updatesViewRelease" Value="Mostrar versión"/>
     <Item Name="updatesLater" Value="Más tarde"/>
     <Item Name="addHiddenFiles" Value="Incluir archivos ocultos y del sistema al añadir una carpeta"/>
@@ -570,7 +570,7 @@ Si m o mm están inmediatamente después de h o hh, el minuto es usado en vez del 
     <Item Name="undoOptLabel" Value="El botón Deshacer:"/>
     <Item Name="undoOptLast" Value="deshace la última pasada"/>
     <Item Name="undoOptHistory" Value="abre el historial de pasadas"/>
-    <Item Name="openCaption" Value="para abrir"/>
+    <Item Name="openCaption" Value="Abrir"/>
     <Item Name="saveLogCaption" Value="Guardar registro"/>
     <Item Name="textFilesTxtAll" Value="Archivos de texto (*.txt);;Todos los archivos (*.*)"/>
     <Item Name="textFilesLog" Value="Archivos de texto (*.log *.txt)"/>

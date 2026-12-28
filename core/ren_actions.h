@@ -78,6 +78,10 @@ protected:
     bool plainFolder() const { return isFolder_ && !options().folderExt; }  // folder without extension
     QString sourcePath() const { return curFile_ ? curFile_->filePath() : fileName_; }
     void setInfo(const QString& what);  // "<file> was not renamed : <what>", status Info
+    // The part of `fn` an action on "the name or the extension" works on; false: a folder has no extension to change.
+    bool editedPart(const QString& fn, bool ext, QString& part) const;
+    // The new name, from that part once changed.
+    QString rebuilt(const QString& fn, bool ext, const QString& part) const;
 
     quint64 id_ = nextId();
     ActionType type_;

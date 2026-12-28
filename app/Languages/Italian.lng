@@ -454,7 +454,7 @@ Se m o mm seguono h o hh, viene usato il minuto al posto del mese]]>
     <Item Name="settingsStorage" Value="Salvataggio delle impostazioni"/>
     <Item Name="couldNotWriteThe" Value="Impossibile scrivere le impostazioni nella cartella del programma."/>
     <Item Name="theNewLanguageIs" Value="La nuova lingua sarà usata al prossimo avvio del programma."/>
-    <Item Name="history" Value="Cambia la cronologia"/>
+    <Item Name="history" Value="Cronologia"/>
     <Item Name="naturalSortInFiles" Value="Ordinamento naturale nell'elenco dei file (2 prima di 10) invece che alfabetico"/>
     <Item Name="modernInterfaceLayoutUsed" Value="Interfaccia moderna"/>
     <Item Name="theNewInterfaceIs" Value="La nuova interfaccia sarà usata al prossimo avvio del programma."/>
@@ -522,7 +522,7 @@ Se m o mm seguono h o hh, viene usato il minuto al posto del mese]]>
     <Item Name="renameHiddenWarning" Value="Nell'elenco ci sono %1 file nascosti o di sistema che saranno rinominati. Rinominarli può danneggiare programmi o il sistema. Continuare?"/>
     <Item Name="showHiddenCaption" Value="File nascosti"/>
     <Item Name="showHiddenHint" Value="Mostra i file nascosti e di sistema dell'elenco; se nascosti, non vengono rinominati"/>
-    <Item Name="undoHistoryCaption" Value="Cambia la cronologia"/>
+    <Item Name="undoHistoryCaption" Value="Cronologia"/>
     <Item Name="undoHistoryHint" Value="Passaggi di rinomina: torna a un passaggio scelto"/>
     <Item Name="undoHistoryTitle" Value="Cronologia delle rinomine"/>
     <Item Name="undoHistoryInfo" Value="Passaggi, dal più recente, per sessione (conservati alla chiusura del programma). In una sessione i passaggi si annullano uno dopo l'altro a partire dall'ultimo: scegliendo un passaggio si annullano esso e quelli successivi della stessa sessione. Le altre sessioni non vengono toccate."/>
@@ -570,7 +570,7 @@ Se m o mm seguono h o hh, viene usato il minuto al posto del mese]]>
     <Item Name="undoOptLabel" Value="Il pulsante Annulla:"/>
     <Item Name="undoOptLast" Value="annulla l'ultimo passaggio"/>
     <Item Name="undoOptHistory" Value="apre la cronologia dei passaggi"/>
-    <Item Name="openCaption" Value="Per aprire"/>
+    <Item Name="openCaption" Value="Apri"/>
     <Item Name="saveLogCaption" Value="Salva registro"/>
     <Item Name="textFilesTxtAll" Value="File di testo (*.txt);;Tutti i file (*.*)"/>
     <Item Name="textFilesLog" Value="File di testo (*.log *.txt)"/>

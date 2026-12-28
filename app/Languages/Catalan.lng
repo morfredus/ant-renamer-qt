@@ -571,7 +571,7 @@ en comptes del mes es posarà els minuts]]>
     <Item Name="undoOptLabel" Value="El botó Desfés:"/>
     <Item Name="undoOptLast" Value="desfà l'última passada"/>
     <Item Name="undoOptHistory" Value="obre l'historial de passades"/>
-    <Item Name="openCaption" Value="Per obrir"/>
+    <Item Name="openCaption" Value="Obre"/>
     <Item Name="saveLogCaption" Value="Desa el registre"/>
     <Item Name="textFilesTxtAll" Value="Fitxers de text (*.txt);;Tots els fitxers (*.*)"/>
     <Item Name="textFilesLog" Value="Fitxers de text (*.log *.txt)"/>
