@@ -117,6 +117,7 @@ Replace the English text by the correct translation, and once done you can send 
     <lblMultstrReplBy Caption="Erre:"/>
     <lblMultstrReplSet Caption="Beállítás mentése:"/>
     <cbxMultstrReplExt Caption="Beleértve a fájlkiterjesztéseket is"/>
+    <cbxMultstrCase Caption="Betû érzékeny"/>
     <cbxMultstrReplCase Caption="Betû érzékeny"/>
     <lblMultstrReplNotes Caption="Megjegyzés:&lt;BR&gt;- Használd a Ctrl+Plusz-t (+) és a  Ctrl+Minusz-t (-) hogy beillessz vagy törölj sorokat az aktuális poziciónál"/>
     <lblStrInsStr Caption="Szöveg:"/>
@@ -214,6 +215,7 @@ Ha m vagy mm közvetlenül h vagy hh után következik, hónap helyett percként értel
     <lblExifOffset Caption="Eltolás:"/>
     <lblExifOffsetSec Caption="másodperc"/>
 <n/>    <lblExifNotes Caption="Notes:&lt;BR&gt;- %name% = Original file name (without extension)&lt;BR&gt;- %ext% = Original extension (including the dot)&lt;BR&gt;- %datetimeoriginal% or %datetime% = Original date and time of the picture&lt;BR&gt;- %orientation% = Picture orientation&lt;BR&gt;- %flash% = Flash was on or off&lt;BR&gt;- %% = % character&lt;BR&gt;see &lt;LINK&gt;Help&lt;/LINK&gt; for more information and for complete list of EXIF tags"/>
+    <lblEpubMask Caption="Maszk:"/>
     <lstLog Hint="|Log"/>
     <VarMessages>
       <Item Name="strfltAllFiles" Value="Minden fájl"/>
@@ -452,6 +454,7 @@ Ha m vagy mm közvetlenül h vagy hh után következik, hónap helyett percként értel
     <Item Name="settingsStorage" Value="A beállítások tárolása"/>
     <Item Name="couldNotWriteThe" Value="A beállítások nem írhatók a program mappájába."/>
     <Item Name="theNewLanguageIs" Value="Az új nyelv a program következõ indításakor lép érvénybe."/>
+    <Item Name="history" Value="Változástörténet"/>
     <Item Name="naturalSortInFiles" Value="Természetes rendezés a fájllistában (2 a 10 elõtt) betûrend helyett"/>
     <Item Name="modernInterfaceLayoutUsed" Value="Modern felület"/>
     <Item Name="theNewInterfaceIs" Value="Az új felület a program következõ indításakor lép érvénybe."/>
@@ -476,6 +479,7 @@ Ha m vagy mm közvetlenül h vagy hh után következik, hónap helyett percként értel
     <Item Name="addAddToAnt" Value="A &quot;Hozzáadás az Ant Renamer Qt-hez&quot; felvétele a fájlok és mappák helyi menüjébe"/>
     <Item Name="onWindowsTheEntry" Value="Windows 11 alatt a bejegyzés a &quot;További lehetõségek megjelenítése&quot; alatt van (vagy Shift+F10)."/>
     <Item Name="couldNotChangeThe" Value="Az Intézõ helyi menüje nem módosítható."/>
+    <Item Name="seconds" Value="másodperc"/>
     <Item Name="alsoRenameTheSidecar" Value="Az átnevezett kép kísérõfájljainak (.xmp, .dop) átnevezése is"/>
     <Item Name="numberFilesGivenThe" Value="A dátum és idõ vagy EXIF alapján azonos nevet kapó fájlok számozása (_01, _02...)"/>
     <Item Name="sidecarFileRenamedTo" Value="a(z) %1 kísérõfájl új neve: %2"/>
@@ -510,12 +514,15 @@ Ha m vagy mm közvetlenül h vagy hh után következik, hónap helyett percként értel
     <Item Name="updatesTitle" Value="Frissítés ellenõrzése"/>
     <Item Name="updatesError" Value="A frissítések keresése nem sikerült: %1"/>
     <Item Name="updatesUpToDate" Value="Ez a verzió naprakész."/>
-    <Item Name="updatesAvailable" Value="Új verzió érhetõ el: %1 (az Öné: %2). Megnyissa a letöltési oldalt?"/>
-    <Item Name="updatesDownloadForSystem" Value="Letöltés a rendszeremhez"/>
+    <Item Name="updatesAvailable" Value="Új verzió érhetõ el: %1 (az Öné: %2)."/>
+    <Item Name="updatesDownloadForSystem" Value="Letöltés erre a számítógépre"/>
+    <Item Name="updatesViewRelease" Value="Verzió megjelenítése"/>
+    <Item Name="updatesLater" Value="Késõbb"/>
     <Item Name="addHiddenFiles" Value="Rejtett és rendszerfájlok felvétele mappa hozzáadásakor"/>
     <Item Name="renameHiddenWarning" Value="A listában %1 rejtett vagy rendszerfájl van, ezek át lesznek nevezve. Ez kárt okozhat programokban vagy a rendszerben. Folytatja?"/>
     <Item Name="showHiddenCaption" Value="Rejtett fájlok"/>
     <Item Name="showHiddenHint" Value="A lista rejtett és rendszerfájljainak megjelenítése; elrejtve nem lesznek átnevezve"/>
+    <Item Name="undoHistoryCaption" Value="Változástörténet"/>
     <Item Name="undoHistoryHint" Value="Átnevezési menetek: visszatérés egy adott menethez"/>
     <Item Name="undoHistoryTitle" Value="Átnevezési elõzmények"/>
     <Item Name="undoHistoryInfo" Value="Menetek a legújabbtól, munkamenetenként (a program bezárása után is megmaradnak). Egy munkameneten belül a menetek egymás után, az utolsótól vonhatók vissza: egy menet kiválasztása azt és az utána következõket vonja vissza ugyanabban a munkamenetben. A többi munkamenet nem változik."/>
@@ -563,6 +570,7 @@ Ha m vagy mm közvetlenül h vagy hh után következik, hónap helyett percként értel
     <Item Name="undoOptLabel" Value="A Visszavonás gomb:"/>
     <Item Name="undoOptLast" Value="visszavonja az utolsó menetet"/>
     <Item Name="undoOptHistory" Value="megnyitja a menetek elõzményeit"/>
+    <Item Name="openCaption" Value="Megnyitni"/>
     <Item Name="saveLogCaption" Value="Napló mentése"/>
     <Item Name="textFilesTxtAll" Value="Szövegfájlok (*.txt);;Minden fájl (*.*)"/>
     <Item Name="textFilesLog" Value="Szövegfájlok (*.log *.txt)"/>
@@ -619,6 +627,7 @@ Ha m vagy mm közvetlenül h vagy hh után következik, hónap helyett percként értel
     <Item Name="renameSummary" Value="Átnevezett fájlok: %1, hibák: %2"/>
     <Item Name="pasteFolder" Value="Beillesztés a vágólapról"/>
     <Item Name="addFolderButton" Value="Mappa hozzáadása..."/>
+    <Item Name="removeSelectedButton" Value="A kiválasztott eltávolítása"/>
     <Item Name="whatChanges" Value="Mi változik:"/>
     <Item Name="flatpakSingleFilesWarning" Value="A Flatpak homokozónak egyenként átadott fájlok (fogd és vidd, fájlválasztó) nem nevezhetõk át: a program megtagadja, semmi sem változik. Adja hozzá inkább az õket tartalmazó mappát (Mappák hozzáadása, vagy húzza be a mappát)."/>
     <Item Name="flatpakAskFileFolder" Value="A Flatpak homokozónak egyenként átadott fájlok nem nevezhetõk át. Hozzáférést ad a programnak az õket tartalmazó mappához (a rendszer megõrzi az engedélyt)?"/>
@@ -632,18 +641,22 @@ Ha m vagy mm közvetlenül h vagy hh után következik, hónap helyett percként értel
     <Item Name="findPlaceholder" Value="Név, mappa, dátum (2024-05-01) vagy idõ (14:30)"/>
     <Item Name="findPrevious" Value="Elõzõ"/>
     <Item Name="findNext" Value="Következõ"/>
+    <Item Name="findSelectAll" Value="Mindet kijelöl"/>
     <Item Name="findNone" Value="Nincs találat"/>
     <Item Name="findCount" Value="%1 fájl található"/>
     <Item Name="findAt" Value="%1 / %2"/>
     <Item Name="findSelected" Value="%1 fájl kijelölve"/>
+    <Item Name="maskRegex" Value="Reguláris kifejezés"/>
     <Item Name="maskPlaceholder" Value="pl. *.jpg;*.png (üres: minden fájl)"/>
     <Item Name="maskTip" Value="Csak a megfelelõ nevû fájlok kerülnek be (a mappákat nem érinti). Maszkok: * és ?, több is megadható ; jellel elválasztva. Bejelölt négyzettel: reguláris kifejezés, a név bármely részén keresve. A következõ hozzáadásnál nem marad meg."/>
     <Item Name="maskLabel" Value="Csak ilyen nevû fájlok:"/>
+    <Item Name="addFilesTitle" Value="Fájlok hozzáadása"/>
     <Item Name="badRegex" Value="Ez a reguláris kifejezés érvénytelen: %1"/>
     <Item Name="filterNameMatches" Value="A név megfelel ennek"/>
     <Item Name="filterNamePlaceholder" Value="pl. *.jpg;*.png"/>
     <Item Name="filterNameMasks" Value="Maszkok (* és ?, több is ; jellel elválasztva)"/>
     <Item Name="filterNameRegex" Value="Reguláris kifejezés (a név bármely részén keresve)"/>
+    <Item Name="filterCase" Value="Betû érzékeny"/>
     <Item Name="cliNeedsValue" Value="%1 értéket igényel"/>
     <Item Name="cliUnknown" Value="Ismeretlen kapcsoló: %1"/>
     <Item Name="cliBadValue" Value="%1: a(z) &quot;%2&quot; érték nem értelmezhetõ"/>

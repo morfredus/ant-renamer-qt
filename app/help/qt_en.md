@@ -28,14 +28,14 @@
 - **Log as a CSV**: the [log](log_en.md) is saved by default as a CSV file that Excel and LibreOffice open with the accents right.
 - **String replacement, where**: *Only at the beginning* (default), *Only at the end* or *Anywhere in the name* in the [String replacement](actions_en.md#stringrepl) action.
 - **Light and dark theme**: a button of the toolbar switches at once; *Options* \> *Display* can also follow the system.
-- **Check for a new version**: optional (off by default), once a day, see [Options](options_en.md#display). When a newer version exists, the "Download for my system" button starts the download of the right file.
+- **Check for a new version**: optional (off by default), once a day, see [Options](options_en.md#display). When a newer version exists, the "Download for this computer" button starts the download of the right file.
 - **Presets for every action**: give a name to the settings of an [action](actions_en.md) and pick them again later; about thirty ready-made ones come with the program.
 - **File size and checksums in the masks**: `%size%`, `%crc32%`, `%md5%` and `%sha1%`, see [formatting strings](format_en.md).
 - **More ways to number and repair names**: [enumeration](actions_en.md#enum) by letters (A, B... Z, AA), [random names](actions_en.md#random) drawn from the characters you choose, and repair of badly encoded names in the [multiple strings replacement](actions_en.md#multstrrepl).
 - **GPS position of the photos**: `%GPSLatitude%`, `%GPSLongitude%` and `%GPSAltitude%` in the EXIF action, see [EXIF, IPTC and XMP tags](metadata_tags_en.md).
 - **Names too long for the destination**: shown in red in the [preview](files_en.md) and refused with a clear message, or shortened if you ask for it (*Options* \> *[Processing](options_en.md#processing)*).
 - **Notification area icon**: start minimized, minimize or close to the notification area (*Options* \> *[Display](options_en.md#display)*, off by default).
-- **Languages**: the texts added by the port are translated in nearly every language, with the help of an online translator (reports of mistakes are welcome), and the interface is mirrored for languages written from right to left. Arabic is translated, the Hebrew translation is started.
+- **Languages**: the texts added by the port are translated in nearly every language, with the help of an online translator (reports of mistakes are welcome), and the interface is mirrored for languages written from right to left. Arabic and Hebrew are translated.
 
 ## Support
 

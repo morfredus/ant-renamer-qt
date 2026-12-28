@@ -4,7 +4,15 @@
 For the technical detail: [CHANGELOG](../CHANGELOG.md). For the road travelled since the original program (what is kept,
 the deliberate differences, what was added): [PRESENTATION.md](PRESENTATION.md).
 
-Current version: **3.6.1-beta.1**.
+Current version: **3.6.1-beta.2**.
+
+## 3.6.1-beta.2
+
+| What is new | Since |
+|---|---|
+| **Update window**: three buttons, View release, Download for this computer and Later. | 3.6.1-beta.2 |
+| **Translations**: every language file is complete, Hebrew included, with an online translator for the added texts; reports of mistakes are welcome. | 3.6.1-beta.2 |
+| **Right-to-left display**: version numbers keep their order. | 3.6.1-beta.2 |
 
 ## 3.6.1-beta.1
 

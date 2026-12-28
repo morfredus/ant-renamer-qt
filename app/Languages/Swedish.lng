@@ -117,6 +117,7 @@ Replace the English text by the correct translation, and once done you can send 
     <lblMultstrReplBy Caption="Ersätt med:"/>
     <lblMultstrReplSet Caption="Fördefinierat urval:"/>
     <cbxMultstrReplExt Caption="Ta med filtillägget i sökningen"/>
+    <cbxMultstrCase Caption="Skiftlägeskänsligt"/>
     <cbxMultstrReplCase Caption="Skiftlägeskänsligt"/>
     <lblMultstrReplNotes Caption="Användning:&lt;BR&gt;- Använd Ctrl+plustecken (+) och Ctrl+minustecken (-) för att sätta in eller ta bort en rad på aktuell plats"/>
     <lblStrInsStr Caption="Textsträng att sätta in:"/>
@@ -214,6 +215,7 @@ Om m eller mm skrivs direkt efter h eller hh, används minuter i stället för måna
     <lblExifOffset Caption="Förskjutning:"/>
     <lblExifOffsetSec Caption="sekunder"/>
     <lblExifNotes Caption="Användning:&lt;BR&gt;- %name% = Ursprungligt filnamn (utan filtillägg)&lt;BR&gt;- %ext% = Ursprungligt filtillägg (inklusive punkten)&lt;BR&gt;- %datetimeoriginal% / %datetime% = Bildens ursprungliga datum och tid&lt;BR&gt;- %orientation% = Bildens riktning&lt;BR&gt;- %flash% = Blixten på eller av&lt;BR&gt;- %% = %-tecknet&lt;BR&gt;Se &lt;LINK&gt;Hjälp&lt;/LINK&gt; för mer information och en komplett lista över EXIF-taggar"/>
+    <lblEpubMask Caption="Mask:"/>
     <lstLog Hint="|Logg"/>
     <VarMessages>
       <Item Name="strfltAllFiles" Value="Alla filer"/>
@@ -452,6 +454,7 @@ Om m eller mm skrivs direkt efter h eller hh, används minuter i stället för måna
     <Item Name="settingsStorage" Value="Lagring av inställningar"/>
     <Item Name="couldNotWriteThe" Value="Kunde inte skriva inställningarna i programmappen."/>
     <Item Name="theNewLanguageIs" Value="Det nya språket används nästa gång programmet startas."/>
+    <Item Name="history" Value="Ändringshistorik"/>
     <Item Name="naturalSortInFiles" Value="Naturlig sortering i fillistan (2 före 10) i stället för alfabetisk"/>
     <Item Name="modernInterfaceLayoutUsed" Value="Modernt gränssnitt"/>
     <Item Name="theNewInterfaceIs" Value="Det nya gränssnittet används nästa gång programmet startas."/>
@@ -476,6 +479,7 @@ Om m eller mm skrivs direkt efter h eller hh, används minuter i stället för måna
     <Item Name="addAddToAnt" Value="Lägg till &quot;Lägg till i Ant Renamer Qt&quot; i snabbmenyn för filer och mappar"/>
     <Item Name="onWindowsTheEntry" Value="I Windows 11 finns posten under &quot;Visa fler alternativ&quot; (eller Skift+F10)."/>
     <Item Name="couldNotChangeThe" Value="Kunde inte ändra Utforskarens snabbmeny."/>
+    <Item Name="seconds" Value="sekunder"/>
     <Item Name="alsoRenameTheSidecar" Value="Byt även namn på följefilerna (.xmp, .dop) till en omdöpt bild"/>
     <Item Name="numberFilesGivenThe" Value="Numrera filer som får samma namn av datum och tid eller EXIF (_01, _02...)"/>
     <Item Name="sidecarFileRenamedTo" Value="följefilen %1 omdöpt till %2"/>
@@ -510,12 +514,15 @@ Om m eller mm skrivs direkt efter h eller hh, används minuter i stället för måna
     <Item Name="updatesTitle" Value="Uppdateringskontroll"/>
     <Item Name="updatesError" Value="Kunde inte söka efter uppdateringar: %1"/>
     <Item Name="updatesUpToDate" Value="Den här versionen är aktuell."/>
-    <Item Name="updatesAvailable" Value="En ny version finns: %1 (du har %2). Öppna nedladdningssidan?"/>
-    <Item Name="updatesDownloadForSystem" Value="Ladda ned för mitt system"/>
+    <Item Name="updatesAvailable" Value="En ny version finns: %1 (du har %2)."/>
+    <Item Name="updatesDownloadForSystem" Value="Ladda ner för den här datorn"/>
+    <Item Name="updatesViewRelease" Value="Visa version"/>
+    <Item Name="updatesLater" Value="Senare"/>
     <Item Name="addHiddenFiles" Value="Ta med dolda filer och systemfiler när en mapp läggs till"/>
     <Item Name="renameHiddenWarning" Value="%1 dolda filer eller systemfiler finns i listan och kommer att döpas om. Det kan skada program eller systemet. Fortsätta?"/>
     <Item Name="showHiddenCaption" Value="Dolda filer"/>
     <Item Name="showHiddenHint" Value="Visa listans dolda filer och systemfiler; när de är dolda döps de inte om"/>
+    <Item Name="undoHistoryCaption" Value="Ändringshistorik"/>
     <Item Name="undoHistoryHint" Value="Omdöpningsomgångar: gå tillbaka till en viss omgång"/>
     <Item Name="undoHistoryTitle" Value="Omdöpningshistorik"/>
     <Item Name="undoHistoryInfo" Value="Omgångar, nyast först, per session (sparas när programmet stängs). Inom en session ångras omgångarna en efter en från den senaste: väljer du en omgång ångras den och de som gjorts efter den i samma session. Övriga sessioner påverkas inte."/>
@@ -563,6 +570,7 @@ Om m eller mm skrivs direkt efter h eller hh, används minuter i stället för måna
     <Item Name="undoOptLabel" Value="Ångra-knappen:"/>
     <Item Name="undoOptLast" Value="ångrar den senaste omgången"/>
     <Item Name="undoOptHistory" Value="öppnar omgångarnas historik"/>
+    <Item Name="openCaption" Value="Att öppna"/>
     <Item Name="saveLogCaption" Value="Spara loggen"/>
     <Item Name="textFilesTxtAll" Value="Textfiler (*.txt);;Alla filer (*.*)"/>
     <Item Name="textFilesLog" Value="Textfiler (*.log *.txt)"/>
@@ -619,6 +627,7 @@ Om m eller mm skrivs direkt efter h eller hh, används minuter i stället för måna
     <Item Name="renameSummary" Value="Omdöpta filer: %1, fel: %2"/>
     <Item Name="pasteFolder" Value="Klistra in från urklipp"/>
     <Item Name="addFolderButton" Value="Lägg till mapp..."/>
+    <Item Name="removeSelectedButton" Value="Ta bort markerade"/>
     <Item Name="whatChanges" Value="Vad som ändras:"/>
     <Item Name="flatpakSingleFilesWarning" Value="Filer som ges en och en till Flatpak-sandlådan (dra och släpp, filväljare) kan inte döpas om: programmet vägrar och inget ändras. Lägg i stället till mappen som innehåller dem (Lägg till mappar eller dra mappen)."/>
     <Item Name="flatpakAskFileFolder" Value="Filer som ges en och en till Flatpak-sandlådan kan inte döpas om. Ge programmet åtkomst till mappen som innehåller dem (systemet sparar behörigheten)?"/>
@@ -632,18 +641,22 @@ Om m eller mm skrivs direkt efter h eller hh, används minuter i stället för måna
     <Item Name="findPlaceholder" Value="Namn, mapp, datum (2024-05-01) eller tid (14:30)"/>
     <Item Name="findPrevious" Value="Föregående"/>
     <Item Name="findNext" Value="Nästa"/>
+    <Item Name="findSelectAll" Value="Markera alla"/>
     <Item Name="findNone" Value="Ingen fil hittades"/>
     <Item Name="findCount" Value="%1 fil(er) hittades"/>
     <Item Name="findAt" Value="%1 av %2"/>
     <Item Name="findSelected" Value="%1 fil(er) markerade"/>
+    <Item Name="maskRegex" Value="Reguljära uttryck"/>
     <Item Name="maskPlaceholder" Value="t.ex. *.jpg;*.png (tomt: alla filer)"/>
     <Item Name="maskTip" Value="Bara filer vars namn matchar läggs till (mappar berörs inte). Masker: * och ?, flera åtskilda med ; . Med rutan markerad: ett reguljärt uttryck som söks var som helst i namnet. Sparas inte till nästa gång."/>
     <Item Name="maskLabel" Value="Endast filer med namnet:"/>
+    <Item Name="addFilesTitle" Value="Lägg till filer"/>
     <Item Name="badRegex" Value="Det reguljära uttrycket är ogiltigt: %1"/>
     <Item Name="filterNameMatches" Value="Namnet matchar"/>
     <Item Name="filterNamePlaceholder" Value="t.ex. *.jpg;*.png"/>
     <Item Name="filterNameMasks" Value="Masker (* och ?, flera åtskilda med ;)"/>
     <Item Name="filterNameRegex" Value="Reguljärt uttryck (söks var som helst i namnet)"/>
+    <Item Name="filterCase" Value="Skiftlägeskänsligt"/>
     <Item Name="cliNeedsValue" Value="%1 behöver ett värde"/>
     <Item Name="cliUnknown" Value="Okänt alternativ %1"/>
     <Item Name="cliBadValue" Value="%1: värdet &quot;%2&quot; förstås inte"/>

@@ -117,6 +117,7 @@ Replace the English text by the correct translation, and once done you can send 
     <lblMultstrReplBy Caption="Αντικατασταση με:"/>
     <lblMultstrReplSet Caption="Ετημη λιστα:"/>
     <cbxMultstrReplExt Caption="Ενσωματωση σηματος στο ψαξιμο"/>
+    <cbxMultstrCase Caption="Ευαισθησια"/>
     <cbxMultstrReplCase Caption="Ευαισθησια"/>
     <lblMultstrReplNotes Caption="Προσοχη:&lt;BR&gt;- Η πατηση των πληκτρων Ctrl+Συν (+) και Ctrl+Μειον (-) οδηγει στην ενσωματωση η στο διωξιμο ολων"/>
     <lblStrInsStr Caption="Σειρα στοιχειων:"/>
@@ -214,6 +215,7 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
     <lblExifOffset Caption="Μετατόπιση:"/>
     <lblExifOffsetSec Caption="δευτερόλεπτα"/>
 <n/>    <lblExifNotes Caption="Notes:&lt;BR&gt;- %name% = Original file name (without extension)&lt;BR&gt;- %ext% = Original extension (including the dot)&lt;BR&gt;- %datetimeoriginal% or %datetime% = Original date and time of the picture&lt;BR&gt;- %orientation% = Picture orientation&lt;BR&gt;- %flash% = Flash was on or off&lt;BR&gt;- %% = % character&lt;BR&gt;see &lt;LINK&gt;Help&lt;/LINK&gt; for more information and for complete list of EXIF tags"/>
+    <lblEpubMask Caption="Μασκα:"/>
     <lstLog Hint="|Παρακολουθηση"/>
     <VarMessages>
       <Item Name="strfltAllFiles" Value="Ολα τα αρχεια"/>
@@ -452,6 +454,7 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
     <Item Name="settingsStorage" Value="Αποθήκευση ρυθμίσεων"/>
     <Item Name="couldNotWriteThe" Value="Δεν ήταν δυνατή η εγγραφή των ρυθμίσεων στον φάκελο του προγράμματος."/>
     <Item Name="theNewLanguageIs" Value="Η νέα γλώσσα θα χρησιμοποιηθεί στην επόμενη εκκίνηση του προγράμματος."/>
+    <Item Name="history" Value="Αλλαγή ιστορικού"/>
     <Item Name="naturalSortInFiles" Value="Φυσική ταξινόμηση της λίστας αρχείων (2 πριν από 10) αντί για αλφαβητική"/>
     <Item Name="modernInterfaceLayoutUsed" Value="Σύγχρονο περιβάλλον"/>
     <Item Name="theNewInterfaceIs" Value="Το νέο περιβάλλον θα χρησιμοποιηθεί στην επόμενη εκκίνηση του προγράμματος."/>
@@ -476,6 +479,7 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
     <Item Name="addAddToAnt" Value="Προσθήκη του &quot;Προσθήκη στο Ant Renamer Qt&quot; στο μενού περιβάλλοντος αρχείων και φακέλων"/>
     <Item Name="onWindowsTheEntry" Value="Στα Windows 11 η καταχώριση βρίσκεται στις &quot;Εμφάνιση περισσότερων επιλογών&quot; (ή Shift+F10)."/>
     <Item Name="couldNotChangeThe" Value="Δεν ήταν δυνατή η αλλαγή του μενού της Εξερεύνησης."/>
+    <Item Name="seconds" Value="δευτερόλεπτα"/>
     <Item Name="alsoRenameTheSidecar" Value="Μετονομασία και των συνοδευτικών αρχείων (.xmp, .dop) μιας εικόνας που μετονομάζεται"/>
     <Item Name="numberFilesGivenThe" Value="Αρίθμηση των αρχείων που παίρνουν ίδιο όνομα από ημερομηνία και ώρα ή EXIF (_01, _02...)"/>
     <Item Name="sidecarFileRenamedTo" Value="το συνοδευτικό αρχείο %1 μετονομάστηκε σε %2"/>
@@ -510,12 +514,15 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
     <Item Name="updatesTitle" Value="Έλεγχος ενημερώσεων"/>
     <Item Name="updatesError" Value="Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις: %1"/>
     <Item Name="updatesUpToDate" Value="Αυτή η έκδοση είναι ενημερωμένη."/>
-    <Item Name="updatesAvailable" Value="Υπάρχει νέα έκδοση: %1 (έχετε την %2). ’νοιγμα της σελίδας λήψης;"/>
-    <Item Name="updatesDownloadForSystem" Value="Λήψη για το σύστημά μου"/>
+    <Item Name="updatesAvailable" Value="Υπάρχει νέα έκδοση: %1 (έχετε την %2)."/>
+    <Item Name="updatesDownloadForSystem" Value="Λήψη για αυτόν τον υπολογιστή"/>
+    <Item Name="updatesViewRelease" Value="Εμφάνιση έκδοσης"/>
+    <Item Name="updatesLater" Value="Αργότερα"/>
     <Item Name="addHiddenFiles" Value="Συμπερίληψη κρυφών και αρχείων συστήματος κατά την προσθήκη φακέλου"/>
     <Item Name="renameHiddenWarning" Value="Στη λίστα υπάρχουν %1 κρυφά αρχεία ή αρχεία συστήματος και θα μετονομαστούν. Αυτό μπορεί να χαλάσει προγράμματα ή το σύστημα. Συνέχεια;"/>
     <Item Name="showHiddenCaption" Value="Κρυφά αρχεία"/>
     <Item Name="showHiddenHint" Value="Εμφάνιση των κρυφών και αρχείων συστήματος της λίστας· όταν δεν εμφανίζονται, δεν μετονομάζονται"/>
+    <Item Name="undoHistoryCaption" Value="Αλλαγή ιστορικού"/>
     <Item Name="undoHistoryHint" Value="Περάσματα μετονομασίας: επιστροφή σε συγκεκριμένο πέρασμα"/>
     <Item Name="undoHistoryTitle" Value="Ιστορικό μετονομασιών"/>
     <Item Name="undoHistoryInfo" Value="Περάσματα, τα νεότερα πρώτα, ανά συνεδρία (διατηρούνται μετά το κλείσιμο του προγράμματος). Μέσα σε μια συνεδρία τα περάσματα αναιρούνται ένα ένα από το τελευταίο: η επιλογή ενός περάσματος αναιρεί αυτό και όσα έγιναν μετά στην ίδια συνεδρία. Οι άλλες συνεδρίες δεν αλλάζουν."/>
@@ -563,6 +570,7 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
     <Item Name="undoOptLabel" Value="Το κουμπί Αναίρεση:"/>
     <Item Name="undoOptLast" Value="αναιρεί το τελευταίο πέρασμα"/>
     <Item Name="undoOptHistory" Value="ανοίγει το ιστορικό των περασμάτων"/>
+    <Item Name="openCaption" Value="Να ανοίξει"/>
     <Item Name="saveLogCaption" Value="Αποθήκευση καταγραφής"/>
     <Item Name="textFilesTxtAll" Value="Αρχεία κειμένου (*.txt);;Όλα τα αρχεία (*.*)"/>
     <Item Name="textFilesLog" Value="Αρχεία κειμένου (*.log *.txt)"/>
@@ -619,6 +627,7 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
     <Item Name="renameSummary" Value="Αρχεία που μετονομάστηκαν: %1, σφάλματα: %2"/>
     <Item Name="pasteFolder" Value="Επικόλληση από το πρόχειρο"/>
     <Item Name="addFolderButton" Value="Προσθήκη φακέλου..."/>
+    <Item Name="removeSelectedButton" Value="Κατάργηση επιλεγμένων"/>
     <Item Name="whatChanges" Value="Τι αλλάζει:"/>
     <Item Name="flatpakSingleFilesWarning" Value="Αρχεία που δίνονται ένα ένα στο sandbox του Flatpak (μεταφορά και απόθεση, επιλογέας αρχείων) δεν μετονομάζονται: το πρόγραμμα θα αρνηθεί και τίποτα δεν θα αλλάξει. Προσθέστε αντί γι' αυτό τον φάκελο που τα περιέχει (Προσθήκη φακέλων ή σύρετε τον φάκελο)."/>
     <Item Name="flatpakAskFileFolder" Value="Αρχεία που δίνονται ένα ένα στο sandbox του Flatpak δεν μετονομάζονται. Να δοθεί στο πρόγραμμα πρόσβαση στον φάκελο που τα περιέχει (το σύστημα κρατά την άδεια);"/>
@@ -632,18 +641,22 @@ If m or mm immediately follows h or hh, minute rather than month is used]]>
     <Item Name="findPlaceholder" Value="Όνομα, φάκελος, ημερομηνία (2024-05-01) ή ώρα (14:30)"/>
     <Item Name="findPrevious" Value="Προηγούμενο"/>
     <Item Name="findNext" Value="Επόμενο"/>
+    <Item Name="findSelectAll" Value="Μαρκαρε τα παντα"/>
     <Item Name="findNone" Value="Δεν βρέθηκε αρχείο"/>
     <Item Name="findCount" Value="Βρέθηκαν %1 αρχεία"/>
     <Item Name="findAt" Value="%1 από %2"/>
     <Item Name="findSelected" Value="Επιλεγμένα αρχεία: %1"/>
+    <Item Name="maskRegex" Value="Κανονική έκφραση"/>
     <Item Name="maskPlaceholder" Value="π.χ. *.jpg;*.png (κενό: όλα τα αρχεία)"/>
     <Item Name="maskTip" Value="Προστίθενται μόνο τα αρχεία με κατάλληλο όνομα (οι φάκελοι δεν επηρεάζονται). Μάσκες: * και ?, πολλές χωρισμένες με ; . Με επιλεγμένο το πλαίσιο: κανονική έκφραση που αναζητείται οπουδήποτε στο όνομα. Δεν απομνημονεύεται για την επόμενη προσθήκη."/>
     <Item Name="maskLabel" Value="Μόνο αρχεία με όνομα:"/>
+    <Item Name="addFilesTitle" Value="Ενσωματωση αρχειου"/>
     <Item Name="badRegex" Value="Αυτή η κανονική έκφραση δεν είναι έγκυρη: %1"/>
     <Item Name="filterNameMatches" Value="Το όνομα ταιριάζει με"/>
     <Item Name="filterNamePlaceholder" Value="π.χ. *.jpg;*.png"/>
     <Item Name="filterNameMasks" Value="Μάσκες (* και ?, πολλές χωρισμένες με ;)"/>
     <Item Name="filterNameRegex" Value="Κανονική έκφραση (αναζητείται οπουδήποτε στο όνομα)"/>
+    <Item Name="filterCase" Value="Ευαισθησια"/>
     <Item Name="cliNeedsValue" Value="Το %1 χρειάζεται τιμή"/>
     <Item Name="cliUnknown" Value="’γνωστη επιλογή %1"/>
     <Item Name="cliBadValue" Value="%1: η τιμή &quot;%2&quot; δεν είναι κατανοητή"/>

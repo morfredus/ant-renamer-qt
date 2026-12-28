@@ -117,6 +117,7 @@ Replace the English text by the correct translation, and once done you can send 
     <lblMultstrReplBy Caption="Заменить на:"/>
     <lblMultstrReplSet Caption="Предустановки (шаблоны):"/>
     <cbxMultstrReplExt Caption="включить расширение в область поиска"/>
+    <cbxMultstrCase Caption="учитывать регистр"/>
     <cbxMultstrReplCase Caption="учитывать регистр"/>
     <lblMultstrReplNotes Caption="Примечание:&lt;BR&gt;* используйте Ctrl + &#34;+&#34; и Ctrl + &#34;-&#34; для вставки или удаления строки в текущей позиции таблицы"/>
     <lblStrInsStr Caption="Строка для вставки:"/>
@@ -213,6 +214,7 @@ a/p	12-часовой формат для предшествующего h или hh
     <lblExifOffset Caption="Смещение:"/>
     <lblExifOffsetSec Caption="секунд"/>
 <n/>    <lblExifNotes Caption="Примечание:&lt;BR&gt;- %name% = исходное имя файла (без расширения)&lt;BR&gt;- %ext% = исходное расширение файла (включая разделитель (точку)&lt;BR&gt;- %datetimeoriginal% / %datetime% = исходная дата и время изображения&lt;BR&gt;- %orientation% = ориентация изображения&lt;BR&gt;- %flash% = вспышка была включена или отключена&lt;BR&gt;- %% = символ %&lt;BR&gt;&lt;BR&gt;Обращайтесь в раздел &lt;LINK&gt;Помощь&lt;/LINK&gt; для получения дополнительной информации"/>
+    <lblEpubMask Caption="Маска:"/>
     <lstLog Hint="|Log"/>
     <VarMessages>
       <Item Name="strfltAllFiles" Value="Все файлы"/>
@@ -451,6 +453,7 @@ a/p	12-часовой формат для предшествующего h или hh
     <Item Name="settingsStorage" Value="Хранение настроек"/>
     <Item Name="couldNotWriteThe" Value="Не удалось записать настройки в папку программы."/>
     <Item Name="theNewLanguageIs" Value="Новый язык будет использован при следующем запуске программы."/>
+    <Item Name="history" Value="История изменений"/>
     <Item Name="naturalSortInFiles" Value="Естественная сортировка списка файлов (2 перед 10) вместо алфавитной"/>
     <Item Name="modernInterfaceLayoutUsed" Value="Современный интерфейс"/>
     <Item Name="theNewInterfaceIs" Value="Новый интерфейс будет использован при следующем запуске программы."/>
@@ -475,6 +478,7 @@ a/p	12-часовой формат для предшествующего h или hh
     <Item Name="addAddToAnt" Value="Добавить пункт &quot;Добавить в Ant Renamer Qt&quot; в контекстное меню файлов и папок"/>
     <Item Name="onWindowsTheEntry" Value="В Windows 11 пункт находится в &quot;Показать дополнительные параметры&quot; (или Shift+F10)."/>
     <Item Name="couldNotChangeThe" Value="Не удалось изменить контекстное меню Проводника."/>
+    <Item Name="seconds" Value="секунд"/>
     <Item Name="alsoRenameTheSidecar" Value="Переименовывать также сопутствующие файлы (.xmp, .dop) переименованного снимка"/>
     <Item Name="numberFilesGivenThe" Value="Нумеровать файлы, получающие одинаковое имя по дате и времени или EXIF (_01, _02...)"/>
     <Item Name="sidecarFileRenamedTo" Value="сопутствующий файл %1 переименован в %2"/>
@@ -509,12 +513,15 @@ a/p	12-часовой формат для предшествующего h или hh
     <Item Name="updatesTitle" Value="Проверка обновлений"/>
     <Item Name="updatesError" Value="Не удалось проверить обновления: %1"/>
     <Item Name="updatesUpToDate" Value="У вас актуальная версия."/>
-    <Item Name="updatesAvailable" Value="Доступна новая версия: %1 (у вас %2). Открыть страницу загрузки?"/>
-    <Item Name="updatesDownloadForSystem" Value="Скачать для моей системы"/>
+    <Item Name="updatesAvailable" Value="Доступна новая версия: %1 (у вас %2)."/>
+    <Item Name="updatesDownloadForSystem" Value="Скачать для этого компьютера"/>
+    <Item Name="updatesViewRelease" Value="Показать версию"/>
+    <Item Name="updatesLater" Value="Позже"/>
     <Item Name="addHiddenFiles" Value="Включать скрытые и системные файлы при добавлении папки"/>
     <Item Name="renameHiddenWarning" Value="В списке есть скрытые или системные файлы (%1), они будут переименованы. Это может нарушить работу программ или системы. Продолжить?"/>
     <Item Name="showHiddenCaption" Value="Скрытые файлы"/>
     <Item Name="showHiddenHint" Value="Показывать скрытые и системные файлы списка; скрытые из вида не переименовываются"/>
+    <Item Name="undoHistoryCaption" Value="История изменений"/>
     <Item Name="undoHistoryHint" Value="Проходы переименования: вернуться к нужному проходу"/>
     <Item Name="undoHistoryTitle" Value="История переименований"/>
     <Item Name="undoHistoryInfo" Value="Проходы, начиная с новейших, по сеансам (сохраняются после закрытия программы). Внутри сеанса проходы отменяются по очереди, начиная с последнего: выбор прохода отменяет его и все сделанные после него в том же сеансе. Другие сеансы не затрагиваются."/>
@@ -562,6 +569,7 @@ a/p	12-часовой формат для предшествующего h или hh
     <Item Name="undoOptLabel" Value="Кнопка отмены:"/>
     <Item Name="undoOptLast" Value="отменяет последний проход"/>
     <Item Name="undoOptHistory" Value="открывает историю проходов"/>
+    <Item Name="openCaption" Value="Чтобы открыть"/>
     <Item Name="saveLogCaption" Value="Сохранить журнал"/>
     <Item Name="textFilesTxtAll" Value="Текстовые файлы (*.txt);;Все файлы (*.*)"/>
     <Item Name="textFilesLog" Value="Текстовые файлы (*.log *.txt)"/>
@@ -618,6 +626,7 @@ a/p	12-часовой формат для предшествующего h или hh
     <Item Name="renameSummary" Value="Переименовано файлов: %1, ошибок: %2"/>
     <Item Name="pasteFolder" Value="Вставить из буфера обмена"/>
     <Item Name="addFolderButton" Value="Добавить папку..."/>
+    <Item Name="removeSelectedButton" Value="Удалить выбранное"/>
     <Item Name="whatChanges" Value="Что меняется:"/>
     <Item Name="flatpakSingleFilesWarning" Value="Файлы, переданные в песочницу Flatpak по одному (перетаскивание, выбор файлов), нельзя переименовать: программа откажется, ничего не изменится. Добавьте вместо этого папку с ними (Добавить папки или перетащите папку)."/>
     <Item Name="flatpakAskFileFolder" Value="Файлы, переданные в песочницу Flatpak по одному, нельзя переименовать. Дать программе доступ к папке с ними (система сохранит это разрешение)?"/>
@@ -631,18 +640,22 @@ a/p	12-часовой формат для предшествующего h или hh
     <Item Name="findPlaceholder" Value="Имя, папка, дата (2024-05-01) или время (14:30)"/>
     <Item Name="findPrevious" Value="Предыдущий"/>
     <Item Name="findNext" Value="Следующий"/>
+    <Item Name="findSelectAll" Value="Выбрать все"/>
     <Item Name="findNone" Value="Файлы не найдены"/>
     <Item Name="findCount" Value="Найдено файлов: %1"/>
     <Item Name="findAt" Value="%1 из %2"/>
     <Item Name="findSelected" Value="Выбрано файлов: %1"/>
+    <Item Name="maskRegex" Value="Постоянное выражение"/>
     <Item Name="maskPlaceholder" Value="напр. *.jpg;*.png (пусто: все файлы)"/>
     <Item Name="maskTip" Value="Добавляются только файлы с подходящим именем (папок это не касается). Маски: * и ?, несколько через ; . Если флажок установлен: регулярное выражение, которое ищется в любом месте имени. До следующего добавления не запоминается."/>
     <Item Name="maskLabel" Value="Только файлы с именем:"/>
+    <Item Name="addFilesTitle" Value="Добавить файлы"/>
     <Item Name="badRegex" Value="Это регулярное выражение неверно: %1"/>
     <Item Name="filterNameMatches" Value="Имя соответствует"/>
     <Item Name="filterNamePlaceholder" Value="напр. *.jpg;*.png"/>
     <Item Name="filterNameMasks" Value="Маски (* и ?, несколько через ;)"/>
     <Item Name="filterNameRegex" Value="Регулярное выражение (ищется в любом месте имени)"/>
+    <Item Name="filterCase" Value="учитывать регистр"/>
     <Item Name="cliNeedsValue" Value="Для %1 нужно значение"/>
     <Item Name="cliUnknown" Value="Неизвестный параметр %1"/>
     <Item Name="cliBadValue" Value="%1: значение &quot;%2&quot; не распознано"/>

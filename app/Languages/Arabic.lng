@@ -510,8 +510,10 @@ a/p	استخدام نظام 12 ساعة لـ h أو hh السابقة
     <Item Name="updatesTitle" Value="التحقق من التحديثات"/>
     <Item Name="updatesError" Value="تعذر التحقق من التحديثات: %1"/>
     <Item Name="updatesUpToDate" Value="هذا الإصدار محدّث."/>
-    <Item Name="updatesAvailable" Value="يتوفر إصدار جديد: %1 (إصدارك الحالي %2). هل تريد فتح صفحة التنزيل؟"/>
-    <Item Name="updatesDownloadForSystem" Value="تنزيل النسخة المناسبة لنظامي"/>
+    <Item Name="updatesAvailable" Value="يتوفر إصدار جديد: %1 (إصدارك الحالي %2)."/>
+    <Item Name="updatesDownloadForSystem" Value="تحميل لهذا الكمبيوتر"/>
+    <Item Name="updatesViewRelease" Value="عرض الإصدار"/>
+    <Item Name="updatesLater" Value="لاحقاً"/>
     <Item Name="addHiddenFiles" Value="تضمين الملفات المخفية وملفات النظام عند إضافة مجلد"/>
     <Item Name="renameHiddenWarning" Value="يوجد %1 ملف مخفي أو ملف نظام في القائمة وسيُعاد تسميته. قد يؤدي ذلك إلى تعطل البرامج أو النظام. هل تريد المتابعة؟"/>
     <Item Name="showHiddenCaption" Value="الملفات المخفية"/>

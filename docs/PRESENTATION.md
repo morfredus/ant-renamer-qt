@@ -157,7 +157,7 @@ These are the places where the port does not do exactly what version 2.13 does. 
 - **Names, more**: enumeration by letters, random names from chosen characters, repair of badly encoded names.
 - **Names too long for the destination** flagged in the preview and refused with a clear message, or shortened on request.
 - **Notification area icon** (start minimized, minimize or close to it), off by default.
-- **Right-to-left languages**: the whole interface is mirrored; Arabic is translated, the Hebrew translation is started.
+- **Right-to-left languages**: the whole interface is mirrored; Arabic and Hebrew are translated.
 - **Flatpak package** (Flathub), with an AppStream file, besides the `.deb` and the AppImage.
 - **Build system**: CMake presets for Windows (MinGW), Linux x86_64, Linux ARM64 and ARM64 cross
   compilation; Qt and MinGW DLLs are deployed automatically next to the executable on Windows.
@@ -207,7 +207,7 @@ Users of Ant Renamer 2.x asked for a number of things on the forum of the origin
 - The Windows 11 short context menu needs a packaged COM component and a signed package, not done.
 - The executable is not code-signed, so SmartScreen may warn on the first download, and an antivirus may flag a new file by mistake. The Microsoft Store package (signed by Microsoft) and `winget install morfredus.AntRenamerQt` avoid this.
 - The interface is translated through the original `.lng` files; the strings added by the port (About text,
-  portable mode, Explorer menu, theme) are in the `<QtPort>` section of the language files, in every language except Hebrew, partly with the help of an online translator.
+  portable mode, Explorer menu, theme) are in the `<QtPort>` section of the language files, in every language, partly with the help of an online translator.
 
 ## Licence and credits
 

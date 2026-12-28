@@ -113,6 +113,7 @@ Authors=Nazar Tychkivskyi|reborn3854@yahoo.com
     <lblMultstrReplBy Caption="Замінити на:"/>
     <lblMultstrReplSet Caption="Попередні налаштування (шаблони):"/>
     <cbxMultstrReplExt Caption="включити розширення в область пошуку"/>
+    <cbxMultstrCase Caption="враховувати регістр"/>
     <cbxMultstrReplCase Caption="враховувати регістр"/>
     <lblMultstrReplNotes Caption="Примітка:&lt;BR&gt;* використовуйте Ctrl + &#34;+&#34; и Ctrl + &#34;-&#34; для вставки або видалення рядка в поточній позиції таблиці"/>
     <lblStrInsStr Caption="Рядок для вставки:"/>
@@ -210,6 +211,7 @@ a/p	Використання 12-годинного формату для h або hh
     <lblExifOffset Caption="Зсув:"/>
     <lblExifOffsetSec Caption="секунди"/>
     <lblExifNotes Caption="Примітка:&lt;BR&gt;- %name% = початкове ім'я файлу (без розширення)&lt;BR&gt;- %ext% = початкове розширення файлу (включаючи роздільник (крапку)&lt;BR&gt;- %datetimeoriginal% / %datetime% = вихідна дата і час зображення&lt;BR&gt;- %orientation% = орієнтація зображення&lt;BR&gt;- %flash% = спалах був увімкнений або відключений&lt;BR&gt;- %% = символ %&lt;BR&gt;&lt;BR&gt;Зверніться до розділу &lt;LINK&gt;Допомога&lt;/LINK&gt; для отримання додаткової інформації"/>
+    <lblEpubMask Caption="Маска:"/>
     <lstLog Hint="|Log"/>
     <VarMessages>
       <Item Name="strfltAllFiles" Value="Всі файли"/>
@@ -448,6 +450,7 @@ a/p	Використання 12-годинного формату для h або hh
     <Item Name="settingsStorage" Value="Зберігання налаштувань"/>
     <Item Name="couldNotWriteThe" Value="Не вдалося записати налаштування в теку програми."/>
     <Item Name="theNewLanguageIs" Value="Нову мову буде застосовано під час наступного запуску програми."/>
+    <Item Name="history" Value="Історія змін"/>
     <Item Name="naturalSortInFiles" Value="Природне сортування списку файлів (2 перед 10) замість абеткового"/>
     <Item Name="modernInterfaceLayoutUsed" Value="Сучасний інтерфейс"/>
     <Item Name="theNewInterfaceIs" Value="Новий інтерфейс буде застосовано під час наступного запуску програми."/>
@@ -472,6 +475,7 @@ a/p	Використання 12-годинного формату для h або hh
     <Item Name="addAddToAnt" Value="Додати пункт &quot;Додати в Ant Renamer Qt&quot; до контекстного меню файлів і тек"/>
     <Item Name="onWindowsTheEntry" Value="У Windows 11 пункт розташований у &quot;Показати більше параметрів&quot; (або Shift+F10)."/>
     <Item Name="couldNotChangeThe" Value="Не вдалося змінити контекстне меню Провідника."/>
+    <Item Name="seconds" Value="секунди"/>
     <Item Name="alsoRenameTheSidecar" Value="Перейменовувати також супутні файли (.xmp, .dop) перейменованого знімка"/>
     <Item Name="numberFilesGivenThe" Value="Нумерувати файли, що отримують однакове ім'я за датою й часом або EXIF (_01, _02...)"/>
     <Item Name="sidecarFileRenamedTo" Value="супутній файл %1 перейменовано на %2"/>
@@ -506,12 +510,15 @@ a/p	Використання 12-годинного формату для h або hh
     <Item Name="updatesTitle" Value="Перевірка оновлень"/>
     <Item Name="updatesError" Value="Не вдалося перевірити оновлення: %1"/>
     <Item Name="updatesUpToDate" Value="У вас актуальна версія."/>
-    <Item Name="updatesAvailable" Value="Доступна нова версія: %1 (у вас %2). Відкрити сторінку завантаження?"/>
-    <Item Name="updatesDownloadForSystem" Value="Завантажити для моєї системи"/>
+    <Item Name="updatesAvailable" Value="Доступна нова версія: %1 (у вас %2)."/>
+    <Item Name="updatesDownloadForSystem" Value="Завантажити для цього комп'ютера"/>
+    <Item Name="updatesViewRelease" Value="Показати версію"/>
+    <Item Name="updatesLater" Value="Пізніше"/>
     <Item Name="addHiddenFiles" Value="Включати приховані та системні файли під час додавання теки"/>
     <Item Name="renameHiddenWarning" Value="У списку є приховані або системні файли (%1), їх буде перейменовано. Це може порушити роботу програм або системи. Продовжити?"/>
     <Item Name="showHiddenCaption" Value="Приховані файли"/>
     <Item Name="showHiddenHint" Value="Показувати приховані та системні файли списку; приховані з перегляду не перейменовуються"/>
+    <Item Name="undoHistoryCaption" Value="Історія змін"/>
     <Item Name="undoHistoryHint" Value="Проходи перейменування: повернутися до потрібного проходу"/>
     <Item Name="undoHistoryTitle" Value="Історія перейменувань"/>
     <Item Name="undoHistoryInfo" Value="Проходи, починаючи з найновіших, за сеансами (зберігаються після закриття програми). У межах сеансу проходи скасовуються по черзі, починаючи з останнього: вибір проходу скасовує його та всі зроблені після нього в тому ж сеансі. Інші сеанси не зачіпаються."/>
@@ -559,6 +566,7 @@ a/p	Використання 12-годинного формату для h або hh
     <Item Name="undoOptLabel" Value="Кнопка скасування:"/>
     <Item Name="undoOptLast" Value="скасовує останній прохід"/>
     <Item Name="undoOptHistory" Value="відкриває історію проходів"/>
+    <Item Name="openCaption" Value="Щоб відкрити"/>
     <Item Name="saveLogCaption" Value="Зберегти журнал"/>
     <Item Name="textFilesTxtAll" Value="Текстові файли (*.txt);;Усі файли (*.*)"/>
     <Item Name="textFilesLog" Value="Текстові файли (*.log *.txt)"/>
@@ -615,6 +623,7 @@ a/p	Використання 12-годинного формату для h або hh
     <Item Name="renameSummary" Value="Перейменовано файлів: %1, помилок: %2"/>
     <Item Name="pasteFolder" Value="Вставити з буфера обміну"/>
     <Item Name="addFolderButton" Value="Додати теку..."/>
+    <Item Name="removeSelectedButton" Value="Видалити вибране"/>
     <Item Name="whatChanges" Value="Що змінюється:"/>
     <Item Name="flatpakSingleFilesWarning" Value="Файли, передані в пісочницю Flatpak по одному (перетягування, вибір файлів), не можна перейменувати: програма відмовиться, нічого не зміниться. Додайте натомість теку з ними (Додати теки або перетягніть теку)."/>
     <Item Name="flatpakAskFileFolder" Value="Файли, передані в пісочницю Flatpak по одному, не можна перейменувати. Надати програмі доступ до теки з ними (система збереже цей дозвіл)?"/>
@@ -628,18 +637,22 @@ a/p	Використання 12-годинного формату для h або hh
     <Item Name="findPlaceholder" Value="Ім'я, тека, дата (2024-05-01) або час (14:30)"/>
     <Item Name="findPrevious" Value="Попередній"/>
     <Item Name="findNext" Value="Наступний"/>
+    <Item Name="findSelectAll" Value="Вибрати всі"/>
     <Item Name="findNone" Value="Файлів не знайдено"/>
     <Item Name="findCount" Value="Знайдено файлів: %1"/>
     <Item Name="findAt" Value="%1 з %2"/>
     <Item Name="findSelected" Value="Вибрано файлів: %1"/>
+    <Item Name="maskRegex" Value="Постійний вираз"/>
     <Item Name="maskPlaceholder" Value="напр. *.jpg;*.png (порожньо: усі файли)"/>
     <Item Name="maskTip" Value="Додаються лише файли з відповідним іменем (тек це не стосується). Маски: * та ?, кілька через ; . Якщо прапорець установлено: регулярний вираз, що шукається будь-де в імені. До наступного додавання не запам'ятовується."/>
     <Item Name="maskLabel" Value="Лише файли з іменем:"/>
+    <Item Name="addFilesTitle" Value="Додати файли"/>
     <Item Name="badRegex" Value="Цей регулярний вираз неправильний: %1"/>
     <Item Name="filterNameMatches" Value="Ім'я відповідає"/>
     <Item Name="filterNamePlaceholder" Value="напр. *.jpg;*.png"/>
     <Item Name="filterNameMasks" Value="Маски (* та ?, кілька через ;)"/>
     <Item Name="filterNameRegex" Value="Регулярний вираз (шукається будь-де в імені)"/>
+    <Item Name="filterCase" Value="враховувати регістр"/>
     <Item Name="cliNeedsValue" Value="Для %1 потрібне значення"/>
     <Item Name="cliUnknown" Value="Невідомий параметр %1"/>
     <Item Name="cliBadValue" Value="%1: значення &quot;%2&quot; не розпізнано"/>

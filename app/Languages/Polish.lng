@@ -117,6 +117,7 @@ Replace the English text by the correct translation, and once done you can send 
     <lblMultstrReplBy Caption="Zamieñ z:"/>
     <lblMultstrReplSet Caption="Przedefiniowanie ustawieñ:"/>
     <cbxMultstrReplExt Caption="Zawiera rozszerzenie przy przeszukiwaniu"/>
+    <cbxMultstrCase Caption="Z uwzglêdnieniem ma³ych i wielkich liter"/>
     <cbxMultstrReplCase Caption="Z uwzglêdnieniem ma³ych i wielkich liter"/>
     <lblMultstrReplNotes Caption="Uwagi:&lt;BR&gt;- U¿yj Ctrl+Plus (+) i Ctrl+Minus (-) aby umieœciæ lub usun¹æ liniê z bie¿¹cej pozycji"/>
     <lblStrInsStr Caption="Ci¹g znaków do umieszczenia:"/>
@@ -214,6 +215,7 @@ Je¿eli m lub mm bezpoœrednio nastêpuje po h lub hh, wówczas bêdzie u¿yta minuta 
     <lblExifOffset Caption="Przesuniêcie:"/>
     <lblExifOffsetSec Caption="sekundy"/>
 <n/>    <lblExifNotes Caption="Notes:&lt;BR&gt;- %name% = Original file name (without extension)&lt;BR&gt;- %ext% = Original extension (including the dot)&lt;BR&gt;- %datetimeoriginal% or %datetime% = Original date and time of the picture&lt;BR&gt;- %orientation% = Picture orientation&lt;BR&gt;- %flash% = Flash was on or off&lt;BR&gt;- %% = % character&lt;BR&gt;see &lt;LINK&gt;Help&lt;/LINK&gt; for more information and for complete list of EXIF tags"/>
+    <lblEpubMask Caption="Maska:"/>
     <lstLog Hint="|Log"/>
     <VarMessages>
       <Item Name="strfltAllFiles" Value="Wszystkie pliki"/>
@@ -452,6 +454,7 @@ Je¿eli m lub mm bezpoœrednio nastêpuje po h lub hh, wówczas bêdzie u¿yta minuta 
     <Item Name="settingsStorage" Value="Przechowywanie ustawieñ"/>
     <Item Name="couldNotWriteThe" Value="Nie mo¿na zapisaæ ustawieñ w folderze programu."/>
     <Item Name="theNewLanguageIs" Value="Nowy jêzyk zostanie u¿yty przy nastêpnym uruchomieniu programu."/>
+    <Item Name="history" Value="Zmieñ historiê"/>
     <Item Name="naturalSortInFiles" Value="Naturalne sortowanie listy plików (2 przed 10) zamiast alfabetycznego"/>
     <Item Name="modernInterfaceLayoutUsed" Value="Nowoczesny interfejs"/>
     <Item Name="theNewInterfaceIs" Value="Nowy interfejs zostanie u¿yty przy nastêpnym uruchomieniu programu."/>
@@ -476,6 +479,7 @@ Je¿eli m lub mm bezpoœrednio nastêpuje po h lub hh, wówczas bêdzie u¿yta minuta 
     <Item Name="addAddToAnt" Value="Dodaj &quot;Dodaj do Ant Renamer Qt&quot; do menu kontekstowego plików i folderów"/>
     <Item Name="onWindowsTheEntry" Value="W Windows 11 pozycja znajduje siê w &quot;Poka¿ wiêcej opcji&quot; (lub Shift+F10)."/>
     <Item Name="couldNotChangeThe" Value="Nie mo¿na zmieniæ menu kontekstowego Eksploratora."/>
+    <Item Name="seconds" Value="sekundy"/>
     <Item Name="alsoRenameTheSidecar" Value="Zmieniaj te¿ nazwy plików towarzysz¹cych (.xmp, .dop) zdjêcia, którego nazwa siê zmienia"/>
     <Item Name="numberFilesGivenThe" Value="Numeruj pliki, które przez datê i czas lub EXIF otrzymuj¹ tê sam¹ nazwê (_01, _02...)"/>
     <Item Name="sidecarFileRenamedTo" Value="plik towarzysz¹cy %1 zmieniono na %2"/>
@@ -510,12 +514,15 @@ Je¿eli m lub mm bezpoœrednio nastêpuje po h lub hh, wówczas bêdzie u¿yta minuta 
     <Item Name="updatesTitle" Value="Sprawdzanie aktualizacji"/>
     <Item Name="updatesError" Value="Nie mo¿na sprawdziæ aktualizacji: %1"/>
     <Item Name="updatesUpToDate" Value="Ta wersja jest aktualna."/>
-    <Item Name="updatesAvailable" Value="Dostêpna jest nowa wersja: %1 (masz %2). Otworzyæ stronê pobierania?"/>
-    <Item Name="updatesDownloadForSystem" Value="Pobierz dla mojego systemu"/>
+    <Item Name="updatesAvailable" Value="Dostêpna jest nowa wersja: %1 (masz %2)."/>
+    <Item Name="updatesDownloadForSystem" Value="Pobierz na ten komputer"/>
+    <Item Name="updatesViewRelease" Value="Poka¿ wersjê"/>
+    <Item Name="updatesLater" Value="PóŸniej"/>
     <Item Name="addHiddenFiles" Value="Uwzglêdniaj pliki ukryte i systemowe przy dodawaniu folderu"/>
     <Item Name="renameHiddenWarning" Value="Na liœcie s¹ ukryte lub systemowe pliki (%1) i ich nazwy zostan¹ zmienione. Mo¿e to uszkodziæ programy lub system. Kontynuowaæ?"/>
     <Item Name="showHiddenCaption" Value="Pliki ukryte"/>
     <Item Name="showHiddenHint" Value="Pokazuj ukryte i systemowe pliki z listy; niewidoczne nie s¹ zmieniane"/>
+    <Item Name="undoHistoryCaption" Value="Zmieñ historiê"/>
     <Item Name="undoHistoryHint" Value="Przebiegi zmiany nazw: wróæ do wybranego przebiegu"/>
     <Item Name="undoHistoryTitle" Value="Historia zmian nazw"/>
     <Item Name="undoHistoryInfo" Value="Przebiegi od najnowszych, wed³ug sesji (zachowywane po zamkniêciu programu). W obrêbie sesji przebiegi cofa siê kolejno od ostatniego: wybranie przebiegu cofa go oraz wykonane po nim w tej samej sesji. Inne sesje pozostaj¹ bez zmian."/>
@@ -563,6 +570,7 @@ Je¿eli m lub mm bezpoœrednio nastêpuje po h lub hh, wówczas bêdzie u¿yta minuta 
     <Item Name="undoOptLabel" Value="Przycisk Cofnij:"/>
     <Item Name="undoOptLast" Value="cofa ostatni przebieg"/>
     <Item Name="undoOptHistory" Value="otwiera historiê przebiegów"/>
+    <Item Name="openCaption" Value="Aby otworzyæ"/>
     <Item Name="saveLogCaption" Value="Zapisz dziennik"/>
     <Item Name="textFilesTxtAll" Value="Pliki tekstowe (*.txt);;Wszystkie pliki (*.*)"/>
     <Item Name="textFilesLog" Value="Pliki tekstowe (*.log *.txt)"/>
@@ -619,6 +627,7 @@ Je¿eli m lub mm bezpoœrednio nastêpuje po h lub hh, wówczas bêdzie u¿yta minuta 
     <Item Name="renameSummary" Value="Zmienione pliki: %1, b³êdy: %2"/>
     <Item Name="pasteFolder" Value="Wklej ze schowka"/>
     <Item Name="addFolderButton" Value="Dodaj folder..."/>
+    <Item Name="removeSelectedButton" Value="Usuñ wybrane"/>
     <Item Name="whatChanges" Value="Co siê zmienia:"/>
     <Item Name="flatpakSingleFilesWarning" Value="Plików przekazanych pojedynczo do piaskownicy Flatpak (przeci¹ganie, wybór plików) nie mo¿na przemianowaæ: program odmówi i nic siê nie zmieni. Dodaj zamiast tego folder, który je zawiera (Dodaj foldery lub przeci¹gnij folder)."/>
     <Item Name="flatpakAskFileFolder" Value="Plików przekazanych pojedynczo do piaskownicy Flatpak nie mo¿na przemianowaæ. Daæ programowi dostêp do folderu, który je zawiera (system zapamiêta to uprawnienie)?"/>
@@ -632,18 +641,22 @@ Je¿eli m lub mm bezpoœrednio nastêpuje po h lub hh, wówczas bêdzie u¿yta minuta 
     <Item Name="findPlaceholder" Value="Nazwa, folder, data (2024-05-01) lub godzina (14:30)"/>
     <Item Name="findPrevious" Value="Poprzedni"/>
     <Item Name="findNext" Value="Nastêpny"/>
+    <Item Name="findSelectAll" Value="Zaznacz wszystkie"/>
     <Item Name="findNone" Value="Nie znaleziono plików"/>
     <Item Name="findCount" Value="Znalezione pliki: %1"/>
     <Item Name="findAt" Value="%1 z %2"/>
     <Item Name="findSelected" Value="Zaznaczone pliki: %1"/>
+    <Item Name="maskRegex" Value="Wyra¿enie regularne"/>
     <Item Name="maskPlaceholder" Value="np. *.jpg;*.png (puste: wszystkie pliki)"/>
     <Item Name="maskTip" Value="Dodawane s¹ tylko pliki o pasuj¹cej nazwie (folderów to nie dotyczy). Maski: * i ?, kilka rozdzielonych ; . Przy zaznaczonym polu: wyra¿enie regularne szukane w dowolnym miejscu nazwy. Nie jest zapamiêtywane na nastêpny raz."/>
     <Item Name="maskLabel" Value="Tylko pliki o nazwie:"/>
+    <Item Name="addFilesTitle" Value="Dodaj pliki"/>
     <Item Name="badRegex" Value="To wyra¿enie regularne jest nieprawid³owe: %1"/>
     <Item Name="filterNameMatches" Value="Nazwa pasuje do"/>
     <Item Name="filterNamePlaceholder" Value="np. *.jpg;*.png"/>
     <Item Name="filterNameMasks" Value="Maski (* i ?, kilka rozdzielonych ;)"/>
     <Item Name="filterNameRegex" Value="Wyra¿enie regularne (szukane w dowolnym miejscu nazwy)"/>
+    <Item Name="filterCase" Value="Z uwzglêdnieniem ma³ych i wielkich liter"/>
     <Item Name="cliNeedsValue" Value="%1 wymaga wartoœci"/>
     <Item Name="cliUnknown" Value="Nieznana opcja %1"/>
     <Item Name="cliBadValue" Value="%1: niezrozumia³a wartoœæ &quot;%2&quot;"/>

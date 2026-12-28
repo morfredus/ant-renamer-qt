@@ -117,6 +117,7 @@ Replace the English text by the correct translation, and once done you can send 
     <lblMultstrReplBy Caption="Nahradit:"/>
     <lblMultstrReplSet Caption="Pøeddefinované sady:"/>
     <cbxMultstrReplExt Caption="Vèetnì pøípony pøi hledání"/>
+    <cbxMultstrCase Caption="Rozlišovat velká a malá písmena"/>
     <cbxMultstrReplCase Caption="Rozlišovat velká a malá písmena"/>
     <lblMultstrReplNotes Caption="Poznámky:&lt;BR&gt;- Použijte Ctrl+plus (+) a Ctrl+mínus (-) pro vložení nebo smazání øádku na souèasné pozici"/>
     <lblStrInsStr Caption="Øetìzec k vložení:"/>
@@ -214,6 +215,7 @@ Pokud okamžitì po h nebo hh následuje m nebo mm, jsou použity radìji minuty než 
     <lblExifOffset Caption="Posun:"/>
     <lblExifOffsetSec Caption="sekund"/>
     <lblExifNotes Caption="Poznámky:&lt;BR&gt;- %name% = originální jméno souboru (bez pøípony)&lt;BR&gt;- %ext% = originální pøípona (vèetnì teèky)&lt;BR&gt;- %datetimeoriginal% / %datetime% = originální datum a èas obrázku&lt;BR&gt;- %orientation% = orientace obrázku&lt;BR&gt;- %flash% = zapnutý nebo vypnutý blesk&lt;BR&gt;- %% = znak '%'&lt;BR&gt;podívejte se na &lt;LINK&gt;nápovìdu&lt;/LINK&gt; pro více informací"/>
+    <lblEpubMask Caption="Maska:"/>
     <lstLog Hint="|Log"/>
     <VarMessages>
       <Item Name="strfltAllFiles" Value="Všechny soubory"/>
@@ -452,6 +454,7 @@ Pokud okamžitì po h nebo hh následuje m nebo mm, jsou použity radìji minuty než 
     <Item Name="settingsStorage" Value="Ukládání nastavení"/>
     <Item Name="couldNotWriteThe" Value="Nastavení se nepodaøilo zapsat do složky programu."/>
     <Item Name="theNewLanguageIs" Value="Nový jazyk se použije pøi pøíštím spuštìní programu."/>
+    <Item Name="history" Value="Historie zmìn"/>
     <Item Name="naturalSortInFiles" Value="Pøirozené øazení seznamu souborù (2 pøed 10) místo abecedního"/>
     <Item Name="modernInterfaceLayoutUsed" Value="Moderní rozhraní"/>
     <Item Name="theNewInterfaceIs" Value="Nové rozhraní se použije pøi pøíštím spuštìní programu."/>
@@ -476,6 +479,7 @@ Pokud okamžitì po h nebo hh následuje m nebo mm, jsou použity radìji minuty než 
     <Item Name="addAddToAnt" Value="Pøidat &quot;Pøidat do Ant Renamer Qt&quot; do místní nabídky souborù a složek"/>
     <Item Name="onWindowsTheEntry" Value="Ve Windows 11 je položka v &quot;Zobrazit další možnosti&quot; (nebo Shift+F10)."/>
     <Item Name="couldNotChangeThe" Value="Místní nabídku Prùzkumníka se nepodaøilo zmìnit."/>
+    <Item Name="seconds" Value="sekund"/>
     <Item Name="alsoRenameTheSidecar" Value="Pøejmenovat také doprovodné soubory (.xmp, .dop) pøejmenovaného snímku"/>
     <Item Name="numberFilesGivenThe" Value="Èíslovat soubory, které podle data a èasu nebo EXIF dostanou stejný název (_01, _02...)"/>
     <Item Name="sidecarFileRenamedTo" Value="doprovodný soubor %1 pøejmenován na %2"/>
@@ -510,12 +514,15 @@ Pokud okamžitì po h nebo hh následuje m nebo mm, jsou použity radìji minuty než 
     <Item Name="updatesTitle" Value="Kontrola aktualizací"/>
     <Item Name="updatesError" Value="Aktualizace se nepodaøilo zkontrolovat: %1"/>
     <Item Name="updatesUpToDate" Value="Tato verze je aktuální."/>
-    <Item Name="updatesAvailable" Value="Je k dispozici nová verze: %1 (máte %2). Otevøít stránku stahování?"/>
-    <Item Name="updatesDownloadForSystem" Value="Stáhnout pro mùj systém"/>
+    <Item Name="updatesAvailable" Value="Je k dispozici nová verze: %1 (máte %2)."/>
+    <Item Name="updatesDownloadForSystem" Value="Stáhnout pro tento poèítaè"/>
+    <Item Name="updatesViewRelease" Value="Zobrazit verzi"/>
+    <Item Name="updatesLater" Value="Pozdìji"/>
     <Item Name="addHiddenFiles" Value="Zahrnout skryté a systémové soubory pøi pøidávání složky"/>
     <Item Name="renameHiddenWarning" Value="V seznamu jsou skryté nebo systémové soubory (%1) a budou pøejmenovány. Mùže to poškodit programy nebo systém. Pokraèovat?"/>
     <Item Name="showHiddenCaption" Value="Skryté soubory"/>
     <Item Name="showHiddenHint" Value="Zobrazit skryté a systémové soubory seznamu; skryté se nepøejmenují"/>
+    <Item Name="undoHistoryCaption" Value="Historie zmìn"/>
     <Item Name="undoHistoryHint" Value="Prùchody pøejmenování: vrátit se k urèitému prùchodu"/>
     <Item Name="undoHistoryTitle" Value="Historie pøejmenování"/>
     <Item Name="undoHistoryInfo" Value="Prùchody od nejnovìjších, podle relací (zùstávají po zavøení programu). V rámci relace se prùchody vracejí jeden po druhém od posledního: volbou prùchodu vrátíte jej i ty provedené po nìm v téže relaci. Ostatní relace se nemìní."/>
@@ -563,6 +570,7 @@ Pokud okamžitì po h nebo hh následuje m nebo mm, jsou použity radìji minuty než 
     <Item Name="undoOptLabel" Value="Tlaèítko Zpìt:"/>
     <Item Name="undoOptLast" Value="vrátí poslední prùchod"/>
     <Item Name="undoOptHistory" Value="otevøe historii prùchodù"/>
+    <Item Name="openCaption" Value="Chcete-li otevøít"/>
     <Item Name="saveLogCaption" Value="Uložit protokol"/>
     <Item Name="textFilesTxtAll" Value="Textové soubory (*.txt);;Všechny soubory (*.*)"/>
     <Item Name="textFilesLog" Value="Textové soubory (*.log *.txt)"/>
@@ -619,6 +627,7 @@ Pokud okamžitì po h nebo hh následuje m nebo mm, jsou použity radìji minuty než 
     <Item Name="renameSummary" Value="Pøejmenované soubory: %1, chyby: %2"/>
     <Item Name="pasteFolder" Value="Vložit ze schránky"/>
     <Item Name="addFolderButton" Value="Pøidat složku..."/>
+    <Item Name="removeSelectedButton" Value="Odebrat vybrané"/>
     <Item Name="whatChanges" Value="Co se mìní:"/>
     <Item Name="flatpakSingleFilesWarning" Value="Soubory pøedané do sandboxu Flatpak jednotlivì (pøetažení, výbìr souborù) nelze pøejmenovat: program to odmítne a nic se nezmìní. Pøidejte místo nich složku, která je obsahuje (Pøidat složky nebo složku pøetáhnìte)."/>
     <Item Name="flatpakAskFileFolder" Value="Soubory pøedané do sandboxu Flatpak jednotlivì nelze pøejmenovat. Udìlit programu pøístup ke složce, která je obsahuje (systém si oprávnìní zapamatuje)?"/>
@@ -632,18 +641,22 @@ Pokud okamžitì po h nebo hh následuje m nebo mm, jsou použity radìji minuty než 
     <Item Name="findPlaceholder" Value="Název, složka, datum (2024-05-01) nebo èas (14:30)"/>
     <Item Name="findPrevious" Value="Pøedchozí"/>
     <Item Name="findNext" Value="Další"/>
+    <Item Name="findSelectAll" Value="Vybrat vše"/>
     <Item Name="findNone" Value="Nenalezen žádný soubor"/>
     <Item Name="findCount" Value="Nalezené soubory: %1"/>
     <Item Name="findAt" Value="%1 z %2"/>
     <Item Name="findSelected" Value="Vybrané soubory: %1"/>
+    <Item Name="maskRegex" Value="Normální výraz"/>
     <Item Name="maskPlaceholder" Value="napø. *.jpg;*.png (prázdné: všechny soubory)"/>
     <Item Name="maskTip" Value="Pøidají se jen soubory s vyhovujícím názvem (složek se to netýká). Masky: * a ?, více oddìlených ; . Se zaškrtnutým políèkem: regulární výraz hledaný kdekoli v názvu. Pro pøíští pøidání se neukládá."/>
     <Item Name="maskLabel" Value="Jen soubory s názvem:"/>
+    <Item Name="addFilesTitle" Value="Pøidat soubory"/>
     <Item Name="badRegex" Value="Tento regulární výraz není platný: %1"/>
     <Item Name="filterNameMatches" Value="Název odpovídá"/>
     <Item Name="filterNamePlaceholder" Value="napø. *.jpg;*.png"/>
     <Item Name="filterNameMasks" Value="Masky (* a ?, více oddìlených ;)"/>
     <Item Name="filterNameRegex" Value="Regulární výraz (hledá se kdekoli v názvu)"/>
+    <Item Name="filterCase" Value="Rozlišovat velká a malá písmena"/>
     <Item Name="cliNeedsValue" Value="%1 vyžaduje hodnotu"/>
     <Item Name="cliUnknown" Value="Neznámá volba %1"/>
     <Item Name="cliBadValue" Value="%1: hodnotì &quot;%2&quot; nelze porozumìt"/>

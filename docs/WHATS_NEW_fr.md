@@ -4,7 +4,15 @@
 Pour le détail technique : [CHANGELOG](../CHANGELOG.md). Pour le chemin parcouru depuis le programme d'origine (ce qui est
 conservé, les différences voulues, ce qui a été ajouté) : [PRESENTATION_fr.md](PRESENTATION_fr.md).
 
-Version courante : **3.6.1-beta.1**.
+Version courante : **3.6.1-beta.2**.
+
+## 3.6.1-beta.2
+
+| Nouveauté | Depuis |
+|---|---|
+| **Fenêtre de mise à jour** : trois boutons, Voir la version, Télécharger pour cet ordinateur et Plus tard. | 3.6.1-beta.2 |
+| **Traductions** : tous les fichiers de langue sont complets, hébreu compris, avec un traducteur en ligne pour les textes ajoutés ; les signalements d'erreurs sont bienvenus. | 3.6.1-beta.2 |
+| **Affichage de droite à gauche** : les numéros de version gardent leur ordre. | 3.6.1-beta.2 |
 
 ## 3.6.1-beta.1
 

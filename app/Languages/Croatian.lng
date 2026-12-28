@@ -117,6 +117,7 @@ Replace the English text by the correct translation, and once done you can send 
     <lblMultstrReplBy Caption="Zamijeni:"/>
     <lblMultstrReplSet Caption="Predefinirane postavke:"/>
     <cbxMultstrReplExt Caption="Ukljuèi datoteèni nastavak u pretragu"/>
+    <cbxMultstrCase Caption="Razlikuj velika i mala slova"/>
     <cbxMultstrReplCase Caption="Razlikuj velika i mala slova"/>
     <lblMultstrReplNotes Caption="Napomena:&lt;BR&gt;- Koristite Ctrl+ Plus (+) i Ctrl+ Minus (-) za umetanje ili brisanje crte na trenutnom mjestu"/>
     <lblStrInsStr Caption="Niz znakova za umetnuti:"/>
@@ -214,6 +215,7 @@ Ako se m ili mm odmah nastavljaju na h ili hh, koristi minute, a ne mjesec]]>
     <lblExifOffset Caption="Pomak:"/>
     <lblExifOffsetSec Caption="sekunde"/>
     <lblExifNotes Caption="Napomena:&lt;BR&gt;- %name% = Izvorni naziv datoteke (bez dat.nastavka)&lt;BR&gt;- %ext% = Izvorni dat.nastavak (ukljuèujuæi toèku)&lt;BR&gt;- %datetimeoriginal% / %datetime% = Izvorni datum i vrijeme slike&lt;BR&gt;- %orientation% = Orijentacija slike&lt;BR&gt;- %flash% = Bljeskalica ukljuèena ili iskljuèena&lt;BR&gt;- %% = % znak&lt;BR&gt;pogledajte &lt;LINK&gt;Pomoæ&lt;/LINK&gt; za više informacija i cjelokupni spisak EXIF oznaka"/>
+    <lblEpubMask Caption="Oblik naziva:"/>
     <lstLog Hint="|Log"/>
     <VarMessages>
       <Item Name="strfltAllFiles" Value="Sve datoteke"/>
@@ -452,6 +454,7 @@ Ako se m ili mm odmah nastavljaju na h ili hh, koristi minute, a ne mjesec]]>
     <Item Name="settingsStorage" Value="Spremanje postavki"/>
     <Item Name="couldNotWriteThe" Value="Postavke nije moguæe zapisati u mapu programa."/>
     <Item Name="theNewLanguageIs" Value="Novi jezik koristit æe se pri sljedeæem pokretanju programa."/>
+    <Item Name="history" Value="Povijest promjena"/>
     <Item Name="naturalSortInFiles" Value="Prirodno razvrstavanje popisa datoteka (2 prije 10) umjesto abecednog"/>
     <Item Name="modernInterfaceLayoutUsed" Value="Moderno suèelje"/>
     <Item Name="theNewInterfaceIs" Value="Novo suèelje koristit æe se pri sljedeæem pokretanju programa."/>
@@ -476,6 +479,7 @@ Ako se m ili mm odmah nastavljaju na h ili hh, koristi minute, a ne mjesec]]>
     <Item Name="addAddToAnt" Value="Dodaj &quot;Dodaj u Ant Renamer Qt&quot; u kontekstni izbornik datoteka i mapa"/>
     <Item Name="onWindowsTheEntry" Value="U sustavu Windows 11 stavka je u &quot;Prikaži više moguænosti&quot; (ili Shift+F10)."/>
     <Item Name="couldNotChangeThe" Value="Nije moguæe promijeniti kontekstni izbornik Explorera."/>
+    <Item Name="seconds" Value="sekunde"/>
     <Item Name="alsoRenameTheSidecar" Value="Preimenuj i prateæe datoteke (.xmp, .dop) preimenovane slike"/>
     <Item Name="numberFilesGivenThe" Value="Numeriraj datoteke koje po datumu i vremenu ili EXIF-u dobiju isti naziv (_01, _02...)"/>
     <Item Name="sidecarFileRenamedTo" Value="prateæa datoteka %1 preimenovana u %2"/>
@@ -510,12 +514,15 @@ Ako se m ili mm odmah nastavljaju na h ili hh, koristi minute, a ne mjesec]]>
     <Item Name="updatesTitle" Value="Provjera ažuriranja"/>
     <Item Name="updatesError" Value="Nije moguæe provjeriti ažuriranja: %1"/>
     <Item Name="updatesUpToDate" Value="Ova inaèica je najnovija."/>
-    <Item Name="updatesAvailable" Value="Dostupna je nova inaèica: %1 (imate %2). Otvoriti stranicu za preuzimanje?"/>
-    <Item Name="updatesDownloadForSystem" Value="Preuzmi za moj sustav"/>
+    <Item Name="updatesAvailable" Value="Dostupna je nova inaèica: %1 (imate %2)."/>
+    <Item Name="updatesDownloadForSystem" Value="Preuzmite za ovo raèunalo"/>
+    <Item Name="updatesViewRelease" Value="Prikaži verziju"/>
+    <Item Name="updatesLater" Value="Kasnije"/>
     <Item Name="addHiddenFiles" Value="Ukljuèi skrivene i sistemske datoteke pri dodavanju mape"/>
     <Item Name="renameHiddenWarning" Value="Na popisu su skrivene ili sistemske datoteke (%1) i bit æe preimenovane. To može oštetiti programe ili sustav. Nastaviti?"/>
     <Item Name="showHiddenCaption" Value="Skrivene datoteke"/>
     <Item Name="showHiddenHint" Value="Prikaži skrivene i sistemske datoteke s popisa; kad su skrivene, ne preimenuju se"/>
+    <Item Name="undoHistoryCaption" Value="Povijest promjena"/>
     <Item Name="undoHistoryHint" Value="Prolazi preimenovanja: povratak na odreðeni prolaz"/>
     <Item Name="undoHistoryTitle" Value="Povijest preimenovanja"/>
     <Item Name="undoHistoryInfo" Value="Prolazi od najnovijih, po sesijama (èuvaju se nakon zatvaranja programa). Unutar sesije prolazi se poništavaju jedan za drugim od posljednjeg: odabirom prolaza poništavaju se on i oni nakon njega u istoj sesiji. Ostale sesije se ne diraju."/>
@@ -563,6 +570,7 @@ Ako se m ili mm odmah nastavljaju na h ili hh, koristi minute, a ne mjesec]]>
     <Item Name="undoOptLabel" Value="Gumb Poništi:"/>
     <Item Name="undoOptLast" Value="poništava posljednji prolaz"/>
     <Item Name="undoOptHistory" Value="otvara povijest prolaza"/>
+    <Item Name="openCaption" Value="Za otvaranje"/>
     <Item Name="saveLogCaption" Value="Spremi dnevnik"/>
     <Item Name="textFilesTxtAll" Value="Tekstne datoteke (*.txt);;Sve datoteke (*.*)"/>
     <Item Name="textFilesLog" Value="Tekstne datoteke (*.log *.txt)"/>
@@ -619,6 +627,7 @@ Ako se m ili mm odmah nastavljaju na h ili hh, koristi minute, a ne mjesec]]>
     <Item Name="renameSummary" Value="Preimenovane datoteke: %1, pogreške: %2"/>
     <Item Name="pasteFolder" Value="Zalijepi iz meðuspremnika"/>
     <Item Name="addFolderButton" Value="Dodaj mapu..."/>
+    <Item Name="removeSelectedButton" Value="Ukloni odabrano"/>
     <Item Name="whatChanges" Value="Što se mijenja:"/>
     <Item Name="flatpakSingleFilesWarning" Value="Datoteke predane Flatpak izoliranom okruženju jedna po jedna (povlaèenje i ispuštanje, biraè datoteka) ne mogu se preimenovati: program æe odbiti i ništa se neæe promijeniti. Umjesto toga dodajte mapu koja ih sadrži (Dodaj mape ili povucite mapu)."/>
     <Item Name="flatpakAskFileFolder" Value="Datoteke predane Flatpak izoliranom okruženju jedna po jedna ne mogu se preimenovati. Dati programu pristup mapi koja ih sadrži (sustav pamti to dopuštenje)?"/>
@@ -632,18 +641,22 @@ Ako se m ili mm odmah nastavljaju na h ili hh, koristi minute, a ne mjesec]]>
     <Item Name="findPlaceholder" Value="Naziv, mapa, datum (2024-05-01) ili vrijeme (14:30)"/>
     <Item Name="findPrevious" Value="Prethodno"/>
     <Item Name="findNext" Value="Sljedeæe"/>
+    <Item Name="findSelectAll" Value="Izaberi sve"/>
     <Item Name="findNone" Value="Nije pronaðena nijedna datoteka"/>
     <Item Name="findCount" Value="Pronaðene datoteke: %1"/>
     <Item Name="findAt" Value="%1 od %2"/>
     <Item Name="findSelected" Value="Odabrane datoteke: %1"/>
+    <Item Name="maskRegex" Value="Regularni izrazi"/>
     <Item Name="maskPlaceholder" Value="npr. *.jpg;*.png (prazno: sve datoteke)"/>
     <Item Name="maskTip" Value="Dodaju se samo datoteke odgovarajuæeg naziva (mape nisu obuhvaæene). Maske: * i ?, više njih odvojenih s ; . S oznaèenim okvirom: regularni izraz koji se traži bilo gdje u nazivu. Ne pamti se za sljedeæe dodavanje."/>
     <Item Name="maskLabel" Value="Samo datoteke naziva:"/>
+    <Item Name="addFilesTitle" Value="Dodaj datoteke"/>
     <Item Name="badRegex" Value="Ovaj regularni izraz nije ispravan: %1"/>
     <Item Name="filterNameMatches" Value="Naziv odgovara"/>
     <Item Name="filterNamePlaceholder" Value="npr. *.jpg;*.png"/>
     <Item Name="filterNameMasks" Value="Maske (* i ?, više njih odvojenih s ;)"/>
     <Item Name="filterNameRegex" Value="Regularni izraz (traži se bilo gdje u nazivu)"/>
+    <Item Name="filterCase" Value="Razlikuj velika i mala slova"/>
     <Item Name="cliNeedsValue" Value="%1 zahtijeva vrijednost"/>
     <Item Name="cliUnknown" Value="Nepoznata opcija %1"/>
     <Item Name="cliBadValue" Value="%1: vrijednost &quot;%2&quot; nije razumljiva"/>

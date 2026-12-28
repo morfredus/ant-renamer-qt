@@ -8,9 +8,18 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+## [3.6.1-beta.2] - 2026-12-28
+
+Second beta of 3.6.1: clearer update window, complete language files, and version numbers in order in right-to-left languages.
+
+### Changed
+
+- Update window: three buttons, "View release", "Download for this computer" and "Later"; the message no longer asks "Open the download page?".
+- Translations: the language files are complete, including Hebrew after John Sunday's first part; the added texts come from an online translator (reports of mistakes are welcome).
+
 ### Fixed
 
-- Right-to-left interface: the version of a pre-release is no longer shown in a mixed order in the About window and the window title.
+- Right-to-left interface: the version of a pre-release is no longer shown in a mixed order in the About window, the window title and the update window.
 
 ## [3.6.1-beta.1] - 2026-12-28
 

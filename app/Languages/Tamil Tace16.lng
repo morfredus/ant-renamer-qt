@@ -210,6 +210,7 @@ m  mm  h  hh  
     <lblExifOffset Caption=":"/>
     <lblExifOffsetSec Caption=""/>
     <lblExifNotes Caption=":&lt;BR&gt;- %name% =    ( )&lt;BR&gt;- %ext% =   ( )&lt;BR&gt;- %datetimeoriginal%  %datetime% =     &lt;BR&gt;- %orientation% =  &lt;BR&gt;- %flash% =       &lt;BR&gt;- %% = % &lt;BR&gt;       &lt;LINK&gt;&lt;/LINK&gt; "/>
+    <lblEpubMask Caption=":"/>
     <lstLog Hint="|Log"/>
     <VarMessages>
       <Item Name="strfltAllFiles" Value=" "/>
@@ -448,6 +449,7 @@ m  mm  h  hh  
     <Item Name="settingsStorage" Value=" "/>
     <Item Name="couldNotWriteThe" Value="    ."/>
     <Item Name="theNewLanguageIs" Value="      ."/>
+    <Item Name="history" Value=" "/>
     <Item Name="naturalSortInFiles" Value="      (10   2)"/>
     <Item Name="modernInterfaceLayoutUsed" Value="  "/>
     <Item Name="theNewInterfaceIs" Value="      ."/>
@@ -472,6 +474,7 @@ m  mm  h  hh  
     <Item Name="addAddToAnt" Value=",    &quot;Ant Renamer Qt  &quot;  "/>
     <Item Name="onWindowsTheEntry" Value="Windows 11   &quot;  &quot;   ( Shift+F10)."/>
     <Item Name="couldNotChangeThe" Value="     ."/>
+    <Item Name="seconds" Value=""/>
     <Item Name="alsoRenameTheSidecar" Value="     (.xmp, .dop)  "/>
     <Item Name="numberFilesGivenThe" Value="   EXIF        (_01, _02...)"/>
     <Item Name="sidecarFileRenamedTo" Value="  %1 %2   "/>
@@ -506,12 +509,15 @@ m  mm  h  hh  
     <Item Name="updatesTitle" Value=" "/>
     <Item Name="updatesError" Value="  : %1"/>
     <Item Name="updatesUpToDate" Value="  ."/>
-    <Item Name="updatesAvailable" Value="  : %1 ( %2).   ?"/>
-    <Item Name="updatesDownloadForSystem" Value="  "/>
+    <Item Name="updatesAvailable" Value="  : %1 ( %2)."/>
+    <Item Name="updatesDownloadForSystem" Value="  "/>
+    <Item Name="updatesViewRelease" Value=" "/>
+    <Item Name="updatesLater" Value=""/>
     <Item Name="addHiddenFiles" Value="  ,   "/>
     <Item Name="renameHiddenWarning" Value=" %1     ;   .    . ?"/>
     <Item Name="showHiddenCaption" Value=" "/>
     <Item Name="showHiddenHint" Value=" ,   ;    "/>
+    <Item Name="undoHistoryCaption" Value=" "/>
     <Item Name="undoHistoryHint" Value=" :    "/>
     <Item Name="undoHistoryTitle" Value=" "/>
     <Item Name="undoHistoryInfo" Value="  ,   (   ).     :          .   ."/>
@@ -559,6 +565,7 @@ m  mm  h  hh  
     <Item Name="undoOptLabel" Value=" :"/>
     <Item Name="undoOptLast" Value="  "/>
     <Item Name="undoOptHistory" Value="  "/>
+    <Item Name="openCaption" Value=""/>
     <Item Name="saveLogCaption" Value=" "/>
     <Item Name="textFilesTxtAll" Value="  (*.txt);;  (*.*)"/>
     <Item Name="textFilesLog" Value="  (*.log *.txt)"/>
@@ -615,6 +622,7 @@ m  mm  h  hh  
     <Item Name="renameSummary" Value="  : %1, : %2"/>
     <Item Name="pasteFolder" Value=" "/>
     <Item Name="addFolderButton" Value=" ..."/>
+    <Item Name="removeSelectedButton" Value=" "/>
     <Item Name="whatChanges" Value=" :"/>
     <Item Name="flatpakSingleFilesWarning" Value="Flatpak     ( ,  )   :  ,  .     ( ,   )."/>
     <Item Name="flatpakAskFileFolder" Value="Flatpak       .       (  )?"/>
@@ -628,18 +636,22 @@ m  mm  h  hh  
     <Item Name="findPlaceholder" Value=", ,  (2024-05-01)   (14:30)"/>
     <Item Name="findPrevious" Value=""/>
     <Item Name="findNext" Value=""/>
+    <Item Name="findSelectAll" Value=" "/>
     <Item Name="findNone" Value="  "/>
     <Item Name="findCount" Value="%1  "/>
     <Item Name="findAt" Value="%2  %1"/>
     <Item Name="findSelected" Value="%1  "/>
+    <Item Name="maskRegex" Value=" "/>
     <Item Name="maskPlaceholder" Value=".. *.jpg;*.png (:  )"/>
     <Item Name="maskTip" Value="     ( ). : *  ?,  ;  .  :    .    ."/>
     <Item Name="maskLabel" Value="   :"/>
+    <Item Name="addFilesTitle" Value=" "/>
     <Item Name="badRegex" Value="  : %1"/>
     <Item Name="filterNameMatches" Value=" "/>
     <Item Name="filterNamePlaceholder" Value=".. *.jpg;*.png"/>
     <Item Name="filterNameMasks" Value=" (*  ?,  ;  )"/>
     <Item Name="filterNameRegex" Value=" (  )"/>
+    <Item Name="filterCase" Value=""/>
     <Item Name="cliNeedsValue" Value="%1    "/>
     <Item Name="cliUnknown" Value="  %1"/>
     <Item Name="cliBadValue" Value="%1: &quot;%2&quot;  "/>

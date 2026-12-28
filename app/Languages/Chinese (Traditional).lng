@@ -117,6 +117,7 @@ Replace the English text by the correct translation, and once done you can send 
     <lblMultstrReplBy Caption="取代:"/>
     <lblMultstrReplSet Caption="預設:"/>
     <cbxMultstrReplExt Caption="尋找(包含副檔名)"/>
+    <cbxMultstrCase Caption="區分大小寫"/>
     <cbxMultstrReplCase Caption="區分大小寫"/>
     <lblMultstrReplNotes Caption="附註:&lt;BR&gt;- 使用Ctrl+Plus (+)及Ctrl+Minus (-)在目前的位置新增或刪除一行"/>
     <lblStrInsStr Caption="新增的字串:"/>
@@ -214,6 +215,7 @@ a/p	使用12時制
     <lblExifOffset Caption="偏移："/>
     <lblExifOffsetSec Caption="秒"/>
 <n/>    <lblExifNotes Caption="Notes:&lt;BR&gt;- %name% = Original file name (without extension)&lt;BR&gt;- %ext% = Original extension (including the dot)&lt;BR&gt;- %datetimeoriginal% / %datetime% = Original date and time of the picture&lt;BR&gt;- %orientation% = Picture orientation&lt;BR&gt;- %flash% = Flash was on or off&lt;BR&gt;- %% = % character&lt;BR&gt;see &lt;LINK&gt;Help&lt;/LINK&gt; for more information and for complete list of EXIF tags"/>
+    <lblEpubMask Caption="格式:"/>
     <lstLog Hint="|記錄"/>
     <VarMessages>
       <Item Name="strfltAllFiles" Value="所有檔案"/>
@@ -452,6 +454,7 @@ a/p	使用12時制
     <Item Name="settingsStorage" Value="設定儲存位置"/>
     <Item Name="couldNotWriteThe" Value="無法將設定寫入程式資料夾。"/>
     <Item Name="theNewLanguageIs" Value="新語言將在下次啟動程式時使用。"/>
+    <Item Name="history" Value="變更歷史記錄"/>
     <Item Name="naturalSortInFiles" Value="檔案清單使用自然排序（2 在 10 之前）而非字母順序"/>
     <Item Name="modernInterfaceLayoutUsed" Value="現代介面版面"/>
     <Item Name="theNewInterfaceIs" Value="新介面將在下次啟動程式時使用。"/>
@@ -476,6 +479,7 @@ a/p	使用12時制
     <Item Name="addAddToAnt" Value="在檔案和資料夾的右鍵選單加入「加入到 Ant Renamer Qt」"/>
     <Item Name="onWindowsTheEntry" Value="在 Windows 11 中此項目位於「顯示其他選項」（或按 Shift+F10）。"/>
     <Item Name="couldNotChangeThe" Value="無法變更檔案總管的右鍵選單。"/>
+    <Item Name="seconds" Value="秒"/>
     <Item Name="alsoRenameTheSidecar" Value="同時重新命名已重新命名圖片的附屬檔案（.xmp、.dop）"/>
     <Item Name="numberFilesGivenThe" Value="為依日期時間或 EXIF 得到相同名稱的檔案編號（_01、_02...）"/>
     <Item Name="sidecarFileRenamedTo" Value="附屬檔案 %1 已重新命名為 %2"/>
@@ -510,12 +514,15 @@ a/p	使用12時制
     <Item Name="updatesTitle" Value="檢查更新"/>
     <Item Name="updatesError" Value="無法檢查更新：%1"/>
     <Item Name="updatesUpToDate" Value="目前版本已是最新。"/>
-    <Item Name="updatesAvailable" Value="有新版本：%1（您的版本為 %2）。要開啟下載頁面嗎？"/>
-    <Item Name="updatesDownloadForSystem" Value="下載適合本系統的版本"/>
+    <Item Name="updatesAvailable" Value="有新版本：%1（您的版本為 %2）。"/>
+    <Item Name="updatesDownloadForSystem" Value="為這台電腦下載"/>
+    <Item Name="updatesViewRelease" Value="顯示版本"/>
+    <Item Name="updatesLater" Value="之後"/>
     <Item Name="addHiddenFiles" Value="加入資料夾時包含隱藏檔與系統檔"/>
     <Item Name="renameHiddenWarning" Value="清單中有 %1 個隱藏檔或系統檔，它們將被重新命名。重新命名可能損壞程式或系統。要繼續嗎？"/>
     <Item Name="showHiddenCaption" Value="隱藏檔"/>
     <Item Name="showHiddenHint" Value="顯示清單中的隱藏檔與系統檔；不顯示時不會重新命名它們"/>
+    <Item Name="undoHistoryCaption" Value="變更歷史記錄"/>
     <Item Name="undoHistoryHint" Value="重新命名批次：返回指定批次"/>
     <Item Name="undoHistoryTitle" Value="重新命名記錄"/>
     <Item Name="undoHistoryInfo" Value="批次依工作階段排列，最新的在前（關閉程式後保留）。同一工作階段內的批次從最後一個起依序復原：選擇某批次會復原它以及其後的批次。其他工作階段不受影響。"/>
@@ -563,6 +570,7 @@ a/p	使用12時制
     <Item Name="undoOptLabel" Value="復原按鈕："/>
     <Item Name="undoOptLast" Value="復原最後一個批次"/>
     <Item Name="undoOptHistory" Value="開啟批次記錄"/>
+    <Item Name="openCaption" Value="要打開"/>
     <Item Name="saveLogCaption" Value="儲存記錄檔"/>
     <Item Name="textFilesTxtAll" Value="文字檔 (*.txt);;所有檔案 (*.*)"/>
     <Item Name="textFilesLog" Value="文字檔 (*.log *.txt)"/>
@@ -619,6 +627,7 @@ a/p	使用12時制
     <Item Name="renameSummary" Value="已重新命名檔案：%1，錯誤：%2"/>
     <Item Name="pasteFolder" Value="從剪貼簿貼上"/>
     <Item Name="addFolderButton" Value="加入資料夾..."/>
+    <Item Name="removeSelectedButton" Value="刪除選定的"/>
     <Item Name="whatChanges" Value="變更內容："/>
     <Item Name="flatpakSingleFilesWarning" Value="逐一交給 Flatpak 沙盒的檔案（拖放、檔案選擇器）無法重新命名：程式會拒絕，不做任何變更。請改為加入包含它們的資料夾（加入資料夾，或拖入資料夾）。"/>
     <Item Name="flatpakAskFileFolder" Value="逐一交給 Flatpak 沙盒的檔案無法重新命名。要授予程式存取包含它們的資料夾的權限嗎（系統會保留此權限）？"/>
@@ -632,18 +641,22 @@ a/p	使用12時制
     <Item Name="findPlaceholder" Value="名稱、資料夾、日期 (2024-05-01) 或時間 (14:30)"/>
     <Item Name="findPrevious" Value="上一個"/>
     <Item Name="findNext" Value="下一個"/>
+    <Item Name="findSelectAll" Value="全選"/>
     <Item Name="findNone" Value="找不到檔案"/>
     <Item Name="findCount" Value="找到 %1 個檔案"/>
     <Item Name="findAt" Value="第 %1 個，共 %2 個"/>
     <Item Name="findSelected" Value="已選取 %1 個檔案"/>
+    <Item Name="maskRegex" Value="正規表示式"/>
     <Item Name="maskPlaceholder" Value="例如 *.jpg;*.png（空白：所有檔案）"/>
     <Item Name="maskTip" Value="只加入名稱相符的檔案（不影響資料夾）。遮罩：* 與 ?，多個以 ; 分隔。勾選方塊時：正規表示式，在名稱任意位置比對。下次加入時不記憶。"/>
     <Item Name="maskLabel" Value="僅限名稱為："/>
+    <Item Name="addFilesTitle" Value="新增檔案"/>
     <Item Name="badRegex" Value="此正規表示式無效：%1"/>
     <Item Name="filterNameMatches" Value="名稱符合"/>
     <Item Name="filterNamePlaceholder" Value="例如 *.jpg;*.png"/>
     <Item Name="filterNameMasks" Value="遮罩（* 與 ?，多個以 ; 分隔）"/>
     <Item Name="filterNameRegex" Value="正規表示式（在名稱任意位置比對）"/>
+    <Item Name="filterCase" Value="區分大小寫"/>
     <Item Name="cliNeedsValue" Value="%1 需要一個值"/>
     <Item Name="cliUnknown" Value="未知的選項 %1"/>
     <Item Name="cliBadValue" Value="%1：無法辨識值 &quot;%2&quot;"/>

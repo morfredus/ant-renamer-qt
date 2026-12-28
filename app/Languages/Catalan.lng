@@ -117,6 +117,7 @@ Replace the English text by the correct translation, and once done you can send 
     <lblMultstrReplBy Caption="Reemplaça amb:"/>
     <lblMultstrReplSet Caption="Jocs predefinits:"/>
     <cbxMultstrReplExt Caption="Inclou l'extensió a la cerca"/>
+    <cbxMultstrCase Caption="Diferencia majúscules"/>
     <cbxMultstrReplCase Caption="Diferencia majúscules"/>
     <lblMultstrReplNotes Caption="Notes:&lt;BR&gt;- Feu servir Ctrl+Més (+) i Ctrl+Menys (-) per inserir o esborrar una línia a la posició actual"/>
     <lblStrInsStr Caption="Cadena a inserir:"/>
@@ -215,6 +216,7 @@ en comptes del mes es posarà els minuts]]>
     <lblExifOffset Caption="Desfasament:"/>
     <lblExifOffsetSec Caption="segons"/>
     <lblExifNotes Caption="Notes:&lt;BR&gt;- %name% = Nom del fitxer original sense extensió&lt;BR&gt;- %ext% = Extensió original amb el punt&lt;BR&gt;- %datetimeoriginal% / %datetime% = Data i temps original de la imatge&lt;BR&gt;- %orientation% = Orientació de la imatge&lt;BR&gt;- %flash% = El flash estava encès o apagat&lt;BR&gt;- %% = El caràcter %&lt;BR&gt;Consulteu l'&lt;LINK&gt;Ajuda&lt;/LINK&gt; per a més informació i per una llista completa d'etiquetes d'EXIF"/>
+    <lblEpubMask Caption="Màscara:"/>
     <lstLog Hint="|Registre"/>
     <VarMessages>
       <Item Name="strfltAllFiles" Value="Tots els fitxers"/>
@@ -453,6 +455,7 @@ en comptes del mes es posarà els minuts]]>
     <Item Name="settingsStorage" Value="Emmagatzematge de la configuració"/>
     <Item Name="couldNotWriteThe" Value="No s'ha pogut escriure la configuració a la carpeta del programa."/>
     <Item Name="theNewLanguageIs" Value="La llengua nova s'usarà la propera vegada que s'iniciï el programa."/>
+    <Item Name="history" Value="Historial de canvis"/>
     <Item Name="naturalSortInFiles" Value="Ordre natural a la llista de fitxers (2 abans que 10) en lloc d'alfabètic"/>
     <Item Name="modernInterfaceLayoutUsed" Value="Interfície moderna"/>
     <Item Name="theNewInterfaceIs" Value="La interfície nova s'usarà la propera vegada que s'iniciï el programa."/>
@@ -477,6 +480,7 @@ en comptes del mes es posarà els minuts]]>
     <Item Name="addAddToAnt" Value="Afegeix &quot;Afegeix a Ant Renamer Qt&quot; al menú contextual de fitxers i carpetes"/>
     <Item Name="onWindowsTheEntry" Value="Al Windows 11 l'entrada és a &quot;Mostra més opcions&quot; (o Maj+F10)."/>
     <Item Name="couldNotChangeThe" Value="No s'ha pogut canviar el menú contextual de l'Explorador."/>
+    <Item Name="seconds" Value="segons"/>
     <Item Name="alsoRenameTheSidecar" Value="Canvia també el nom dels fitxers auxiliars (.xmp, .dop) d'una imatge reanomenada"/>
     <Item Name="numberFilesGivenThe" Value="Numera els fitxers que reben el mateix nom per data i hora o EXIF (_01, _02...)"/>
     <Item Name="sidecarFileRenamedTo" Value="fitxer auxiliar %1 reanomenat a %2"/>
@@ -511,12 +515,15 @@ en comptes del mes es posarà els minuts]]>
     <Item Name="updatesTitle" Value="Comprovació d'actualitzacions"/>
     <Item Name="updatesError" Value="No s'han pogut cercar actualitzacions: %1"/>
     <Item Name="updatesUpToDate" Value="Aquesta versió està actualitzada."/>
-    <Item Name="updatesAvailable" Value="Hi ha una versió nova: %1 (teniu la %2). Voleu obrir la pàgina de baixada?"/>
-    <Item Name="updatesDownloadForSystem" Value="Baixa per al meu sistema"/>
+    <Item Name="updatesAvailable" Value="Hi ha una versió nova: %1 (teniu la %2)."/>
+    <Item Name="updatesDownloadForSystem" Value="Descarrega per a aquest ordinador"/>
+    <Item Name="updatesViewRelease" Value="Mostra la versió"/>
+    <Item Name="updatesLater" Value="Més tard"/>
     <Item Name="addHiddenFiles" Value="Inclou els fitxers ocults i del sistema en afegir una carpeta"/>
     <Item Name="renameHiddenWarning" Value="A la llista hi ha %1 fitxer(s) ocult(s) o del sistema i se'ls canviarà el nom. Fer-ho pot malmetre programes o el sistema. Voleu continuar?"/>
     <Item Name="showHiddenCaption" Value="Fitxers ocults"/>
     <Item Name="showHiddenHint" Value="Mostra els fitxers ocults i del sistema de la llista; si estan amagats, no se'ls canvia el nom"/>
+    <Item Name="undoHistoryCaption" Value="Historial de canvis"/>
     <Item Name="undoHistoryHint" Value="Passades de canvi de nom: torna a una passada concreta"/>
     <Item Name="undoHistoryTitle" Value="Historial de canvis de nom"/>
     <Item Name="undoHistoryInfo" Value="Passades, de la més nova a la més antiga, per sessió (es conserven en tancar el programa). Dins d'una sessió, les passades es desfan una rere l'altra des de l'última: en triar una passada es desfan aquesta i les posteriors de la mateixa sessió. Les altres sessions no es toquen."/>
@@ -564,6 +571,7 @@ en comptes del mes es posarà els minuts]]>
     <Item Name="undoOptLabel" Value="El botó Desfés:"/>
     <Item Name="undoOptLast" Value="desfà l'última passada"/>
     <Item Name="undoOptHistory" Value="obre l'historial de passades"/>
+    <Item Name="openCaption" Value="Per obrir"/>
     <Item Name="saveLogCaption" Value="Desa el registre"/>
     <Item Name="textFilesTxtAll" Value="Fitxers de text (*.txt);;Tots els fitxers (*.*)"/>
     <Item Name="textFilesLog" Value="Fitxers de text (*.log *.txt)"/>
@@ -620,6 +628,7 @@ en comptes del mes es posarà els minuts]]>
     <Item Name="renameSummary" Value="Fitxers reanomenats: %1, errors: %2"/>
     <Item Name="pasteFolder" Value="Enganxa del porta-retalls"/>
     <Item Name="addFolderButton" Value="Afegeix una carpeta..."/>
+    <Item Name="removeSelectedButton" Value="Elimina els seleccionats"/>
     <Item Name="whatChanges" Value="Què canvia:"/>
     <Item Name="flatpakSingleFilesWarning" Value="Els fitxers lliurats un a un a l'entorn aïllat de Flatpak (arrossegar i deixar anar, selector de fitxers) no es poden reanomenar: el programa s'hi negarà i no canviarà res. Afegiu la carpeta que els conté (Afegeix carpetes o arrossegueu la carpeta)."/>
     <Item Name="flatpakAskFileFolder" Value="Els fitxers lliurats un a un a l'entorn aïllat de Flatpak no es poden reanomenar. Voleu donar al programa accés a la carpeta que els conté (el sistema conserva aquest permís)?"/>
@@ -633,18 +642,22 @@ en comptes del mes es posarà els minuts]]>
     <Item Name="findPlaceholder" Value="Nom, carpeta, data (2024-05-01) o hora (14:30)"/>
     <Item Name="findPrevious" Value="Anterior"/>
     <Item Name="findNext" Value="Següent"/>
+    <Item Name="findSelectAll" Value="Selecciona-ho tot"/>
     <Item Name="findNone" Value="No s'ha trobat cap fitxer"/>
     <Item Name="findCount" Value="%1 fitxer(s) trobat(s)"/>
     <Item Name="findAt" Value="%1 de %2"/>
     <Item Name="findSelected" Value="%1 fitxer(s) seleccionat(s)"/>
+    <Item Name="maskRegex" Value="Expressió regular"/>
     <Item Name="maskPlaceholder" Value="p. ex. *.jpg;*.png (buit: tots els fitxers)"/>
     <Item Name="maskTip" Value="Només s'afegeixen els fitxers el nom dels quals coincideix (les carpetes no es veuen afectades). Màscares: * i ?, diverses separades per ; . Amb la casella marcada: una expressió regular, cercada a qualsevol lloc del nom. No es recorda per a la propera vegada."/>
     <Item Name="maskLabel" Value="Només els fitxers anomenats:"/>
+    <Item Name="addFilesTitle" Value="Afegeix fitxers"/>
     <Item Name="badRegex" Value="Aquesta expressió regular no és vàlida: %1"/>
     <Item Name="filterNameMatches" Value="El nom coincideix amb"/>
     <Item Name="filterNamePlaceholder" Value="p. ex. *.jpg;*.png"/>
     <Item Name="filterNameMasks" Value="Màscares (* i ?, diverses separades per ;)"/>
     <Item Name="filterNameRegex" Value="Expressió regular (cercada a qualsevol lloc del nom)"/>
+    <Item Name="filterCase" Value="Diferencia majúscules"/>
     <Item Name="cliNeedsValue" Value="%1 necessita un valor"/>
     <Item Name="cliUnknown" Value="Opció desconeguda %1"/>
     <Item Name="cliBadValue" Value="%1: no s'entén el valor &quot;%2&quot;"/>

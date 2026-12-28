@@ -211,6 +211,7 @@ Mikäli m tai mm seuraavat välittömästi h tai hh -merkintöjä, ne tulkitaan minuut
     <lblExifOffset Caption="Ero:"/>
     <lblExifOffsetSec Caption="sekuntia"/>
     <lblExifNotes Caption="Huomautuksia:&lt;BR&gt;- %name% = Alkuperäinen tiedostonimi (ilman tiedostopäätettä)&lt;BR&gt;- %ext% = Alkuperäinen tiedostopääte (pisteineen)&lt;BR&gt;- %datetimeoriginal% tai %datetime% = Kuvan alkuperäinen aika ja päiväys&lt;BR&gt;- %orientation% = Kuvan suunta&lt;BR&gt;- %flash% = Salama oli käytössä tai pois käytöstä&lt;BR&gt;- %% = %-merkki&lt;BR&gt;katso &lt;LINK&gt;ohjeesta&lt;/LINK&gt; tarkempia tietoja tai täydellistä EXIF-tägien luetteloa"/>
+    <lblEpubMask Caption="Luontikaava:"/>
     <lstLog Hint="|Loki"/>
     <VarMessages>
       <Item Name="strfltAllFiles" Value="Kaikki tiedostot"/>
@@ -449,6 +450,7 @@ Mikäli m tai mm seuraavat välittömästi h tai hh -merkintöjä, ne tulkitaan minuut
     <Item Name="settingsStorage" Value="Asetusten tallennus"/>
     <Item Name="couldNotWriteThe" Value="Asetuksia ei voitu kirjoittaa ohjelman kansioon."/>
     <Item Name="theNewLanguageIs" Value="Uusi kieli otetaan käyttöön, kun ohjelma seuraavan kerran käynnistetään."/>
+    <Item Name="history" Value="Muutoshistoria"/>
     <Item Name="naturalSortInFiles" Value="Luonnollinen lajittelu tiedostoluettelossa (2 ennen 10) aakkosjärjestyksen sijaan"/>
     <Item Name="modernInterfaceLayoutUsed" Value="Moderni käyttöliittymä"/>
     <Item Name="theNewInterfaceIs" Value="Uusi käyttöliittymä otetaan käyttöön, kun ohjelma seuraavan kerran käynnistetään."/>
@@ -473,6 +475,7 @@ Mikäli m tai mm seuraavat välittömästi h tai hh -merkintöjä, ne tulkitaan minuut
     <Item Name="addAddToAnt" Value="Lisää &quot;Lisää Ant Renamer Qt:hen&quot; tiedostojen ja kansioiden pikavalikkoon"/>
     <Item Name="onWindowsTheEntry" Value="Windows 11:ssä kohta on valikossa &quot;Näytä lisää asetuksia&quot; (tai Vaihto+F10)."/>
     <Item Name="couldNotChangeThe" Value="Resurssienhallinnan pikavalikkoa ei voitu muuttaa."/>
+    <Item Name="seconds" Value="sekuntia"/>
     <Item Name="alsoRenameTheSidecar" Value="Nimeä myös uudelleen nimetyn kuvan oheistiedostot (.xmp, .dop)"/>
     <Item Name="numberFilesGivenThe" Value="Numeroi tiedostot, jotka saavat saman nimen päivämäärän ja ajan tai EXIF-tietojen perusteella (_01, _02...)"/>
     <Item Name="sidecarFileRenamedTo" Value="oheistiedosto %1 nimettiin %2"/>
@@ -507,12 +510,15 @@ Mikäli m tai mm seuraavat välittömästi h tai hh -merkintöjä, ne tulkitaan minuut
     <Item Name="updatesTitle" Value="Päivitysten tarkistus"/>
     <Item Name="updatesError" Value="Päivityksiä ei voitu tarkistaa: %1"/>
     <Item Name="updatesUpToDate" Value="Tämä versio on ajan tasalla."/>
-    <Item Name="updatesAvailable" Value="Uusi versio on saatavilla: %1 (sinulla on %2). Avataanko lataussivu?"/>
-    <Item Name="updatesDownloadForSystem" Value="Lataa järjestelmälleni"/>
+    <Item Name="updatesAvailable" Value="Uusi versio on saatavilla: %1 (sinulla on %2)."/>
+    <Item Name="updatesDownloadForSystem" Value="Lataa tälle tietokoneelle"/>
+    <Item Name="updatesViewRelease" Value="Näytä versio"/>
+    <Item Name="updatesLater" Value="Myöhemmin"/>
     <Item Name="addHiddenFiles" Value="Sisällytä piilotetut ja järjestelmätiedostot kansiota lisättäessä"/>
     <Item Name="renameHiddenWarning" Value="Luettelossa on %1 piilotettua tai järjestelmätiedostoa, jotka nimetään uudelleen. Se voi rikkoa ohjelmia tai järjestelmän. Jatketaanko?"/>
     <Item Name="showHiddenCaption" Value="Piilotetut tiedostot"/>
     <Item Name="showHiddenHint" Value="Näytä luettelon piilotetut ja järjestelmätiedostot; piilotettuina niitä ei nimetä uudelleen"/>
+    <Item Name="undoHistoryCaption" Value="Muutoshistoria"/>
     <Item Name="undoHistoryHint" Value="Nimeämiskerrat: palaa tiettyyn kertaan"/>
     <Item Name="undoHistoryTitle" Value="Nimeämishistoria"/>
     <Item Name="undoHistoryInfo" Value="Kerrat uusimmasta alkaen istunnoittain (säilyvät ohjelman sulkemisen jälkeen). Istunnon sisällä kerrat kumotaan yksi kerrallaan viimeisestä alkaen: kerran valitseminen kumoaa sen ja sen jälkeen samassa istunnossa tehdyt. Muihin istuntoihin ei kosketa."/>
@@ -560,6 +566,7 @@ Mikäli m tai mm seuraavat välittömästi h tai hh -merkintöjä, ne tulkitaan minuut
     <Item Name="undoOptLabel" Value="Kumoa-painike:"/>
     <Item Name="undoOptLast" Value="kumoaa viimeisimmän kerran"/>
     <Item Name="undoOptHistory" Value="avaa kertojen historian"/>
+    <Item Name="openCaption" Value="Avaamaan"/>
     <Item Name="saveLogCaption" Value="Tallenna loki"/>
     <Item Name="textFilesTxtAll" Value="Tekstitiedostot (*.txt);;Kaikki tiedostot (*.*)"/>
     <Item Name="textFilesLog" Value="Tekstitiedostot (*.log *.txt)"/>
@@ -616,6 +623,7 @@ Mikäli m tai mm seuraavat välittömästi h tai hh -merkintöjä, ne tulkitaan minuut
     <Item Name="renameSummary" Value="Uudelleen nimetyt tiedostot: %1, virheet: %2"/>
     <Item Name="pasteFolder" Value="Liitä leikepöydältä"/>
     <Item Name="addFolderButton" Value="Lisää kansio..."/>
+    <Item Name="removeSelectedButton" Value="Poista valitut"/>
     <Item Name="whatChanges" Value="Mikä muuttuu:"/>
     <Item Name="flatpakSingleFilesWarning" Value="Flatpak-hiekkalaatikolle yksitellen annettuja tiedostoja (vetäminen ja pudottaminen, tiedostovalitsin) ei voi nimetä uudelleen: ohjelma kieltäytyy eikä mitään muuteta. Lisää sen sijaan ne sisältävä kansio (Lisää kansioita tai vedä kansio)."/>
     <Item Name="flatpakAskFileFolder" Value="Flatpak-hiekkalaatikolle yksitellen annettuja tiedostoja ei voi nimetä uudelleen. Annetaanko ohjelmalle käyttöoikeus ne sisältävään kansioon (järjestelmä säilyttää luvan)?"/>
@@ -629,18 +637,22 @@ Mikäli m tai mm seuraavat välittömästi h tai hh -merkintöjä, ne tulkitaan minuut
     <Item Name="findPlaceholder" Value="Nimi, kansio, päivämäärä (2024-05-01) tai aika (14:30)"/>
     <Item Name="findPrevious" Value="Edellinen"/>
     <Item Name="findNext" Value="Seuraava"/>
+    <Item Name="findSelectAll" Value="Valitse kaikki"/>
     <Item Name="findNone" Value="Tiedostoja ei löytynyt"/>
     <Item Name="findCount" Value="%1 tiedostoa löytyi"/>
     <Item Name="findAt" Value="%1/%2"/>
     <Item Name="findSelected" Value="%1 tiedostoa valittu"/>
+    <Item Name="maskRegex" Value="Säännölliset lausekkeet"/>
     <Item Name="maskPlaceholder" Value="esim. *.jpg;*.png (tyhjä: kaikki tiedostot)"/>
     <Item Name="maskTip" Value="Vain nimeltään vastaavat tiedostot lisätään (kansioihin tämä ei vaikuta). Maskit: * ja ?, useat eroteltuina merkillä ; . Ruutu valittuna: säännöllinen lauseke, jota haetaan mistä tahansa nimen kohdasta. Ei muisteta seuraavaa lisäystä varten."/>
     <Item Name="maskLabel" Value="Vain tiedostot nimeltä:"/>
+    <Item Name="addFilesTitle" Value="Lisää tiedostoja"/>
     <Item Name="badRegex" Value="Säännöllinen lauseke ei kelpaa: %1"/>
     <Item Name="filterNameMatches" Value="Nimi vastaa"/>
     <Item Name="filterNamePlaceholder" Value="esim. *.jpg;*.png"/>
     <Item Name="filterNameMasks" Value="Maskit (* ja ?, useat eroteltuina merkillä ;)"/>
     <Item Name="filterNameRegex" Value="Säännöllinen lauseke (haetaan mistä tahansa nimen kohdasta)"/>
+    <Item Name="filterCase" Value="Isot ja pienet kirjaimet merkitseviä"/>
     <Item Name="cliNeedsValue" Value="%1 tarvitsee arvon"/>
     <Item Name="cliUnknown" Value="Tuntematon valitsin %1"/>
     <Item Name="cliBadValue" Value="%1: arvoa &quot;%2&quot; ei ymmärretä"/>

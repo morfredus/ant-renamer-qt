@@ -117,6 +117,7 @@ Replace the English text by the correct translation, and once done you can send 
     <lblMultstrReplBy Caption="Trocar por:"/>
     <lblMultstrReplSet Caption="Configuração pre-definidas:"/>
     <cbxMultstrReplExt Caption="Incluir a extensão na busca"/>
+    <cbxMultstrCase Caption="Sensível a MAI/min"/>
     <cbxMultstrReplCase Caption="Sensível a MAI/min"/>
     <lblMultstrReplNotes Caption="Notas:&lt;BR&gt;- Use Ctrl+Mais (+) e Ctrl+Menos (-) para inserir ou eliminar uma linha na posição corrente"/>
     <lblStrInsStr Caption="Caracteres a inserir:"/>
@@ -214,6 +215,7 @@ Se m ou mm estiver imediatamente após h ou hh, será entendido como minuto em vez
     <lblExifOffset Caption="Deslocamento:"/>
     <lblExifOffsetSec Caption="segundos"/>
     <lblExifNotes Caption="Notas:&lt;BR&gt;- %name% = Nome original do arquivo (sem extensão)&lt;BR&gt;- %ext% = Extensão original (inclusive o ponto)&lt;BR&gt;- %datetimeoriginal% / %datetime% = Data e hora original da imagem&lt;BR&gt;- %orientation% = Orientação da imagem&lt;BR&gt;- %flash% = Flash ligado/desligado&lt;BR&gt;- %% = % caractere&lt;BR&gt;Veja &lt;LINK&gt;Auxílio&lt;/LINK&gt; para obter mais informação e para a lista completa das tags EXIF"/>
+    <lblEpubMask Caption="Máscara:"/>
     <lstLog Hint="|Log"/>
     <VarMessages>
       <Item Name="strfltAllFiles" Value="Todos os arquivos"/>
@@ -452,6 +454,7 @@ Se m ou mm estiver imediatamente após h ou hh, será entendido como minuto em vez
     <Item Name="settingsStorage" Value="Armazenamento das configurações"/>
     <Item Name="couldNotWriteThe" Value="Não foi possível gravar as configurações na pasta do programa."/>
     <Item Name="theNewLanguageIs" Value="O novo idioma será usado na próxima vez que o programa for iniciado."/>
+    <Item Name="history" Value="Histórico de alterações"/>
     <Item Name="naturalSortInFiles" Value="Ordenação natural na lista de arquivos (2 antes de 10) em vez de alfabética"/>
     <Item Name="modernInterfaceLayoutUsed" Value="Interface moderna"/>
     <Item Name="theNewInterfaceIs" Value="A nova interface será usada na próxima vez que o programa for iniciado."/>
@@ -476,6 +479,7 @@ Se m ou mm estiver imediatamente após h ou hh, será entendido como minuto em vez
     <Item Name="addAddToAnt" Value="Adicionar &quot;Adicionar ao Ant Renamer Qt&quot; ao menu de contexto de arquivos e pastas"/>
     <Item Name="onWindowsTheEntry" Value="No Windows 11 a entrada fica em &quot;Mostrar mais opções&quot; (ou Shift+F10)."/>
     <Item Name="couldNotChangeThe" Value="Não foi possível alterar o menu de contexto do Explorador."/>
+    <Item Name="seconds" Value="segundos"/>
     <Item Name="alsoRenameTheSidecar" Value="Renomear também os arquivos auxiliares (.xmp, .dop) de uma imagem renomeada"/>
     <Item Name="numberFilesGivenThe" Value="Numerar os arquivos que recebem o mesmo nome por data e hora ou EXIF (_01, _02...)"/>
     <Item Name="sidecarFileRenamedTo" Value="arquivo auxiliar %1 renomeado para %2"/>
@@ -510,12 +514,15 @@ Se m ou mm estiver imediatamente após h ou hh, será entendido como minuto em vez
     <Item Name="updatesTitle" Value="Verificação de atualizações"/>
     <Item Name="updatesError" Value="Não foi possível procurar atualizações: %1"/>
     <Item Name="updatesUpToDate" Value="Esta versão está atualizada."/>
-    <Item Name="updatesAvailable" Value="Há uma nova versão: %1 (você tem a %2). Abrir a página de download?"/>
-    <Item Name="updatesDownloadForSystem" Value="Baixar para o meu sistema"/>
+    <Item Name="updatesAvailable" Value="Há uma nova versão: %1 (você tem a %2)."/>
+    <Item Name="updatesDownloadForSystem" Value="Baixe para este computador"/>
+    <Item Name="updatesViewRelease" Value="Mostrar versão"/>
+    <Item Name="updatesLater" Value="Mais tarde"/>
     <Item Name="addHiddenFiles" Value="Incluir arquivos ocultos e de sistema ao adicionar uma pasta"/>
     <Item Name="renameHiddenWarning" Value="%1 arquivo(s) oculto(s) ou de sistema estão na lista e serão renomeados. Renomeá-los pode danificar programas ou o sistema. Continuar?"/>
     <Item Name="showHiddenCaption" Value="Arquivos ocultos"/>
     <Item Name="showHiddenHint" Value="Mostrar os arquivos ocultos e de sistema da lista; quando ocultos, não são renomeados"/>
+    <Item Name="undoHistoryCaption" Value="Histórico de alterações"/>
     <Item Name="undoHistoryHint" Value="Passagens de renomeação: voltar a uma passagem específica"/>
     <Item Name="undoHistoryTitle" Value="Histórico de renomeação"/>
     <Item Name="undoHistoryInfo" Value="Passagens, das mais novas para as mais antigas, por sessão (mantidas ao fechar o programa). Dentro de uma sessão, as passagens são desfeitas uma após a outra a partir da última: escolher uma passagem desfaz ela e as feitas depois na mesma sessão. As outras sessões não são alteradas."/>
@@ -563,6 +570,7 @@ Se m ou mm estiver imediatamente após h ou hh, será entendido como minuto em vez
     <Item Name="undoOptLabel" Value="O botão Desfazer:"/>
     <Item Name="undoOptLast" Value="desfaz a última passagem"/>
     <Item Name="undoOptHistory" Value="abre o histórico das passagens"/>
+    <Item Name="openCaption" Value="Para abrir"/>
     <Item Name="saveLogCaption" Value="Salvar registro"/>
     <Item Name="textFilesTxtAll" Value="Arquivos de texto (*.txt);;Todos os arquivos (*.*)"/>
     <Item Name="textFilesLog" Value="Arquivos de texto (*.log *.txt)"/>
@@ -619,6 +627,7 @@ Se m ou mm estiver imediatamente após h ou hh, será entendido como minuto em vez
     <Item Name="renameSummary" Value="Arquivos renomeados: %1, erros: %2"/>
     <Item Name="pasteFolder" Value="Colar da área de transferência"/>
     <Item Name="addFolderButton" Value="Adicionar pasta..."/>
+    <Item Name="removeSelectedButton" Value="Remover selecionado"/>
     <Item Name="whatChanges" Value="O que muda:"/>
     <Item Name="flatpakSingleFilesWarning" Value="Arquivos entregues um a um ao ambiente isolado do Flatpak (arrastar e soltar, seletor de arquivos) não podem ser renomeados: o programa recusará e nada será alterado. Adicione a pasta que os contém (Adicionar pastas ou arraste a pasta)."/>
     <Item Name="flatpakAskFileFolder" Value="Arquivos entregues um a um ao ambiente isolado do Flatpak não podem ser renomeados. Dar ao programa acesso à pasta que os contém (o sistema guarda essa permissão)?"/>
@@ -632,18 +641,22 @@ Se m ou mm estiver imediatamente após h ou hh, será entendido como minuto em vez
     <Item Name="findPlaceholder" Value="Nome, pasta, data (2024-05-01) ou hora (14:30)"/>
     <Item Name="findPrevious" Value="Anterior"/>
     <Item Name="findNext" Value="Próximo"/>
+    <Item Name="findSelectAll" Value="Selecionar tudo"/>
     <Item Name="findNone" Value="Nenhum arquivo encontrado"/>
     <Item Name="findCount" Value="%1 arquivo(s) encontrado(s)"/>
     <Item Name="findAt" Value="%1 de %2"/>
     <Item Name="findSelected" Value="%1 arquivo(s) selecionado(s)"/>
+    <Item Name="maskRegex" Value="Expressão regular"/>
     <Item Name="maskPlaceholder" Value="ex.: *.jpg;*.png (vazio: todos os arquivos)"/>
     <Item Name="maskTip" Value="Só são adicionados os arquivos cujo nome corresponde (as pastas não são afetadas). Máscaras: * e ?, várias separadas por ; . Com a caixa marcada: uma expressão regular, procurada em qualquer parte do nome. Não é lembrada na próxima adição."/>
     <Item Name="maskLabel" Value="Somente arquivos chamados:"/>
+    <Item Name="addFilesTitle" Value="Adicionar arquivos"/>
     <Item Name="badRegex" Value="Esta expressão regular não é válida: %1"/>
     <Item Name="filterNameMatches" Value="O nome corresponde a"/>
     <Item Name="filterNamePlaceholder" Value="ex.: *.jpg;*.png"/>
     <Item Name="filterNameMasks" Value="Máscaras (* e ?, várias separadas por ;)"/>
     <Item Name="filterNameRegex" Value="Expressão regular (procurada em qualquer parte do nome)"/>
+    <Item Name="filterCase" Value="Sensível a MAI/min"/>
     <Item Name="cliNeedsValue" Value="%1 precisa de um valor"/>
     <Item Name="cliUnknown" Value="Opção desconhecida %1"/>
     <Item Name="cliBadValue" Value="%1: o valor &quot;%2&quot; não é compreendido"/>

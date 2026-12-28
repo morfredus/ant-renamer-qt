@@ -214,6 +214,7 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
     <lblExifOffset Caption="Versatz:"/>
     <lblExifOffsetSec Caption="Sekunden"/>
     <lblExifNotes Caption="Erklärungen:&lt;BR&gt;- %name% = Original Dateiname (ohne Erweiterung)&lt;BR&gt;- %ext% = Original Erweiterung (einschließlich Punkt)&lt;BR&gt;- %datetimeoriginal% / %datetime% = Original Datum und Zeit des Bildes&lt;BR&gt;- %orientation% = Ausrichtung (hoch oder quer)&lt;BR&gt;- %flash% = mit oder ohne Blitz&lt;BR&gt;- %% = % character&lt;BR&gt;siehe &lt;LINK&gt;Hilfe&lt;/LINK&gt; für mehr Infos und komplette Liste der EXIF-tags"/>
+    <lblEpubMask Caption="Maske:"/>
     <lstLog Hint="|Log"/>
     <VarMessages>
       <Item Name="strfltAllFiles" Value="Alle Dateien"/>
@@ -452,6 +453,7 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
     <Item Name="settingsStorage" Value="Speicherort der Einstellungen"/>
     <Item Name="couldNotWriteThe" Value="Die Einstellungen konnten nicht in den Programmordner geschrieben werden."/>
     <Item Name="theNewLanguageIs" Value="Die neue Sprache wird beim nächsten Programmstart verwendet."/>
+    <Item Name="history" Value="Geschichte ändern"/>
     <Item Name="naturalSortInFiles" Value="Natürliche Sortierung in der Dateiliste (2 vor 10) statt alphabetisch"/>
     <Item Name="modernInterfaceLayoutUsed" Value="Moderne Oberfläche"/>
     <Item Name="theNewInterfaceIs" Value="Die neue Oberfläche wird beim nächsten Programmstart verwendet."/>
@@ -476,6 +478,7 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
     <Item Name="addAddToAnt" Value="&quot;Zu Ant Renamer Qt hinzufügen&quot; ins Kontextmenü von Dateien und Ordnern eintragen"/>
     <Item Name="onWindowsTheEntry" Value="Unter Windows 11 steht der Eintrag unter &quot;Weitere Optionen anzeigen&quot; (oder Umschalt+F10)."/>
     <Item Name="couldNotChangeThe" Value="Das Kontextmenü des Explorers konnte nicht geändert werden."/>
+    <Item Name="seconds" Value="Sekunden"/>
     <Item Name="alsoRenameTheSidecar" Value="Auch die Begleitdateien (.xmp, .dop) eines umbenannten Bildes umbenennen"/>
     <Item Name="numberFilesGivenThe" Value="Dateien nummerieren, die durch Datum und Uhrzeit oder EXIF denselben Namen erhalten (_01, _02...)"/>
     <Item Name="sidecarFileRenamedTo" Value="Begleitdatei %1 in %2 umbenannt"/>
@@ -510,12 +513,15 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
     <Item Name="updatesTitle" Value="Updateprüfung"/>
     <Item Name="updatesError" Value="Suche nach Updates fehlgeschlagen: %1"/>
     <Item Name="updatesUpToDate" Value="Diese Version ist aktuell."/>
-    <Item Name="updatesAvailable" Value="Eine neue Version ist verfügbar: %1 (Sie haben %2). Download-Seite öffnen?"/>
-    <Item Name="updatesDownloadForSystem" Value="Für mein System herunterladen"/>
+    <Item Name="updatesAvailable" Value="Eine neue Version ist verfügbar: %1 (Sie haben %2)."/>
+    <Item Name="updatesDownloadForSystem" Value="Für diesen Computer herunterladen"/>
+    <Item Name="updatesViewRelease" Value="Version anzeigen"/>
+    <Item Name="updatesLater" Value="Später"/>
     <Item Name="addHiddenFiles" Value="Versteckte Dateien und Systemdateien beim Hinzufügen eines Ordners einschließen"/>
     <Item Name="renameHiddenWarning" Value="%1 versteckte Datei(en) oder Systemdatei(en) stehen in der Liste und werden umbenannt. Das Umbenennen kann Programme oder das System beschädigen. Fortfahren?"/>
     <Item Name="showHiddenCaption" Value="Versteckte Dateien"/>
     <Item Name="showHiddenHint" Value="Versteckte Dateien und Systemdateien der Liste anzeigen; ausgeblendet werden sie nicht umbenannt"/>
+    <Item Name="undoHistoryCaption" Value="Geschichte ändern"/>
     <Item Name="undoHistoryHint" Value="Umbenennungsdurchläufe: zu einem bestimmten Durchlauf zurückkehren"/>
     <Item Name="undoHistoryTitle" Value="Umbenennungsverlauf"/>
     <Item Name="undoHistoryInfo" Value="Durchläufe, neueste zuerst, nach Sitzung (bleiben nach dem Schließen des Programms erhalten). Innerhalb einer Sitzung werden Durchläufe nacheinander ab dem letzten rückgängig gemacht: Die Wahl eines Durchlaufs macht ihn und die danach in derselben Sitzung ausgeführten rückgängig. Die anderen Sitzungen bleiben unberührt."/>
@@ -563,6 +569,7 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
     <Item Name="undoOptLabel" Value="Die Schaltfläche Rückgängig:"/>
     <Item Name="undoOptLast" Value="macht den letzten Durchlauf rückgängig"/>
     <Item Name="undoOptHistory" Value="öffnet den Verlauf der Durchläufe"/>
+    <Item Name="openCaption" Value="Zum Öffnen"/>
     <Item Name="saveLogCaption" Value="Protokoll speichern"/>
     <Item Name="textFilesTxtAll" Value="Textdateien (*.txt);;Alle Dateien (*.*)"/>
     <Item Name="textFilesLog" Value="Textdateien (*.log *.txt)"/>
@@ -619,6 +626,7 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
     <Item Name="renameSummary" Value="Umbenannte Dateien: %1, Fehler: %2"/>
     <Item Name="pasteFolder" Value="Aus der Zwischenablage einfügen"/>
     <Item Name="addFolderButton" Value="Ordner hinzufügen..."/>
+    <Item Name="removeSelectedButton" Value="Ausgewählte entfernen"/>
     <Item Name="whatChanges" Value="Was sich ändert:"/>
     <Item Name="flatpakSingleFilesWarning" Value="Einzeln an die Flatpak-Sandbox übergebene Dateien (Ziehen und Ablegen, Dateiauswahl) können nicht umbenannt werden: Das Programm lehnt ab, nichts wird geändert. Fügen Sie stattdessen den Ordner hinzu, der sie enthält (Ordner hinzufügen oder den Ordner hineinziehen)."/>
     <Item Name="flatpakAskFileFolder" Value="Einzeln an die Flatpak-Sandbox übergebene Dateien können nicht umbenannt werden. Dem Programm Zugriff auf den Ordner geben, der sie enthält (das System merkt sich diese Berechtigung)?"/>
@@ -632,18 +640,22 @@ Wenn m oder mm unmittelbar auf h oder hh folgt, dann wird Minute statt Monat ben
     <Item Name="findPlaceholder" Value="Name, Ordner, Datum (2024-05-01) oder Uhrzeit (14:30)"/>
     <Item Name="findPrevious" Value="Vorheriger"/>
     <Item Name="findNext" Value="Nächster"/>
+    <Item Name="findSelectAll" Value="Wähle alle"/>
     <Item Name="findNone" Value="Keine Datei gefunden"/>
     <Item Name="findCount" Value="%1 Datei(en) gefunden"/>
     <Item Name="findAt" Value="%1 von %2"/>
     <Item Name="findSelected" Value="%1 Datei(en) ausgewählt"/>
+    <Item Name="maskRegex" Value="Regulärer Ausdruck"/>
     <Item Name="maskPlaceholder" Value="z. B. *.jpg;*.png (leer: alle Dateien)"/>
     <Item Name="maskTip" Value="Nur Dateien mit passendem Namen werden hinzugefügt (Ordner sind nicht betroffen). Masken: * und ?, mehrere durch ; getrennt. Mit angekreuztem Kästchen: ein regulärer Ausdruck, irgendwo im Namen gesucht. Wird für das nächste Hinzufügen nicht gemerkt."/>
     <Item Name="maskLabel" Value="Nur Dateien mit Namen:"/>
+    <Item Name="addFilesTitle" Value="Einfügen"/>
     <Item Name="badRegex" Value="Dieser reguläre Ausdruck ist ungültig: %1"/>
     <Item Name="filterNameMatches" Value="Name passt zu"/>
     <Item Name="filterNamePlaceholder" Value="z. B. *.jpg;*.png"/>
     <Item Name="filterNameMasks" Value="Masken (* und ?, mehrere durch ; getrennt)"/>
     <Item Name="filterNameRegex" Value="Regulärer Ausdruck (irgendwo im Namen gesucht)"/>
+    <Item Name="filterCase" Value="Groß-Kleinschreibung berücksichtigen"/>
     <Item Name="cliNeedsValue" Value="%1 benötigt einen Wert"/>
     <Item Name="cliUnknown" Value="Unbekannte Option %1"/>
     <Item Name="cliBadValue" Value="%1: Der Wert &quot;%2&quot; wird nicht verstanden"/>

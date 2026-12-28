@@ -214,6 +214,7 @@ a/p	Използвай 12-часов формат за h или hh
     <lblExifOffset Caption="Отместване:"/>
     <lblExifOffsetSec Caption="секунди"/>
     <lblExifNotes Caption="Забележка:&lt;BR&gt;- %name% = Оригинално име на файла (без разширение)&lt;BR&gt;- %ext% = Оригинално разширение (включително точката)&lt;BR&gt;- %datetimeoriginal% или %datetime% = Оригинална дата и час на снимката&lt;BR&gt;- %orientation% = Ориентация на изображението&lt;BR&gt;- %flash% = Светкавицата е включена или изключена&lt;BR&gt;- %% = % символ&lt;BR&gt;Виж &lt;LINK&gt;Помощ&lt;/LINK&gt; за повече информация и за пълен списък на EXIF тагове"/>
+    <lblEpubMask Caption="Маска:"/>
     <lstLog Hint="|Лог"/>
     <VarMessages>
       <Item Name="strfltAllFiles" Value="Всички файлове"/>
@@ -452,6 +453,7 @@ a/p	Използвай 12-часов формат за h или hh
     <Item Name="settingsStorage" Value="Съхранение на настройките"/>
     <Item Name="couldNotWriteThe" Value="Настройките не можаха да бъдат записани в папката на програмата."/>
     <Item Name="theNewLanguageIs" Value="Новият език ще се използва при следващото стартиране на програмата."/>
+    <Item Name="history" Value="История на промените"/>
     <Item Name="naturalSortInFiles" Value="Естествено подреждане на списъка с файлове (2 преди 10) вместо азбучно"/>
     <Item Name="modernInterfaceLayoutUsed" Value="Модерен интерфейс"/>
     <Item Name="theNewInterfaceIs" Value="Новият интерфейс ще се използва при следващото стартиране на програмата."/>
@@ -476,6 +478,7 @@ a/p	Използвай 12-часов формат за h или hh
     <Item Name="addAddToAnt" Value="Добавяне на &quot;Добавяне в Ant Renamer Qt&quot; в контекстното меню на файлове и папки"/>
     <Item Name="onWindowsTheEntry" Value="В Windows 11 командата е в &quot;Показване на още опции&quot; (или Shift+F10)."/>
     <Item Name="couldNotChangeThe" Value="Контекстното меню на файловия мениджър не можа да бъде променено."/>
+    <Item Name="seconds" Value="секунди"/>
     <Item Name="alsoRenameTheSidecar" Value="Преименуване и на придружаващите файлове (.xmp, .dop) на преименувана снимка"/>
     <Item Name="numberFilesGivenThe" Value="Номериране на файловете, които получават еднакво име по дата и час или EXIF (_01, _02...)"/>
     <Item Name="sidecarFileRenamedTo" Value="придружаващият файл %1 е преименуван на %2"/>
@@ -510,12 +513,15 @@ a/p	Използвай 12-часов формат за h или hh
     <Item Name="updatesTitle" Value="Проверка за обновления"/>
     <Item Name="updatesError" Value="Проверката за обновления не успя: %1"/>
     <Item Name="updatesUpToDate" Value="Тази версия е актуална."/>
-    <Item Name="updatesAvailable" Value="Налична е нова версия: %1 (имате %2). Да се отвори ли страницата за изтегляне?"/>
-    <Item Name="updatesDownloadForSystem" Value="Изтегляне за моята система"/>
+    <Item Name="updatesAvailable" Value="Налична е нова версия: %1 (имате %2)."/>
+    <Item Name="updatesDownloadForSystem" Value="Изтегляне за този компютър"/>
+    <Item Name="updatesViewRelease" Value="Показване на версията"/>
+    <Item Name="updatesLater" Value="по-късно"/>
     <Item Name="addHiddenFiles" Value="Включване на скритите и системните файлове при добавяне на папка"/>
     <Item Name="renameHiddenWarning" Value="В списъка има %1 скрити или системни файла и те ще бъдат преименувани. Това може да повреди програми или системата. Продължаване?"/>
     <Item Name="showHiddenCaption" Value="Скрити файлове"/>
     <Item Name="showHiddenHint" Value="Показване на скритите и системните файлове от списъка; когато са скрити, не се преименуват"/>
+    <Item Name="undoHistoryCaption" Value="История на промените"/>
     <Item Name="undoHistoryHint" Value="Преминавания на преименуване: връщане към дадено преминаване"/>
     <Item Name="undoHistoryTitle" Value="История на преименуванията"/>
     <Item Name="undoHistoryInfo" Value="Преминавания, най-новите първо, по сесии (пазят се след затваряне на програмата). В рамките на сесия преминаванията се отменят едно след друго от последното: изборът на преминаване отменя него и направените след него в същата сесия. Другите сесии не се засягат."/>
@@ -563,6 +569,7 @@ a/p	Използвай 12-часов формат за h или hh
     <Item Name="undoOptLabel" Value="Бутонът за отмяна:"/>
     <Item Name="undoOptLast" Value="отменя последното преминаване"/>
     <Item Name="undoOptHistory" Value="отваря историята на преминаванията"/>
+    <Item Name="openCaption" Value="За отваряне"/>
     <Item Name="saveLogCaption" Value="Запазване на дневника"/>
     <Item Name="textFilesTxtAll" Value="Текстови файлове (*.txt);;Всички файлове (*.*)"/>
     <Item Name="textFilesLog" Value="Текстови файлове (*.log *.txt)"/>
@@ -619,6 +626,7 @@ a/p	Използвай 12-часов формат за h или hh
     <Item Name="renameSummary" Value="Преименувани файлове: %1, грешки: %2"/>
     <Item Name="pasteFolder" Value="Поставяне от клипборда"/>
     <Item Name="addFolderButton" Value="Добавяне на папка..."/>
+    <Item Name="removeSelectedButton" Value="Премахване на избраното"/>
     <Item Name="whatChanges" Value="Какво се променя:"/>
     <Item Name="flatpakSingleFilesWarning" Value="Файлове, подадени един по един към изолираната среда на Flatpak (влачене и пускане, избор на файлове), не могат да бъдат преименувани: програмата ще откаже и нищо няма да се промени. Добавете вместо това папката, която ги съдържа (Добавяне на папки или я плъзнете)."/>
     <Item Name="flatpakAskFileFolder" Value="Файлове, подадени един по един към изолираната среда на Flatpak, не могат да бъдат преименувани. Да се даде ли на програмата достъп до папката, която ги съдържа (системата пази това разрешение)?"/>
@@ -632,18 +640,22 @@ a/p	Използвай 12-часов формат за h или hh
     <Item Name="findPlaceholder" Value="Име, папка, дата (2024-05-01) или час (14:30)"/>
     <Item Name="findPrevious" Value="Предишен"/>
     <Item Name="findNext" Value="Следващ"/>
+    <Item Name="findSelectAll" Value="Избери всички"/>
     <Item Name="findNone" Value="Не са намерени файлове"/>
     <Item Name="findCount" Value="Намерени файлове: %1"/>
     <Item Name="findAt" Value="%1 от %2"/>
     <Item Name="findSelected" Value="Избрани файлове: %1"/>
+    <Item Name="maskRegex" Value="Регулярни изрази"/>
     <Item Name="maskPlaceholder" Value="напр. *.jpg;*.png (празно: всички файлове)"/>
     <Item Name="maskTip" Value="Добавят се само файловете с подходящо име (папките не се засягат). Маски: * и ?, няколко, разделени с ; . С отметнато квадратче: регулярен израз, търсен навсякъде в името. Не се запомня за следващото добавяне."/>
     <Item Name="maskLabel" Value="Само файлове с име:"/>
+    <Item Name="addFilesTitle" Value="Добавяне на файлове"/>
     <Item Name="badRegex" Value="Този регулярен израз не е валиден: %1"/>
     <Item Name="filterNameMatches" Value="Името съвпада с"/>
     <Item Name="filterNamePlaceholder" Value="напр. *.jpg;*.png"/>
     <Item Name="filterNameMasks" Value="Маски (* и ?, няколко, разделени с ;)"/>
     <Item Name="filterNameRegex" Value="Регулярен израз (търси се навсякъде в името)"/>
+    <Item Name="filterCase" Value="Големи/малки букви"/>
     <Item Name="cliNeedsValue" Value="%1 изисква стойност"/>
     <Item Name="cliUnknown" Value="Непозната опция %1"/>
     <Item Name="cliBadValue" Value="%1: стойността &quot;%2&quot; не е разбрана"/>

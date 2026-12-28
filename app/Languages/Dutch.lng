@@ -117,6 +117,7 @@ Replace the English text by the correct translation, and once done you can send 
     <lblMultstrReplBy Caption="Vervang door:"/>
     <lblMultstrReplSet Caption="Voorgedefinieerde reeks:"/>
     <cbxMultstrReplExt Caption="Extenties in zoekopdracht meenemen"/>
+    <cbxMultstrCase Caption="Hoofdlettergevoelig"/>
     <cbxMultstrReplCase Caption="Hoofdlettergevoelig"/>
     <lblMultstrReplNotes Caption="Let op:&lt;BR&gt;- Gebruik Ctrl+Plus (+) en Ctrl+Min (-) om een regel te wissen of toe te voegen op de huidige positie"/>
     <lblStrInsStr Caption="Tekenreeks in te voegen:"/>
@@ -214,6 +215,7 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
     <lblExifOffset Caption="Verschuiving:"/>
     <lblExifOffsetSec Caption="seconden"/>
     <lblExifNotes Caption="Let op:&lt;BR&gt;- %name% = Origineel bestandsnaam (zonder extentie)&lt;BR&gt;- %ext% = Orginele extentie (inclusief de punt)&lt;BR&gt;- %datetimeoriginal% of %datetime% = Orginele datum en tijd van de afbeelding&lt;BR&gt;- %orientation% = Afbeelding orientatie&lt;BR&gt;- %flash% = Flits was aan of uit&lt;BR&gt;- %% = % character&lt;BR&gt;zie &lt;LINK&gt;Help&lt;/LINK&gt; voor meer informatie en voor complete lijst van EXIF tags"/>
+    <lblEpubMask Caption="Masker:"/>
     <lstLog Hint="|Log"/>
     <VarMessages>
       <Item Name="strfltAllFiles" Value="Alle bestanden"/>
@@ -452,6 +454,7 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
     <Item Name="settingsStorage" Value="Opslag van de instellingen"/>
     <Item Name="couldNotWriteThe" Value="Kan de instellingen niet in de programmamap schrijven."/>
     <Item Name="theNewLanguageIs" Value="De nieuwe taal wordt bij de volgende start van het programma gebruikt."/>
+    <Item Name="history" Value="Verander de geschiedenis"/>
     <Item Name="naturalSortInFiles" Value="Natuurlijke sortering in de bestandslijst (2 vóór 10) in plaats van alfabetisch"/>
     <Item Name="modernInterfaceLayoutUsed" Value="Moderne interface"/>
     <Item Name="theNewInterfaceIs" Value="De nieuwe interface wordt bij de volgende start van het programma gebruikt."/>
@@ -476,6 +479,7 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
     <Item Name="addAddToAnt" Value="&quot;Toevoegen aan Ant Renamer Qt&quot; toevoegen aan het contextmenu van bestanden en mappen"/>
     <Item Name="onWindowsTheEntry" Value="In Windows 11 staat het item onder &quot;Meer opties weergeven&quot; (of Shift+F10)."/>
     <Item Name="couldNotChangeThe" Value="Kan het contextmenu van Verkenner niet wijzigen."/>
+    <Item Name="seconds" Value="seconden"/>
     <Item Name="alsoRenameTheSidecar" Value="Ook de bijbehorende bestanden (.xmp, .dop) van een hernoemde foto hernoemen"/>
     <Item Name="numberFilesGivenThe" Value="Bestanden nummeren die door datum en tijd of EXIF dezelfde naam krijgen (_01, _02...)"/>
     <Item Name="sidecarFileRenamedTo" Value="bijbehorend bestand %1 hernoemd naar %2"/>
@@ -510,12 +514,15 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
     <Item Name="updatesTitle" Value="Updatecontrole"/>
     <Item Name="updatesError" Value="Kan niet op updates controleren: %1"/>
     <Item Name="updatesUpToDate" Value="Deze versie is actueel."/>
-    <Item Name="updatesAvailable" Value="Er is een nieuwe versie: %1 (u hebt %2). Downloadpagina openen?"/>
-    <Item Name="updatesDownloadForSystem" Value="Downloaden voor mijn systeem"/>
+    <Item Name="updatesAvailable" Value="Er is een nieuwe versie: %1 (u hebt %2)."/>
+    <Item Name="updatesDownloadForSystem" Value="Downloaden voor deze computer"/>
+    <Item Name="updatesViewRelease" Value="Toon versie"/>
+    <Item Name="updatesLater" Value="Later"/>
     <Item Name="addHiddenFiles" Value="Verborgen en systeembestanden meenemen bij het toevoegen van een map"/>
     <Item Name="renameHiddenWarning" Value="%1 verborgen of systeembestand(en) staan in de lijst en worden hernoemd. Hernoemen kan programma's of het systeem beschadigen. Doorgaan?"/>
     <Item Name="showHiddenCaption" Value="Verborgen bestanden"/>
     <Item Name="showHiddenHint" Value="De verborgen en systeembestanden van de lijst tonen; indien verborgen worden ze niet hernoemd"/>
+    <Item Name="undoHistoryCaption" Value="Verander de geschiedenis"/>
     <Item Name="undoHistoryHint" Value="Hernoemrondes: teruggaan naar een bepaalde ronde"/>
     <Item Name="undoHistoryTitle" Value="Hernoemgeschiedenis"/>
     <Item Name="undoHistoryInfo" Value="Rondes, nieuwste eerst, per sessie (bewaard wanneer het programma wordt gesloten). Binnen een sessie worden rondes na elkaar ongedaan gemaakt, te beginnen met de laatste: een ronde kiezen maakt die en de latere rondes van dezelfde sessie ongedaan. De andere sessies blijven ongemoeid."/>
@@ -563,6 +570,7 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
     <Item Name="undoOptLabel" Value="De knop Ongedaan maken:"/>
     <Item Name="undoOptLast" Value="maakt de laatste ronde ongedaan"/>
     <Item Name="undoOptHistory" Value="opent de geschiedenis van de rondes"/>
+    <Item Name="openCaption" Value="Om te openen"/>
     <Item Name="saveLogCaption" Value="Logboek opslaan"/>
     <Item Name="textFilesTxtAll" Value="Tekstbestanden (*.txt);;Alle bestanden (*.*)"/>
     <Item Name="textFilesLog" Value="Tekstbestanden (*.log *.txt)"/>
@@ -619,6 +627,7 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
     <Item Name="renameSummary" Value="Hernoemde bestanden: %1, fouten: %2"/>
     <Item Name="pasteFolder" Value="Plakken van klembord"/>
     <Item Name="addFolderButton" Value="Map toevoegen..."/>
+    <Item Name="removeSelectedButton" Value="Geselecteerde verwijderen"/>
     <Item Name="whatChanges" Value="Wat verandert:"/>
     <Item Name="flatpakSingleFilesWarning" Value="Bestanden die één voor één aan de Flatpak-sandbox worden gegeven (slepen en neerzetten, bestandskiezer) kunnen niet worden hernoemd: het programma weigert en er verandert niets. Voeg de map toe die ze bevat (Mappen toevoegen of sleep de map)."/>
     <Item Name="flatpakAskFileFolder" Value="Bestanden die één voor één aan de Flatpak-sandbox worden gegeven kunnen niet worden hernoemd. Het programma toegang geven tot de map die ze bevat (het systeem bewaart deze toestemming)?"/>
@@ -632,18 +641,22 @@ Indien m of mm onmiddellijk volgt op h of hh wordt minuut eerder gebruikt dan ma
     <Item Name="findPlaceholder" Value="Naam, map, datum (2024-05-01) of tijd (14:30)"/>
     <Item Name="findPrevious" Value="Vorige"/>
     <Item Name="findNext" Value="Volgende"/>
+    <Item Name="findSelectAll" Value="Selecteer alles"/>
     <Item Name="findNone" Value="Geen bestand gevonden"/>
     <Item Name="findCount" Value="%1 bestand(en) gevonden"/>
     <Item Name="findAt" Value="%1 van %2"/>
     <Item Name="findSelected" Value="%1 bestand(en) geselecteerd"/>
+    <Item Name="maskRegex" Value="Reguliere expressie"/>
     <Item Name="maskPlaceholder" Value="bijv. *.jpg;*.png (leeg: alle bestanden)"/>
     <Item Name="maskTip" Value="Alleen de bestanden met een passende naam worden toegevoegd (mappen vallen hier niet onder). Maskers: * en ?, meerdere gescheiden door ; . Met het vakje aangevinkt: een reguliere expressie, overal in de naam gezocht. Niet onthouden voor de volgende keer."/>
     <Item Name="maskLabel" Value="Alleen bestanden met de naam:"/>
+    <Item Name="addFilesTitle" Value="Bestanden toevoegen"/>
     <Item Name="badRegex" Value="Deze reguliere expressie is ongeldig: %1"/>
     <Item Name="filterNameMatches" Value="Naam komt overeen met"/>
     <Item Name="filterNamePlaceholder" Value="bijv. *.jpg;*.png"/>
     <Item Name="filterNameMasks" Value="Maskers (* en ?, meerdere gescheiden door ;)"/>
     <Item Name="filterNameRegex" Value="Reguliere expressie (overal in de naam gezocht)"/>
+    <Item Name="filterCase" Value="Hoofdlettergevoelig"/>
     <Item Name="cliNeedsValue" Value="%1 heeft een waarde nodig"/>
     <Item Name="cliUnknown" Value="Onbekende optie %1"/>
     <Item Name="cliBadValue" Value="%1: de waarde &quot;%2&quot; wordt niet begrepen"/>

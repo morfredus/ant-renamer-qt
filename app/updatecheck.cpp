@@ -7,7 +7,6 @@
 
 #include <QCoreApplication>
 #include <QDialog>
-#include <QDialogButtonBox>
 #include <QLabel>
 #include <QProcessEnvironment>
 #include <QPushButton>
@@ -16,6 +15,7 @@
 #include <QTextBrowser>
 #include <QVBoxLayout>
 #include <QDesktopServices>
+#include <QHBoxLayout>
 #include <QMessageBox>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
@@ -62,12 +62,14 @@ void reportUpdate(QWidget* parent, bool ok, const QString& version, const QStrin
             QMessageBox::information(parent, title, tr("This version is up to date."));
         }
     } else {
+        // LRI...PDI: in a right-to-left sentence, "3.6.1-beta.1" keeps its order.
+        auto isolated = [](const QString& v) { return QString(QChar(0x2066) + v + QChar(0x2069)); };
         QDialog dlg(parent);
         dlg.setWindowTitle(title);
         dlg.resize(560, 460);
         auto* v = new QVBoxLayout(&dlg);
-        v->addWidget(new QLabel(tr("A new version is available: %1 (you have %2). Open the download page?")
-                                    .arg(version, QCoreApplication::applicationVersion())));
+        v->addWidget(new QLabel(tr("A new version is available: %1 (you have %2).")
+                                    .arg(isolated(version), isolated(QCoreApplication::applicationVersion()))));
         const QString text = releaseNotesText(notes);
         if (!text.isEmpty()) {
             v->addWidget(new QLabel(tr("What changes:")));
@@ -76,20 +78,29 @@ void reportUpdate(QWidget* parent, bool ok, const QString& version, const QStrin
             box->setMarkdown(text);
             v->addWidget(box, 1);
         }
-        auto* bb = new QDialogButtonBox(QDialogButtonBox::Yes | QDialogButtonBox::No);
-        QObject::connect(bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
-        QObject::connect(bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+        // A plain row, not a QDialogButtonBox: the same order on every system (mirrored in a right-to-left interface).
+        auto* row = new QHBoxLayout;
+        row->addStretch();
+        auto* see = new QPushButton(tr("View release"));
+        see->setDefault(true);
+        QObject::connect(see, &QPushButton::clicked, &dlg, [&dlg, url] {
+            QDesktopServices::openUrl(QUrl(url));
+            dlg.accept();
+        });
+        row->addWidget(see);
         if (!download.isEmpty()) {
-            auto* dl = bb->addButton(tr("Download for my system"), QDialogButtonBox::ActionRole);
+            auto* dl = new QPushButton(tr("Download for this computer"));
             QObject::connect(dl, &QPushButton::clicked, &dlg, [&dlg, download] {
                 QDesktopServices::openUrl(QUrl(download));
-                dlg.reject();
+                dlg.accept();
             });
+            row->addWidget(dl);
         }
-        v->addWidget(bb);
-        if (dlg.exec() == QDialog::Accepted) {
-            QDesktopServices::openUrl(QUrl(url));
-        }
+        auto* later = new QPushButton(tr("Later"));
+        QObject::connect(later, &QPushButton::clicked, &dlg, &QDialog::reject);
+        row->addWidget(later);
+        v->addLayout(row);
+        dlg.exec();
     }
 }
 

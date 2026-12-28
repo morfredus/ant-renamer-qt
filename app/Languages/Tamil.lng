@@ -210,6 +210,7 @@ m அல்லது mm உடனடியாக h அல்லது hh ஐப�
     <lblExifOffset Caption="ஈடுசெய்:"/>
     <lblExifOffsetSec Caption="விநாடிகள்"/>
     <lblExifNotes Caption="குறிப்புகள்:&lt;BR&gt;- %name% = அசல் கோப்பின் பெயர் (நீட்டிப்பு இல்லாமல்)&lt;BR&gt;- %ext% = அசல் நீட்டிப்பு (புள்ளி உட்பட)&lt;BR&gt;- %datetimeoriginal% அல்லது %datetime% = படத்தின் அசல் தேதி மற்றும் நேரம்&lt;BR&gt;- %orientation% = பட நோக்குநிலை&lt;BR&gt;- %flash% = மின்னொளி  இயக்கப்பட்டு  அல்லது அணைகப்பட்டு இருந்தது&lt;BR&gt;- %% = % எழுத்து&lt;BR&gt;மேலும் தகவலுக்கு மற்றும் கோபக குறிச்சொற்களின் முழுமையான பட்டியலுக்கு &lt;LINK&gt;உதவியை&lt;/LINK&gt; காண்க"/>
+    <lblEpubMask Caption="முகமூடி:"/>
     <lstLog Hint="|Log"/>
     <VarMessages>
       <Item Name="strfltAllFiles" Value="எல்லா கோப்புகளும்"/>
@@ -448,6 +449,7 @@ m அல்லது mm உடனடியாக h அல்லது hh ஐப�
     <Item Name="settingsStorage" Value="அமைப்புகளின் சேமிப்பிடம்"/>
     <Item Name="couldNotWriteThe" Value="நிரல் அடைவில் அமைப்புகளை எழுத முடியவில்லை."/>
     <Item Name="theNewLanguageIs" Value="அடுத்த முறை நிரல் தொடங்கும்போது புதிய மொழி பயன்படும்."/>
+    <Item Name="history" Value="வரலாற்றை மாற்றவும்"/>
     <Item Name="naturalSortInFiles" Value="கோப்புப் பட்டியலில் அகரவரிசைக்குப் பதில் இயல்பு வரிசை (10 க்கு முன் 2)"/>
     <Item Name="modernInterfaceLayoutUsed" Value="நவீன இடைமுக அமைப்பு"/>
     <Item Name="theNewInterfaceIs" Value="அடுத்த முறை நிரல் தொடங்கும்போது புதிய இடைமுகம் பயன்படும்."/>
@@ -472,6 +474,7 @@ m அல்லது mm உடனடியாக h அல்லது hh ஐப�
     <Item Name="addAddToAnt" Value="கோப்புகள், அடைவுகளின் சூழல் பட்டியில் &quot;Ant Renamer Qt இல் சேர்&quot; என்பதைச் சேர்"/>
     <Item Name="onWindowsTheEntry" Value="Windows 11 இல் இது &quot;மேலும் விருப்பங்களைக் காட்டு&quot; என்பதில் உள்ளது (அல்லது Shift+F10)."/>
     <Item Name="couldNotChangeThe" Value="கோப்பு உலாவியின் சூழல் பட்டியை மாற்ற முடியவில்லை."/>
+    <Item Name="seconds" Value="விநாடிகள்"/>
     <Item Name="alsoRenameTheSidecar" Value="பெயர் மாற்றப்பட்ட படத்தின் துணைக் கோப்புகளையும் (.xmp, .dop) பெயர் மாற்று"/>
     <Item Name="numberFilesGivenThe" Value="தேதி நேரம் அல்லது EXIF ஆல் ஒரே பெயர் பெறும் கோப்புகளுக்கு எண் இடு (_01, _02...)"/>
     <Item Name="sidecarFileRenamedTo" Value="துணைக் கோப்பு %1 %2 எனப் பெயர் மாற்றப்பட்டது"/>
@@ -506,12 +509,15 @@ m அல்லது mm உடனடியாக h அல்லது hh ஐப�
     <Item Name="updatesTitle" Value="புதுப்பிப்புச் சோதனை"/>
     <Item Name="updatesError" Value="புதுப்பிப்புகளைத் தேட முடியவில்லை: %1"/>
     <Item Name="updatesUpToDate" Value="இது அண்மைய பதிப்பு."/>
-    <Item Name="updatesAvailable" Value="புதிய பதிப்பு உள்ளது: %1 (உங்களிடம் %2). பதிவிறக்கப் பக்கத்தைத் திறக்கவா?"/>
-    <Item Name="updatesDownloadForSystem" Value="என் கணினிக்குப் பதிவிறக்கு"/>
+    <Item Name="updatesAvailable" Value="புதிய பதிப்பு உள்ளது: %1 (உங்களிடம் %2)."/>
+    <Item Name="updatesDownloadForSystem" Value="இந்தக் கணினியைப் பதிவிறக்கவும்"/>
+    <Item Name="updatesViewRelease" Value="பதிப்பைக் காட்டு"/>
+    <Item Name="updatesLater" Value="பின்னர்"/>
     <Item Name="addHiddenFiles" Value="அடைவைச் சேர்க்கும்போது மறைக்கப்பட்ட, கணினிக் கோப்புகளையும் சேர்"/>
     <Item Name="renameHiddenWarning" Value="பட்டியலில் %1 மறைக்கப்பட்ட அல்லது கணினிக் கோப்புகள் உள்ளன; அவை பெயர் மாற்றப்படும். இது நிரல்களையோ கணினியையோ பாதிக்கலாம். தொடரவா?"/>
     <Item Name="showHiddenCaption" Value="மறைக்கப்பட்ட கோப்புகள்"/>
     <Item Name="showHiddenHint" Value="பட்டியலின் மறைக்கப்பட்ட, கணினிக் கோப்புகளைக் காட்டு; காட்டாதபோது அவை பெயர் மாற்றப்படா"/>
+    <Item Name="undoHistoryCaption" Value="வரலாற்றை மாற்றவும்"/>
     <Item Name="undoHistoryHint" Value="பெயர்மாற்றச் சுற்றுகள்: ஒரு குறிப்பிட்ட சுற்றுக்குத் திரும்பு"/>
     <Item Name="undoHistoryTitle" Value="பெயர்மாற்ற வரலாறு"/>
     <Item Name="undoHistoryInfo" Value="சுற்றுகள் அமர்வு வாரியாக, புதியவை முதலில் (நிரலை மூடிய பின்னும் இருக்கும்). ஒரு அமர்வில் கடைசியிலிருந்து ஒவ்வொன்றாகச் செயல்தவிர்க்கப்படும்: ஒரு சுற்றைத் தேர்ந்தால் அதுவும் அதே அமர்வில் அதற்குப் பின் செய்தவையும் செயல்தவிர்க்கப்படும். மற்ற அமர்வுகள் மாறா."/>
@@ -559,6 +565,7 @@ m அல்லது mm உடனடியாக h அல்லது hh ஐப�
     <Item Name="undoOptLabel" Value="செயல்தவிர் பொத்தான்:"/>
     <Item Name="undoOptLast" Value="கடைசிச் சுற்றைச் செயல்தவிர்க்கும்"/>
     <Item Name="undoOptHistory" Value="சுற்றுகளின் வரலாற்றைத் திறக்கும்"/>
+    <Item Name="openCaption" Value="திறக்க"/>
     <Item Name="saveLogCaption" Value="பதிவைச் சேமி"/>
     <Item Name="textFilesTxtAll" Value="உரைக் கோப்புகள் (*.txt);;எல்லாக் கோப்புகளும் (*.*)"/>
     <Item Name="textFilesLog" Value="உரைக் கோப்புகள் (*.log *.txt)"/>
@@ -615,6 +622,7 @@ m அல்லது mm உடனடியாக h அல்லது hh ஐப�
     <Item Name="renameSummary" Value="பெயர் மாற்றிய கோப்புகள்: %1, பிழைகள்: %2"/>
     <Item Name="pasteFolder" Value="இடைநிலைப்பலகையிலிருந்து ஒட்டு"/>
     <Item Name="addFolderButton" Value="அடைவைச் சேர்..."/>
+    <Item Name="removeSelectedButton" Value="தேர்ந்தெடுக்கப்பட்டதை அகற்று"/>
     <Item Name="whatChanges" Value="என்ன மாறுகிறது:"/>
     <Item Name="flatpakSingleFilesWarning" Value="Flatpak மணல்தொட்டிக்கு ஒவ்வொன்றாகத் தரப்பட்ட கோப்புகளை (இழுத்து விடுதல், கோப்புத் தேர்வி) பெயர் மாற்ற முடியாது: நிரல் மறுக்கும், எதுவும் மாறாது. அவை உள்ள அடைவைச் சேர்க்கவும் (அடைவுகளைச் சேர், அல்லது அடைவை இழுக்கவும்)."/>
     <Item Name="flatpakAskFileFolder" Value="Flatpak மணல்தொட்டிக்கு ஒவ்வொன்றாகத் தரப்பட்ட கோப்புகளைப் பெயர் மாற்ற முடியாது. அவை உள்ள அடைவுக்கு நிரலுக்கு அணுகல் தரவா (கணினி இவ்வனுமதியை வைத்திருக்கும்)?"/>
@@ -628,18 +636,22 @@ m அல்லது mm உடனடியாக h அல்லது hh ஐப�
     <Item Name="findPlaceholder" Value="பெயர், அடைவு, தேதி (2024-05-01) அல்லது நேரம் (14:30)"/>
     <Item Name="findPrevious" Value="முந்தையது"/>
     <Item Name="findNext" Value="அடுத்தது"/>
+    <Item Name="findSelectAll" Value="அனைத்தையும் தேர்ந்தெடுக்கவும்"/>
     <Item Name="findNone" Value="கோப்பு எதுவும் இல்லை"/>
     <Item Name="findCount" Value="%1 கோப்புகள் கிடைத்தன"/>
     <Item Name="findAt" Value="%2 இல் %1"/>
     <Item Name="findSelected" Value="%1 கோப்புகள் தேர்வாகியுள்ளன"/>
+    <Item Name="maskRegex" Value="வழக்கமான வெளிப்பாடு"/>
     <Item Name="maskPlaceholder" Value="எ.கா. *.jpg;*.png (வெறுமை: எல்லாக் கோப்புகளும்)"/>
     <Item Name="maskTip" Value="பெயர் பொருந்தும் கோப்புகள் மட்டுமே சேர்க்கப்படும் (அடைவுகளுக்குப் பொருந்தாது). முகமூடிகள்: * மற்றும் ?, பலவற்றை ; கொண்டு பிரிக்கவும். பெட்டி தேர்வானால்: பெயரில் எங்கும் தேடப்படும் சுருங்குறித்தொடர். அடுத்த சேர்ப்புக்கு நினைவில் இருக்காது."/>
     <Item Name="maskLabel" Value="இப்பெயர் கொண்ட கோப்புகள் மட்டும்:"/>
+    <Item Name="addFilesTitle" Value="கோப்புகளைச் சேர்"/>
     <Item Name="badRegex" Value="இந்தச் சுருங்குறித்தொடர் தவறானது: %1"/>
     <Item Name="filterNameMatches" Value="பெயர் பொருந்துவது"/>
     <Item Name="filterNamePlaceholder" Value="எ.கா. *.jpg;*.png"/>
     <Item Name="filterNameMasks" Value="முகமூடிகள் (* மற்றும் ?, பலவற்றை ; கொண்டு பிரிக்கவும்)"/>
     <Item Name="filterNameRegex" Value="சுருங்குறித்தொடர் (பெயரில் எங்கும் தேடப்படும்)"/>
+    <Item Name="filterCase" Value="வழக்குணர்"/>
     <Item Name="cliNeedsValue" Value="%1 க்கு ஒரு மதிப்பு தேவை"/>
     <Item Name="cliUnknown" Value="அறியாத விருப்பம் %1"/>
     <Item Name="cliBadValue" Value="%1: &quot;%2&quot; மதிப்பு புரியவில்லை"/>
