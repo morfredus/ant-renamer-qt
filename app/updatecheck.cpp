@@ -3,6 +3,7 @@
 #include "ren_update.h"
 
 #include "appsettings.h"
+#include "dialogs.h"
 #include "lngtranslator.h"
 
 #include <QCoreApplication>
@@ -66,7 +67,7 @@ void reportUpdate(QWidget* parent, bool ok, const QString& version, const QStrin
         auto isolated = [](const QString& v) -> QString { return QChar(0x2066) + v + QChar(0x2069); };
         QDialog dlg(parent);
         dlg.setWindowTitle(title);
-        dlg.resize(560, 460);
+        resizeWithinScreen(&dlg, 560, 460);
         auto* v = new QVBoxLayout(&dlg);
         v->addWidget(new QLabel(tr("A new version is available: %1 (you have %2).")
                                     .arg(isolated(version), isolated(QCoreApplication::applicationVersion()))));

@@ -5,6 +5,7 @@
 #include <QApplication>
 #include <QCheckBox>
 #include <QDateTimeEdit>
+#include <QScreen>
 #include <QStandardPaths>
 #include <QPushButton>
 
@@ -29,6 +30,8 @@ int main(int argc, char** argv) {
 #endif
     QStandardPaths::setTestModeEnabled(true);  // never touch the real settings
     QApplication app(argc, argv);
+    OptionsDialog options(nullptr);  // small screens: its pages scroll, the OK button stays on screen
+    CHECK(options.minimumSizeHint().height() <= options.screen()->availableGeometry().height() - 30);
     FilterDialog dlg(nullptr);
     CHECK(dlg.filter().isEmpty());  // nothing ticked: no criterion
     const auto boxes = dlg.findChildren<QCheckBox*>();

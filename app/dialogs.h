@@ -1,5 +1,6 @@
 #pragma once
 #include <QDialog>
+#include <QScreen>
 #include <QStringList>
 
 #include <memory>
@@ -17,6 +18,11 @@ struct AddChoice {
     ren::NameFilter name{};  // only the files whose name fits (empty: all); not remembered between additions
     bool any() const { return files || folders; }
 };
+
+// Opening size of a window, never larger than the screen (title bar and panel left out): its buttons stay reachable.
+inline void resizeWithinScreen(QWidget* w, int width, int height) {
+    w->resize(QSize(width, height).boundedTo(w->screen()->availableGeometry().size() - QSize(20, 60)));
+}
 
 // Version shown to the user; a pre-release also shows its build commit. The real version stays
 // QApplication::applicationVersion().

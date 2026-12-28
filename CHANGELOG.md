@@ -8,6 +8,10 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+### Fixed
+
+- Small screens: the OK button of the Options window could be off the screen (language change impossible); its pages now scroll, and windows no longer open larger than the screen.
+
 ## [3.6.1-beta.3] - 2026-12-28
 
 Third beta of 3.6.1: machine translations corrected, Hebrew first.

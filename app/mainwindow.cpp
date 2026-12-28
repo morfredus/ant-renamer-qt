@@ -144,7 +144,7 @@ MainWindow::MainWindow() {
 // (rebuildUi()).
 void MainWindow::buildUi() {
     setWindowTitle(tr_("Ant Renamer Qt %1").arg(displayVersion()));
-    resize(730, 500);
+    resizeWithinScreen(this, 730, 500);
 
     newUi_ = appOptions().newUi;
     theme_ = appOptions().theme;

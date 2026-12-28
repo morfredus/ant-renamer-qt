@@ -631,7 +631,7 @@ void MainWindow::setDatesFromExif() {
     connect(box, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
     connect(box, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
     lay->addWidget(box);
-    dlg.resize(1000, 480);  // wide enough for the longest result ("will be changed, with 2 sidecar file(s)") in French too
+    resizeWithinScreen(&dlg, 1000, 480);  // wide enough for the longest result ("will be changed, with 2 sidecar file(s)") in French too
     if (dlg.exec() == QDialog::Accepted) {
         run(Op::SetDates);
     }

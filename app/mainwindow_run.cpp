@@ -410,7 +410,7 @@ void MainWindow::showHistory() {
     connect(box, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
     connect(list, &QListWidget::itemDoubleClicked, undoBtn, &QPushButton::click);
     lay->addWidget(box);
-    dlg.resize(620, 360);
+    resizeWithinScreen(&dlg, 620, 360);
     if (dlg.exec() != QDialog::Accepted) {
         return;
     }

@@ -14,6 +14,9 @@
 #include <QDateTimeEdit>
 #include <QDialogButtonBox>
 #include <QRadioButton>
+#include <QScreen>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QDir>
 #include <QFileDialog>
 #include <QListWidget>
@@ -71,7 +74,7 @@ AddFoldersDialog::AddFoldersDialog(const QString& startFolder, QWidget* parent)
     : QDialog(parent), portal_(QFile::exists(u"/.flatpak-info"_s)) {
     setWindowTitle(tr("Select folders to add"));
     setWindowIcon(tbIcon(TbAddFolder));
-    resize(450, 520);
+    resizeWithinScreen(this, 450, 520);
 
     auto* v = new QVBoxLayout(this);
 
@@ -523,7 +526,7 @@ struct OptionsDialog::Ui {
 OptionsDialog::OptionsDialog(QWidget* parent) : QDialog(parent), ui_(std::make_unique<Ui>()) {
     setWindowTitle(tr("Options"));
     setWindowIcon(tbIcon(TbOptions));
-    resize(520, 440);
+    resizeWithinScreen(this, 520, 440);
     const AppOptions& o = appOptions();
     auto* v = new QVBoxLayout(this);
     auto* tabs = new QTabWidget;
@@ -787,6 +790,24 @@ OptionsDialog::OptionsDialog(QWidget* parent) : QDialog(parent), ui_(std::make_u
         connect(ui_->languages, &QTreeWidget::currentItemChanged, this, [showInfo](QTreeWidgetItem* it) { showInfo(it); });
         showInfo(ui_->languages->currentItem());
     }
+    // Small screens: a page taller than the screen scrolls instead of pushing the OK button off it. Where there is room,
+    // the minimum size of the scroll area is the one of its page, so nothing changes.
+    const QSize room = screen()->availableGeometry().size() - QSize(60, 150);  // minus title bar, tabs, buttons, margins
+    for (int i = 0; i < tabs->count(); ++i) {
+        const QString title = tabs->tabText(i);
+        QWidget* content = tabs->widget(i);
+        tabs->removeTab(i);
+        auto* area = new QScrollArea;
+        area->setFrameShape(QFrame::NoFrame);
+        area->setWidgetResizable(true);
+        area->setWidget(content);
+        area->viewport()->setAutoFillBackground(false);  // keep the background of the tab
+        content->setAutoFillBackground(false);
+        const int bar = area->verticalScrollBar()->sizeHint().width();
+        area->setMinimumSize((content->minimumSizeHint() + QSize(bar, 0)).boundedTo(room));
+        tabs->insertTab(i, area, title);
+    }
+    tabs->setCurrentIndex(0);
     v->addWidget(standardButtons(this));
 }
 
@@ -860,7 +881,7 @@ void OptionsDialog::accept() {
 AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
     setWindowTitle(tr("About this program"));
     setWindowIcon(tbIcon(TbAbout));
-    resize(520, 440);
+    resizeWithinScreen(this, 520, 440);
     auto* v = new QVBoxLayout(this);
 
     auto* head = new QHBoxLayout;

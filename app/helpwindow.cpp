@@ -1,6 +1,7 @@
 #include "helpwindow.h"
 
 #include "appsettings.h"
+#include "dialogs.h"
 #include "lngtranslator.h"
 #include <QAbstractTextDocumentLayout>
 
@@ -83,7 +84,7 @@ public:
     HelpWindow(const QString& dir, const QString& lang, QWidget* parent) : QWidget(parent, Qt::Window), dir_(dir) {
         setAttribute(Qt::WA_DeleteOnClose, false);
         setWindowTitle(QApplication::translate("Ren", "Help") + u" - "_s + QApplication::applicationName());
-        resize(1040, 650);  // wide enough for the 680 px screenshots of the pages
+        resizeWithinScreen(this, 1040, 650);  // wide enough for the 680 px screenshots of the pages
 
         toc_ = new QTreeWidget;
         toc_->setHeaderHidden(true);
