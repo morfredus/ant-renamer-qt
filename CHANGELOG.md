@@ -8,6 +8,10 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+### Fixed
+
+- Right-to-left interface: the version of a pre-release is no longer shown in a mixed order in the About window and the window title.
+
 ## [3.6.1-beta.1] - 2026-12-28
 
 First beta of 3.6.1: a complete Arabic translation by Ds1s1 and two right-to-left display fixes.

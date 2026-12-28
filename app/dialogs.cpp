@@ -44,9 +44,13 @@ QString displayVersion() {
     QString v = QApplication::applicationVersion();
 #ifdef AR_BUILD_ID
     if (v.contains(u'-')) {
-        return v + u" ("_s + QStringLiteral(AR_BUILD_ID) + u')';
+        v += u" ("_s + QStringLiteral(AR_BUILD_ID) + u')';
     }
 #endif
+    // Right-to-left interface: isolate the number (LRI...PDI), else "-beta.1 (hash)" is reordered around it.
+    if (QApplication::layoutDirection() == Qt::RightToLeft) {
+        return QChar(0x2066) + v + QChar(0x2069);
+    }
     return v;
 }
 
@@ -863,7 +867,7 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
     auto* img = new QLabel;
     img->setPixmap(QPixmap(u":/antrenamer-qt.png"_s).scaled(64, 64, Qt::KeepAspectRatio, Qt::SmoothTransformation));
     auto* title = new QLabel(u"<span style='font-size:18pt;font-weight:bold'>Ant Renamer Qt</span><br>"_s +
-                             tr("Version %1").arg(displayVersion()));
+                             QChar(0x2068) + tr("Version %1").arg(displayVersion()) + QChar(0x2069));
     head->addWidget(img);
     head->addWidget(title, 1);
     v->addLayout(head);
