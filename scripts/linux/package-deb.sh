@@ -23,7 +23,7 @@ ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 
 CMD="antrenamer-qt"
 BUILD_DIR=""
-MAINTAINER="${DEB_MAINTAINER:-Frederic Biron <morfredus@users.noreply.github.com>}"
+MAINTAINER="${DEB_MAINTAINER:-morfredus <morfredus@users.noreply.github.com>}"
 DEPENDS_OVERRIDE=""
 BUILD_CANDIDATES=("$ROOT/build" "$ROOT/build-arm64" "$ROOT/build-arm64-cross")
 

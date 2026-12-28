@@ -47,4 +47,4 @@ If this policy changes, the new version is published in this file and the date a
 
 Questions about privacy: [ant-renamer-qt@morfredus.fr](mailto:ant-renamer-qt@morfredus.fr), or an [issue](https://github.com/morfredus/ant-renamer-qt/issues) on GitHub.
 
-Ant Renamer Qt is published by Frédéric Biron ([morfredus](https://github.com/morfredus)), under the GPL v2 or later.
+Ant Renamer Qt is published by [morfredus](https://github.com/morfredus), under the GPL v2 or later.
