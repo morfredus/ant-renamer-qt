@@ -1,0 +1,713 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Name=Arabic
+LocalName=العربية
+Direction=RTL
+Version=3.6
+VersionFormat=2.13
+Comments=
+Authors=ds1s1s1
+-->
+<Application>
+  <MainForm>
+    <tbTabs Caption="الصفحات"/>
+    <tbProgram Caption="البرنامج"/>
+    <tbFiles Caption="الملفات"/>
+    <tbMove Caption="نقل العناصر"/>
+    <tbActions Caption="الإجراءات"/>
+    <tbLog Caption="السجل"/>
+    <ActionBatchAddAction Caption="إضافة إلى الدفعة" Hint="إضافة إلى الدفعة|إضافة الإجراء المختار وإعداداته إلى الدفعة"/>
+    <ActionBatchOpen Caption="فتح..." Hint="فتح|فتح ملف دفعة"/>
+    <ActionBatchSaveAs Caption="حفظ..." Hint="حفظ|حفظ هذه الدفعة في ملف"/>
+    <ActionBatchRemoveSel Caption="إزالة المختار" Hint="إزالة المختار|إزالة الإجراءات المختارة من الدفعة"/>
+    <ActionBatchClear Caption="مسح" Hint="مسح الدفعة|إزالة جميع الإجراءات من الدفعة"/>
+    <ActionBatchNoRecent Caption="(لا يوجد ملف حديث)"/>
+    <ActionAddFiles Caption="إضافة ملفات..." Hint="إضافة ملفات|إضافة ملفات إلى القائمة"/>
+    <ActionAddFolders Caption="إضافة مجلدات..." Hint="إضافة مجلدات|إضافة مجلدات أو محتوياتها إلى القائمة"/>
+    <ActionRemoveSelected Caption="إزالة المختار" Hint="إزالة المختار|إزالة الملفات المختارة من القائمة"/>
+    <ActionRemoveAll Caption="إزالة الكل" Hint="إزالة الكل|إزالة جميع الملفات من القائمة"/>
+    <ActionRemoveDead Caption="إزالة المفقود" Hint="إزالة المفقود|إزالة الملفات التي لم تعد موجودة من القائمة"/>
+    <ActionPreview Caption="معاينة" Hint="تحديث المعاينة|تحديث عمود المعاينة وفق الإجراءات الحالية"/>
+    <ActionChangedOnly Caption="المعدّلة فقط" Hint="المعدّلة فقط|إظهار الملفات التي سيتغير اسمها في المعاينة فقط"/>
+    <ActionFromListClear Caption="مسح" Hint="مسح القائمة|مسح القائمة"/>
+    <ActionFromListOpen Caption="فتح..." Hint="فتح|تحميل قائمة من ملف"/>
+    <ActionFromListSave Caption="حفظ..." Hint="حفظ|حفظ القائمة في ملف"/>
+    <ActionMultistrReplClear Caption="مسح الجدول" Hint="|مسح جدول النصوص"/>
+<n/>    <ActionMultistrReplCopy Caption="نسخ/تصدير" Hint="|نسخ جدول النصوص بالكامل إلى الحافظة بصيغة مفصولة بعلامات جدولة لاستيراده في Excel أو محررات النصوص"/>
+<n/>    <ActionMultistrReplPaste Caption="لصق/استيراد" Hint="|لصق جدول النصوص بالكامل من الحافظة بصيغة مفصولة بعلامات جدولة للاستيراد من Excel أو محررات النصوص"/>
+    <ActionMultistrReplSave Caption="حفظ" Hint="|حفظ المجموعة الحالية بالاسم المكتوب أعلاه"/>
+    <ActionMultistrReplDelete Caption="حذف" Hint="|حذف اسم المجموعة المختارة حاليًا"/>
+    <ActionMoveUp Caption="أعلى" Hint="تحريك لأعلى|تحريك العناصر المختارة لأعلى"/>
+    <ActionMoveDown Caption="أسفل" Hint="تحريك لأسفل|تحريك العناصر المختارة لأسفل"/>
+    <ActionMoveTop Caption="الأول" Hint="نقل للأعلى|نقل العناصر المختارة إلى أعلى القائمة"/>
+    <ActionMoveBottom Caption="الأخير" Hint="نقل للأسفل|نقل العناصر المختارة إلى أسفل القائمة"/>
+    <ActionItemsUnsort Caption="إلغاء الترتيب" Hint="|إزالة الترتيب الحالي"/>
+    <ActionItemsSelectAll Caption="اختيار الكل" Hint="اختيار الكل|اختيار جميع العناصر"/>
+    <ActionItemsSelectNone Caption="إلغاء الاختيار" Hint="إلغاء الاختيار|إلغاء اختيار جميع العناصر"/>
+    <ActionItemsSelectInvert Caption="عكس الاختيار" Hint="عكس الاختيار|عكس اختيار العناصر"/>
+    <ActionLogClear Caption="مسح" Hint="مسح|مسح السجل"/>
+    <ActionLogSave Caption="حفظ..." Hint="حفظ|حفظ السجل في ملف"/>
+    <ActionLogCopy Caption="نسخ" Hint="نسخ|نسخ السجل إلى الحافظة"/>
+    <ActionLogFilter Caption="تصفية" Hint="تصفية|تصفية إدخالات السجل"/>
+    <ActionLogFilterOk Caption="الناجحة" Hint="إظهار الملفات المعاد تسميتها|إظهار الإدخالات الخاصة بالملفات التي أعيدت تسميتها بنجاح"/>
+    <ActionLogFilterError Caption="الأخطاء" Hint="إظهار الأخطاء|إظهار الإدخالات التي حدث فيها خطأ"/>
+    <ActionLogFilterNot Caption="لم يُعد تسميتها" Hint="إظهار الملفات المتخطاة|إظهار الإدخالات الخاصة بالملفات التي لم يُعد تسميتها"/>
+    <ActionActionGo Caption="ابدأ" Hint="ابدأ|بدء عملية إعادة التسمية"/>
+    <ActionActionStop Caption="إيقاف" Hint="إيقاف|إيقاف عملية إعادة التسمية"/>
+    <ActionOptions Caption="خيارات..." Hint="خيارات|تغيير خيارات البرنامج"/>
+    <ActionActionUndo Caption="تراجع" Hint="تراجع|التراجع عن آخر عملية إعادة تسمية"/>
+    <ActionHelpContents Caption="مساعدة" Hint="محتويات المساعدة|فتح محتويات المساعدة"/>
+    <ActionHelpAbout Caption="حول..." Hint="حول|حول هذا البرنامج"/>
+    <ActionExit Caption="خروج" Hint="خروج|إغلاق البرنامج"/>
+    <ActionAlwaysOnTop Caption="في المقدمة" Hint="دائمًا في المقدمة|إبقاء النافذة دائمًا فوق النوافذ الأخرى"/>
+    <ActionTabFiles Caption="الملفات" Hint="الملفات|عرض الملفات"/>
+    <ActionTabActions Caption="الإجراءات" Hint="الإجراءات|عرض الإجراءات"/>
+    <ActionTabLog Caption="السجل" Hint="السجل|عرض السجل"/>
+    <lstFiles Hint="|قائمة الملفات — اضغط بزر الفأرة الأيمن على العناوين لتخصيص الأعمدة">
+      <Header>
+        <Columns>
+          <Item Index="0" Text="المجلد"/>
+          <Item Index="1" Text="اسم الملف"/>
+          <Item Index="2" Text="المسار الكامل"/>
+          <Item Index="3" Text="الامتداد"/>
+          <Item Index="4" Text="معاينة"/>
+          <Item Index="5" Text="الحجم"/>
+          <Item Index="6" Text="تاريخ الإنشاء"/>
+          <Item Index="7" Text="تاريخ التعديل"/>
+        </Columns>
+      </Header>
+    </lstFiles>
+    <grpPreview Caption="       معاينة الملف المختار "/>
+    <grpBatch Caption="       محتويات الدفعة (الإجراءات المخططة) "/>
+    <lstBatch Hint="|محتويات الدفعة (الإجراءات المخططة)"/>
+    <lblPreviewOld Caption="الاسم الحالي:"/>
+    <lblPreviewNew Caption="مثال للاسم الجديد:"/>
+    <lstActions Hint="|قائمة الإجراءات">
+      <Items>
+        <Item Index="0" Value="تغيير الامتداد"/>
+        <Item Index="1" Value="استبدال نص"/>
+        <Item Index="2" Value="استبدال عدة نصوص"/>
+        <Item Index="3" Value="إدراج نص"/>
+        <Item Index="4" Value="نقل نص"/>
+        <Item Index="5" Value="حذف أحرف"/>
+        <Item Index="6" Value="الترقيم التسلسلي"/>
+        <Item Index="7" Value="استخدام بيانات وسم mp3"/>
+        <Item Index="8" Value="استخدام التاريخ والوقت"/>
+        <Item Index="9" Value="أسماء عشوائية"/>
+        <Item Index="10" Value="تغيير حالة الأحرف"/>
+        <Item Index="11" Value="أخذ الأسماء من قائمة"/>
+        <Item Index="12" Value="تعبير نمطي"/>
+        <Item Index="13" Value="استخدام بيانات EXIF"/>
+        <Item Index="14" Value="استخدام بيانات EPUB"/>
+      </Items>
+    </lstActions>
+    <lblChangeExt Caption="استبدال الامتداد بـ:"/>
+    <cbxChangeExtNoRepl Caption="عدم استبدال الامتداد، وإلحاقه بالاسم الكامل الحالي"/>
+    <lblChangeExtNotes Caption="ملاحظات:&lt;br&gt;- لا تكتب النقطة، أدخل الامتداد الجديد فقط&lt;br&gt;- إذا أردت إنشاء امتداد متسلسل، استخدم إجراء &lt;LINK&gt;الترقيم التسلسلي&lt;/LINK&gt;"/>
+    <lblStrReplSearch Caption="البحث عن:"/>
+    <lblStrReplBy Caption="الاستبدال بـ:"/>
+    <cbxStrReplAll Caption="استبدال كل التكرارات"/>
+    <cbxStrReplCase Caption="حساسية حالة الأحرف"/>
+    <cbxStrReplExt Caption="تضمين الامتداد في البحث"/>
+    <cbxStrReplOnlyExt Caption="التطبيق على الامتداد بدلًا من الاسم"/>
+    <cbxStrReplWildcards Caption="استخدام أحرف البدل (* = أي نص، ? = أي حرف)"/>
+    <rbtStrReplAnywhere Caption="في أي مكان في الاسم"/>
+    <rbtStrReplBegin Caption="في البداية فقط"/>
+    <rbtStrReplEnd Caption="في النهاية فقط"/>
+    <lblMultstrSearch Caption="البحث عن:"/>
+    <lblMultstrReplBy Caption="الاستبدال بـ:"/>
+    <lblMultstrReplSet Caption="مجموعات معدة مسبقًا:"/>
+    <cbxMultstrReplExt Caption="تضمين الامتداد في البحث"/>
+    <cbxMultstrCase Caption="حساسية حالة الأحرف"/>
+    <lblMultstrReplNotes Caption="ملاحظات:&lt;BR&gt;- استخدم Ctrl+Plus (+) وCtrl+Minus (-) لإدراج سطر أو حذفه عند الموضع الحالي"/>
+    <lblStrInsStr Caption="النص المراد إدراجه:"/>
+    <lblStrInsPos Caption="عند الموضع:"/>
+    <rbtStrInsBegin Caption="من البداية"/>
+    <rbtStrInsEnd Caption="من النهاية"/>
+    <cbxStrInsExt Caption="التطبيق على الامتداد بدلًا من الاسم"/>
+<n/>    <lblStrInsNotes Caption="ملاحظات:&lt;br&gt;- إذا أردت إدراج نص قبل نص آخر أو بعده، استخدم إجراء &lt;LINK&gt;استبدال نص&lt;/LINK&gt;&lt;br&gt;- %name% = اسم الملف الأصلي (دون الامتداد)&lt;BR&gt;- %ext% = الامتداد الأصلي (شاملًا النقطة)&lt;BR&gt;- %folderN% = اسم المجلد حيث N هو المستوى (1 = الحالي، 2 = الأعلى، إلخ)&lt;BR&gt;- %% = رمز %&lt;BR&gt;راجع &lt;LINK&gt;المساعدة&lt;/LINK&gt; لمزيد من المعلومات"/>
+    <lblMoveStrFrom Caption="من الموضع:"/>
+    <rbtMoveStrFromBegin Caption="من البداية"/>
+    <rbtMoveStrFromEnd Caption="من النهاية"/>
+    <lblMoveStrCount Caption="عدد الأحرف المراد نقلها:"/>
+    <lblMoveStrTo Caption="إلى الموضع:"/>
+    <rbtMoveStrToBegin Caption="من البداية"/>
+    <rbtMoveStrToEnd Caption="من النهاية"/>
+    <lblMoveStrNotes Caption="ملاحظات:&lt;br&gt;- إذا أردت نقل نص محدد لا يقع دائمًا في الموضع نفسه، استخدم إجراء &lt;link&gt;استبدال نص&lt;/link&gt; لحذفه ثم &lt;link&gt;إدراج نص&lt;/link&gt; لإدراجه في الموضع الجديد&lt;BR&gt;- قيمة «إلى الموضع» لا تحسب الأحرف المنقولة (كأنها قد حُذفت مسبقًا)"/>
+    <lblCharDel Caption="عدد الأحرف المراد حذفها:"/>
+    <rbtCharDelPos Caption="من الموضع:"/>
+    <rbtCharDelBegin Caption="من البداية"/>
+    <rbtCharDelEnd Caption="من النهاية"/>
+    <rbtCharDelStr Caption="بعد النص:"/>
+    <rbtCharDelStr2 Caption="قبل النص:"/>
+    <cbxCharDelExt Caption="التطبيق على الامتداد بدلًا من الاسم"/>
+    <lblCharDelNotes Caption="ملاحظات:&lt;BR&gt;- لحذف نص محدد، استخدم إجراء &lt;LINK&gt;استبدال نص&lt;/LINK&gt; واستبدله بنص فارغ"/>
+    <lblEnumMask Caption="القالب:"/>
+    <lblEnumStart Caption="البدء من:"/>
+    <lblEnumDigits Caption="عدد الخانات:"/>
+    <lblEnumIncr Caption="مقدار الزيادة:"/>
+    <cbxEnumRestart Caption="العودة إلى قيمة البداية عند تغيّر المجلد"/>
+    <cbxEnumSharePairs Caption="نفس الرقم للملفات ذات الاسم الواحد والامتدادات المختلفة (مثل JPG + RAW + XMP)"/>
+    <cbxExifNumSharePairs Caption="نفس الرقم للملفات ذات الاسم الواحد والامتدادات المختلفة (مثل JPG + RAW + XMP)"/>
+<n/>    <lblEnumNotes Caption="ملاحظات:&lt;BR&gt;- %name% = اسم الملف الأصلي (دون الامتداد)&lt;BR&gt;- %ext% = الامتداد الأصلي (شاملًا النقطة)&lt;BR&gt;- %num% = الرقم&lt;BR&gt;- %folderN% = اسم المجلد حيث N هو المستوى (1 = الحالي، 2 = الأعلى، إلخ)&lt;BR&gt;- %% = رمز %&lt;BR&gt;راجع &lt;LINK&gt;المساعدة&lt;/LINK&gt; لمزيد من المعلومات"/>
+    <lblMP3Mask Caption="القالب:"/>
+    <cbxMP3TwoDigit Caption="رقم مقطع من خانتين (إضافة '0' قبل الرقم عند الحاجة)"/>
+    <cbxMP3Convert Caption="تحويل الأحرف غير المسموح بها مثل ? / \ : &lt; &gt; | ¦ *"/>
+<n/>    <lblMP3Notes Caption="ملاحظات:&lt;BR&gt;- %author% = المؤلف/الفنان&lt;BR&gt;- %title% = العنوان&lt;BR&gt;- %album% = الألبوم&lt;BR&gt;- %year% = السنة&lt;BR&gt;- %genre% = النوع&lt;BR&gt;- %comm% = التعليق&lt;BR&gt;- %track% = رقم المقطع (ID3V1.1)&lt;BR&gt;- %name% = اسم الملف الأصلي (دون الامتداد)&lt;BR&gt;- %ext% = الامتداد الأصلي (شاملًا النقطة)&lt;BR&gt;- %folderN% = اسم المجلد حيث N هو المستوى (1 = الحالي، 2 = الأعلى، إلخ)&lt;BR&gt;- %% = رمز %&lt;BR&gt;- $if(condition,true-value,false-value)&lt;BR&gt;راجع &lt;LINK&gt;المساعدة&lt;/LINK&gt; لمزيد من المعلومات"/>
+    <lblDTMask Caption="القالب:"/>
+    <cbxDTSuffix Caption="إضافة لاحقة إذا تساوى التاريخ والوقت لأكثر من ملف"/>
+    <lblDTWhich Caption="التاريخ المستخدم:"/>
+    <rbtDTWhichCreation Caption="الإنشاء"/>
+    <rbtDTWhichModif Caption="آخر تعديل"/>
+<n/>    <lblDTOffset Caption="الإزاحة:"/>
+<n/>    <lblDTOffsetSec Caption="ثانية"/>
+    <lblDTNotes Caption="ملاحظات:"/>
+    <lblDTNotes2>
+      <Lines>
+        <![CDATA[f	اسم الملف الأصلي (دون الامتداد)
+e	الامتداد الأصلي (شاملًا النقطة)
+c	التاريخ والوقت بالتنسيق القياسي في النظام
+d	اليوم دون صفر بادئ (1-31)
+dd	اليوم مع صفر بادئ (01-31)
+ddd	اسم اليوم المختصر (Sun-Sat)
+dddd	اسم اليوم الكامل (Sunday-Saturday)
+ddddd	التاريخ بالتنسيق القصير في النظام
+dddddd	التاريخ بالتنسيق الطويل في النظام
+m	الشهر دون صفر بادئ (1-12)
+mm	الشهر مع صفر بادئ (01-12)
+mmm	اسم الشهر المختصر (Jan-Dec)
+mmmm	اسم الشهر الكامل (January-December)
+yy	السنة من خانتين (00-99)
+yyyy	السنة من 4 خانات (0000-9999)
+h	الساعة دون صفر بادئ (0-23)
+hh	الساعة مع صفر بادئ (00-23)
+n	الدقيقة دون صفر بادئ (0-59)
+nn	الدقيقة مع صفر بادئ (00-59)
+s	الثانية دون صفر بادئ (0-59)
+ss	الثانية مع صفر بادئ (00-59)
+z	الملي ثانية دون صفر بادئ (0-999)
+zzz	الملي ثانية مع صفر بادئ (000-999)
+am/pm	استخدام نظام 12 ساعة لـ h أو hh السابقة
+a/p	استخدام نظام 12 ساعة لـ h أو hh السابقة
+'xx'/"xx"	تبقى الأحرف المحاطة بعلامات تنصيص مفردة أو مزدوجة كما هي
+
+إذا جاء m أو mm مباشرة بعد h أو hh، يُستخدم للدقيقة بدلًا من الشهر]]>
+      </Lines>
+    </lblDTNotes2>
+    <lblRandomMask Caption="القالب:"/>
+    <lblRandomMethod Caption="الطريقة:"/>
+    <rbtRandomNumber Caption="رقم عشوائي (8 خانات)"/>
+    <rbtRandomTick Caption="عداد نبضات النظام"/>
+    <rbtRandomGUID Caption="GUID"/>
+    <lblRandomNotes Caption="ملاحظات:&lt;BR&gt;- %name% = اسم الملف الأصلي (دون الامتداد)&lt;BR&gt;- %ext% = الامتداد الأصلي (شاملًا النقطة)&lt;BR&gt;- %random% = نص عشوائي (لا يتكرر في العملية الواحدة)&lt;BR&gt;- %% = رمز %&lt;BR&gt;راجع &lt;LINK&gt;المساعدة&lt;/LINK&gt; لمزيد من المعلومات"/>
+    <rbtCaseWords Caption="تكبير أول حرف بعد أي من هذه الأحرف:"/>
+    <rbtCaseFirst Caption="تكبير أول حرف من اسم الملف"/>
+    <rbtCaseUpper Caption="أحرف كبيرة"/>
+    <rbtCaseLower Caption="أحرف صغيرة"/>
+    <cbxCaseLocale Caption="استخدام إعدادات لغة النظام لتغيير الأحرف المعلّمة"/>
+    <cbxCaseIncludeExt Caption="التطبيق على الامتداد أيضًا"/>
+    <cbxCaseOnlyExt Caption="التطبيق على الامتداد بدلًا من الاسم"/>
+    <cbxFromListExt Caption="إلحاق الامتداد الأصلي للملف"/>
+    <cbxFromListOnlyExt Caption="استخدام العناصر كامـتدادات بدلًا من أسماء"/>
+    <lblFromListNotes Caption="ملاحظات:&lt;BR&gt;- يُستخدم كل سطر في القائمة كاسم لملف بالتسلسل&lt;BR&gt;- إذا كانت الأسطر فارغة أو غير كافية، فلن يُعاد تسمية الملفات المقابلة"/>
+    <lblRegexp Caption="التعبير:"/>
+    <lblRegexpRepl Caption="الاسم الجديد:"/>
+    <lblRegexpNotes Caption="ملاحظات:&lt;BR&gt;- يُستخدم الرمز \ لتهريب الأحرف الخاصة (مثل $ وغيرها)، واستخدم \\ لكتابة \ عادية في الاسم الجديد (عند نقل الملف لمجلد آخر)&lt;BR&gt;- استخدم ^ لبداية الاسم و$ لنهايته&lt;BR&gt;- يجب أن يحتوي الاسم الجديد على $1 و$2 وغيرها لتحديد مواضع النصوص المطابقة&lt;BR&gt;راجع &lt;LINK&gt;المساعدة&lt;/LINK&gt; لمزيد من المعلومات حول التعبيرات النمطية"/>
+    <lblExifMask Caption="القالب:"/>
+<n/>    <lblExifOffset Caption="الإزاحة:"/>
+<n/>    <lblExifOffsetSec Caption="ثانية"/>
+    <lblExifNotes Caption="ملاحظات:&lt;BR&gt;- %name% = اسم الملف الأصلي (دون الامتداد)&lt;BR&gt;- %ext% = الامتداد الأصلي (شاملًا النقطة)&lt;BR&gt;- %datetimeoriginal% أو %datetime% = تاريخ ووقت التقاط الصورة الأصلي&lt;BR&gt;- %orientation% = اتجاه الصورة&lt;BR&gt;- %flash% = حالة الفلاش&lt;BR&gt;- %% = رمز %&lt;BR&gt;راجع &lt;LINK&gt;المساعدة&lt;/LINK&gt; لمزيد من المعلومات والقائمة الكاملة لوسوم EXIF وIPTC وXMP"/>
+    <lblEpubMask Caption="القالب:"/>
+    <cbxEpubTwoDigit Caption="رقم سلسلة من خانتين (إضافة '0' قبل الرقم عند الحاجة)"/>
+    <lblEpubNotes Caption="ملاحظات:&lt;BR&gt;- %author% = المؤلف (يُفصل بين عدة مؤلفين بـ &quot; &amp; &quot;)&lt;BR&gt;- %title% = العنوان&lt;BR&gt;- %year% = سنة النشر&lt;BR&gt;- %publisher% = الناشر&lt;BR&gt;- %lang% = اللغة&lt;BR&gt;- %isbn% = ISBN&lt;BR&gt;- %series% = السلسلة&lt;BR&gt;- %seriesnum% = الرقم في السلسلة&lt;BR&gt;- %name% = اسم الملف الأصلي (دون الامتداد)&lt;BR&gt;- %ext% = الامتداد الأصلي (شاملًا النقطة)&lt;BR&gt;- %folderN% = اسم المجلد حيث N هو المستوى (1 = الحالي، 2 = الأعلى، إلخ)&lt;BR&gt;- %% = رمز %&lt;BR&gt;- $if(condition,true-value,false-value)&lt;BR&gt;مثال دون شرطة زائدة عند غياب رقم السلسلة: %author% - %title%$if(%seriesnum%, - %seriesnum%,)%ext%&lt;BR&gt;راجع &lt;LINK&gt;المساعدة&lt;/LINK&gt; لمزيد من المعلومات"/>
+    <lstLog Hint="|السجل"/>
+    <VarMessages>
+      <Item Name="strfltAllFiles" Value="كل الملفات"/>
+      <Item Name="strfltTextFiles" Value="ملفات نصية"/>
+      <Item Name="strfltBatchFiles" Value="ملفات دفعات Ant Renamer"/>
+      <Item Name="strmsgSelectFiles" Value="اختيار ملفات"/>
+      <Item Name="strmsgSelectFolder" Value="اختيار مجلد"/>
+      <Item Name="strmsgStatusAddingFiles" Value="إضافة الملفات"/>
+      <Item Name="strmsgStatusRenaming" Value="إعادة تسمية الملفات"/>
+      <Item Name="strmsgFilesCount" Value="%d ملفات"/>
+      <Item Name="strmsgBusy" Value="التطبيق مشغول: توجد عملية إعادة تسمية قيد التنفيذ."/>
+      <Item Name="strmsgNothingToDo" Value="لا يوجد ما يمكن تنفيذه: يُرجى اختيار ملف واحد وإجراء واحد على الأقل."/>
+      <Item Name="strlogStartRename" Value="بدأت عملية إعادة التسمية"/>
+      <Item Name="strlogStartPreview" Value="تحديث المعاينة"/>
+      <Item Name="strlogStartRevert" Value="العودة إلى الأسماء السابقة"/>
+      <Item Name="strlogEndRename" Value="اكتملت عملية إعادة التسمية"/>
+      <Item Name="strlogEndPreview" Value="اكتملت عملية المعاينة"/>
+      <Item Name="strlogEndRevert" Value="اكتملت عملية التراجع"/>
+      <Item Name="strlogStoppedByUser" Value="أوقف المستخدم العملية"/>
+      <Item Name="stradUnknown" Value="عدم فعل شيء"/>
+      <Item Name="stradInclExt" Value="، والتطبيق على الامتداد أيضًا"/>
+      <Item Name="stradOnlyExt" Value="، والتطبيق على الامتداد بدلًا من الاسم"/>
+      <Item Name="stradChangeExt" Value="تغيير الامتداد إلى «%s»"/>
+      <Item Name="stradChangeExtRmv" Value="إزالة الامتداد"/>
+      <Item Name="stradChangeExtNoRepl" Value="إلحاق الامتداد «%s»"/>
+      <Item Name="stradStringRepl" Value="استبدال «%s» بـ «%s»"/>
+      <Item Name="stradStringReplAll" Value="، واستبدال كل التكرارات"/>
+      <Item Name="stradStringReplCase" Value="، مع مراعاة حالة الأحرف"/>
+      <Item Name="stradStringReplWild" Value="، باستخدام أحرف البدل"/>
+      <Item Name="stradStringReplBegin" Value="، في البداية فقط"/>
+      <Item Name="stradStringReplEnd" Value="، في النهاية فقط"/>
+      <Item Name="stradMultstrRepl" Value="استبدال عدة نصوص باستخدام المجموعة «%s»"/>
+      <Item Name="stradStringIns" Value="إدراج «%s» عند الموضع %d"/>
+      <Item Name="stradMoveStr" Value="نقل %d أحرف من الموضع %d%s إلى الموضع %d%s"/>
+      <Item Name="stradCharDel" Value="حذف %d أحرف"/>
+      <Item Name="stradCharDelPos" Value=" عند الموضع %d"/>
+      <Item Name="stradCharDelStr" Value=" بعد النص «%s»"/>
+<n/>      <Item Name="stradCharDelStr2" Value=" قبل النص «%s»"/>
+      <Item Name="stradEnum" Value="إنشاء ترقيم تسلسلي باستخدام «%s» من %d إلى %d بخطوة %d"/>
+      <Item Name="stradMP3" Value="توليد أسماء من وسوم MP3 وفق القالب «%s»"/>
+      <Item Name="stradMP3TwoDigit" Value="، وإضافة '0' لرقم المقطع عند الحاجة"/>
+      <Item Name="stradMP3Convert" Value="، وتحويل الأحرف غير المسموح بها"/>
+      <Item Name="stradFromBegin" Value="، من البداية"/>
+      <Item Name="stradFromEnd" Value="، من النهاية"/>
+      <Item Name="stradDateTime" Value="توليد أسماء من تاريخ الملفات ووقتها وفق القالب «%s»"/>
+      <Item Name="stradDateTimeCreat" Value=" باستخدام تاريخ الإنشاء"/>
+      <Item Name="stradDateTimeModif" Value=" باستخدام تاريخ آخر تعديل"/>
+      <Item Name="stradDateTimeSuffix" Value="، وإضافة لاحقة عند الحاجة"/>
+<n/>      <Item Name="stradDateTimeOffset" Value=" بإزاحة %d ثانية"/>
+      <Item Name="stradRandom" Value="توليد أسماء عشوائية وفق القالب «%s»"/>
+      <Item Name="stradRandomNumbers" Value="، بأرقام"/>
+      <Item Name="stradRandomTick" Value="، باستخدام عداد نبضات النظام"/>
+      <Item Name="stradRandomGUID" Value="، باستخدام معرفات GUID"/>
+      <Item Name="stradCase" Value="تغيير حالة الأحرف:"/>
+      <Item Name="stradCaseWords" Value=" تكبير الحرف الأول بعد أي من الأحرف «%s»"/>
+      <Item Name="stradCaseFirst" Value=" تكبير الحرف الأول من الاسم"/>
+      <Item Name="stradCaseUpper" Value=" الكل بأحرف كبيرة"/>
+      <Item Name="stradCaseLower" Value=" الكل بأحرف صغيرة"/>
+      <Item Name="stradCaseLocale" Value="، باستخدام إعدادات لغة النظام"/>
+      <Item Name="stradFromList" Value="إعادة تسمية الملفات من القائمة المحددة"/>
+      <Item Name="stradFromListExt" Value="، وإلحاق الامتداد الأصلي"/>
+      <Item Name="stradFromListOnlyExt" Value="، واستخدام العناصر كامتدادات بدلًا من أسماء"/>
+      <Item Name="stradRegexp" Value="إعادة تسمية الملفات باستخدام تعبير نمطي"/>
+      <Item Name="stradExif" Value="توليد أسماء من بيانات EXIF وفق القالب «%s»"/>
+      <Item Name="stradEpub" Value="توليد أسماء من بيانات EPUB وفق القالب «%s»"/>
+      <Item Name="stradEpubTwoDigit" Value="، وإضافة '0' لرقم السلسلة عند الحاجة"/>
+      <Item Name="straeFromListEmpty" Value="سطر فارغ"/>
+      <Item Name="straeFromListEnd" Value="نهاية القائمة"/>
+<n/>      <Item Name="straeExifNoInfo" Value="لا توجد بيانات EXIF"/>
+      <Item Name="straeNoUsableTag" Value="لا يوجد وسم قابل للاستخدام: سيكون الاسم الجديد فارغًا"/>
+      <Item Name="straeDateTimeNoDate" Value="تعذّر الحصول على تاريخ الملف"/>
+      <Item Name="strfsNotRenamed" Value="لم يُعد تسمية %s : %s"/>
+      <Item Name="strfsRenamed" Value="أُعيدت تسمية %s إلى %s"/>
+      <Item Name="strfsReverted" Value="أُعيد %s إلى اسمه السابق %s"/>
+      <Item Name="strfsRenError" Value="تعذرت إعادة تسمية %s إلى %s: %s"/>
+      <Item Name="strfsNoOldName" Value="لا يوجد اسم سابق محفوظ لـ %s للعودة إليه"/>
+      <Item Name="strfs404" Value="الملف المصدر غير موجود"/>
+      <Item Name="strfsAlreadyExist" Value="يوجد ملف أو مجلد بهذا الاسم بالفعل"/>
+      <Item Name="strfeIdentical" Value="الاسم الجديد مطابق للاسم القديم"/>
+      <Item Name="strhintNotAgain" Value="عدم إظهار هذا التلميح مجددًا"/>
+      <Item Name="strhintShowPreview" Value="عمود المعاينة ظاهر الآن. لإخفائه، اضغط بزر الفأرة الأيمن على عناوين أعمدة قائمة الملفات."/>
+    </VarMessages>
+  </MainForm>
+  <AboutForm Caption="حول هذا البرنامج">
+    <btn1 Caption="السجل"/>
+    <btn2 Caption="إغلاق"/>
+    <tshGeneral Caption="عام"/>
+    <tshCredits Caption="الشكر والتقدير"/>
+  </AboutForm>
+  <MessageWin>
+    <Captions>
+      <Strings>
+        <Item Index="0" Value="تحذير"/>
+        <Item Index="1" Value="خطأ"/>
+        <Item Index="2" Value="معلومات"/>
+        <Item Index="3" Value="تأكيد"/>
+        <Item Index="4" Value="&amp;نعم"/>
+        <Item Index="5" Value="&amp;لا"/>
+        <Item Index="6" Value="&amp;موافق"/>
+        <Item Index="7" Value="&amp;إلغاء"/>
+        <Item Index="8" Value="&amp;إيقاف"/>
+        <Item Index="9" Value="&amp;إعادة المحاولة"/>
+        <Item Index="10" Value="&amp;تجاهل"/>
+        <Item Index="11" Value="&amp;الكل"/>
+        <Item Index="12" Value="لا للكل"/>
+        <Item Index="13" Value="نعم للكل"/>
+        <Item Index="14" Value="&amp;مساعدة"/>
+      </Strings>
+    </Captions>
+  </MessageWin>
+  <OptionsForm Caption="الخيارات">
+    <btn1 Caption="مساعدة"/>
+    <btn2 Caption="إلغاء"/>
+    <btn3 Caption="موافق"/>
+    <tshDisplay Caption="العرض"/>
+    <tshAdding Caption="الملفات &amp;&amp; المجلدات"/>
+    <tshProcessing Caption="المعالجة"/>
+    <tshEvents Caption="الأحداث"/>
+    <tshLanguage Caption="اللغة"/>
+    <lbhLists Caption="القوائم"/>
+    <cbxRealtimeUpdate Caption="التحديث الفوري أثناء إعادة تسمية الملفات"/>
+    <cbxResizeColsFiles Caption="تحجيم أعمدة قائمة الملفات تلقائيًا"/>
+    <cbxFilesIcons Caption="إظهار الأيقونات في قائمة الملفات حسب الامتداد"/>
+    <lbhFonts Caption="الخطوط"/>
+    <cbxForceFont Caption="فرض الخط التالي للعناصر التي تعرض أحرفًا خاصة:"/>
+    <cmbForceFont>
+      <Items>
+        <Item Index="0" Value="خط النظام الافتراضي"/>
+      </Items>
+    </cmbForceFont>
+<n/>    <lblForceFont Caption="ملاحظة: يُوصى بخط Noto Sans أو DejaVu Sans أو Arial Unicode MS عند توفره"/>
+    <lbhDropdown Caption="القوائم المنسدلة"/>
+    <lblDropdownMax Caption="عدد القيم المحفوظة في السجل:"/>
+    <cbxDropdownComplete Caption="الإكمال التلقائي من قيم السجل أثناء الكتابة"/>
+    <lbhToolbars Caption="أشرطة الأدوات"/>
+    <lblIconSet Caption="مجموعة الأيقونات:"/>
+    <lblColorType Caption="نوع الألوان:"/>
+    <cmbColorType>
+      <Items>
+        <Item Index="0" Value="تلقائي"/>
+        <Item Index="1" Value="رمادي عند عدم التفعيل"/>
+        <Item Index="2" Value="فاتح مدمج عند عدم التفعيل (نمط XP)"/>
+        <Item Index="3" Value="داكن مدمج عند عدم التفعيل"/>
+        <Item Index="4" Value="ملوّن دائمًا"/>
+      </Items>
+    </cmbColorType>
+    <cbxOfficeXP Caption="نمط Office XP"/>
+    <lbhDragdrop Caption="السحب والإفلات"/>
+    <cbxDragdropNoAsk Caption="عدم السؤال، واستخدام الخيارات التالية دائمًا:"/>
+    <DragdropOptions>
+      <cbxFiles Caption="إضافة ملفات المجلدات المختارة"/>
+      <cbxFolders Caption="إضافة المجلدات المختارة"/>
+      <cbxRecursive Caption="تطبيق هذين الخيارين على المجلدات الفرعية أيضًا"/>
+    </DragdropOptions>
+    <lbhBehaviour Caption="سلوك القائمة"/>
+    <cbxLaunchFile Caption="فتح الملف عند الضغط المزدوج"/>
+    <lbhRenaming Caption="إعادة تسمية الملفات"/>
+    <cbxCopy Caption="النسخ بدلًا من إعادة التسمية"/>
+    <cbxGenerLog Caption="إنشاء سجل"/>
+<n/>    <cbxDSTRelativeToFile Caption="إزاحة التوقيت الصيفي حسب تاريخ الملف"/> <!-- note for translators: DST = daylight saving time -->
+    <lbhFoldersRules Caption="قواعد المجلدات"/>
+    <cbxForceDir Caption="فرض إنشاء المجلدات (عند وجود &quot;\&quot; في الأسماء)"/>
+    <cbxDetectAbsdir Caption="التعرّف على &quot;:\&quot; أو &quot;\\&quot; كمسار مطلق (للنقل إلى أي مكان)"/>
+    <cbxFolderExt Caption="اعتبار آخر &quot;.&quot; في اسم المجلد فاصل امتداد كما في الملفات"/>
+    <lbhWhenStarted Caption="عند بدء إعادة التسمية"/>
+    <cbxStartSwitch Caption="التبديل إلى:"/>
+    <cmbStartSwitch>
+      <Items>
+        <Item Index="0" Value="قائمة الملفات"/>
+        <Item Index="1" Value="الإجراءات"/>
+        <Item Index="2" Value="السجل"/>
+      </Items>
+    </cmbStartSwitch>
+    <cbxStartClearLog Caption="مسح السجل"/>
+    <lbhWhenFinished Caption="عند انتهاء إعادة التسمية"/>
+    <cbxFinishSwitch Caption="التبديل إلى:"/>
+    <cmbFinishSwitch>
+      <Items>
+        <Item Index="0" Value="قائمة الملفات"/>
+        <Item Index="1" Value="الإجراءات"/>
+        <Item Index="2" Value="السجل"/>
+      </Items>
+    </cmbFinishSwitch>
+    <cbxClearFilesList Caption="مسح قائمة الملفات"/>
+    <cbxClearBatchList Caption="مسح قائمة الدفعة"/>
+    <cbxSaveLog Caption="حفظ السجل في ملف:"/>
+    <btnSaveLog Hint="استعراض..."/>
+    <cbxSaveLogAppend Caption="الإلحاق بالملف الحالي"/>
+    <lbhLanguage Caption="اللغة"/>
+    <LanguageFrame>
+      <lstLanguages>
+        <Columns>
+          <Column Index="0" Caption="الاسم"/>
+          <Column Index="1" Caption="الاسم المحلي"/>
+        </Columns>
+      </lstLanguages>
+      <lblVersion Caption="الإصدار:"/>
+      <lblMadeby Caption="من إعداد:"/>
+      <lblComments Caption="ملاحظات:"/>
+    </LanguageFrame>
+  </OptionsForm>
+  <SelectDirectoryForm Caption="اختيار المجلدات المراد إضافتها">
+    <btn1 Caption="مساعدة"/>
+    <btn2 Caption="إلغاء"/>
+    <btn3 Caption="موافق"/>
+    <btn4 Caption="الشبكة..."/>
+    <Options>
+      <cbxFiles Caption="إضافة ملفات المجلدات المختارة"/>
+      <cbxFolders Caption="إضافة المجلدات المختارة"/>
+      <cbxRecursive Caption="تطبيق هذين الخيارين على المجلدات الفرعية أيضًا"/>
+    </Options>
+  </SelectDirectoryForm>
+  <DragdropOptionsForm Caption="خيارات السحب والإفلات">
+    <btn1 Caption="مساعدة"/>
+    <btn2 Caption="إلغاء"/>
+    <btn3 Caption="موافق"/>
+    <lblOptions Caption="الخيارات المستخدمة لإضافة الملفات المسقطة:"/>
+    <Options>
+      <cbxFiles Caption="إضافة ملفات المجلدات المختارة"/>
+      <cbxFolders Caption="إضافة المجلدات المختارة"/>
+      <cbxRecursive Caption="تطبيق هذين الخيارين على المجلدات الفرعية أيضًا"/>
+    </Options>
+    <cbxNotAgain Caption="عدم إظهار هذه النافذة مجددًا (حفظ الخيارات المختارة للمرات القادمة)"/>
+  </DragdropOptionsForm>
+  <!-- Texts added by Ant Renamer Qt (not in the original program). Same names in every language file. -->
+  <QtPort>
+    <Item Name="portableModeKeepThe" Value="الوضع المحمول: حفظ الإعدادات داخل مجلد البرنامج"/>
+    <Item Name="settingsStorage" Value="تخزين الإعدادات"/>
+    <Item Name="couldNotWriteThe" Value="تعذر حفظ الإعدادات في مجلد البرنامج."/>
+    <Item Name="theNewLanguageIs" Value="تُستخدم اللغة الجديدة عند تشغيل البرنامج في المرة القادمة."/>
+    <Item Name="history" Value="السجل"/>
+    <Item Name="naturalSortInFiles" Value="الترتيب الطبيعي في قائمة الملفات (2 قبل 10) بدلًا من الأبجدي"/>
+    <Item Name="modernInterfaceLayoutUsed" Value="تخطيط الواجهة الحديثة"/>
+    <Item Name="theNewInterfaceIs" Value="يُستخدم التخطيط الجديد عند تشغيل البرنامج في المرة القادمة."/>
+    <Item Name="modify" Value="تعديل"/>
+    <Item Name="pagesLayoutModernInterface" Value="تخطيط الصفحات (الواجهة الحديثة):"/>
+    <Item Name="tabs" Value="علامات تبويب"/>
+    <Item Name="theme" Value="السمة:"/>
+    <Item Name="followTheSystem" Value="مطابقة النظام"/>
+    <Item Name="light" Value="فاتح"/>
+    <Item Name="dark" Value="داكن"/>
+    <Item Name="lightDark" Value="فاتح / داكن"/>
+    <Item Name="switchBetweenTheLight" Value="التبديل بين السمة الفاتحة والداكنة"/>
+    <Item Name="singleScreenInBands" Value="شاشة واحدة، على هيئة صفوف"/>
+    <Item Name="singleScreenInColumns" Value="شاشة واحدة، على هيئة أعمدة"/>
+    <Item Name="validateTheModification" Value="تأكيد التعديل"/>
+    <Item Name="cancelTheModification" Value="إلغاء التعديل"/>
+    <Item Name="modificationOfAction" Value="تعديل الإجراء %1"/>
+    <Item Name="replaceTheSelectedAction" Value="استبدال الإجراء المختار بالإعدادات الحالية (اضغط مرتين على إجراء لتحميل إعداداته)"/>
+    <Item Name="settingsLoadedChangeThem" Value="تم تحميل الإعدادات: عدّلها ثم أكّد التعديل"/>
+    <Item Name="windowsExplorer" Value="مستكشف Windows"/>
+    <Item Name="addToAntRenamer" Value="إضافة إلى Ant Renamer Qt"/>
+    <Item Name="addAddToAnt" Value="إضافة «إضافة إلى Ant Renamer Qt» إلى قائمة النقر بالزر الأيمن للملفات والمجلدات"/>
+    <Item Name="onWindowsTheEntry" Value="في Windows 11 يظهر الخيار ضمن «إظهار مزيد من الخيارات» (أو Shift+F10)."/>
+    <Item Name="couldNotChangeThe" Value="تعذر تعديل قائمة السياق في المستكشف."/>
+    <Item Name="seconds" Value="ثانية"/>
+    <Item Name="alsoRenameTheSidecar" Value="إعادة تسمية الملفات المرافقة (.xmp، .dop) للصورة المعاد تسميتها أيضًا"/>
+    <Item Name="numberFilesGivenThe" Value="ترقيم الملفات التي تحصل على الاسم نفسه من التاريخ والوقت أو EXIF (_01، _02...)"/>
+    <Item Name="sidecarFileRenamedTo" Value="أُعيدت تسمية الملف المرافق %1 إلى %2"/>
+    <Item Name="sidecarFileNotRenamed" Value="لم يُعد تسمية الملف المرافق %1: %2"/>
+    <Item Name="noFileFoundIn" Value="لم يُعثر على ملفات في %1"/>
+    <Item Name="alreadyRunning" Value="برنامج Ant Renamer Qt يعمل بالفعل: يمكن فتح نسخة واحدة فقط في الوقت نفسه."/>
+    <Item Name="iptckeywordsXmptitleIptcAnd" Value="%IptcKeywords% و%XmpTitle%... = بيانات IPTC وXMP (الكلمات المفتاحية، العنوان، المؤلف، المكان...)"/>
+    <Item Name="position" Value="الموضع:"/>
+    <Item Name="string" Value="النص:"/>
+    <Item Name="license" Value="الرخصة:"/>
+    <Item Name="webSiteAddress" Value="عنوان الموقع: "/>
+    <Item Name="eMailAddress" Value="البريد الإلكتروني: "/>
+    <Item Name="antRenamerQtIs" Value="برنامج Ant Renamer Qt هو نقل بلغة C++/Qt لبرنامج Ant Renamer من تأليف Antoine Potten، ويُطوَّر بالتوازي مع البرنامج الأصلي. النقل (Windows وLinux): Frédéric Biron."/>
+    <Item Name="antRenamerQtSupport" Value="دعم Ant Renamer Qt: "/>
+    <Item Name="issuesAndDiscussions" Value="المشكلات والنقاشات"/>
+    <Item Name="supportByEmail" Value="الدعم عبر البريد الإلكتروني (دون الحاجة إلى حساب GitHub): "/>
+    <Item Name="port" Value="النقل:"/>
+    <Item Name="cQtPortAnd" Value="النقل إلى C++/Qt 6 وLinux: "/>
+    <Item Name="components" Value="المكونات:"/>
+    <Item Name="icons" Value="الأيقونات:"/>
+    <Item Name="thanksAuthorOriginal" Value="مؤلف البرنامج الأصلي"/>
+    <Item Name="thanksChineseOriginal" Value="الترجمة الصينية (المبسطة) الأصلية"/>
+    <Item Name="thanksChineseUpdate" Value="تحديث الترجمة الصينية (المبسطة)"/>
+    <Item Name="translations" Value="الترجمات:"/>
+    <Item Name="thanksTo" Value="شكر وتقدير لـ:"/>
+    <Item Name="andAllThePeople" Value="...وكل من أرسل الاقتراحات والملاحظات"/>
+    <Item Name="thisProgramIsFree" Value="هذا البرنامج حر؛ يمكنك إعادة توزيعه و/أو تعديله وفق شروط رخصة GNU General Public License الصادرة عن مؤسسة البرمجيات الحرة، الإصدار 2 أو أي إصدار لاحق. يُوزَّع هذا البرنامج على أمل أن يكون مفيدًا، لكن دون أي ضمان. راجع &lt;a href='https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'&gt;رخصة GNU General Public License&lt;/a&gt; لمزيد من التفاصيل."/>
+    <Item Name="updatesHeader" Value="التحديثات"/>
+    <Item Name="updatesCheckAtStart" Value="البحث عن إصدار جديد عند البدء (مرة يوميًا من GitHub؛ ولا يُرسل أي شيء آخر)"/>
+    <Item Name="updatesIncludePre" Value="إشعاري أيضًا بإصدارات بيتا والإصدارات التجريبية (وإلا النهائية فقط)"/>
+    <Item Name="updatesCheckButton" Value="التحقق من التحديثات"/>
+    <Item Name="updatesTitle" Value="التحقق من التحديثات"/>
+    <Item Name="updatesError" Value="تعذر التحقق من التحديثات: %1"/>
+    <Item Name="updatesUpToDate" Value="هذا الإصدار محدّث."/>
+    <Item Name="updatesAvailable" Value="يتوفر إصدار جديد: %1 (إصدارك الحالي %2). هل تريد فتح صفحة التنزيل؟"/>
+    <Item Name="updatesDownloadForSystem" Value="تنزيل النسخة المناسبة لنظامي"/>
+    <Item Name="addHiddenFiles" Value="تضمين الملفات المخفية وملفات النظام عند إضافة مجلد"/>
+    <Item Name="renameHiddenWarning" Value="يوجد %1 ملف مخفي أو ملف نظام في القائمة وسيُعاد تسميته. قد يؤدي ذلك إلى تعطل البرامج أو النظام. هل تريد المتابعة؟"/>
+    <Item Name="showHiddenCaption" Value="الملفات المخفية"/>
+    <Item Name="showHiddenHint" Value="إظهار الملفات المخفية وملفات النظام في القائمة؛ عند إخفائها لا يُعاد تسميتها"/>
+    <Item Name="undoHistoryCaption" Value="السجل"/>
+    <Item Name="undoHistoryHint" Value="مراحل إعادة التسمية: العودة إلى مرحلة محددة"/>
+    <Item Name="undoHistoryTitle" Value="سجل إعادة التسمية"/>
+    <Item Name="undoHistoryInfo" Value="المراحل، الأحدث أولًا، حسب الجلسة (محفوظة عند إغلاق البرنامج). داخل الجلسة الواحدة يُتراجع عن المراحل بالترتيب من الأخيرة: اختيار مرحلة يلغيها ويلغي المراحل التي تلتها في الجلسة نفسها دون المساس بالجلسات الأخرى."/>
+    <Item Name="undoHistorySession" Value="جلسة %1"/>
+    <Item Name="undoHistoryRow" Value="#%1  %2  -  %3 عملية نقل  -  %4"/>
+    <Item Name="undoHistoryButton" Value="التراجع حتى هذه المرحلة"/>
+    <Item Name="undoHistoryConfirm" Value="هل تريد التراجع عن %1 مراحل؟"/>
+    <Item Name="undoNothing" Value="لا يوجد ما يمكن التراجع عنه: سجل إعادة التسمية فارغ."/>
+    <Item Name="undoHistoryClear" Value="مسح السجل"/>
+    <Item Name="undoHistoryClearConfirm" Value="هل تريد مسح جميع المراحل؟ لن يكون التراجع عنها ممكنًا بعد ذلك."/>
+    <Item Name="undoChanged" Value="تغيّر الملف بعد إعادة التسمية"/>
+    <Item Name="undoCopyNotDeleted" Value="تعذر حذف النسخة %1"/>
+    <Item Name="undoCopyDeleted" Value="حُذفت النسخة %1"/>
+    <Item Name="dateChangeFailed" Value="تعذر تغيير تاريخ %1: %2"/>
+    <Item Name="dateChanged" Value="%1: تغيّر تاريخ التعديل من %2 إلى %3"/>
+    <Item Name="dateUndone" Value="%1: أُعيد تاريخ التعديل إلى %2"/>
+    <Item Name="datePassSummary" Value="تعيين تاريخ التعديل من تاريخ التقاط EXIF"/>
+    <Item Name="dateNotChanged" Value="لم يتغيّر %1 : %2"/>
+    <Item Name="dateAlready" Value="تاريخ تعديله يطابق تاريخ التقاط EXIF بالفعل"/>
+    <Item Name="dateNoExif" Value="لا يوجد تاريخ التقاط EXIF"/>
+    <Item Name="dateFolder" Value="المجلد لا يحتوي على تاريخ EXIF"/>
+    <Item Name="dateHidden" Value="ملف مخفي"/>
+    <Item Name="dateAlreadyIs" Value="%1: تاريخ التعديل هو %2 بالفعل"/>
+    <Item Name="dateSidecarsFollowed" Value="(أُعطي %1 ملف مرافق التاريخ نفسه)"/>
+    <Item Name="dateFollows" Value="يتبع صورته"/>
+    <Item Name="dateWillChangeSidecars" Value="سيتغيّر، مع %1 ملف مرافق"/>
+    <Item Name="dateMenu" Value="تعيين التواريخ من EXIF..."/>
+    <Item Name="dateMenuHint" Value="إعطاء الملفات تاريخ التقاط EXIF كتاريخ تعديل لها"/>
+    <Item Name="dateDlgTitle" Value="تعيين التواريخ من EXIF"/>
+    <Item Name="dateNoFiles" Value="لا توجد ملفات: أضف ملفات أولًا."/>
+    <Item Name="dateIntro" Value="سيصبح تاريخ تعديل كل ملف أدناه هو تاريخ الالتقاط المسجل في بيانات EXIF. يتغير التاريخ المحفوظ في نظام الملفات فقط، دون المساس بمحتوى الملف أو بيانات EXIF أو الوسوم. وتُترك الملفات التي لا تحتوي على تاريخ التقاط EXIF كما هي.&#10;&#10;تاريخ التعديل ليس إثباتًا للأصالة. للملفات الأصلية المهمة، اعمل على نسخ (خيار «النسخ بدلًا من إعادة التسمية»). يمكن التراجع عن هذه العملية من السجل."/>
+    <Item Name="dateColFile" Value="الملف"/>
+    <Item Name="dateColCurrent" Value="تاريخ التعديل"/>
+    <Item Name="dateColShot" Value="تاريخ التقاط EXIF"/>
+    <Item Name="dateColResult" Value="النتيجة"/>
+    <Item Name="dateWillChange" Value="سيتغيّر"/>
+    <Item Name="dateAlreadyRight" Value="صحيح بالفعل"/>
+    <Item Name="dateCount" Value="سيحصل %1 ملف على تاريخ تعديل جديد."/>
+    <Item Name="dateGo" Value="تعيين التواريخ"/>
+    <Item Name="dateLogStart" Value="تعيين تواريخ التعديل من تواريخ التقاط EXIF"/>
+    <Item Name="dateLogEnd" Value="اكتملت عملية تعيين التواريخ"/>
+    <Item Name="dateLogSummary" Value="التواريخ المغيّرة: %1، الأخطاء: %2"/>
+    <Item Name="undoLogStart" Value="جارٍ التراجع عن آخر مراحل إعادة التسمية"/>
+    <Item Name="undoOptHeader" Value="زر التراجع"/>
+    <Item Name="undoOptLabel" Value="زر التراجع:"/>
+    <Item Name="undoOptLast" Value="يتراجع عن آخر مرحلة"/>
+    <Item Name="undoOptHistory" Value="يفتح سجل المراحل"/>
+    <Item Name="openCaption" Value="فتح"/>
+    <Item Name="saveLogCaption" Value="حفظ السجل"/>
+    <Item Name="textFilesTxtAll" Value="ملفات نصية (*.txt);;كل الملفات (*.*)"/>
+    <Item Name="textFilesLog" Value="ملفات نصية (*.log *.txt)"/>
+    <Item Name="versionNumber" Value="الإصدار %1"/>
+    <Item Name="helpBack" Value="رجوع"/>
+    <Item Name="helpForward" Value="تقدم"/>
+    <Item Name="exportPreviewMenu" Value="تصدير المعاينة..."/>
+    <Item Name="filterMenu" Value="تصفية الملفات..."/>
+    <Item Name="filterTitle" Value="تصفية الملفات"/>
+    <Item Name="filterDateKind" Value="التاريخ المراد فحصه:"/>
+    <Item Name="filterModified" Value="تاريخ التعديل"/>
+    <Item Name="filterCreated" Value="تاريخ الإنشاء"/>
+    <Item Name="filterShot" Value="تاريخ الالتقاط (EXIF؛ وإلا تاريخ التعديل)"/>
+    <Item Name="filterFrom" Value="من"/>
+    <Item Name="filterTo" Value="إلى"/>
+    <Item Name="filterTimeFrom" Value="الوقت خلال اليوم، من"/>
+    <Item Name="filterTimeTo" Value="إلى"/>
+    <Item Name="filterMin" Value="الحد الأدنى للحجم"/>
+    <Item Name="filterMax" Value="الحد الأقصى للحجم"/>
+    <Item Name="filterKeep" Value="الإبقاء على الملفات المطابقة"/>
+    <Item Name="filterRemove" Value="إزالة الملفات المطابقة"/>
+    <Item Name="filterNothing" Value="لا يوجد ما يمكن تصفيته: اختر معيارًا واحدًا على الأقل."/>
+    <Item Name="filterCount" Value="%1 ملفات، %2 مخفي بسبب التصفية"/>
+    <Item Name="filterActiveHint" Value="تُخفي التصفية %1 ملف من القائمة. اضغط لتعديلها أو مسحها."/>
+    <Item Name="filterClear" Value="مسح التصفية"/>
+    <Item Name="filterHint" Value="الإبقاء على الملفات أو إزالتها حسب الاسم والتاريخ والوقت والحجم"/>
+    <Item Name="filterPutBack" Value="إرجاع %1 ملف أُزيل بالتصفية السابقة أولًا"/>
+    <Item Name="filterNoFile" Value="لا توجد ملفات للتصفية: أضف ملفات أولًا."/>
+    <Item Name="exportPreview" Value="تصدير المعاينة"/>
+    <Item Name="exportPreviewCsv" Value="ملف CSV، الأسماء الحالية والجديدة (*.csv)"/>
+    <Item Name="saveLogCsv" Value="ملف CSV (*.csv)"/>
+    <Item Name="exportPreviewTxt" Value="ملف نصي، الأسماء الجديدة فقط (*.txt)"/>
+    <Item Name="typeFolderPath" Value="أو اكتب مسار مجلد"/>
+    <Item Name="webSiteQt" Value="موقع Ant Renamer Qt: "/>
+    <Item Name="onlineHelp" Value="المساعدة عبر الإنترنت: "/>
+    <Item Name="webSiteOriginal" Value="موقع البرنامج الأصلي (Antoine Potten): "/>
+    <Item Name="batchFilterXml" Value="ملفات دفعات Ant Renamer (*.arb *.xml)"/>
+    <Item Name="batchFilter" Value="ملفات دفعات Ant Renamer (*.arb)"/>
+    <Item Name="couldNotRead" Value="تعذرت قراءة %1"/>
+    <Item Name="couldNotWriteFile" Value="تعذرت كتابة %1"/>
+    <Item Name="invalidRegexp" Value="تعبير نمطي غير صالح: %1"/>
+    <Item Name="logReverted" Value="تم التراجع"/>
+    <Item Name="helpNotFound" Value="لم يُعثر على ملفات المساعدة في:&#10;%1&#10;&#10;هل تريد فتح المساعدة عبر الإنترنت بدلًا من ذلك؟"/>
+    <Item Name="newNameInvalidChar" Value="يحتوي الاسم الجديد على حرف غير صالح"/>
+    <Item Name="nameTooLongBytes" Value="الاسم طويل جدًا (%1 بايت، الحد %2)"/>
+    <Item Name="nameTooLongChars" Value="الاسم طويل جدًا (%1 حرف، الحد %2)"/>
+    <Item Name="shortenNames" Value="اختصار الأسماء الأطول من الحد المسموح للوجهة (يُقص آخر الاسم مع بقاء الامتداد)"/>
+    <Item Name="trayHeader" Value="منطقة الإشعارات"/>
+    <Item Name="startMinimized" Value="البدء مصغّرًا"/>
+    <Item Name="minToTray" Value="التصغير إلى منطقة الإشعارات"/>
+    <Item Name="closeToTray" Value="زر الإغلاق (X): الإخفاء في منطقة الإشعارات بدلًا من الخروج"/>
+    <Item Name="noTrayHere" Value="لا توجد منطقة إشعارات في سطح المكتب هذا: لا يفعل هذا الخيار شيئًا هنا"/>
+    <Item Name="trayShow" Value="إظهار Ant Renamer Qt"/>
+    <Item Name="renameSummary" Value="الملفات المعاد تسميتها: %1، الأخطاء: %2"/>
+    <Item Name="pasteFolder" Value="لصق من الحافظة"/>
+    <Item Name="addFolderButton" Value="إضافة مجلد..."/>
+    <Item Name="removeSelectedButton" Value="إزالة المختار"/>
+    <Item Name="whatChanges" Value="ما الذي سيتغير:"/>
+    <Item Name="flatpakSingleFilesWarning" Value="لا يمكن إعادة تسمية الملفات المُعطاة واحدًا تلو الآخر إلى بيئة Flatpak المعزولة (بالسحب والإفلات أو منتقي الملفات): سيرفض البرنامج ولن يتغير شيء. أضف المجلد الذي يحتويها بدلًا من ذلك (إضافة مجلدات أو سحب المجلد)."/>
+    <Item Name="flatpakAskFileFolder" Value="لا يمكن إعادة تسمية الملفات المُعطاة واحدًا تلو الآخر إلى بيئة Flatpak المعزولة. هل تريد منح البرنامج إذن الوصول إلى المجلد الذي يحتويها (يحفظ النظام هذا الإذن)؟"/>
+    <Item Name="flatpakDropInvisible" Value="لا تستطيع بيئة Flatpak المعزولة رؤية ما أسقطه مدير الملفات هذا. استخدم إضافة مجلدات أو إضافة ملفات بدلًا من ذلك."/>
+    <Item Name="flatpakAskDroppedFolder" Value="أُعطي المجلد «%1» إلى بيئة Flatpak المعزولة بالسحب والإفلات: يمكن قراءته، لكن إعادة التسمية قد تفشل. هل تريد اختياره مجددًا لمنح البرنامج إذنًا دائمًا (يحفظ النظام هذا الإذن)؟"/>
+    <Item Name="flatpakNotSameFolder" Value="هذا ليس المجلد نفسه: أُبقي على المجلد المسقط."/>
+    <Item Name="flatpakSingleFileRefused" Value="ملف أُعطي بمفرده إلى بيئة Flatpak المعزولة (بالسحب والإفلات أو منتقي الملفات): لا يمكن إعادة تسميته ولم يتغير شيء. أضف المجلد الذي يحتويه بدلًا من ذلك (إضافة مجلدات أو سحب المجلد)"/>
+    <Item Name="findAction" Value="البحث في القائمة..."/>
+    <Item Name="findHint" Value="البحث عن ملف في القائمة بالاسم أو المجلد أو التاريخ أو الوقت واختياره"/>
+    <Item Name="findTitle" Value="البحث في القائمة"/>
+    <Item Name="findPlaceholder" Value="الاسم أو المجلد أو التاريخ (2024-05-01) أو الوقت (14:30)"/>
+    <Item Name="findPrevious" Value="السابق"/>
+    <Item Name="findNext" Value="التالي"/>
+    <Item Name="findSelectAll" Value="اختيار الكل"/>
+    <Item Name="findNone" Value="لم يُعثر على أي ملف"/>
+    <Item Name="findCount" Value="عُثر على %1 ملف"/>
+    <Item Name="findAt" Value="%1 من %2"/>
+    <Item Name="findSelected" Value="اختير %1 ملف"/>
+    <Item Name="maskRegex" Value="تعبير نمطي"/>
+    <Item Name="maskPlaceholder" Value="مثل *.jpg;*.png (فارغ: كل الملفات)"/>
+    <Item Name="maskTip" Value="تُضاف الملفات التي يطابق اسمها فقط (لا يشمل ذلك المجلدات). الأقنعة: * و? ويفصل بينها ; . عند تفعيل الخيار: تعبير نمطي يُبحث عنه في أي موضع من الاسم. لا يُحفظ للإضافة التالية."/>
+    <Item Name="maskLabel" Value="الملفات المسماة فقط:"/>
+    <Item Name="addFilesTitle" Value="إضافة ملفات"/>
+    <Item Name="badRegex" Value="هذا التعبير النمطي غير صالح: %1"/>
+    <Item Name="filterNameMatches" Value="الاسم يطابق"/>
+    <Item Name="filterNamePlaceholder" Value="مثل *.jpg;*.png"/>
+    <Item Name="filterNameMasks" Value="أقنعة (* و? ويفصل بينها ;)"/>
+    <Item Name="filterNameRegex" Value="تعبير نمطي (يُبحث عنه في أي مكان في الاسم)"/>
+    <Item Name="filterCase" Value="حساسية حالة الأحرف"/>
+    <Item Name="cliNeedsValue" Value="الخيار %1 يحتاج إلى قيمة"/>
+    <Item Name="cliUnknown" Value="خيار غير معروف %1"/>
+    <Item Name="cliBadValue" Value="%1: القيمة «%2» غير مفهومة"/>
+    <Item Name="cliFilterGone" Value="التصفية: أُزيل %1 ملف من القائمة"/>
+    <Item Name="presetsLabel" Value="الإعدادات المسبقة:"/>
+    <Item Name="numberAsLabel" Value="الترقيم بصيغة:"/>
+    <Item Name="styleDigits" Value="أرقام"/>
+    <Item Name="styleCapitals" Value="أحرف كبيرة (A, B... Z, AA, AB...)"/>
+    <Item Name="styleLower" Value="أحرف صغيرة (a, b... z, aa, ab...)"/>
+    <Item Name="repairEncoding" Value="إصلاح الأسماء المكتوبة بـ UTF-8 والمقروءة كـ ISO-8859-1 (مثل تحويل CafÃ© إلى Café)"/>
+    <Item Name="repairEncodingDesc" Value="، وإصلاح أسماء UTF-8 المقروءة كـ ISO-8859-1"/>
+    <Item Name="randomSetMethod" Value="أحرف مختارة من مجموعة (أدناه)"/>
+    <Item Name="randomSetDesc" Value="، و%1 حرفًا من مجموعة مختارة"/>
+    <Item Name="randomDigits" Value="أرقام"/>
+    <Item Name="randomLower" Value="أحرف صغيرة"/>
+    <Item Name="randomUpper" Value="أحرف كبيرة"/>
+    <Item Name="randomOther" Value="أحرف أخرى:"/>
+    <Item Name="randomNoLookalike" Value="استبعاد الأحرف المتشابهة (0 O o 1 l I)"/>
+    <Item Name="randomLength" Value="عدد الأحرف:"/>
+    <Item Name="randomBefore" Value="نص قبل:"/>
+    <Item Name="randomAfter" Value="نص بعد:"/>
+    <Item Name="presetSpacesToUnderscores" Value="تحويل المسافات إلى شرطات سفلية"/>
+    <Item Name="presetUnderscoresToSpaces" Value="تحويل الشرطات السفلية إلى مسافات"/>
+    <Item Name="presetSuffixWeb" Value="لاحقة _web قبل الامتداد"/>
+    <Item Name="presetPrefixParent" Value="بادئة باسم المجلد الأعلى"/>
+    <Item Name="presetRemoveFirst5" Value="حذف أول 5 أحرف"/>
+    <Item Name="presetAppendBak" Value="إلحاق .bak بالاسم"/>
+    <Item Name="presetEnumKeepName" Value="الإبقاء على الاسم وإضافة _001"/>
+    <Item Name="presetEnumRestart" Value="البدء من 1 في كل مجلد"/>
+    <Item Name="presetEnumCountdown" Value="العد التنازلي من 100"/>
+    <Item Name="presetEnumLetters" Value="أحرف: name_A، name_B..."/>
+    <Item Name="presetDateFront" Value="تاريخ الملف في البداية: 2026-10-15_name"/>
+    <Item Name="presetDateTimeFront" Value="التاريخ والوقت في البداية: 20261015_223515_name"/>
+    <Item Name="presetYearMonth" Value="مجلدات سنة/شهر: 2026/10/name"/>
+    <Item Name="presetExifDate" Value="تاريخ الالتقاط"/>
+    <Item Name="presetExifCamera" Value="الكاميرا وتاريخ الالتقاط"/>
+    <Item Name="presetExifCounter" Value="تاريخ الالتقاط والعداد"/>
+    <Item Name="presetMp3ArtistTitle" Value="الفنان - العنوان"/>
+    <Item Name="presetMp3TrackTitle" Value="المقطع - العنوان"/>
+    <Item Name="presetRandomGuid" Value="إخفاء الهوية باستخدام GUID"/>
+    <Item Name="presetRandomReadable" Value="إخفاء الهوية بـ 8 أحرف مقروءة"/>
+    <Item Name="presetCaseWords" Value="حرف كبير في أول كل كلمة"/>
+    <Item Name="presetCaseLower" Value="الكل بأحرف صغيرة مع الامتداد"/>
+    <Item Name="presetCaseExt" Value="امتداد بأحرف صغيرة"/>
+    <Item Name="presetReNumPrefix" Value="إزالة بادئة رقمية (001 - )"/>
+    <Item Name="presetReSpaces" Value="دمج المسافات المتعددة"/>
+    <Item Name="presetReDots" Value="تحويل النقاط إلى مسافات عدا نقطة الامتداد"/>
+    <Item Name="presetReSwap" Value="تبديل الفنان - العنوان"/>
+    <Item Name="presetReYear" Value="السنة أولًا: Film (1999)"/>
+    <Item Name="presetReImg" Value="الإبقاء على الرقم فقط من IMG_0042_x"/>
+    <Item Name="presetShippedTip" Value="إعداد مسبق جاهز مرفق مع البرنامج"/>
+    <Item Name="presetReBrackets" Value="حذف النص بين الأقواس"/>
+    <Item Name="importAsk" Value="توجد نسخة مثبتة من Ant Renamer Qt على هذا الحاسوب. هل تريد جلب بياناتها إلى هذه النسخة المحمولة؟"/>
+    <Item Name="importSettings" Value="الإعدادات والسجل"/>
+    <Item Name="importPresets" Value="إعداداتي المسبقة"/>
+    <Item Name="importBtn" Value="استيراد من النسخة المثبتة..."/>
+    <Item Name="importTip" Value="يجلب الإعدادات والسجل و/أو الإعدادات المسبقة من النسخة المثبتة على هذا الحاسوب"/>
+    <Item Name="importDone" Value="تم استيراد البيانات. أعد تشغيل البرنامج لتطبيق الإعدادات."/>
+  </QtPort>
+</Application>
