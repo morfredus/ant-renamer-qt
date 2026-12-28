@@ -906,7 +906,7 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
             u"<br>大眼仔~旭, "_s + tr("original Chinese (Simplified) translation") +
             u"<br>wcxu21, "_s + tr("update of the Chinese (Simplified) translation") + u"<br><br><b>"_s + tr("Translations:") +
             u"</b><br>"_s +
-            u"Arek Czak, Asabukuro, Carlos A Medina R, Damir13, Denny, dzmitry[li], elega, GVG, Hiro5, Ivo Blaauw, Jim Liu, John Sunday (<a href='https://github.com/johntranslate10'>johntranslate10</a>), "
+            u"Arek Czak, Asabukuro, Carlos A Medina R, Damir13, Denny, Ds1s1 (<a href='https://github.com/ds1s1s1'>ds1s1s1</a>), dzmitry[li], elega, GVG, Hiro5, Ivo Blaauw, Jim Liu, John Sunday (<a href='https://github.com/johntranslate10'>johntranslate10</a>), "
             u"Kari Eveli, Karin Andersson, Lin Fan (林繁), N.Nedelev, Nazar Tychkivskyi, Roberto Paiva, Salvatore Meschini, "
             u"Sepp Winkler, Seunghoe Yang, Ulisses F Braga, Vico//Koby, Volker Schmidt, Wasilis Mandratzis, Zoltán Danhauser, "
             u"大眼仔~旭, 无名用户, தமிழ்நேரக்குழு<br><br><b>"_s +

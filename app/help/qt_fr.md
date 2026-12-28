@@ -35,7 +35,7 @@
 - **Position GPS des photos** : `%GPSLatitude%`, `%GPSLongitude%` et `%GPSAltitude%` dans l'opération EXIF, voir [Tags EXIF, IPTC et XMP](metadata_tags_fr.md).
 - **Noms trop longs pour la destination** : affichés en rouge dans l'[aperçu](files_fr.md) et refusés avec un message clair, ou raccourcis si vous le demandez (*Options* \> *[Traitement](options_fr.md#processing)*).
 - **Icône dans la zone de notification** : démarrer réduit, réduire ou fermer vers la zone de notification (*Options* \> *[Affichage](options_fr.md#display)*, désactivé par défaut).
-- **Langues** : les textes ajoutés par le portage sont traduits dans presque toutes les langues, à l'aide d'un traducteur en ligne (les signalements d'erreurs sont bienvenus), et l'interface est inversée pour les langues écrites de droite à gauche. La traduction en hébreu est commencée.
+- **Langues** : les textes ajoutés par le portage sont traduits dans presque toutes les langues, à l'aide d'un traducteur en ligne (les signalements d'erreurs sont bienvenus), et l'interface est inversée pour les langues écrites de droite à gauche. L'arabe est traduit, la traduction en hébreu est commencée.
 
 ## Assistance
 

@@ -163,7 +163,7 @@ Ce sont les endroits où le portage ne fait pas exactement ce que fait la 2.13. 
 - **Noms, en plus** : énumération par lettres, noms aléatoires à partir de caractères choisis, réparation des noms mal encodés.
 - **Noms trop longs pour la destination** signalés dans l'aperçu et refusés avec un message clair, ou raccourcis sur demande.
 - **Icône dans la zone de notification** (démarrer réduit, réduire ou fermer vers elle), désactivée par défaut.
-- **Langues écrites de droite à gauche** : toute l'interface est inversée ; la traduction en hébreu est commencée.
+- **Langues écrites de droite à gauche** : toute l'interface est inversée ; l'arabe est traduit, la traduction en hébreu est commencée.
 - **Paquet Flatpak** (Flathub), avec un fichier AppStream, en plus du `.deb` et de l'AppImage.
 - **Système de build** : presets CMake pour Windows (MinGW), Linux x86_64, Linux ARM64 et compilation croisée
   ARM64 ; les DLL Qt et MinGW sont déployées automatiquement à côté de l'exécutable sous Windows.

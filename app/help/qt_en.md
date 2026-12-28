@@ -35,7 +35,7 @@
 - **GPS position of the photos**: `%GPSLatitude%`, `%GPSLongitude%` and `%GPSAltitude%` in the EXIF action, see [EXIF, IPTC and XMP tags](metadata_tags_en.md).
 - **Names too long for the destination**: shown in red in the [preview](files_en.md) and refused with a clear message, or shortened if you ask for it (*Options* \> *[Processing](options_en.md#processing)*).
 - **Notification area icon**: start minimized, minimize or close to the notification area (*Options* \> *[Display](options_en.md#display)*, off by default).
-- **Languages**: the texts added by the port are translated in nearly every language, with the help of an online translator (reports of mistakes are welcome), and the interface is mirrored for languages written from right to left. The Hebrew translation is started.
+- **Languages**: the texts added by the port are translated in nearly every language, with the help of an online translator (reports of mistakes are welcome), and the interface is mirrored for languages written from right to left. Arabic is translated, the Hebrew translation is started.
 
 ## Support
 

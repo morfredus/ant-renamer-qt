@@ -47,6 +47,7 @@ Utilisés par Ant Renamer Qt, pour le construire et le publier :
 ## Traductions
 
 - Allemand : Volker Schmidt
+- Arabe : Ds1s1 ([ds1s1s1](https://github.com/ds1s1s1))
 - Biélorusse : dzmitry\[li\]
 - Bulgare : N.Nedelev
 - Catalan : Hiro5

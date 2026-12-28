@@ -2,7 +2,7 @@
 
 English version: [HELP-WANTED-RTL.md](HELP-WANTED-RTL.md). Guide complet de traduction : [TRANSLATING_fr.md](TRANSLATING_fr.md).
 
-Ant Renamer Qt 3.6 inverse son interface pour les langues écrites de droite à gauche, mais **aucune traduction n'existe encore** en arabe, persan ou ourdou. Pour l'hébreu, une première partie de John Sunday est livrée depuis la 3.6.0-beta.2 ; le reste est encore en anglais. Quelle que soit la langue, répondez d'abord dans la [discussion 101](https://github.com/morfredus/ant-renamer-qt/discussions/101), pour que personne ne traduise deux fois les mêmes sections. Si vous lisez l'une de ces langues, vous pouvez aider sans Git, sans pull request et sans rien compiler.
+Ant Renamer Qt 3.6 inverse son interface pour les langues écrites de droite à gauche, mais **aucune traduction n'existe encore** en persan ou ourdou. L'arabe, traduit par Ds1s1 ([ds1s1s1](https://github.com/ds1s1s1)), est livré depuis la 3.6.1-beta.1. Pour l'hébreu, une première partie de John Sunday est livrée depuis la 3.6.0-beta.2 ; le reste est encore en anglais. Quelle que soit la langue, répondez d'abord dans la [discussion 101](https://github.com/morfredus/ant-renamer-qt/discussions/101), pour que personne ne traduise deux fois les mêmes sections. Si vous lisez l'une de ces langues, vous pouvez aider sans Git, sans pull request et sans rien compiler.
 
 ## Ce que vous faites
 

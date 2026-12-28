@@ -8,6 +8,14 @@ C++/Qt 6 port and Linux port: Frédéric Biron ([morfredus](https://github.com/m
 
 ## [Unreleased]
 
+## [3.6.1-beta.1] - 2026-12-28
+
+First beta of 3.6.1: a complete Arabic translation by Ds1s1 and two right-to-left display fixes.
+
+### Added
+
+- Arabic translation (`app/Languages/Arabic.lng`, every text of the program) by Ds1s1 ([ds1s1s1](https://github.com/ds1s1s1)), with the interface mirrored. The help stays in English and French.
+
 ### Fixed
 
 - Right-to-left interface (Arabic, Hebrew...): the folder and full path columns no longer show the trailing `\` in front of the path.

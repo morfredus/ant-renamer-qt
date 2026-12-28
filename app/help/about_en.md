@@ -46,6 +46,7 @@ Used by Ant Renamer Qt, to build it and to publish it:
 
 ## Translations
 
+- Arabic: Ds1s1 ([ds1s1s1](https://github.com/ds1s1s1))
 - Belarusian: dzmitry\[li\]
 - Bulgarian: N.Nedelev
 - Catalan: Hiro5

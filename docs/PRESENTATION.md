@@ -157,7 +157,7 @@ These are the places where the port does not do exactly what version 2.13 does. 
 - **Names, more**: enumeration by letters, random names from chosen characters, repair of badly encoded names.
 - **Names too long for the destination** flagged in the preview and refused with a clear message, or shortened on request.
 - **Notification area icon** (start minimized, minimize or close to it), off by default.
-- **Right-to-left languages**: the whole interface is mirrored; the Hebrew translation is started.
+- **Right-to-left languages**: the whole interface is mirrored; Arabic is translated, the Hebrew translation is started.
 - **Flatpak package** (Flathub), with an AppStream file, besides the `.deb` and the AppImage.
 - **Build system**: CMake presets for Windows (MinGW), Linux x86_64, Linux ARM64 and ARM64 cross
   compilation; Qt and MinGW DLLs are deployed automatically next to the executable on Windows.

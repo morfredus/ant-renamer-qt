@@ -2,6 +2,9 @@
 
 Ant Renamer Qt, versions 3.x (portage C++/Qt 6 par Frédéric Biron, développé en parallèle de l'original) :
 
+- 3.6.1-beta.1 (28/12/2026)
+  - Nouveau : traduction en arabe, par Ds1s1.
+  - Correction : dans une interface de droite à gauche, les dossiers et les chemins gardent leur ordre (liste des fichiers et journal).
 - 3.6.0 (26/12/2026)
   - Version finale de la 3.6.0 : balises GPS, noms trop longs pour la destination (signalés, ou raccourcis si vous le demandez), icône dans la zone de notification, zip portable qui garde les réglages, sauvegarde des réglages au premier lancement d'une nouvelle version, bouton « Télécharger pour mon système », traductions complétées, interface de droite à gauche.
 - 3.6.0-rc.2 (26/12/2026)

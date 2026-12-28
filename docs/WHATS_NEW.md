@@ -4,7 +4,14 @@
 For the technical detail: [CHANGELOG](../CHANGELOG.md). For the road travelled since the original program (what is kept,
 the deliberate differences, what was added): [PRESENTATION.md](PRESENTATION.md).
 
-Current version: **3.6.0**.
+Current version: **3.6.1-beta.1**.
+
+## 3.6.1-beta.1
+
+| What is new | Since |
+|---|---|
+| **Arabic**: complete translation by Ds1s1 ([ds1s1s1](https://github.com/ds1s1s1)), with the mirrored interface. | 3.6.1-beta.1 |
+| **Right-to-left display**: folders and paths keep their order, in the file list and in the log. | 3.6.1-beta.1 |
 
 ## 3.6.0
 

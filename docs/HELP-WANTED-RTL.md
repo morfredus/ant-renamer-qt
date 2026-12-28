@@ -2,7 +2,7 @@
 
 French version: [HELP-WANTED-RTL_fr.md](HELP-WANTED-RTL_fr.md). Full translation guide: [TRANSLATING.md](TRANSLATING.md).
 
-Ant Renamer Qt 3.6 mirrors its interface for right-to-left languages, but **no translation exists yet** for Arabic, Persian or Urdu. For Hebrew, a first part by John Sunday ships since 3.6.0-beta.2; the rest is still in English. Whatever the language, please reply first in [discussion 101](https://github.com/morfredus/ant-renamer-qt/discussions/101), so that nobody translates the same sections twice. If you read one of these languages, you can help without Git, without a pull request and without compiling anything.
+Ant Renamer Qt 3.6 mirrors its interface for right-to-left languages, but **no translation exists yet** for Persian or Urdu. Arabic, translated by Ds1s1 ([ds1s1s1](https://github.com/ds1s1s1)), ships since 3.6.1-beta.1. For Hebrew, a first part by John Sunday ships since 3.6.0-beta.2; the rest is still in English. Whatever the language, please reply first in [discussion 101](https://github.com/morfredus/ant-renamer-qt/discussions/101), so that nobody translates the same sections twice. If you read one of these languages, you can help without Git, without a pull request and without compiling anything.
 
 ## What you do
 

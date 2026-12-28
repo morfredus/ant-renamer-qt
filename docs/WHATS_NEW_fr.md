@@ -4,7 +4,14 @@
 Pour le détail technique : [CHANGELOG](../CHANGELOG.md). Pour le chemin parcouru depuis le programme d'origine (ce qui est
 conservé, les différences voulues, ce qui a été ajouté) : [PRESENTATION_fr.md](PRESENTATION_fr.md).
 
-Version courante : **3.6.0**.
+Version courante : **3.6.1-beta.1**.
+
+## 3.6.1-beta.1
+
+| Nouveauté | Depuis |
+|---|---|
+| **Arabe** : traduction complète par Ds1s1 ([ds1s1s1](https://github.com/ds1s1s1)), avec l'interface inversée. | 3.6.1-beta.1 |
+| **Affichage de droite à gauche** : les dossiers et les chemins gardent leur ordre, dans la liste des fichiers et dans le journal. | 3.6.1-beta.1 |
 
 ## 3.6.0
 
